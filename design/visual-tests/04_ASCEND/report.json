@@ -1,0 +1,33 @@
+{
+  "reference": "/home/claude/fitconnect/design/reference/screens/04_ASCEND.png",
+  "implementation": "/home/claude/fitconnect/design/visual-tests/live/04_ASCEND.png",
+  "width": 239,
+  "height": 519,
+  "meanAbsDiff": 20.3179,
+  "mismatchRatio": 0.152103,
+  "mismatchedPixels": 18867,
+  "passMeanThreshold": 18,
+  "passMismatchThreshold": 0.12,
+  "rawPass": false,
+  "screen": "04_ASCEND",
+  "classes": {
+    "STRUCTURE": {
+      "pixelShare": 0.4786,
+      "meanAbsDiff": 16.7125,
+      "mismatchRatio": 0.094541
+    },
+    "DYNAMIC_ASSET": {
+      "pixelShare": 0.5214,
+      "meanAbsDiff": 23.6279,
+      "mismatchRatio": 0.204948
+    }
+  },
+  "dynamicAssetVariance": {
+    "pixelShare": 0.5214,
+    "meanAbsDiff": 23.6279,
+    "mismatchRatio": 0.204948
+  },
+  "gate": "STRUCTURE mismatchRatio <= 0.12 (DYNAMIC_ASSET classified separately)",
+  "pass": true,
+  "generatedAt": "2026-09-24T17:46:55.904Z"
+}

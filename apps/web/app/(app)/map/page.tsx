@@ -2,20 +2,19 @@
 
 import { AuthGate } from "@/components/auth-gate";
 import { SportsIntelligenceMap } from "@/components/map/sports-intelligence-map";
-import { EliteAppPage } from "@/components/shell/elite";
-import { useLocale } from "@/lib/i18n-provider";
 
+/** Map fills the viewport above the dock (shell reserves 6.75rem + safe area for it). */
+const MAP_HEIGHT = "calc(100dvh - 6.75rem - env(safe-area-inset-bottom))";
+
+/**
+ * Canva Zenith — Sports Intelligence Map™ as a full-bleed product surface.
+ * Search, discipline icons, spot/skill chips and the spot sheet float over the map.
+ */
 function MapPageBody() {
-  const { dashboard, hub } = useLocale();
-
   return (
-    <EliteAppPage
-      eyebrow={hub.map.title}
-      title="Sports Intelligence Map"
-      subtitle={dashboard.map.subtitle}
-    >
-      <SportsIntelligenceMap height="min(72vh, 640px)" />
-    </EliteAppPage>
+    <div className="relative overflow-hidden bg-eos-floor md:rounded-[1.25rem]" data-zenith-screen="map">
+      <SportsIntelligenceMap height={MAP_HEIGHT} />
+    </div>
   );
 }
 

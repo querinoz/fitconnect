@@ -299,4 +299,12 @@ describe("MCP 2026-07-28 protocol", () => {
     expect(discover.tools).toBeNull();
     expect(discover.authorization.clientRegistration).toBe("cimd");
   });
+
+  it("a coach UX role without the coach capability cannot call coach tools", async () => {
+    const res = await dispatchMcp(
+      { uid: "u-9", role: "coach", capabilities: ["athlete"] },
+      { tool: "get_coach_profile", arguments: {} }
+    );
+    expect(res.status).toBe(403);
+  });
 });

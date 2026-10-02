@@ -5,12 +5,8 @@ import { isDemoMode } from "@/lib/auth/supabase/client";
 import { isFirebaseWebConfigured } from "@/lib/firebase/config";
 import { verifyFirebaseIdToken } from "@/lib/auth/firebase-verify";
 import { readAccessToken } from "@/lib/auth/read-access-token";
-import { lookupIdentityRole } from "@/lib/identity/repository";
-import {
-  listCapabilities,
-  readPreferredActiveMode,
-  resolveActiveMode
-} from "@/lib/identity/entitlements";
+import { demoAccess, hasEntitlement, resolveAccess, type AccessContext } from "@/lib/identity/access";
+import { DEMO_SESSION_COOKIE } from "@/lib/auth/demo-session";
 
 export type AuthSuccess = {
   ok: true;
@@ -20,6 +16,8 @@ export type AuthSuccess = {
   demo: boolean;
   capabilities: AppCapability[];
   activeMode: "athlete" | "coach" | null;
+  /** Canonical identity/entitlement snapshot (athlete always; coach only with a live plan). */
+  access: AccessContext;
 };
 
 export type AuthFailure = {
@@ -29,17 +27,33 @@ export type AuthFailure = {
 
 export type AuthResult = AuthSuccess | AuthFailure;
 
+function readDemoSessionId(request?: Request): string | null {
+  const header = request?.headers.get("cookie");
+  if (!header) return null;
+  for (const part of header.split(";")) {
+    const [k, ...v] = part.trim().split("=");
+    if (k === DEMO_SESSION_COOKIE) return decodeURIComponent(v.join("="));
+  }
+  return null;
+}
+
 /** Require a Firebase session unless demo mode is explicitly on. */
 export async function requireAuth(request?: Request): Promise<AuthResult> {
   if (isDemoMode()) {
+    const access = demoAccess(readDemoSessionId(request));
     return {
       ok: true,
-      user: { id: "demo-user", role: "athlete", email: "demo@fitconnect.app" },
+      user: {
+        id: "demo-user",
+        role: access.admin ? "admin" : access.activeMode,
+        email: "demo@fitconnect.app"
+      },
       supabaseUserId: "demo-user",
       accessToken: null,
       demo: true,
-      capabilities: ["athlete", "coach"],
-      activeMode: "athlete"
+      capabilities: access.capabilities,
+      activeMode: access.activeMode,
+      access
     };
   }
 
@@ -59,51 +73,21 @@ export async function requireAuth(request?: Request): Promise<AuthResult> {
     };
   }
 
-  const capabilities = await listCapabilities(claims.sub, accessToken);
-  const preferred = await readPreferredActiveMode(claims.sub, accessToken);
-  const legacy = (await lookupIdentityRole(claims.sub, accessToken)) ?? null;
-
-  // ADMIN is server-assigned only — never derived from client activeMode.
-  if (legacy === "admin") {
-    return {
-      ok: true,
-      user: {
-        id: claims.sub,
-        role: "admin",
-        email: claims.email
-      },
-      supabaseUserId: claims.sub,
-      accessToken,
-      demo: false,
-      capabilities: ["athlete", "coach"],
-      activeMode: preferred === "coach" ? "coach" : "athlete"
-    };
-  }
-
-  const effectiveCaps: AppCapability[] = capabilities.length
-    ? capabilities
-    : legacy === "coach" || legacy === "athlete"
-      ? [legacy]
-      : ["athlete"];
-  const activeMode = resolveActiveMode({
-    capabilities: effectiveCaps,
-    preferred,
-    legacyRole: legacy
-  });
-  const role = (activeMode ?? legacy ?? "athlete") as ContextUser["role"];
-
+  // Athlete is the base identity; coach = live coach plan; admin = server-assigned role.
+  const access = await resolveAccess(claims.sub, accessToken);
   return {
     ok: true,
     user: {
       id: claims.sub,
-      role,
+      role: (access.admin ? "admin" : access.activeMode) as ContextUser["role"],
       email: claims.email
     },
     supabaseUserId: claims.sub,
     accessToken,
     demo: false,
-    capabilities: effectiveCaps,
-    activeMode
+    capabilities: access.capabilities,
+    activeMode: access.activeMode,
+    access
   };
 }
 
@@ -131,9 +115,9 @@ export async function requireCoachCapability(
 ): Promise<AuthSuccess | AuthFailure> {
   const auth = await requireAuth(request);
   if (!auth.ok) return auth;
-  if (auth.demo) return auth;
   if (auth.user.role === "admin") return auth;
-  if (!auth.capabilities.includes("coach")) {
+  // Coach is a paid capability: a live coach plan, never a client-chosen role.
+  if (!hasEntitlement(auth.access, "coach")) {
     return {
       ok: false,
       response: NextResponse.json(
@@ -193,14 +177,10 @@ export async function requireCoachId(
   const auth = await requireAuth(request);
   if (!auth.ok) return auth;
 
-  if (auth.demo) {
+  const hasCoach = hasEntitlement(auth.access, "coach") || auth.user.role === "admin";
+  if (auth.demo && hasCoach) {
     return { coachId: fromParam ?? "t-002", accessToken: null };
   }
-
-  const hasCoach =
-    auth.capabilities.includes("coach") ||
-    auth.user.role === "coach" ||
-    auth.user.role === "admin";
   if (!hasCoach) {
     return {
       ok: false,

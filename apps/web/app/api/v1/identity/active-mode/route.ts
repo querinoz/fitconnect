@@ -1,15 +1,12 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/api/require-auth";
-import {
-  canSetActiveMode,
-  listCapabilities,
-  parseActiveMode,
-  persistActiveMode
-} from "@/lib/identity/entitlements";
+import { hasEntitlement } from "@/lib/identity/access";
+import { parseActiveMode, persistActiveMode } from "@/lib/identity/entitlements";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 
 /**
- * Persist UX activeMode. Never grants capabilities — only switches among owned ones.
+ * Persist UX activeMode. Never grants capabilities: athlete mode is always allowed;
+ * coach mode only while the server-side coach entitlement (live coach plan) holds.
  */
 export async function PUT(request: Request) {
   const limited = await enforceRateLimit(request, "identity");
@@ -23,30 +20,28 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "invalid_active_mode" }, { status: 400 });
   }
 
+  if (mode === "coach" && !hasEntitlement(auth.access, "coach")) {
+    return NextResponse.json(
+      {
+        error: "coach_entitlement_required",
+        coach: auth.access.coach,
+        capabilities: auth.access.capabilities
+      },
+      { status: 403 }
+    );
+  }
+
   if (auth.demo) {
     return NextResponse.json({
       uid: auth.user.id,
       activeMode: mode,
-      capabilities: ["athlete", "coach"],
+      capabilities: auth.access.capabilities,
       demo: true
     });
   }
 
   if (!auth.accessToken) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  }
-
-  const capabilities = await listCapabilities(auth.user.id, auth.accessToken);
-  if (!canSetActiveMode(capabilities, mode)) {
-    return NextResponse.json(
-      {
-        error: "forbidden",
-        reason: "missing_capability",
-        required: mode,
-        capabilities
-      },
-      { status: 403 }
-    );
   }
 
   const result = await persistActiveMode(auth.user.id, auth.accessToken, mode);
@@ -57,7 +52,7 @@ export async function PUT(request: Request) {
   return NextResponse.json({
     uid: auth.user.id,
     activeMode: mode,
-    capabilities,
+    capabilities: auth.access.capabilities,
     role: mode
   });
 }

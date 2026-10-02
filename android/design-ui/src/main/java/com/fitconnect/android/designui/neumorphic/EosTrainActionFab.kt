@@ -12,16 +12,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -35,10 +31,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.fitconnect.android.design.EliteSurfaceColors
-import com.fitconnect.android.design.EliteSurfaceType
 import com.fitconnect.android.designui.theme.EliteElevation
 import com.fitconnect.android.designui.theme.EliteGlass
 import com.fitconnect.android.designui.theme.EliteNavChrome
@@ -48,7 +41,7 @@ import com.fitconnect.android.designui.theme.reduceMotionEnabled
 import com.fitconnect.android.designui.theme.toColor
 
 /**
- * Central TRAIN action — solid Voltline orb, floor icon, contained glow.
+ * Central TRAIN action — solid Voltline orb, ChevronUp (Canva Zenith), contained glow.
  */
 @Composable
 fun EosTrainActionFab(
@@ -118,26 +111,11 @@ fun EosTrainActionFab(
                     ),
                 ),
         )
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(EliteSpace.Xxs),
-        ) {
-            Icon(
-                imageVector = Icons.Filled.FitnessCenter,
-                contentDescription = null,
-                tint = floor,
-                modifier = Modifier
-                    .size(if (selected) EliteSpace.Xxl else EliteSpace.Xl + EliteSpace.Sm)
-                    .graphicsLayer { rotationZ = -18f },
-            )
-            Text(
-                text = "TRAIN",
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = EliteSurfaceType.OVERLINE_TRACKING.sp,
-                ),
-                color = floor,
-            )
-        }
+        Icon(
+            imageVector = Icons.Filled.KeyboardArrowUp,
+            contentDescription = null,
+            tint = floor,
+            modifier = Modifier.size(if (selected) EliteSpace.Xxl else EliteSpace.Xl + EliteSpace.Sm),
+        )
     }
 }

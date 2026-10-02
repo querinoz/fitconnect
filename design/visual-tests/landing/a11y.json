@@ -1,0 +1,68 @@
+{
+  "baseUrl": "http://localhost:3002",
+  "lang": "en",
+  "axeVersion": "4.11.4",
+  "viewports": [
+    {
+      "viewport": "390x844",
+      "reducedMotion": false,
+      "violations": [],
+      "incompleteCount": 2,
+      "keyboard": {
+        "focusable": 52,
+        "firstStop": "Skip to content",
+        "tabbed": 52,
+        "withoutVisibleIndicator": []
+      },
+      "headings": {
+        "h1": 1,
+        "h2": 13,
+        "landmarks": "header:13 nav:5 main:1 footer:1"
+      },
+      "motion": null,
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "reducedMotion": false,
+      "violations": [],
+      "incompleteCount": 2,
+      "keyboard": {
+        "focusable": 56,
+        "firstStop": "Skip to content",
+        "tabbed": 56,
+        "withoutVisibleIndicator": []
+      },
+      "headings": {
+        "h1": 1,
+        "h2": 13,
+        "landmarks": "header:13 nav:5 main:1 footer:1"
+      },
+      "motion": null,
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "reducedMotion": true,
+      "violations": [],
+      "incompleteCount": 2,
+      "keyboard": {
+        "focusable": 52,
+        "firstStop": "Skip to content",
+        "tabbed": 52,
+        "withoutVisibleIndicator": []
+      },
+      "headings": {
+        "h1": 1,
+        "h2": 13,
+        "landmarks": "header:13 nav:5 main:1 footer:1"
+      },
+      "motion": {
+        "runningAnimations": 0,
+        "hiddenRevealNodes": 0,
+        "armed": false
+      },
+      "consoleErrors": []
+    }
+  ]
+}

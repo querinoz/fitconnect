@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_EMAIL = "p1auth.instrumentation@fitconnect-qa.invalid";
-const DEFAULT_PASSWORD = "P1AuthInstr!2026";
+// No default password in source: inject P1_AUTH_ANDROID_TEST_PASSWORD as a secret.
+const DEFAULT_PASSWORD = "";
 
 function loadEnvFiles() {
   for (const rel of [".env.local", "apps/web/.env.local"]) {
@@ -34,6 +35,10 @@ loadEnvFiles();
 
 const email = process.env.P1_AUTH_ANDROID_TEST_EMAIL?.trim() || DEFAULT_EMAIL;
 const password = process.env.P1_AUTH_ANDROID_TEST_PASSWORD?.trim() || DEFAULT_PASSWORD;
+if (!password) {
+  console.log(JSON.stringify({ PROVISION: "BLOCKED", REASON: "P1_AUTH_ANDROID_TEST_PASSWORD secret not injected" }, null, 2));
+  process.exit(2);
+}
 const credPath = process.env.GOOGLE_APPLICATION_CREDENTIALS?.trim();
 const projectId =
   process.env.FIREBASE_ADMIN_PROJECT_ID?.trim() ||

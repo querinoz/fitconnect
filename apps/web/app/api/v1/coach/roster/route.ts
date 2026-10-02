@@ -1,18 +1,23 @@
 import { NextResponse } from "next/server";
 import { requireAuth, requireCoachCapability } from "@/lib/api/require-auth";
 import {
-  coachMayAccessAthlete,
-  listCoachAthletes,
-  upsertCoachAthleteLink,
-  revokeCoachAthleteLink
-} from "@/lib/coach/roster-acl";
+  athleteConsent,
+  coachCanAccessAthlete,
+  endRelationship,
+  inviteAthlete,
+  listAuthorizedAthletes,
+  sanitizeScopes,
+  SCOPES,
+  type Scope
+} from "@/lib/coach/roster-repository";
+import { hasEntitlement } from "@/lib/identity/access";
 
 export async function GET(request: Request) {
   const auth = await requireCoachCapability(request);
   if (!auth.ok) return auth.response;
 
   return NextResponse.json({
-    athletes: listCoachAthletes(auth.user.id),
+    athletes: await listAuthorizedAthletes(auth.user.id),
     note: "Cross-tenant access denied unless active link + athlete consent + scope."
   });
 }
@@ -33,9 +38,8 @@ export async function POST(request: Request) {
     const coachGate = await requireCoachCapability(request);
     if (!coachGate.ok) return coachGate.response;
     const athleteId = typeof b.athleteId === "string" ? b.athleteId : "";
-    const scope =
-      (b.scope as "training" | "recovery" | "performance" | "nutrition" | "notes") ?? "training";
-    const access = coachMayAccessAthlete({
+    const scope: Scope = SCOPES.includes(b.scope as Scope) ? (b.scope as Scope) : "training";
+    const access = await coachCanAccessAthlete({
       coachId: coachGate.user.id,
       athleteId,
       scope
@@ -53,17 +57,10 @@ export async function POST(request: Request) {
     }
     const coachId = typeof b.coachId === "string" ? b.coachId : "";
     if (!coachId) return NextResponse.json({ error: "coach_required" }, { status: 422 });
-    const scopes = Array.isArray(b.scopes)
-      ? (b.scopes as Array<"training" | "recovery" | "performance" | "nutrition" | "notes">)
-      : (["training"] as const);
-    upsertCoachAthleteLink({
-      coachId,
-      athleteId: auth.user.id,
-      scopes: [...scopes],
-      active: true,
-      revokedAt: null,
-      athleteConsentAt: new Date().toISOString()
-    });
+    if (coachId === auth.user.id) {
+      return NextResponse.json({ error: "self_link_not_allowed" }, { status: 422 });
+    }
+    await athleteConsent(auth.user.id, coachId, sanitizeScopes(b.scopes));
     return NextResponse.json({ ok: true }, { status: 201 });
   }
 
@@ -74,13 +71,30 @@ export async function POST(request: Request) {
     }
     const otherId = typeof b.otherId === "string" ? b.otherId : "";
     if (!otherId) return NextResponse.json({ error: "other_required" }, { status: 422 });
-    // Athlete revokes coach → otherId is coachId; coach revokes athlete → otherId is athleteId
-    if (auth.user.role === "coach" || auth.user.role === "admin") {
-      revokeCoachAthleteLink(auth.user.id, otherId);
+    // A coach is still an athlete, so the caller states which side of the link they are on.
+    // Default = athlete side (ending my coach). Coach side requires the live coach entitlement.
+    const as = b.as === "coach" ? "coach" : "athlete";
+    if (as === "coach") {
+      if (!hasEntitlement(auth.access, "coach") && auth.user.role !== "admin") {
+        return NextResponse.json({ error: "forbidden", reason: "coach_entitlement_required" }, { status: 403 });
+      }
+      await endRelationship(auth.user.id, otherId);
     } else {
-      revokeCoachAthleteLink(otherId, auth.user.id);
+      await endRelationship(otherId, auth.user.id);
     }
     return NextResponse.json({ ok: true });
+  }
+
+  /** Entitled coach invites an athlete (no access until the athlete consents). */
+  if (b.action === "invite") {
+    const coachGate = await requireCoachCapability(request);
+    if (!coachGate.ok) return coachGate.response;
+    const athleteId = typeof b.athleteId === "string" ? b.athleteId : "";
+    if (!athleteId || athleteId === coachGate.user.id) {
+      return NextResponse.json({ error: "athlete_required" }, { status: 422 });
+    }
+    const status = await inviteAthlete(coachGate.user.id, athleteId);
+    return NextResponse.json({ ok: true, status }, { status: 201 });
   }
 
   // Unilateral coach "link" removed — use athlete consent

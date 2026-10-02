@@ -3,14 +3,51 @@ import XCTest
 
 final class OneLoginTests: XCTestCase {
     @MainActor
+    func testEveryAccountStartsAsAthlete() {
+        let store = AppSessionStore()
+        store.completeSignIn(
+            identity: IdentityProfile(
+                firebaseUid: "uid-0",
+                displayName: "Test",
+                email: "test@fitconnect.app",
+                modes: [],
+                provider: .firebaseEmail
+            )
+        )
+        XCTAssertTrue(store.isAuthenticated)
+        XCTAssertEqual(store.role, .athlete)
+        XCTAssertEqual(store.identity?.modes, [.athlete])
+    }
+
+    @MainActor
+    func testCoachModeDeniedWithoutCoachCapability() {
+        let store = AppSessionStore()
+        store.completeSignIn(
+            identity: IdentityProfile(
+                firebaseUid: "uid-2",
+                displayName: "Test",
+                email: "test@fitconnect.app",
+                modes: [.athlete],
+                provider: .firebaseEmail
+            ),
+            active: .coach
+        )
+        XCTAssertEqual(store.role, .athlete)
+        store.switchMode(to: .coach)
+        XCTAssertTrue(store.isAuthenticated)
+        XCTAssertEqual(store.role, .athlete)
+    }
+
+    @MainActor
     func testModeSwitchDoesNotSignOut() {
+        // Coach capability comes from the server (/api/v1/identity/me), never from sign-in.
         let store = AppSessionStore()
         store.completeSignIn(
             identity: IdentityProfile(
                 firebaseUid: "uid-1",
                 displayName: "Test",
                 email: "test@fitconnect.app",
-                modes: [.athlete, .coach],
+                modes: IdentityModes.modes(fromMe: Data(#"{"capabilities":["athlete","coach"]}"#.utf8)),
                 provider: .firebaseEmail
             ),
             active: .athlete
@@ -23,6 +60,20 @@ final class OneLoginTests: XCTestCase {
         XCTAssertEqual(store.identity?.firebaseUid, "uid-1")
     }
 
+    func testServerCapabilitiesMapToModes() {
+        XCTAssertEqual(IdentityModes.modes(fromMe: Data(#"{"capabilities":[]}"#.utf8)), [.athlete])
+        XCTAssertEqual(IdentityModes.modes(fromMe: Data(#"{"capabilities":["athlete"]}"#.utf8)), [.athlete])
+        XCTAssertEqual(
+            IdentityModes.modes(fromMe: Data(#"{"role":"coach","capabilities":["athlete"]}"#.utf8)),
+            [.athlete]
+        )
+        XCTAssertEqual(IdentityModes.modes(fromMe: Data("not json".utf8)), [.athlete])
+        XCTAssertEqual(
+            IdentityModes.modes(fromMe: Data(#"{"capabilities":["athlete","coach"]}"#.utf8)),
+            [.athlete, .coach]
+        )
+    }
+
     @MainActor
     func testLocalDemoBlockedWhenFlagOff() {
         UserDefaults.standard.set(false, forKey: "fitconnect.localDemo")
@@ -30,6 +81,7 @@ final class OneLoginTests: XCTestCase {
         store.signInLocalDemo()
         if AppSessionStore.localDemoAllowed {
             XCTAssertTrue(store.isAuthenticated)
+            XCTAssertEqual(store.identity?.modes, [.athlete])
         } else {
             XCTAssertFalse(store.isAuthenticated)
             XCTAssertEqual(store.lastAuthError, "LOCAL_DEMO is off. Firebase Auth is required.")

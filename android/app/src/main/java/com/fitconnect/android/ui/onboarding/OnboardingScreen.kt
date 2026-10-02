@@ -75,7 +75,7 @@ fun OnboardingScreen(
     var sport by remember { mutableStateOf("Running") }
     var goal by remember { mutableStateOf("Build consistency") }
     var wearable by remember { mutableStateOf("Skip for now") }
-    var plan by remember { mutableStateOf("Athlete Pro preview") }
+    var plan by remember { mutableStateOf("Train solo") }
     var hydrated by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
@@ -260,7 +260,8 @@ fun OnboardingScreen(
                         Text("Billing is simulated — no Stripe charge.", style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                listOf("Athlete Pro preview", "Coach-led plan preview").forEach { option ->
+                // Training-plan preference only — not an account type (every account is an Athlete).
+                listOf("Train solo", "Train with a coach").forEach { option ->
                     EliteChip(label = option, selected = plan == option, onClick = { plan = option })
                 }
                 Text("Selected: $plan", style = MaterialTheme.typography.bodyMedium)

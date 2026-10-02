@@ -12,7 +12,7 @@ import {
   selectPlanForAthlete
 } from "@/lib/dashboard-store";
 import { getTrainerById } from "@/lib/dashboard/seed";
-import { isLocalDemo, resolveDashboardAthleteId } from "@/lib/dashboard/resolve-scope";
+import { dashboardSurface, isLocalDemo, resolveDashboardAthleteId } from "@/lib/dashboard/resolve-scope";
 import type { LiveSessionIntent } from "@/lib/dashboard/types";
 import type { PlanBlock } from "@/lib/dashboard/types";
 import { PlanUpdateBanner } from "@/components/loops/morning-handshake/plan-update-banner";
@@ -33,7 +33,7 @@ import type { Nudge } from "@/lib/realtime/types";
 import { BentoCard, EliteButton } from "@/components/elite-os";
 import { RecoveryBookingModal } from "@/components/booking/recovery-booking-modal";
 import { AthleteOsDashboard } from "@/components/dashboard/os/athlete-os-dashboard";
-import { StitchTodayScreen } from "@/components/mobile/stitch-screens";
+import { AscendZenithScreen } from "@/components/dashboard/ascend/ascend-zenith-screen";
 import { useStitchMobile } from "@/lib/hooks/use-media-query";
 import { useAthleteSessions } from "@/lib/api/hooks/use-athlete-sessions";
 import { computeReadiness, hasCompleteReadinessInputs } from "@/lib/readiness/compute";
@@ -125,6 +125,18 @@ function AthleteDashboardBody() {
     return () => clearTimeout(id);
   }, [nudges.messages]);
 
+  // Mobile = Canva ASCEND · INTELLIGENCE on real endpoints. It does not depend on the local demo
+  // store, so real (non-demo) athletes get the intelligence hub too. A live demo session keeps its
+  // own live surface below.
+  const surface = dashboardSurface({
+    compact: showStitchToday,
+    sessionActive: session.isActive,
+    localDemo: isLocalDemo()
+  });
+  if (surface === "intelligence-hub") {
+    return <AscendZenithScreen />;
+  }
+
   if (!athlete) {
     return (
       <BentoCard elevation="1" className="space-y-4 p-6">
@@ -146,7 +158,6 @@ function AthleteDashboardBody() {
   const pending = listener.pendingDiff;
   const planBannerCoach =
     pending != null ? coachFirstName(pending.coachId) : coachName;
-  const planApproved = !listener.pendingDiff;
   const sleepHoursNum = Number.parseFloat(athlete.sleepHours);
   const telemetry = {
     hrvMs: Number.isFinite(athlete.hrv) ? athlete.hrv : null,
@@ -314,37 +325,8 @@ function AthleteDashboardBody() {
 
   return (
     <>
-      {showStitchToday && readiness && plan ? (
-        session.isActive ? (
-          <div className="space-y-4">{liveSection}</div>
-        ) : (
-          <StitchTodayScreen
-            readinessScore={readiness.score}
-            hrvMs={athlete.hrv}
-            baselineHrvMs={athlete.hrv}
-            streakDays={athlete.streakWeeks * 7}
-            sleepHours={athlete.sleepHours}
-            sleepEfficiency={athlete.sleepEfficiency}
-            sessionLive={session.isActive}
-            planApproved={planApproved}
-            aiHint={plan.aiSuggestion}
-            onStartSession={() => {
-              if (session.isActive) return;
-              session.start();
-            }}
-            onApprovePlan={
-              listener.pendingDiff && listener.pendingDiff.diff !== "custom"
-                ? () => {
-                    const d = listener.pendingDiff?.diff;
-                    if (d === "lighter-day" || d === "swap-z2" || d === "add-recovery") {
-                      apply(plan.id, d);
-                      listener.dismiss();
-                    }
-                  }
-                : undefined
-            }
-          />
-        )
+      {surface === "live-session" ? (
+        <div className="space-y-4">{liveSection}</div>
       ) : (
         <AthleteOsDashboard
           name={athlete.name}

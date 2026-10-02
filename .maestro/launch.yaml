@@ -41,9 +41,6 @@ name: Launch athlete OS
 - tapOn:
     id: "onboarding_finish"
     optional: true
-- tapOn:
-    id: "role_select_athlete"
-    optional: true
 - extendedWaitUntil:
     visible:
       id: "athlete_os"

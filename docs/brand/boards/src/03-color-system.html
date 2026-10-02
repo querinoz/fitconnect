@@ -1,0 +1,129 @@
+<!-- SIZE:1600x1100 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:1100px;padding:52px 56px 44px;display:flex;flex-direction:column;gap:22px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1}
+h2{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:10px}
+h2 em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--inkSubtle);font-family:'Plus Jakarta Sans';letter-spacing:0}
+.swrow{display:flex;gap:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.10)}
+.sw{flex:1;height:116px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between}
+.sw .n{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.sw .h{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
+.sw .r{font-family:'JetBrains Mono',monospace;font-size:9px;opacity:.7}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inkSubtle);padding:0 10px 8px 0;font-weight:500}
+.tbl td{padding:7px 10px 7px 0;border-top:1px solid rgba(255,255,255,.07);vertical-align:middle}
+.chip{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-3px;margin-right:8px;border:1px solid rgba(255,255,255,.14)}
+.mn{font-family:'JetBrains Mono',monospace;font-size:11px}
+.pass{color:var(--perf);font-weight:700}.fail{color:var(--alert);font-weight:700}.warn{color:var(--rec);font-weight:700}
+.panel{border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.02)}
+.rule85{display:flex;gap:14px;align-items:stretch}
+.bar{height:30px;border-radius:6px;display:flex;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.note{font-size:12px;line-height:1.55;color:var(--inkSubtle)}
+.flag{border-left:2px solid var(--rec);padding-left:12px;font-size:12px;line-height:1.55;color:var(--inkMuted)}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · IDENTITY / 03</div><div class="disp" style="font-size:40px;margin-top:12px">COLOUR SYSTEM</div></div>
+    <div class="note" style="max-width:600px;text-align:right">Dark-first. The floor is not a background — it is the instrument face. Every accent earns its place by carrying meaning; none of them are decoration.</div>
+  </div>
+
+  <div class="cols">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div>
+        <h2>Core — <em>never re-hued</em></h2>
+        <div class="swrow">
+          <div class="sw" style="background:#070B14"><div class="n">FLOOR</div><div><div class="h" style="color:#fff">#070B14</div><div class="r" style="color:var(--inkSubtle)">obsidian · base</div></div></div>
+          <div class="sw" style="background:#C8FF00"><div class="n" style="color:#0f1400">VOLTLINE</div><div><div class="h" style="color:#0f1400">#C8FF00</div><div class="r" style="color:#0f1400">CTA · athlete · peak</div></div></div>
+          <div class="sw" style="background:#6C63FF"><div class="n" style="color:#fff">IRIS</div><div><div class="h" style="color:#fff">#6C63FF</div><div class="r" style="color:rgba(255,255,255,.8)">focus · secondary</div></div></div>
+          <div class="sw" style="background:#3CD7FF"><div class="n" style="color:#04222b">TELEMETRY</div><div><div class="h" style="color:#04222b">#3CD7FF</div><div class="r" style="color:#04222b">live data</div></div></div>
+          <div class="sw" style="background:#00DDB4"><div class="n" style="color:#04241a">CONNECT</div><div><div class="h" style="color:#04241a">#00DDB4</div><div class="r" style="color:#04241a">trust · coach</div></div></div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Surface ramp — <em>elevation by lightness, never by shadow alone</em></h2>
+        <div class="swrow">
+          <div class="sw" style="background:#070B14;height:78px"><div class="n">FLOOR</div><div class="h" style="font-size:10.5px">#070B14</div></div>
+          <div class="sw" style="background:#0d1321;height:78px"><div class="n">MOLD</div><div class="h" style="font-size:10.5px">#0D1321</div></div>
+          <div class="sw" style="background:#111827;height:78px"><div class="n">CARBON</div><div class="h" style="font-size:10.5px">#111827</div></div>
+          <div class="sw" style="background:#151b2d;height:78px"><div class="n">ELEVATED</div><div class="h" style="font-size:10.5px">#151B2D</div></div>
+          <div class="sw" style="background:#1f1f28;height:78px"><div class="n">CONTAINER</div><div class="h" style="font-size:10.5px">#1F1F28</div></div>
+          <div class="sw" style="background:#2a2933;height:78px"><div class="n">HIGH</div><div class="h" style="font-size:10.5px">#2A2933</div></div>
+          <div class="sw" style="background:#35343e;height:78px"><div class="n">HIGHEST</div><div class="h" style="font-size:10.5px">#35343E</div></div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Semantic &amp; state</h2>
+        <div class="swrow">
+          <div class="sw" style="background:#00E090;height:78px"><div class="n" style="color:#04241a">PERFORMANCE</div><div class="h" style="color:#04241a;font-size:10.5px">#00E090</div></div>
+          <div class="sw" style="background:#FFB020;height:78px"><div class="n" style="color:#241700">RECOVERY</div><div class="h" style="color:#241700;font-size:10.5px">#FFB020</div></div>
+          <div class="sw" style="background:#FF3A5C;height:78px"><div class="n" style="color:#fff">ALERT</div><div class="h" style="color:#fff;font-size:10.5px">#FF3A5C</div></div>
+          <div class="sw" style="background:#7a8899;height:78px"><div class="n" style="color:#14191f">STEEL</div><div class="h" style="color:#14191f;font-size:10.5px">#7A8899</div></div>
+          <div class="sw" style="background:#b44bff;height:78px"><div class="n" style="color:#fff">LEGEND</div><div class="h" style="color:#fff;font-size:10.5px">#B44BFF</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-bottom:12px">The 85/10/5 rule</h2>
+        <div class="bar" style="margin-bottom:10px">
+          <div style="flex:85;background:linear-gradient(90deg,#070B14,#1f1f28)"></div>
+          <div style="flex:10;background:linear-gradient(90deg,#3CD7FF,#6C63FF)"></div>
+          <div style="flex:5;background:#C8FF00"></div>
+        </div>
+        <div class="note"><b style="color:#fff">85% floor &amp; surface</b> · <b style="color:var(--tele)">10% telemetry, iris, connect</b> · <b style="color:var(--volt)">5% Voltline</b>.<br>
+        One Voltline object per screen. If two things glow, nothing does.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="panel">
+        <h2>Measured contrast — <em>WCAG 2.1, computed not assumed</em></h2>
+        <table class="tbl">
+          <tr><th>Token</th><th>Hex</th><th>on Floor</th><th>Text AA</th><th>on Paper</th><th>Text AA</th></tr>
+          <tr><td><span class="chip" style="background:#C8FF00"></span>Voltline</td><td class="mn">#C8FF00</td><td class="mn">16.64</td><td class="pass">PASS</td><td class="mn">1.09</td><td class="fail">FAIL</td></tr>
+          <tr><td><span class="chip" style="background:#3CD7FF"></span>Telemetry</td><td class="mn">#3CD7FF</td><td class="mn">11.58</td><td class="pass">PASS</td><td class="mn">1.32</td><td class="fail">FAIL</td></tr>
+          <tr><td><span class="chip" style="background:#00DDB4"></span>Connect</td><td class="mn">#00DDB4</td><td class="mn">11.25</td><td class="pass">PASS</td><td class="mn">1.36</td><td class="fail">FAIL</td></tr>
+          <tr><td><span class="chip" style="background:#00E090"></span>Performance</td><td class="mn">#00E090</td><td class="mn">11.31</td><td class="pass">PASS</td><td class="mn">1.35</td><td class="fail">FAIL</td></tr>
+          <tr><td><span class="chip" style="background:#FFB020"></span>Recovery</td><td class="mn">#FFB020</td><td class="mn">10.76</td><td class="pass">PASS</td><td class="mn">1.42</td><td class="fail">FAIL</td></tr>
+          <tr><td><span class="chip" style="background:#FF3A5C"></span>Alert</td><td class="mn">#FF3A5C</td><td class="mn">5.63</td><td class="pass">PASS</td><td class="mn">2.71</td><td class="fail">FAIL</td></tr>
+          <tr><td><span class="chip" style="background:#6C63FF"></span>Iris</td><td class="mn">#6C63FF</td><td class="mn">4.56</td><td class="warn">EDGE</td><td class="mn">3.35</td><td class="fail">FAIL</td></tr>
+          <tr><td><span class="chip" style="background:#E4E1EE"></span>On-surface</td><td class="mn">#E4E1EE</td><td class="mn">15.28</td><td class="pass">PASS</td><td class="mn">—</td><td class="mn">—</td></tr>
+        </table>
+        <div class="flag" style="margin-top:14px"><b style="color:var(--rec)">IRIS IS THE WEAK LINK.</b> 4.56:1 clears AA for body text by 0.06. It must never be used for text under 16&nbsp;px, for disabled states, or over any surface above <span class="mn">#151B2D</span>. Use <span class="mn" style="color:var(--irisSoft)">#C4C0FF</span> (11.56:1) for iris-coloured text; keep <span class="mn">#6C63FF</span> for focus rings, fills and strokes only.</div>
+      </div>
+
+      <div class="panel">
+        <h2>Light-mode ink ramp — <em>derived, same hue, ≥4.5:1 on #E4E1EE</em></h2>
+        <div class="swrow" style="margin-bottom:10px">
+          <div class="sw" style="background:#566d00;height:66px"><div class="n" style="color:#fff">VOLT INK</div><div class="h" style="color:#fff;font-size:10.5px">#566D00</div></div>
+          <div class="sw" style="background:#4f44ff;height:66px"><div class="n" style="color:#fff">IRIS INK</div><div class="h" style="color:#fff;font-size:10.5px">#4F44FF</div></div>
+          <div class="sw" style="background:#006e8b;height:66px"><div class="n" style="color:#fff">TELE INK</div><div class="h" style="color:#fff;font-size:10.5px">#006E8B</div></div>
+          <div class="sw" style="background:#00735e;height:66px"><div class="n" style="color:#fff">CONN INK</div><div class="h" style="color:#fff;font-size:10.5px">#00735E</div></div>
+          <div class="sw" style="background:#8c5b00;height:66px"><div class="n" style="color:#fff">REC INK</div><div class="h" style="color:#fff;font-size:10.5px">#8C5B00</div></div>
+          <div class="sw" style="background:#cd0023;height:66px"><div class="n" style="color:#fff">ALERT INK</div><div class="h" style="color:#fff;font-size:10.5px">#CD0023</div></div>
+        </div>
+        <div class="note">Light surfaces (email, print, partner decks, App Store light assets) never render the neon core. They render this ramp. <b style="color:#fff">Voltline as a surface fill is still allowed on light</b> — with <span class="mn">#0F1400</span> ink on top (15.85:1).</div>
+      </div>
+
+      <div class="panel">
+        <h2>Chart series — <em>fixed order, never cycled</em></h2>
+        <div class="swrow">
+          <div class="sw" style="background:#00a2c4;height:60px"><div class="n" style="color:#fff">S1</div><div class="h" style="color:#fff;font-size:10px">#00A2C4</div></div>
+          <div class="sw" style="background:#7ea200;height:60px"><div class="n" style="color:#fff">S2</div><div class="h" style="color:#fff;font-size:10px">#7EA200</div></div>
+          <div class="sw" style="background:#7f80ff;height:60px"><div class="n" style="color:#0b0b1a">S3</div><div class="h" style="color:#0b0b1a;font-size:10px">#7F80FF</div></div>
+          <div class="sw" style="background:#c38400;height:60px"><div class="n" style="color:#fff">S4</div><div class="h" style="color:#fff;font-size:10px">#C38400</div></div>
+          <div class="sw" style="background:#5b9bd1;height:60px"><div class="n" style="color:#0b0b1a">Z1</div><div class="h" style="color:#0b0b1a;font-size:10px">Z1</div></div>
+          <div class="sw" style="background:#5dcaa5;height:60px"><div class="n" style="color:#04241a">Z2</div><div class="h" style="color:#04241a;font-size:10px">Z2</div></div>
+          <div class="sw" style="background:#97c459;height:60px"><div class="n" style="color:#14191f">Z3</div><div class="h" style="color:#14191f;font-size:10px">Z3</div></div>
+          <div class="sw" style="background:#ef9f27;height:60px"><div class="n" style="color:#241700">Z4</div><div class="h" style="color:#241700;font-size:10px">Z4</div></div>
+          <div class="sw" style="background:#e24b4a;height:60px"><div class="n" style="color:#fff">Z5</div><div class="h" style="color:#fff;font-size:10px">Z5</div></div>
+        </div>
+        <div class="note" style="margin-top:9px">Full-brightness core hues are <b style="color:#fff">banned as chart series</b> — Connect vs Telemetry measure ΔE&nbsp;11.7 for normal vision, below the 15 floor. Voltline at full is reserved for the single hero number.</div>
+      </div>
+    </div>
+  </div>
+</div>

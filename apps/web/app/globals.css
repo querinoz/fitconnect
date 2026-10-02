@@ -1,5 +1,6 @@
 /* ── Elite OS: single canonical design system ── */
 @import "./elite-os.css";
+@import "./zenith-canva.css";
 @import "../../../packages/design-tokens/tokens.css";
 @tailwind base;
 @tailwind components;
@@ -551,6 +552,14 @@ html.eos-app-shell-active .eos-shell-main {
   html.eos-app-shell-active .eos-shell-main {
     padding-left: var(--eos-gutter, 1.5rem);
     padding-right: var(--eos-gutter, 1.5rem);
+  }
+}
+
+/* Zenith core screens (Feed · Map · TRAIN · Ascend) own their 16px Canva gutter on mobile. */
+@media (max-width: 1023px) {
+  html.eos-app-shell-active .eos-shell-main[data-zenith-owned] {
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 
@@ -2631,62 +2640,14 @@ html[data-motion="reduced"] .nivis-hero-kenburns {
   -webkit-backdrop-filter: blur(16px);
 }
 
-/* Landing v2 layout helpers */
-.landing-v2-root {
-  background: var(--nivis-void, #070b14);
+/* ── PWA: Window Controls Overlay (Windows / Edge installed app) ──
+   Hidden everywhere else: in a normal tab (and in mobile standalone, where
+   titlebar-area-height is 0) the brand strip must not render as stray text. */
+.pwa-titlebar {
+  display: none;
 }
 
-.landing-v2-marquee {
-  animation: landing-v2-marquee 28s linear infinite;
-}
-
-@keyframes landing-v2-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.landing-v2-section {
-  position: relative;
-}
-
-html[data-motion="full"] .landing-editorial .hero-line,
-html[data-motion="full"] .landing-editorial .hero-stat,
-html[data-motion="full"] .landing-editorial .hero-scroll {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-motion="full"] .landing-editorial .hero-line,
-  html[data-motion="full"] .landing-editorial .hero-stat,
-  html[data-motion="full"] .landing-editorial .hero-scroll {
-    opacity: 1;
-  }
-
-  html[data-motion="full"] .landing-editorial .hero-kenburns {
-    transform: none !important;
-  }
-}
-
-html[data-motion="reduced"] .landing-editorial .hero-line,
-html[data-motion="reduced"] .landing-editorial .hero-stat,
-html[data-motion="reduced"] .landing-editorial .hero-scroll {
-  opacity: 1;
-}
-
-html[data-motion="reduced"] .landing-editorial .hero-kenburns {
-  transform: none !important;
-}
-
-html[data-motion="reduced"] .landing-v2-marquee {
-  animation: none;
-}
-
-/* ── PWA: Window Controls Overlay (Windows / Edge standalone) ── */
-@media (display-mode: standalone) {
+@media (display-mode: window-controls-overlay) {
   .pwa-titlebar {
     position: fixed;
     top: 0;

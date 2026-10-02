@@ -1,0 +1,34 @@
+# Line endings (2026-09-25, docs/operations/FINAL_PRODUCT_AUDIT.md §13)
+# The index is LF (3,475 files; 5 legacy CRLF files are renormalised on the next `git add --renormalize .`).
+# Working-tree endings follow the platform, so Windows CRLF-only edits stop showing up as changes.
+* text=auto
+
+# Executed by POSIX shells, CI and the Gradle wrapper on Linux: always LF
+*.sh     text eol=lf
+gradlew  text eol=lf
+
+# Windows scripts: always CRLF
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+
+# Binary assets: never touch
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.webp   binary
+*.avif   binary
+*.ico    binary
+*.pdf    binary
+*.woff   binary
+*.woff2  binary
+*.ttf    binary
+*.otf    binary
+*.mp4    binary
+*.mov    binary
+*.webm   binary
+*.zip    binary
+*.jar    binary
+*.apk    binary
+*.aab    binary
+*.keystore binary

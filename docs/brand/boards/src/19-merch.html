@@ -1,0 +1,163 @@
+<!-- SIZE:1600x980 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:980px;padding:46px 56px 34px;display:flex;flex-direction:column;gap:22px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.note{font-size:12.5px;line-height:1.6;color:var(--inkSubtle)}
+h2{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:12px}
+.wrap{display:grid;grid-template-columns:1fr 370px;gap:28px;flex:1;min-height:0}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{border-radius:14px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(168deg,#101729,#070B14);padding:16px 18px;display:flex;flex-direction:column;height:246px}
+.tl{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:var(--volt);margin-bottom:10px}
+.art{flex:1;display:grid;place-items:center;min-height:0}
+.tc{font-size:11px;line-height:1.5;color:var(--inkSubtle);margin-top:10px}
+.tc b{color:#fff;font-weight:600}
+.panel{border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:17px 19px;background:rgba(255,255,255,.02);margin-bottom:13px}
+.li{display:flex;gap:10px;font-size:12px;line-height:1.55;color:var(--inkMuted);margin-bottom:9px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--volt);margin-top:6px;flex:none}
+.dot.r{background:var(--alert)}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl td{padding:7px 8px 7px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--inkMuted);line-height:1.45;vertical-align:top}
+.tbl td:first-child{color:#fff;font-weight:600;white-space:nowrap;width:84px}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · APPLICATIONS / 19</div><div class="disp" style="font-size:38px;margin-top:12px">GEAR &amp; PACKAGING</div></div>
+    <div class="note" style="max-width:560px;text-align:right">Technical performance gear, not conference swag. If it has no job on a training day it isn't made — and nothing carries a slogan across the chest.</div>
+  </div>
+
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+      <div>
+        <h2>Mark placement — technical flats, measured in mm</h2>
+        <div class="gr">
+          <div class="tile">
+            <div class="tl">01 · TECHNICAL TEE</div>
+            <div class="art">
+              <svg viewBox="0 0 200 150" style="width:100%;max-height:132px">
+                <path d="M56 26 L78 14 Q100 30 122 14 L144 26 L172 44 L156 68 L140 58 L140 140 L60 140 L60 58 L44 68 L28 44 Z" fill="#0c1119" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+                <path d="M78 14 Q100 30 122 14" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>
+                <g opacity=".9"><path d="M124 50 h12 v3.2 h-6 v10.5 l-6 6 z" fill="#fff"/><path d="M118 57 h16" stroke="#C8FF00" stroke-width="1.6"/></g>
+                <rect x="112" y="42" width="34" height="34" fill="none" stroke="rgba(200,255,0,.35)" stroke-width=".8" stroke-dasharray="3 3"/>
+                <text x="150" y="40" font-family="JetBrains Mono" font-size="6" fill="#8a93a0" letter-spacing=".8">24mm</text>
+                <path d="M62 133 h26" stroke="#C8FF00" stroke-width="2.4"/>
+                <text x="62" y="128" font-family="JetBrains Mono" font-size="5.5" fill="#C8FF00" letter-spacing=".8">22mm HEM STRIPE</text>
+              </svg>
+            </div>
+            <div class="tc"><b>Left chest, 24 mm, mono white.</b> One Volt hem stripe. Nothing on the back.</div>
+          </div>
+          <div class="tile">
+            <div class="tl">02 · HOODED MIDLAYER</div>
+            <div class="art">
+              <svg viewBox="0 0 200 150" style="width:100%;max-height:132px">
+                <path d="M52 32 L76 18 Q100 30 124 18 L148 32 L176 52 L160 76 L146 66 L146 142 L54 142 L54 66 L40 76 L24 52 Z" fill="#090d16" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+                <path d="M76 18 Q100 48 124 18" fill="#070B14" stroke="rgba(255,255,255,.24)" stroke-width="1.2"/>
+                <path d="M92 42 v14 M108 42 v14" stroke="#C8FF00" stroke-width="2.4" stroke-linecap="round"/>
+                <text x="118" y="52" font-family="JetBrains Mono" font-size="5.5" fill="#C8FF00" letter-spacing=".8">CORD TIPS</text>
+                <g opacity=".92"><path d="M94 78 h13 v3.4 h-6.5 v11 l-6.5 6.5 z" fill="#fff"/><path d="M88 86 h17" stroke="#fff" stroke-width="1.6" opacity=".55"/></g>
+                <rect x="82" y="70" width="36" height="36" fill="none" stroke="rgba(255,255,255,.2)" stroke-width=".8" stroke-dasharray="3 3"/>
+                <text x="122" y="78" font-family="JetBrains Mono" font-size="6" fill="#8a93a0" letter-spacing=".8">30mm</text>
+              </svg>
+            </div>
+            <div class="tc"><b>Centre chest, 30 mm, mono white.</b> Volt only on the drawcord tips.</div>
+          </div>
+          <div class="tile">
+            <div class="tl">03 · CAP &amp; BOTTLE</div>
+            <div class="art">
+              <svg viewBox="0 0 200 150" style="width:100%;max-height:132px">
+                <path d="M22 92 Q28 44 68 42 Q108 44 114 92 Z" fill="#101725" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+                <path d="M22 92 Q68 102 114 92 L124 106 Q68 120 12 106 Z" fill="#0a0e18" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>
+                <g><path d="M62 62 h12 v3.2 h-6 v10.5 l-6 6 z" fill="#fff" opacity=".95"/><path d="M56 70 h16" stroke="#C8FF00" stroke-width="1.6"/></g>
+                <rect x="140" y="18" width="40" height="118" rx="18" fill="#0f1420" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+                <rect x="144" y="22" width="32" height="26" rx="8" fill="#070B14" stroke="rgba(255,255,255,.14)"/>
+                <g opacity=".8"><path d="M154 66 h11 v3 h-5.5 v10 l-5.5 5.5 z" fill="none" stroke="#fff" stroke-width="1"/><path d="M148 74 h15" stroke="#fff" stroke-width="1" opacity=".5"/></g>
+                <text x="140" y="100" font-family="JetBrains Mono" font-size="5.5" fill="#8a93a0" letter-spacing=".6">ETCHED</text>
+                <rect x="146" y="122" width="28" height="6" rx="2" fill="rgba(200,255,0,.18)" stroke="rgba(200,255,0,.45)"/>
+              </svg>
+            </div>
+            <div class="tc"><b>20 mm front panel. Etched, never printed</b> on the bottle. Volt = base ring only.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Future hardware</h2>
+        <div class="gr">
+          <div class="tile">
+            <div class="tl">04 · RETAIL BOX</div>
+            <div class="art">
+              <svg viewBox="0 0 200 150" style="width:100%;max-height:130px">
+                <path d="M34 42 L118 28 L170 44 L170 118 L118 134 L34 118 Z" fill="#0b1120" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/>
+                <path d="M34 42 L118 28 L170 44 L118 58 Z" fill="#141b2e" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
+                <path d="M118 58 L118 134" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+                <g opacity=".95" transform="translate(46,70)"><path d="M0 0 h12 v3.2 h-6 v10.5 l-6 6 z" fill="#e4e1ee"/><path d="M-6 8 h16" stroke="#C8FF00" stroke-width="1.6"/></g>
+                <text x="46" y="104" font-family="Syne" font-size="11" font-weight="800" fill="#fff" letter-spacing="-.4">Fit<tspan fill="#C8FF00">Connect</tspan></text>
+                <text x="46" y="114" font-family="JetBrains Mono" font-size="4.8" fill="#8a93a0" letter-spacing="1.2">BAND 01 · HEALTH CONNECT NATIVE</text>
+                <path d="M130 118 h26" stroke="#C8FF00" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="tc"><b>Soft-touch obsidian, debossed mark.</b> One 26 mm Volt foil rule. No gloss, no window.</div>
+          </div>
+          <div class="tile">
+            <div class="tl">05 · BAND 01 — CONCEPT</div>
+            <div class="art">
+              <svg viewBox="0 0 200 150" style="width:100%;max-height:130px">
+                <ellipse cx="100" cy="75" rx="46" ry="54" fill="none" stroke="#151b28" stroke-width="14"/>
+                <ellipse cx="100" cy="75" rx="46" ry="54" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+                <rect x="78" y="48" width="44" height="56" rx="15" fill="#04060a" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/>
+                <g transform="translate(93,64)"><path d="M0 0 h13 v3.4 h-6.5 v11 l-6.5 6.5 z" fill="#fff"/><path d="M-7 8 h18" stroke="#C8FF00" stroke-width="1.8"/></g>
+                <path d="M84 92 h8 l3-7 3 13 3-6 h11" fill="none" stroke="#C8FF00" stroke-width="1.2" opacity=".85"/>
+              </svg>
+            </div>
+            <div class="tc"><b>Screenless. Mark etched into the face.</b> Volt lights only when there is something to say.</div>
+          </div>
+          <div class="tile">
+            <div class="tl">06 · RFID CLUB TAG</div>
+            <div class="art">
+              <svg viewBox="0 0 200 150" style="width:100%;max-height:130px">
+                <rect x="34" y="34" width="132" height="82" rx="10" fill="#0c1220" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/>
+                <rect x="44" y="44" width="42" height="42" rx="8" fill="#070B14" stroke="rgba(255,255,255,.14)"/>
+                <g transform="translate(58,56)"><path d="M0 0 h11 v3 h-5.5 v10 l-5.5 5.5 z" fill="#fff" opacity=".95"/><path d="M-5 7 h15" stroke="#C8FF00" stroke-width="1.5"/></g>
+                <text x="96" y="58" font-family="JetBrains Mono" font-size="7" fill="#8a93a0" letter-spacing="1.4">CLUB</text>
+                <text x="96" y="72" font-family="JetBrains Mono" font-size="8" fill="#C8FF00" letter-spacing="1.4">PORTO</text>
+                <rect x="44" y="94" width="112" height="14" rx="4" fill="rgba(200,255,0,.09)" stroke="rgba(200,255,0,.32)"/>
+                <text x="56" y="104" font-family="JetBrains Mono" font-size="6" fill="#C8FF00" letter-spacing="1.5">RFID · TAP TO CHECK IN</text>
+              </svg>
+            </div>
+            <div class="tc"><b>Event check-in and club membership.</b> One Volt field, one line of mono. Nothing else.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="min-height:0;overflow:hidden">
+      <div class="panel">
+        <h2>Gear principles</h2>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">Function first.</b> If it has no job on a training day, it isn't made. No stress balls, no lanyards, no conference tote.</div></div>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">Mark small, mono, correctly placed.</b> 20–30 mm, where a technical brand would put it. Never a chest-width print.</div></div>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">One Voltline detail per garment.</b> A hem stripe, a cord tip, a zip pull. Never a Volt field — at apparel scale it reads as hi-vis workwear.</div></div>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">Materials that survive sweat and salt.</b> Gear that pills after four washes damages the brand more than no merch at all.</div></div>
+        <div class="li" style="margin-bottom:0"><div class="dot"></div><div><b style="color:#fff">One product per category</b>, made well and restocked — not a seasonal drop nobody wears twice.</div></div>
+      </div>
+
+      <div class="panel">
+        <h2>Packaging</h2>
+        <table class="tbl">
+          <tr><td>Surface</td><td>Soft-touch obsidian, no gloss. The box should feel like the floor colour looks.</td></tr>
+          <tr><td>Mark</td><td>Debossed, unfilled. Not printed, not foiled.</td></tr>
+          <tr><td>Volt</td><td>Exactly one element — a 26 mm foil rule.</td></tr>
+          <tr><td>Type</td><td>Syne for the name, Mono for everything factual. No body copy outside.</td></tr>
+          <tr><td>Inside</td><td>One card: connect, and what happens in the first 48 hours. Not a manual.</td></tr>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-bottom:0">
+        <h2>Never</h2>
+        <div class="li"><div class="dot r"></div><div>A slogan across the chest.</div></div>
+        <div class="li"><div class="dot r"></div><div>Any colour outside the system — including "just this once" for an event.</div></div>
+        <div class="li" style="margin-bottom:0"><div class="dot r"></div><div>Anything printed for a conference and left in a hotel room.</div></div>
+      </div>
+    </div>
+  </div>
+</div>

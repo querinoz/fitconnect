@@ -38,6 +38,14 @@ object DeepLinkInbox {
         if (latest == uri) latest = null
     }
 
+    /**
+     * Swap the pending URI without re-emitting (e.g. a coach/ link for an athlete-only
+     * account becomes the athlete Profile upsell). The shell consumes it via [peek] on mount.
+     */
+    fun replacePending(uri: Uri) {
+        latest = uri
+    }
+
     /** Test / process reset. */
     fun resetForTests() {
         latest = null

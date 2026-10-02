@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TrainExperience } from "./train-experience";
@@ -6,12 +6,17 @@ import { TrainExperience } from "./train-experience";
 vi.mock("next/link", () => ({
   default({
     children,
-    href
+    href,
+    ...rest
   }: {
     children: React.ReactNode;
     href: string;
-  }) {
-    return <a href={href}>{children}</a>;
+  } & Record<string, unknown>) {
+    return (
+      <a href={href} {...rest}>
+        {children}
+      </a>
+    );
   }
 }));
 
@@ -47,7 +52,10 @@ describe("TrainExperience", () => {
     render(<TrainExperience />);
 
     expect(screen.getByText(/your session is about to begin/i)).toBeInTheDocument();
-    expect(screen.getByText(/data unavailable/i)).toBeInTheDocument();
+    // Readiness is fetched async: LOADING first, then an explicit unavailable state (never a number).
+    const readinessCard = screen.getByTestId("train-readiness-card");
+    expect(await within(readinessCard).findByText(/data unavailable/i)).toBeInTheDocument();
+    expect(readinessCard).not.toHaveTextContent(/\d+\s*\/100/);
     expect(screen.queryByText(/142 bpm|\d+ kcal/i)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /restore session/i }));

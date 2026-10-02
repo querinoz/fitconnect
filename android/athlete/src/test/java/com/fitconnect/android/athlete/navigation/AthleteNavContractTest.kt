@@ -5,13 +5,16 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Social-first IA: Feed · Ascend · Dashboard · Profile (+ Train FAB). */
+/** Canva Zenith IA: Feed · Map · Ascend · Profile (+ Train FAB). */
 class AthleteNavContractTest {
     @Test
     fun fourDestinationsPlusTrainAction() {
         val tabs = AthleteDest.bottomTabs.map { it.name }
-        assertEquals(listOf("FEED", "ASCEND", "DASHBOARD", "PROFILE"), tabs)
+        assertEquals(listOf("FEED", "MAP", "DASHBOARD", "PROFILE"), tabs)
+        assertEquals("Ascend", AthleteDest.DASHBOARD.label)
+        assertEquals("Map", AthleteDest.MAP.label)
         assertFalse(AthleteDest.ACTIVITY.bottom)
+        assertFalse(AthleteDest.ASCEND.bottom)
         assertFalse(AthleteDest.WORKOUT.bottom)
         assertFalse(AthleteDest.DISCOVER.bottom)
         assertFalse(AthleteDest.COMMUNITY.bottom)
@@ -20,7 +23,9 @@ class AthleteNavContractTest {
         assertFalse(AthleteDest.SPORT_SELECTOR.bottom)
         assertFalse(AthleteDest.TRAIN_PLAN.bottom)
         assertTrue(AthleteDest.FEED.bottom)
+        assertTrue(AthleteDest.MAP.bottom)
         assertEquals("athlete/feed", AthleteDest.FEED.route)
+        assertEquals("athlete/map", AthleteDest.MAP.route)
         assertTrue(AthleteDest.bottomTabs.size == 4)
     }
 
@@ -36,5 +41,6 @@ class AthleteNavContractTest {
         assertEquals("athlete/train-plan", AthleteDest.TRAIN_PLAN.route)
         assertEquals("athlete/routes", AthleteDest.ROUTES.route)
         assertEquals("athlete/nutrition", AthleteDest.NUTRITION.route)
+        assertEquals("athlete/ascend", AthleteDest.ASCEND.route)
     }
 }

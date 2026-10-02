@@ -92,6 +92,7 @@ fun ProfileScreen(
     var activeMode by remember { mutableStateOf(UserRole.ATHLETE) }
     var switchingMode by remember { mutableStateOf(false) }
     var showGoalsDialog by remember { mutableStateOf(false) }
+    var showCoachUpsell by remember { mutableStateOf(false) }
     val avatarPath by container.platform.keyValueStore
         .observe(PreferenceKeys.PROFILE_AVATAR_PATH)
         .collectAsState(initial = null)
@@ -108,25 +109,22 @@ fun ProfileScreen(
             ?.email
             ?: "demo-athlete@fitconnect.local"
         val snap = container.platform.sessionStore.snapshot()
-        capabilities = snap.capabilities.ifEmpty { setOf(snap.activeMode) }
+        // Every account is an Athlete; COACH only when the server capability is present.
+        capabilities = snap.capabilities + UserRole.ATHLETE
         activeMode = snap.activeMode
         if (!snap.isLocalDemo) {
             when (val me = container.platform.identityRemote.getMe()) {
                 is AppResult.Ok -> {
-                    val caps = me.value.capabilities.ifEmpty {
-                        listOfNotNull(me.value.role, me.value.activeMode).toSet()
-                    }
-                    if (caps.isNotEmpty()) {
-                        capabilities = caps
-                        activeMode = me.value.activeMode ?: me.value.role ?: activeMode
-                        container.platform.sessionStore.save(
-                            snap.copy(
-                                capabilities = caps,
-                                activeMode = activeMode,
-                                role = activeMode,
-                            ),
-                        )
-                    }
+                    val caps = me.value.capabilities + UserRole.ATHLETE
+                    capabilities = caps
+                    activeMode = me.value.activeMode?.takeIf { caps.contains(it) } ?: UserRole.ATHLETE
+                    container.platform.sessionStore.save(
+                        snap.copy(
+                            capabilities = caps,
+                            activeMode = activeMode,
+                            role = activeMode,
+                        ),
+                    )
                 }
                 is AppResult.Err -> Unit
             }
@@ -137,6 +135,31 @@ fun ProfileScreen(
         devices = container.telemetry.deviceCenter.devices(athleteId)
         val sessions = (container.athleteRepository.sessions() as? AppResult.Ok)?.value
         sessionCount = sessions?.size?.takeIf { it > 0 }
+    }
+
+    if (showCoachUpsell) {
+        // No in-app payment screen: explain the paid Coach plan. Coach appears in the switcher
+        // above only once the backend reports the coach entitlement as live.
+        AlertDialog(
+            onDismissRequest = { showCoachUpsell = false },
+            title = { Text("Become a Coach") },
+            text = {
+                Text(
+                    "Coach is a paid plan on top of your Athlete account — same login, same data. " +
+                        "Once your Coach plan is active, switch to Coach right here in Profile.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { showCoachUpsell = false },
+                    modifier = Modifier.testTag("coach_upsell_close"),
+                ) {
+                    Text("Got it")
+                }
+            },
+            modifier = Modifier.testTag("coach_upsell_dialog"),
+        )
     }
 
     if (showGoalsDialog) {
@@ -244,13 +267,18 @@ fun ProfileScreen(
                                 }
                             }
                         } else {
-                            when (val remote = container.platform.identityRemote.setActiveMode(next)) {
-                                is AppResult.Ok -> {
+                            val remote = container.platform.identityRemote.setActiveMode(next)
+                            val serverCaps = (remote as? AppResult.Ok)?.value?.capabilities
+                                ?.plus(UserRole.ATHLETE)
+                            // Backend-first: switch only when the server confirms the capability.
+                            when {
+                                serverCaps != null && serverCaps.contains(next) -> {
+                                    capabilities = serverCaps
                                     container.platform.sessionStore.save(
                                         snap.copy(
                                             activeMode = next,
                                             role = next,
-                                            capabilities = remote.value.capabilities.ifEmpty { capabilities },
+                                            capabilities = serverCaps,
                                         ),
                                     )
                                     activeMode = next
@@ -259,7 +287,7 @@ fun ProfileScreen(
                                     )
                                     onModeSwitch(next)
                                 }
-                                is AppResult.Err -> {
+                                else -> {
                                     container.platform.analytics.track(
                                         AnalyticsEvent("mode_switch_denied", mapOf("to" to next.name)),
                                     )
@@ -272,6 +300,7 @@ fun ProfileScreen(
                 onUnlockCoach = if (!capabilities.contains(UserRole.COACH)) {
                     {
                         container.platform.analytics.track(AnalyticsEvent("coach_upgrade_clicked"))
+                        showCoachUpsell = true
                     }
                 } else {
                     null

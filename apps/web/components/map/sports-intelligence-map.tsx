@@ -1,15 +1,49 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Map, { Layer, Marker, NavigationControl, Source, type MapRef } from "react-map-gl/maplibre";
+import Map, { Layer, Marker, Source, type MapRef } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
+import {
+  Bike,
+  Dumbbell,
+  Footprints,
+  LocateFixed,
+  Mountain,
+  Search,
+  SlidersHorizontal,
+  Tent,
+  Waves,
+  X,
+  type LucideIcon
+} from "lucide-react";
+import { COLOR_TOKENS } from "@fitconnect/design-tokens";
 import { getMapStyleUrl } from "@fitconnect/maps";
 import { cn } from "@/lib/utils";
-import { listSportGroups } from "@/lib/sport-intelligence/sport-registry";
+import { useT } from "@/lib/i18n-provider";
+import { getSport, listSportGroups, type SportId } from "@/lib/sport-intelligence/sport-registry";
 import type { SpotKind, SpotSummary, SkillLevel } from "@/lib/spots/types";
-import { EliteChip } from "@/components/elite-os/elite-chip";
-import { EliteButton } from "@/components/elite-os/elite-button";
-import { ZenithGlass } from "@/components/elite-os/zenith-glass";
+import { ZenithSheet } from "@/components/elite-os/zenith-sheet";
+import { applyQuickChip, isQuickChipActive, QUICK_CHIPS, type QuickChipId } from "./map-filters";
+import { ZenithSpotCard } from "./zenith-spot-card";
+
+/** Canva first row: All sports + discipline icons. Full SPORT → GROUP → SPORT selector lives in Filters. */
+const QUICK_SPORTS: ReadonlyArray<{ id: SportId; icon: LucideIcon }> = [
+  { id: "RUNNING", icon: Footprints },
+  { id: "CYCLING", icon: Bike },
+  { id: "SWIMMING", icon: Waves },
+  { id: "HIKING", icon: Tent },
+  { id: "CLIMBING", icon: Mountain },
+  { id: "STRENGTH", icon: Dumbbell }
+];
+
+const QUICK_CHIP_LABEL: Record<QuickChipId, string> = {
+  ALL: "All",
+  MASTER: "Master",
+  SECRET: "Secret",
+  BEGINNER: "Beginner",
+  AMATEUR: "Amateur",
+  PROFESSIONAL: "Pro"
+};
 
 type LocationState =
   | "LOCATION_LOADING"
@@ -44,6 +78,8 @@ export function SportsIntelligenceMap({
   const mapRef = useRef<MapRef>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const [sheetH, setSheetH] = useState<number | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [spots, setSpots] = useState<SpotSummary[]>([]);
@@ -59,6 +95,8 @@ export function SportsIntelligenceMap({
   const [searchQ, setSearchQ] = useState("");
   const [searchResults, setSearchResults] = useState<Array<{ label: string; lat: number; lng: number }>>([]);
   const [searchStatus, setSearchStatus] = useState<string | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const t = useT();
   const [routeStatus, setRouteStatus] = useState<string | null>(null);
   const [routeLine, setRouteLine] = useState<{
     type: "FeatureCollection";
@@ -153,6 +191,14 @@ export function SportsIntelligenceMap({
       ro.disconnect();
       window.clearTimeout(t);
     };
+  }, []);
+
+  useEffect(() => {
+    const el = sheetRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => setSheetH(el.getBoundingClientRect().height));
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
 
   const locate = () => {
@@ -257,306 +303,453 @@ export function SportsIntelligenceMap({
     [spots]
   );
 
+  const featured = selected ?? spots[0] ?? null;
+  const statusNotice =
+    source === "unavailable"
+      ? { tone: "alert" as const, text: "Spot data UNAVAILABLE — database not connected." }
+      : kind === "SECRET"
+        ? { tone: "muted" as const, text: "Secret spots never appear on the public map. Exact locations stay owner-only." }
+        : locState === "LOCATION_DENIED"
+          ? { tone: "muted" as const, text: "Enable location to discover spots near you. You can still search and pan the map." }
+          : searchStatus === "NOT_CONFIGURED" || searchStatus === "QUOTA_EXHAUSTED"
+            ? {
+                tone: "muted" as const,
+                text: `Place search ${searchStatus === "QUOTA_EXHAUSTED" ? "quota exhausted" : "not configured"} — map still works.`
+              }
+            : null;
+
+  const sportLabel = (id: SportId) => {
+    try {
+      return getSport(id).label;
+    } catch {
+      return id;
+    }
+  };
+
   return (
-    <div className={cn("flex flex-col gap-3", className)} data-testid="sports-intelligence-map">
-      <ZenithGlass intensity="subtle" padding="sm" className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <EliteButton variant="secondary" onClick={locate} aria-label="Near me">
-            Near me
-          </EliteButton>
-          <div className="flex min-w-[12rem] flex-1 gap-2">
+    <div
+      className={cn("relative isolate overflow-hidden", className)}
+      style={{
+        height: heightStyle,
+        minHeight: 480,
+        ["--map-sheet-h" as string]: sheetH != null ? `${Math.round(sheetH)}px` : undefined
+      }}
+      data-testid="sports-intelligence-map"
+      data-source={source}
+    >
+      {/* Map layer (full bleed) */}
+      <div ref={wrapRef} className="absolute inset-0 z-0" aria-hidden={viewMode === "LIST" ? true : undefined}>
+        <Map
+          ref={mapRef}
+          initialViewState={DEFAULT_VIEW}
+          mapStyle={mapStyle}
+          attributionControl={{ compact: true }}
+          style={{ width: "100%", height: "100%" }}
+          onLoad={(e) => {
+            e.target.resize();
+            scheduleFetchFromMap();
+          }}
+          onMoveEnd={scheduleFetchFromMap}
+        >
+          <Source
+            id="spots-cluster"
+            type="geojson"
+            data={clusterGeoJson}
+            cluster
+            clusterMaxZoom={14}
+            clusterRadius={48}
+          >
+            <Layer
+              id="clusters"
+              type="circle"
+              filter={["has", "point_count"]}
+              paint={{
+                "circle-color": COLOR_TOKENS.iris,
+                "circle-radius": ["step", ["get", "point_count"], 16, 10, 22, 30, 28],
+                "circle-opacity": 0.85
+              }}
+            />
+            <Layer
+              id="cluster-count"
+              type="symbol"
+              filter={["has", "point_count"]}
+              layout={{
+                "text-field": "{point_count_abbreviated}",
+                "text-size": 12
+              }}
+              paint={{ "text-color": COLOR_TOKENS.floor }}
+            />
+          </Source>
+          {routeLine ? (
+            <Source id="route" type="geojson" data={routeLine}>
+              <Layer
+                id="route-line"
+                type="line"
+                paint={{
+                  "line-color": COLOR_TOKENS.voltline,
+                  "line-width": 3,
+                  "line-opacity": 0.9
+                }}
+              />
+            </Source>
+          ) : null}
+          {spots.map((s) => (
+            <Marker
+              key={s.id}
+              latitude={s.approxLat}
+              longitude={s.approxLng}
+              anchor="center"
+              onClick={(e) => {
+                e.originalEvent.stopPropagation();
+                setSelected(s);
+              }}
+            >
+              <button
+                type="button"
+                className={cn(
+                  "flex size-9 items-center justify-center rounded-full border-2 text-sm font-bold shadow-lg",
+                  s.spotKind === "MASTER" && "border-eos-voltline bg-eos-floor text-eos-voltline",
+                  s.spotKind === "STANDARD" && "border-white/70 bg-eos-iris/70 text-white",
+                  s.spotKind === "SECRET" && "border-eos-iris bg-eos-floor text-eos-iris",
+                  selected?.id === s.id && "ring-4 ring-eos-voltline/30"
+                )}
+                aria-label={`${markerLabel(s.spotKind)}: ${s.name}`}
+              >
+                <span aria-hidden>{markerGlyph(s.spotKind)}</span>
+              </button>
+            </Marker>
+          ))}
+          {userPos ? (
+            <Marker latitude={userPos.lat} longitude={userPos.lng} anchor="center">
+              <span
+                className="block size-3.5 rounded-full border-2 border-white bg-eos-telemetry ring-8 ring-eos-telemetry/25"
+                aria-label="Your location"
+              />
+            </Marker>
+          ) : null}
+        </Map>
+      </div>
+
+      {/* Top chrome: search capsule + chip rows (Canva) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 space-y-2.5 bg-gradient-to-b from-eos-floor via-eos-floor/80 to-transparent px-4 pb-6 pt-3">
+        <form
+          role="search"
+          className="pointer-events-auto flex items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void runSearch();
+          }}
+        >
+          <label className="flex min-h-12 flex-1 items-center gap-2.5 rounded-full border border-white/10 bg-eos-carbon/80 px-4 backdrop-blur-md">
+            <Search className="h-4 w-4 shrink-0 text-white/45" aria-hidden />
             <input
               value={searchQ}
               onChange={(e) => setSearchQ(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && void runSearch()}
-              placeholder="Search place"
-              aria-label="Search place"
-              className="w-full rounded-xl border border-eos-outline bg-eos-floor/60 px-3 py-2 text-sm text-eos-ink"
+              placeholder={t("zenith", "mapSearch")}
+              aria-label={t("zenith", "mapSearch")}
+              enterKeyHint="search"
+              className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none"
             />
-            <EliteButton variant="secondary" onClick={() => void runSearch()} aria-label="Run search">
-              Search
-            </EliteButton>
-          </div>
-          <EliteChip
-            tone={viewMode === "MAP" ? "volt" : "neutral"}
-            onClick={() => setViewMode("MAP")}
+          </label>
+          <button
+            type="button"
+            onClick={() => setFiltersOpen(true)}
+            aria-label={t("zenith", "filters")}
+            aria-expanded={filtersOpen}
+            aria-controls="map-filters"
+            className="flex size-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-eos-carbon/80 text-white/75 backdrop-blur-md hover:text-white"
           >
-            Map
-          </EliteChip>
-          <EliteChip
-            tone={viewMode === "LIST" ? "volt" : "neutral"}
-            onClick={() => setViewMode("LIST")}
+            <SlidersHorizontal className="h-5 w-5" aria-hidden />
+          </button>
+        </form>
+
+        <div
+          className="pointer-events-auto -mx-4 flex gap-2 overflow-x-auto px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="group"
+          aria-label={t("zenith", "discipline")}
+        >
+          <button
+            type="button"
+            aria-pressed={sport === null}
+            onClick={() => {
+              setSport(null);
+              setSportGroup(null);
+            }}
+            className="zenith-chip min-h-11 shrink-0 rounded-2xl px-3 text-center text-[11px] leading-tight"
           >
-            List
-          </EliteChip>
-        </div>
-
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Spot type">
-          {(["ALL", "STANDARD", "MASTER", "SECRET"] as const).map((k) => (
-            <EliteChip
-              key={k}
-              tone={kind === k ? "iris" : "neutral"}
-              onClick={() => setKind(k)}
-            >
-              {k === "ALL" ? "All types" : k}
-            </EliteChip>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Skill level">
-          {(["ALL", "BEGINNER", "AMATEUR", "ADVANCED", "PROFESSIONAL"] as const).map((s) => (
-            <EliteChip
-              key={s}
-              tone={skill === s ? "telemetry" : "neutral"}
-              onClick={() => setSkill(s)}
-            >
-              {s === "ALL" ? "All levels" : s}
-            </EliteChip>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Sport group">
-          {groups.map((g) => (
-            <EliteChip
-              key={g.id}
-              tone={sportGroup === g.id ? "volt" : "neutral"}
+            {t("zenith", "allSports")}
+          </button>
+          {QUICK_SPORTS.map(({ id, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={sport === id}
+              aria-label={sportLabel(id)}
+              title={sportLabel(id)}
               onClick={() => {
-                setSportGroup(g.id === sportGroup ? null : g.id);
-                setSport(null);
+                setSport(sport === id ? null : id);
+                setSportGroup(null);
               }}
+              className="zenith-chip size-11 shrink-0 justify-center rounded-2xl p-0"
             >
-              {g.label}
-            </EliteChip>
+              <Icon className="h-5 w-5" aria-hidden />
+            </button>
           ))}
         </div>
-        {sportsInGroup.length > 0 ? (
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Sport">
-            {sportsInGroup.map((s) => (
-              <EliteChip
-                key={s.id}
-                tone={sport === s.id ? "iris" : "neutral"}
-                onClick={() => setSport(sport === s.id ? null : s.id)}
-              >
-                {s.label}
-              </EliteChip>
-            ))}
-          </div>
-        ) : null}
 
-        {locState === "LOCATION_DENIED" ? (
-          <p className="text-sm text-eos-ink/70">
-            Enable location to discover spots near you. You can still search and pan the map.
-          </p>
-        ) : null}
-        {searchStatus === "NOT_CONFIGURED" || searchStatus === "QUOTA_EXHAUSTED" ? (
-          <p className="text-sm text-eos-ink/70">
-            Place search {searchStatus === "QUOTA_EXHAUSTED" ? "quota exhausted" : "not configured"} — map still works.
-          </p>
-        ) : null}
-        {source === "unavailable" ? (
-          <p className="text-sm text-eos-alert">Spot data UNAVAILABLE — database not connected.</p>
-        ) : null}
-        {source === "empty" && kind !== "SECRET" ? (
-          <p className="text-sm text-eos-ink/70">No public spots in this area yet.</p>
-        ) : null}
-        {kind === "SECRET" ? (
-          <p className="text-sm text-eos-ink/70">
-            Secret spots never appear on the public map. Exact locations stay owner-only.
-          </p>
-        ) : null}
-      </ZenithGlass>
+        <div
+          className="pointer-events-auto -mx-4 flex gap-2 overflow-x-auto px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="group"
+          aria-label={`${t("zenith", "spotKind")} / ${t("zenith", "skillLevel")}`}
+        >
+          {QUICK_CHIPS.map(({ id }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={isQuickChipActive(id, { kind, skill })}
+              onClick={() => {
+                const next = applyQuickChip(id, { kind, skill });
+                setKind(next.kind);
+                setSkill(next.skill);
+              }}
+              className="zenith-chip shrink-0"
+            >
+              {id === "ALL" ? t("zenith", "all") : QUICK_CHIP_LABEL[id]}
+            </button>
+          ))}
+        </div>
 
+        {statusNotice ? (
+          <p
+            role="status"
+            className={cn(
+              "pointer-events-auto inline-flex max-w-full rounded-2xl border px-3 py-2 text-xs backdrop-blur-md",
+              statusNotice.tone === "alert"
+                ? "border-eos-alert/40 bg-eos-alert/10 text-eos-alert"
+                : "border-white/10 bg-eos-carbon/80 text-white/70"
+            )}
+          >
+            {statusNotice.text}
+          </p>
+        ) : null}
+      </div>
+
+      {/* List view replaces the map surface, not the chrome */}
       {viewMode === "LIST" ? (
-        <ul className="space-y-2" aria-label="Spot list">
+        <ul
+          className="absolute inset-x-0 bottom-0 top-44 z-20 space-y-2 overflow-y-auto bg-eos-floor px-4 pb-6 pt-2"
+          aria-label="Spot list"
+        >
           {spots.map((s) => (
             <li key={s.id}>
               <button
                 type="button"
-                className="w-full rounded-2xl border border-eos-outline bg-eos-elevation-1 p-4 text-left"
-                onClick={() => setSelected(s)}
+                className="zenith-card w-full p-3 text-left"
+                onClick={() => {
+                  setSelected(s);
+                  setViewMode("MAP");
+                }}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium">{s.name}</span>
-                  <span aria-hidden>{markerGlyph(s.spotKind)}</span>
-                </div>
-                <p className="mt-1 text-sm text-eos-ink/65">
-                  {s.sportKey}
-                  {s.skillLevel ? ` · ${s.skillLevel}` : ""}
-                  {s.certificationStatus === "MASTER" ? " · VERIFIED" : ""}
-                  {s.distanceM != null ? ` · ${Math.round(s.distanceM / 100) / 10} km` : ""}
-                </p>
-                {s.ratingAvg == null ? (
-                  <p className="mt-1 text-xs text-eos-ink/50">Rating UNAVAILABLE</p>
-                ) : (
-                  <p className="mt-1 text-xs text-eos-ink/50">
-                    ★ {s.ratingAvg.toFixed(1)} ({s.reviewCount})
-                  </p>
-                )}
+                <ZenithSpotCard spot={s} compact />
               </button>
             </li>
           ))}
-          {spots.length === 0 ? (
-            <li className="text-sm text-eos-ink/60">No spots to list.</li>
-          ) : null}
+          {spots.length === 0 ? <li className="pt-4 text-sm text-white/55">No spots to list.</li> : null}
         </ul>
-      ) : (
-        <div
-          ref={wrapRef}
-          className="relative w-full min-w-0 overflow-hidden rounded-[var(--eos-radius-card)] border border-eos-outline"
-          style={{ height: heightStyle, minHeight: 320 }}
-        >
-          <Map
-            ref={mapRef}
-            initialViewState={DEFAULT_VIEW}
-            mapStyle={mapStyle}
-            attributionControl={{ compact: true }}
-            style={{ width: "100%", height: "100%" }}
-            onLoad={(e) => {
-              e.target.resize();
-              scheduleFetchFromMap();
-            }}
-            onMoveEnd={scheduleFetchFromMap}
-          >
-            <NavigationControl position="top-right" showCompass={false} />
-            <Source
-              id="spots-cluster"
-              type="geojson"
-              data={clusterGeoJson}
-              cluster
-              clusterMaxZoom={14}
-              clusterRadius={48}
-            >
-              <Layer
-                id="clusters"
-                type="circle"
-                filter={["has", "point_count"]}
-                paint={{
-                  "circle-color": "#6C63FF",
-                  "circle-radius": ["step", ["get", "point_count"], 16, 10, 22, 30, 28],
-                  "circle-opacity": 0.85,
-                }}
-              />
-              <Layer
-                id="cluster-count"
-                type="symbol"
-                filter={["has", "point_count"]}
-                layout={{
-                  "text-field": "{point_count_abbreviated}",
-                  "text-size": 12,
-                }}
-                paint={{ "text-color": "#070B14" }}
-              />
-            </Source>
-            {routeLine ? (
-              <Source id="route" type="geojson" data={routeLine}>
-                <Layer
-                  id="route-line"
-                  type="line"
-                  paint={{
-                    "line-color": "#C8FF00",
-                    "line-width": 3,
-                    "line-opacity": 0.9,
-                  }}
-                />
-              </Source>
-            ) : null}
-            {spots.map((s) => (
-              <Marker
-                key={s.id}
-                latitude={s.approxLat}
-                longitude={s.approxLng}
-                anchor="center"
-                onClick={(e) => {
-                  e.originalEvent.stopPropagation();
-                  setSelected(s);
-                }}
+      ) : null}
+
+      {/* Locate-me control (Canva: arrow button bottom-right of map) */}
+      <button
+        type="button"
+        onClick={locate}
+        aria-label={t("zenith", "nearMe")}
+        className="absolute bottom-[calc(var(--map-sheet-h,13rem)+0.75rem)] right-4 z-10 flex size-12 items-center justify-center rounded-full border border-white/10 bg-eos-carbon/85 text-white/80 backdrop-blur-md hover:text-white"
+      >
+        <LocateFixed className={cn("h-5 w-5", locState === "LOCATION_LOADING" && "animate-pulse")} aria-hidden />
+      </button>
+
+      {/* Bottom sheet: selected spot, else the first spot in view, else an honest state */}
+      <div ref={sheetRef} className="absolute inset-x-0 bottom-0 z-10">
+      <ZenithSheet
+        aria-label={featured ? featured.name : "Spots"}
+        data-testid="spot-detail"
+        data-state={featured ? "SPOT" : source === "loading" ? "LOADING" : source === "unavailable" ? "UNAVAILABLE" : "EMPTY"}
+      >
+        {featured ? (
+          <div className="relative">
+            {selected ? (
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="Close spot detail"
+                className="absolute -right-1 -top-1 z-10 flex size-10 items-center justify-center rounded-full text-white/50 hover:text-white"
               >
+                <X className="h-4 w-4" aria-hidden />
+              </button>
+            ) : null}
+            <ZenithSpotCard
+              spot={featured}
+              onNavigate={() => {
+                if (!selected) setSelected(featured);
+                if (!userPos) {
+                  // Routing needs the athlete's position: ask for it instead of failing silently.
+                  setRouteStatus("LOCATION_REQUIRED");
+                  locate();
+                  return;
+                }
+                void requestRoute("walk");
+              }}
+            />
+            {routeStatus === "LOCATION_REQUIRED" ? (
+              <p className="mt-2 text-xs text-white/55" role="status">
+                Enable location to request a route.
+              </p>
+            ) : routeStatus && routeStatus !== "AVAILABLE" ? (
+              <p className="mt-2 text-xs text-white/55" role="status">
+                Routing {routeStatus}
+              </p>
+            ) : null}
+          </div>
+        ) : (
+          <div className="flex min-h-24 flex-col items-center justify-center gap-1 pb-2 text-center" role="status">
+            <p className="text-sm font-semibold text-white">
+              {source === "loading"
+                ? "Loading spots…"
+                : source === "unavailable"
+                  ? "Spots unavailable"
+                  : "No public spots in this area yet"}
+            </p>
+            <p className="text-xs text-white/50">
+              {source === "unavailable"
+                ? "The spot database is not connected. The map still works."
+                : "Pan the map or search a city to discover training spots."}
+            </p>
+          </div>
+        )}
+      </ZenithSheet>
+      </div>
+
+      {/* Filters sheet: full SPORT → GROUP → SPORT selector, spot type, skill, view mode */}
+      {filtersOpen ? (
+        <div className="absolute inset-0 z-30 flex flex-col justify-end bg-eos-floor/60" onClick={() => setFiltersOpen(false)}>
+          <ZenithSheet
+            id="map-filters"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("zenith", "filters")}
+            className="max-h-[80%] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="space-y-4 pb-2">
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-semibold text-white">{t("zenith", "filters")}</h2>
                 <button
                   type="button"
-                  className={cn(
-                    "flex h-8 w-8 items-center justify-center rounded-full border text-sm font-bold shadow-lg",
-                    s.spotKind === "MASTER" && "border-[#C8FF00] bg-[#070B14] text-[#C8FF00]",
-                    s.spotKind === "STANDARD" && "border-[#3CD7FF]/60 bg-[#070B14]/90 text-[#3CD7FF]",
-                    s.spotKind === "SECRET" && "border-[#6C63FF] bg-[#070B14] text-[#6C63FF]"
-                  )}
-                  aria-label={`${markerLabel(s.spotKind)}: ${s.name}`}
+                  className="zenith-btn-primary min-h-10 px-4 text-xs"
+                  onClick={() => setFiltersOpen(false)}
                 >
-                  <span aria-hidden>{markerGlyph(s.spotKind)}</span>
+                  {t("zenith", "closeFilters")}
                 </button>
-              </Marker>
-            ))}
-            {userPos ? (
-              <Marker latitude={userPos.lat} longitude={userPos.lng} anchor="center">
-                <span
-                  className="block h-3 w-3 rounded-full bg-[#C8FF00] ring-4 ring-[#C8FF00]/30"
-                  aria-label="Your location"
-                />
-              </Marker>
-            ) : null}
-          </Map>
-        </div>
-      )}
+              </div>
 
-      {selected ? (
-        <ZenithGlass intensity="standard" floating className="space-y-3" data-testid="spot-detail">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="eos-label-caps opacity-60">
-                {selected.spotKind}
-                {selected.certificationStatus === "MASTER" ? " · FITCONNECT VERIFIED" : ""}
-              </p>
-              <h2 className="text-xl font-semibold text-eos-ink">{selected.name}</h2>
-              <p className="text-sm text-eos-ink/70">
-                {selected.sportKey}
-                {selected.skillLevel ? ` · ${selected.skillLevel}` : ""}
-                {selected.region ? ` · ${selected.region}` : ""}
-              </p>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className="zenith-chip" onClick={locate}>
+                  <LocateFixed className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+                  {t("zenith", "nearMe")}
+                </button>
+                <button
+                  type="button"
+                  className="zenith-chip"
+                  aria-pressed={viewMode === "MAP"}
+                  onClick={() => setViewMode("MAP")}
+                >
+                  {t("zenith", "mapView")}
+                </button>
+                <button
+                  type="button"
+                  className="zenith-chip"
+                  aria-pressed={viewMode === "LIST"}
+                  onClick={() => setViewMode("LIST")}
+                >
+                  {t("zenith", "listView")}
+                </button>
+              </div>
+
+              <fieldset className="space-y-2">
+                <legend className="zenith-section-label mb-2">{t("zenith", "spotKind")}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {(["ALL", "MASTER", "SECRET", "STANDARD"] as const).map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      className="zenith-chip"
+                      aria-pressed={kind === k}
+                      onClick={() => setKind(k)}
+                    >
+                      {k === "ALL" ? t("zenith", "all") : k.charAt(0) + k.slice(1).toLowerCase()}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset className="space-y-2">
+                <legend className="zenith-section-label mb-2">{t("zenith", "skillLevel")}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {(["ALL", "BEGINNER", "AMATEUR", "ADVANCED", "PROFESSIONAL"] as const).map((lvl) => (
+                    <button
+                      key={lvl}
+                      type="button"
+                      className="zenith-chip"
+                      aria-pressed={skill === lvl}
+                      onClick={() => setSkill(lvl)}
+                    >
+                      {lvl === "ALL"
+                        ? t("zenith", "all")
+                        : lvl === "PROFESSIONAL"
+                          ? "Pro"
+                          : lvl.charAt(0) + lvl.slice(1).toLowerCase()}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset className="space-y-2">
+                <legend className="zenith-section-label mb-2">{t("zenith", "discipline")}</legend>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Sport group">
+                  {groups.map((g) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      className="zenith-chip"
+                      aria-pressed={sportGroup === g.id}
+                      onClick={() => {
+                        setSportGroup(g.id === sportGroup ? null : g.id);
+                        setSport(null);
+                      }}
+                    >
+                      {g.label}
+                    </button>
+                  ))}
+                </div>
+                {sportsInGroup.length > 0 ? (
+                  <div className="flex flex-wrap gap-2 pt-1" role="group" aria-label="Sport">
+                    {sportsInGroup.map((sp) => (
+                      <button
+                        key={sp.id}
+                        type="button"
+                        className="zenith-chip"
+                        aria-pressed={sport === sp.id}
+                        onClick={() => setSport(sport === sp.id ? null : sp.id)}
+                      >
+                        {sp.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </fieldset>
             </div>
-            <EliteButton variant="ghost" onClick={() => setSelected(null)} aria-label="Close spot detail">
-              Close
-            </EliteButton>
-          </div>
-          {selected.ratingAvg == null ? (
-            <p className="text-sm text-eos-ink/60">Rating UNAVAILABLE</p>
-          ) : (
-            <p className="text-sm">★ {selected.ratingAvg.toFixed(1)} · {selected.reviewCount} reviews</p>
-          )}
-          {selected.accessWarning ? (
-            <p className="text-sm text-eos-recovery">{selected.accessWarning}</p>
-          ) : null}
-          {selected.permissionRequired ? (
-            <p className="text-sm text-eos-ink/70">Permission required to access this location.</p>
-          ) : null}
-          <div className="flex flex-wrap gap-2">
-            <EliteButton
-              variant="secondary"
-              disabled={!userPos}
-              onClick={() => void requestRoute("walk")}
-            >
-              Route · Walk
-            </EliteButton>
-            <EliteButton
-              variant="secondary"
-              disabled={!userPos}
-              onClick={() => void requestRoute("bike")}
-            >
-              Bike
-            </EliteButton>
-            <EliteButton
-              variant="secondary"
-              disabled={!userPos}
-              onClick={() => void requestRoute("drive")}
-            >
-              Drive
-            </EliteButton>
-          </div>
-          {routeStatus && routeStatus !== "AVAILABLE" ? (
-            <p className="text-sm text-eos-ink/60">Routing {routeStatus}</p>
-          ) : null}
-          {!userPos ? (
-            <p className="text-xs text-eos-ink/50">Enable location to request a route.</p>
-          ) : null}
-        </ZenithGlass>
+          </ZenithSheet>
+        </div>
       ) : null}
 
       {searchResults.length > 0 ? (

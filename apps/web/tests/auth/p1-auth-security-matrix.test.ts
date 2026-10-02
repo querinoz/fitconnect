@@ -12,9 +12,9 @@ import { resolveAuthPhase, toCanonicalAuthState } from "@/lib/auth/auth-phase";
 import type { CanonicalIdentityKeys } from "@fitconnect/types";
 
 describe("P1-AUTH role authority", () => {
-  it("allows first athlete/coach assignment", () => {
+  it("athlete is the only self-assignable identity (coach is a paid capability, not a choice)", () => {
     expect(canAssignAppRole(null, "athlete")).toBe(true);
-    expect(canAssignAppRole(null, "coach")).toBe(true);
+    expect(canAssignAppRole(null, "coach")).toBe(false);
   });
 
   it("denies admin self-assign and role spoof switches", () => {

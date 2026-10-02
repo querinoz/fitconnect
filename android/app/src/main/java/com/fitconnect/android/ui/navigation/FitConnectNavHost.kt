@@ -73,6 +73,7 @@ import com.fitconnect.android.foundation.storage.isOnboardingDone
 import com.fitconnect.android.foundation.navigation.DeepLinkInbox
 import com.fitconnect.android.foundation.navigation.DeepLinkTarget
 import com.fitconnect.android.foundation.navigation.classifyDeepLink
+import com.fitconnect.android.foundation.navigation.deepLinkAppPath
 import com.fitconnect.android.foundation.navigation.identityBadgeLabel
 import com.fitconnect.android.ui.auth.AuthScreen
 import com.fitconnect.android.ui.onboarding.CoachOnboardingScreen
@@ -128,10 +129,19 @@ fun FitConnectNavHost(
     }
 
     /**
+     * Coach is a paid capability: without the server coach capability, any coach link lands
+     * on the athlete Profile (Become a Coach upsell) — never inside the Coach shell.
+     */
+    fun openAthleteProfileUpsell() {
+        DeepLinkInbox.replacePending(Uri.parse(ATHLETE_PROFILE_DEEP_LINK))
+        goShell(AppDestination.LoggedHome)
+    }
+
+    /**
      * Routes shell destinations immediately. Nested athlete URIs keep the Uri in
      * [DeepLinkInbox] so [AthleteOsApp] can handleDeepLink after HOME mounts.
      */
-    fun applyDeepLink(uri: Uri, loggedIn: Boolean) {
+    fun applyShellDeepLink(uri: Uri, loggedIn: Boolean) {
         when (val target = classifyDeepLink(uri)) {
             DeepLinkTarget.Guest -> {
                 DeepLinkInbox.clearIf(uri)
@@ -170,6 +180,23 @@ fun FitConnectNavHost(
             DeepLinkTarget.Unknown -> {
                 DeepLinkInbox.clearIf(uri)
                 navigateGuarded(if (loggedIn) CoreRoute.HOME else CoreRoute.GUEST)
+            }
+        }
+    }
+
+    fun applyDeepLink(uri: Uri, loggedIn: Boolean) {
+        val path = deepLinkAppPath(uri)
+        val coachLink = path == "coach" || path?.startsWith("coach/") == true
+        if (!loggedIn || !coachLink) {
+            applyShellDeepLink(uri, loggedIn)
+            return
+        }
+        scope.launch {
+            if (container.sessionStore.capabilities().contains(UserRole.COACH)) {
+                applyShellDeepLink(uri, loggedIn)
+            } else {
+                DeepLinkInbox.clearIf(uri)
+                openAthleteProfileUpsell()
             }
         }
     }
@@ -246,7 +273,7 @@ fun FitConnectNavHost(
                 navDeepLink { uriPattern = "https://fitconnect-phi.vercel.app/app/home" },
                 navDeepLink { uriPattern = "fitconnect://app/athlete/home" },
                 navDeepLink { uriPattern = "fitconnect://app/athlete/feed" },
-                navDeepLink { uriPattern = "fitconnect://app/coach/feed" },
+                // coach/* links go through Splash → applyDeepLink (coach capability gate).
             ),
         ) {
             val app = LocalContext.current.applicationContext as FitConnectApplication
@@ -337,7 +364,26 @@ fun FitConnectNavHost(
                                     )
                                 }
                             }
-                            UserRole.ATHLETE -> {
+                            UserRole.GUEST, UserRole.ANONYMOUS -> {
+                                // Not an authenticated account: back to sign-in. Never a role choice.
+                                FoundationScreen(
+                                    title = stringResource(R.string.nav_home_title),
+                                    body = stringResource(R.string.nav_home_body),
+                                    primaryLabel = stringResource(R.string.nav_continue_auth),
+                                    onPrimary = { navigateGuarded(CoreRoute.AUTH) },
+                                    secondaryLabel = stringResource(R.string.nav_sign_out),
+                                    onSecondary = {
+                                        scope.launch {
+                                            container.authRepository.logout()
+                                            container.analytics.reset()
+                                            navigateGuarded(CoreRoute.GUEST)
+                                        }
+                                    },
+                                    testTag = "screen_home",
+                                )
+                            }
+                            else -> {
+                                // Every account is an Athlete: ATHLETE and any unknown mode use the Athlete shell.
                                 var onboardingDone by remember { mutableStateOf<Boolean?>(null) }
                                 var localDemoSession by remember { mutableStateOf(false) }
                                 LaunchedEffect(Unit) {
@@ -368,23 +414,6 @@ fun FitConnectNavHost(
                                     )
                                 }
                             }
-                            else -> {
-                                FoundationScreen(
-                                    title = stringResource(R.string.nav_home_title),
-                                    body = stringResource(R.string.nav_home_body),
-                                    primaryLabel = stringResource(R.string.nav_continue_auth),
-                                    onPrimary = { navigateGuarded(CoreRoute.AUTH) },
-                                    secondaryLabel = stringResource(R.string.nav_sign_out),
-                                    onSecondary = {
-                                        scope.launch {
-                                            container.authRepository.logout()
-                                            container.analytics.reset()
-                                            navigateGuarded(CoreRoute.GUEST)
-                                        }
-                                    },
-                                    testTag = "screen_home",
-                                )
-                            }
                     }
                 }
             }
@@ -401,9 +430,9 @@ fun FitConnectNavHost(
         }
         composable(AppDestination.RoleGate.route) {
             RoleGateRoute(
-                loadRole = { container.authorizer.role() },
                 onDenied = { navigateGuarded(CoreRoute.GUEST) },
                 authorize = { container.navGuard.authorize(CoreRoute.ROLE) },
+                onOpenProfile = { openAthleteProfileUpsell() },
             )
         }
         composable(AppDestination.Error.route) {
@@ -417,6 +446,9 @@ fun FitConnectNavHost(
         }
     }
 }
+
+/** Athlete Profile hosts the "Become a Coach" upsell (ActiveExperienceSwitcher). */
+private const val ATHLETE_PROFILE_DEEP_LINK = "fitconnect://app/athlete/profile"
 
 @Composable
 private fun BootLoadingSurface(label: String) {
@@ -567,33 +599,32 @@ private fun SplashRoute(
     }
 }
 
+/**
+ * Reached from a NavGuard denial for a signed-in account. Coach is a paid capability, so
+ * this is a "Coach not activated" upsell that points back to the athlete Profile.
+ */
 @Composable
 private fun RoleGateRoute(
-    loadRole: suspend () -> UserRole,
     authorize: suspend () -> com.fitconnect.android.foundation.navigation.NavDecision,
     onDenied: () -> Unit,
+    onOpenProfile: () -> Unit,
 ) {
-    var roleName by remember { mutableStateOf<String?>(null) }
-    var denied by remember { mutableStateOf(false) }
+    var allowed by remember { mutableStateOf<Boolean?>(null) }
     LaunchedEffect(Unit) {
         val decision = authorize()
-        if (!decision.allowed) {
-            denied = true
-            onDenied()
-            return@LaunchedEffect
-        }
-        roleName = loadRole().name
+        allowed = decision.allowed
+        if (!decision.allowed) onDenied()
     }
-    when {
-        denied -> BootLoadingSurface(label = "SYS.REDIRECT")
-        roleName == null -> BootLoadingSurface(label = "SYS.ROLE")
-        else -> FoundationScreen(
+    when (allowed) {
+        true -> FoundationScreen(
             title = stringResource(R.string.nav_role_title),
-            body = stringResource(R.string.nav_role_body, roleName!!),
-            primaryLabel = null,
-            onPrimary = null,
+            body = stringResource(R.string.nav_role_body),
+            primaryLabel = stringResource(R.string.nav_role_open_profile),
+            onPrimary = onOpenProfile,
             testTag = "screen_role",
         )
+        false -> BootLoadingSurface(label = "SYS.REDIRECT")
+        null -> BootLoadingSurface(label = "SYS.ROLE")
     }
 }
 

@@ -1,0 +1,99 @@
+<!-- SIZE:1600x1180 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:1180px;padding:50px 56px 40px;display:flex;flex-direction:column;gap:24px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.note{font-size:12.5px;line-height:1.6;color:var(--inkSubtle)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1}
+.cell{border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.02);display:flex;flex-direction:column}
+.cell.hi{border-color:rgba(200,255,0,.32);background:linear-gradient(165deg,rgba(200,255,0,.07),rgba(255,255,255,.01))}
+.cell.ir{border-color:rgba(108,99,255,.32);background:linear-gradient(165deg,rgba(108,99,255,.09),rgba(255,255,255,.01))}
+.k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--inkSubtle);margin-bottom:12px}
+.cell.hi .k{color:var(--volt)}.cell.ir .k{color:var(--irisSoft)}
+.big{font-family:Syne;font-weight:800;font-size:25px;line-height:1.1;letter-spacing:-.028em;margin-bottom:11px}
+.txt{font-size:12.5px;line-height:1.6;color:var(--inkMuted)}
+.txt b{color:#fff;font-weight:600}
+.span2{grid-column:span 2}
+.mini{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;color:var(--inkSubtle);line-height:2}
+.mini b{color:#fff;font-weight:700;letter-spacing:.06em}
+.strip{display:flex;gap:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);margin-top:auto}
+.strip div{flex:1;padding:10px 9px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.11em;text-align:center;color:var(--inkSubtle)}
+.strip div+div{border-left:1px solid rgba(255,255,255,.08)}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · THE BLUEPRINT</div><div class="disp" style="font-size:44px;margin-top:12px">ONE PAGE. THE WHOLE BRAND.</div></div>
+    <img src="mark.svg" style="width:74px">
+  </div>
+
+  <div class="grid">
+    <div class="cell hi span2">
+      <div class="k">The category we own</div>
+      <div class="big">The All-Sports Performance Operating System.</div>
+      <div class="txt">Not a tracker, not a social app, not a marketplace, not a chatbot. An <b>operating system</b> is the layer that makes everything else on the device work together — which is exactly the job nobody in fitness has taken, because the incumbents each own a piece of hardware they can't afford to make optional.<br><br><b>Old world:</b> fragmented fitness — six apps, four devices, two coaches, zero agreement. &nbsp;<b>New world:</b> connected performance.</div>
+    </div>
+    <div class="cell">
+      <div class="k">The problem we solve</div>
+      <div class="txt">A serious athlete in 2026 generates more data than any previous generation and gets <b>less usable direction from it</b>. The watch knows the load. The ring knows the sleep. The coach knows the plan. Nothing knows all three.<br><br>Fragmentation isn't an inconvenience — it's the reason good training decisions get made on feel instead of evidence.</div>
+    </div>
+
+    <div class="cell">
+      <div class="k">The audience we serve</div>
+      <div class="mini">
+        <b>THE ATHLETE</b> — multi-sport, already owns 2+ devices, trains to a plan<br>
+        <b>THE COACH</b> — roster, programming, income<br>
+        <b>THE PERFORMANCE ATHLETE</b> — telemetry-literate, wants the working shown<br>
+        <b>THE CONSISTENT AMATEUR</b> — wants one place and one answer<br>
+        <b>THE TEAM / CLUB</b> — coordination and shared load<br>
+        <b>THE PARTNER</b> — reach into an engaged, data-rich community
+      </div>
+      <div class="txt" style="margin-top:13px">We serve the athlete first. Coaches follow athletes; brands follow both. Any roadmap that inverts that order is wrong.</div>
+    </div>
+    <div class="cell hi">
+      <div class="k">The promise we make</div>
+      <div class="big" style="font-size:22px">Your performance data should work for you — wherever it comes from.</div>
+      <div class="txt">Connection, clarity, adaptation, performance. Said in one line: <b>we turn scattered signal into the next decision.</b></div>
+    </div>
+    <div class="cell">
+      <div class="k">The reason to believe</div>
+      <div class="txt">
+        <b>Health Connect is the data core</b> — a neutral standard, not our own silo.<br><br>
+        <b>50+ sports as first-class types</b>, not an "other" bucket.<br><br>
+        <b>Zenith attributes every claim</b> — inputs, window, confidence, on every statement.<br><br>
+        <b>Export is a feature, not a concession.</b> Your data leaves when you do.
+      </div>
+    </div>
+
+    <div class="cell ir">
+      <div class="k">The way we sound</div>
+      <div class="txt">Confident, precise, calm under pressure. We describe <b>signal → interpretation → action</b>, never metric → metric → metric.<br><br>We never motivate by fear, never flatter, never claim a health outcome, never name a competitor.<br><br>If a sentence would embarrass a physiologist or bore an athlete, it isn't ours.</div>
+    </div>
+    <div class="cell">
+      <div class="k">The way we look</div>
+      <div class="txt"><b>Obsidian floor. One Voltline object. Instrument, not dashboard.</b><br><br>Dark-first because performance data is read at 5am and 10pm. 85% surface, 10% telemetry, 5% Volt. Syne states, Jakarta explains, Mono measures.<br><br>Real athletes, real effort, one grade across every sport.</div>
+      <div class="strip">
+        <div style="background:#070B14">FLOOR</div><div style="background:#6C63FF;color:#fff">IRIS</div><div style="background:#3CD7FF;color:#04222b">TELEMETRY</div><div style="background:#00DDB4;color:#04241a">CONNECT</div><div style="background:#C8FF00;color:#0f1400">VOLTLINE</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="k">The way we grow</div>
+      <div class="txt">
+        <b>The loop:</b> connect a device → first real insight within 48h → change one session → tell one person.<br><br>
+        <b>The aha:</b> not signup. It's the first Zenith adaptation the athlete <i>accepts</i>. Everything upstream exists to get there faster; everything downstream compounds from it.<br><br>
+        <b>The wedge:</b> coaches. One coach brings a roster; a roster brings a club.
+      </div>
+    </div>
+
+    <div class="cell ir span2">
+      <div class="k">The experience we create</div>
+      <div class="txt">Someone opens FitConnect at 06:40 with a watch on one wrist and a ring on the other, and for the first time the two devices are not arguing. The number they see is theirs — measured against their own baseline, not a population. Underneath it, one sentence tells them what changed and one button changes today's session. They tap it, and the plan moves.<br><br>That is the whole product. Everything else — the feed, the clubs, the marketplace, the map, the merchandise — exists to make that moment happen more often, to more people, in more sports. <b>If a feature doesn't make that moment better, earlier, or more trustworthy, it doesn't ship.</b></div>
+    </div>
+    <div class="cell hi">
+      <div class="k">The line</div>
+      <div class="disp" style="font-size:36px;line-height:.98;margin-bottom:14px">TRAIN THE<br>SIGNAL.</div>
+      <div class="txt">Primary tagline. Three words, one verb, zero clichés — and it means something specific: stop training the plan you wrote in January and start training the evidence you have today.</div>
+      <div class="mini" style="margin-top:auto;line-height:1.9;color:var(--inkSubtle)"><b style="color:var(--volt)">SECONDARY —</b> Every sport. One system.<br><b style="color:var(--volt)">ZENITH —</b> It shows its working.<br><b style="color:var(--volt)">COACH —</b> Your roster, in one signal.</div>
+    </div>
+  </div>
+</div>

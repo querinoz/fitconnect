@@ -1,0 +1,117 @@
+<!-- SIZE:1600x900 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:900px;position:relative}
+.sky{position:absolute;inset:0;background:
+  radial-gradient(90% 70% at 78% 18%,rgba(108,99,255,.20),transparent 62%),
+  radial-gradient(70% 60% at 18% 96%,rgba(0,221,180,.10),transparent 60%),
+  radial-gradient(120% 80% at 50% 120%,rgba(200,255,0,.10),transparent 55%),
+  linear-gradient(180deg,#070B14 0%,#0a1020 52%,#070B14 100%)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.ridge{position:absolute;left:0;right:0;bottom:0;height:520px}
+.nav{position:absolute;top:0;left:0;right:0;height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;z-index:5}
+.navpill{display:flex;align-items:center;gap:30px;padding:11px 12px 11px 20px;border-radius:999px;background:rgba(10,14,22,.72);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(18px)}
+.navpill a{font-size:13px;font-weight:500;color:var(--inkMuted);text-decoration:none}
+.cta{background:var(--volt);color:#0f1400;font-weight:700;font-size:13px;padding:10px 20px;border-radius:999px}
+.ghost{border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:13px;padding:10px 20px;border-radius:999px}
+.content{position:absolute;left:56px;top:190px;z-index:4;max-width:900px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid rgba(200,255,0,.32);border-radius:999px;background:rgba(200,255,0,.05)}
+.eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--volt);box-shadow:0 0 10px var(--volt)}
+.eyebrow span{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--volt)}
+h1{font-family:Syne;font-weight:800;font-size:66px;line-height:.92;letter-spacing:-.045em;margin:26px 0 0}
+h1 .g{background:linear-gradient(92deg,#C8FF00 8%,#00DDB4 58%,#3CD7FF 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:17px;line-height:1.55;color:var(--inkMuted);max-width:560px;margin-top:22px}
+.btns{display:flex;gap:14px;align-items:center;margin-top:30px}
+.btn1{background:var(--volt);color:#0f1400;font-weight:700;font-size:15px;padding:16px 30px;border-radius:12px;box-shadow:0 0 40px rgba(200,255,0,.22)}
+.btn2{border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:15px;padding:16px 28px;border-radius:12px}
+.proof{display:flex;gap:34px;margin-top:40px;align-items:flex-start}
+.pf .n{font-family:'Plus Jakarta Sans';font-weight:200;font-size:40px;letter-spacing:-.04em;color:#fff;line-height:1}
+.pf .l{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--inkSubtle);margin-top:8px}
+.sep{width:1px;height:44px;background:rgba(255,255,255,.13)}
+.hud{position:absolute;right:56px;top:196px;width:352px;z-index:4;display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid rgba(255,255,255,.11);border-radius:18px;background:rgba(19,18,27,.62);backdrop-filter:blur(20px);padding:18px 20px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ch .t{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--inkSubtle)}
+.live{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--tele)}
+.live .d{width:5px;height:5px;border-radius:50%;background:var(--tele);box-shadow:0 0 8px var(--tele)}
+.metricrow{display:flex;align-items:flex-end;justify-content:space-between}
+.mnum{font-family:'Plus Jakarta Sans';font-weight:200;font-size:56px;line-height:.88;letter-spacing:-.045em;color:var(--volt)}
+.mdelta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--perf)}
+.srcrow{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.src{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.1em;padding:4px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.12);color:var(--inkSubtle)}
+.zline{display:flex;gap:10px;align-items:flex-start}
+.orb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#c4c0ff,#6C63FF);box-shadow:0 0 18px rgba(108,99,255,.55);flex:none;margin-top:1px}
+.ztxt{font-size:12.5px;line-height:1.55;color:var(--ink)}
+.ztxt b{color:var(--irisSoft);font-weight:600}
+.badge{position:absolute;left:56px;bottom:34px;z-index:5;display:flex;gap:16px;align-items:center}
+.badge .sys{font-size:10px}
+</style>
+<div class="board">
+  <div class="sky"></div>
+  <svg class="ridge" viewBox="0 0 1600 520" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8FF00" stop-opacity=".34"/><stop offset="1" stop-color="#C8FF00" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00DDB4" stop-opacity=".22"/><stop offset="1" stop-color="#00DDB4" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C63FF" stop-opacity=".20"/><stop offset="1" stop-color="#6C63FF" stop-opacity="0"/></linearGradient>
+      <linearGradient id="stroke1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C8FF00" stop-opacity="0"/><stop offset=".35" stop-color="#C8FF00"/><stop offset="1" stop-color="#C8FF00" stop-opacity=".15"/></linearGradient>
+    </defs>
+    <path d="M0,430 C120,420 190,300 300,296 C410,292 470,392 560,372 C650,352 700,206 800,214 C900,222 950,340 1050,330 C1150,320 1210,232 1320,250 C1430,268 1500,368 1600,352 L1600,520 L0,520 Z" fill="url(#g3)"/>
+    <path d="M0,470 C130,462 200,370 320,368 C440,366 500,444 600,430 C700,416 760,300 860,312 C960,324 1010,412 1120,402 C1230,392 1290,320 1400,336 C1490,349 1540,420 1600,408 L1600,520 L0,520 Z" fill="url(#g2)"/>
+    <path d="M0,500 C140,492 220,424 340,424 C460,424 520,478 620,470 C720,462 790,378 890,390 C990,402 1040,464 1150,458 C1260,452 1320,398 1430,410 C1510,419 1550,462 1600,456 L1600,520 L0,520 Z" fill="url(#g1)"/>
+    <path d="M0,500 C140,492 220,424 340,424 C460,424 520,478 620,470 C720,462 790,378 890,390 C990,402 1040,464 1150,458 C1260,452 1320,398 1430,410 C1510,419 1550,462 1600,456" fill="none" stroke="url(#stroke1)" stroke-width="1.6"/>
+    <g stroke="rgba(255,255,255,.05)" stroke-width="1">
+      <line x1="200" y1="180" x2="200" y2="520"/><line x1="500" y1="140" x2="500" y2="520"/>
+      <line x1="800" y1="120" x2="800" y2="520"/><line x1="1100" y1="150" x2="1100" y2="520"/><line x1="1400" y1="180" x2="1400" y2="520"/>
+    </g>
+    <circle cx="890" cy="390" r="4" fill="#C8FF00"/><circle cx="890" cy="390" r="11" fill="none" stroke="#C8FF00" stroke-opacity=".35"/>
+  </svg>
+  <div class="scan"></div>
+
+  <div class="nav">
+    <div style="display:flex;align-items:center;gap:13px">
+      <img src="mark-flat.svg" style="width:38px">
+      <div style="font-family:Syne;font-weight:800;font-size:21px;letter-spacing:-.03em"><span style="color:#fff">Fit</span><span style="color:var(--volt)">Connect</span></div>
+    </div>
+    <div class="navpill">
+      <a>Train</a><a>Recovery</a><a>Zenith</a><a>Coaches</a><a>Sports</a><a>Pricing</a>
+      <div class="cta">Get FitConnect</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="eyebrow"><div class="d"></div><span>The All-Sports Performance OS</span></div>
+    <h1>YOUR DATA<br>ALREADY KNOWS.<br><span class="g">NOW IT ACTS.</span></h1>
+    <div class="sub">Watch, ring, strap, phone, coach, club — FitConnect reads them all, in one system, and turns the signal into the next decision. Every sport. One operating system.</div>
+    <div class="btns"><div class="btn1">Start free</div><div class="btn2">See how it connects →</div></div>
+    <div class="proof">
+      <div class="pf"><div class="n">50+</div><div class="l">Sports supported</div></div>
+      <div class="sep"></div>
+      <div class="pf"><div class="n">6</div><div class="l">Languages</div></div>
+      <div class="sep"></div>
+      <div class="pf"><div class="n">1</div><div class="l">Place your data lives</div></div>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="card">
+      <div class="ch"><div class="t">SYS.READINESS</div><div class="live"><div class="d"></div>LIVE</div></div>
+      <div class="metricrow"><div class="mnum">72</div><div class="mdelta">▲ 6 &nbsp;vs 7-day</div></div>
+      <div class="srcrow"><div class="src">HEALTH CONNECT</div><div class="src">WHOOP</div><div class="src">GARMIN</div><div class="src">MANUAL</div></div>
+    </div>
+    <div class="card">
+      <div class="zline"><div class="orb"></div><div class="ztxt"><b>Zenith</b> — You lost sleep <i>duration</i>, not quality. Hold today at Z2 and move the intervals to Thursday. Your block isn't broken; the window moved.</div></div>
+      <div style="display:flex;gap:8px;margin-top:14px"><div style="font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.1em;color:var(--inkSubtle);border:1px solid rgba(255,255,255,.12);padding:4px 8px;border-radius:5px">14 NIGHTS · HRV · SLEEP · LOAD</div><div style="font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.1em;color:var(--perf);border:1px solid rgba(0,224,144,.3);padding:4px 8px;border-radius:5px">HIGH CONFIDENCE</div></div>
+    </div>
+    <div class="card" style="padding:16px 20px">
+      <div class="ch" style="margin-bottom:11px"><div class="t">SYS.LOAD · 7D</div><div style="font-family:'JetBrains Mono';font-size:10px;color:#fff">412 TSS</div></div>
+      <div style="display:flex;align-items:flex-end;gap:5px;height:46px">
+        <div style="flex:1;height:38%;background:#5b9bd1;border-radius:2px"></div><div style="flex:1;height:62%;background:#5dcaa5;border-radius:2px"></div>
+        <div style="flex:1;height:24%;background:#5b9bd1;border-radius:2px"></div><div style="flex:1;height:84%;background:#97c459;border-radius:2px"></div>
+        <div style="flex:1;height:100%;background:#C8FF00;border-radius:2px"></div><div style="flex:1;height:46%;background:#5dcaa5;border-radius:2px"></div>
+        <div style="flex:1;height:18%;background:#262f47;border-radius:2px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="badge"><div class="sys">HERO / CONCEPT A · "THE SIGNAL"</div><div style="width:1px;height:14px;background:rgba(255,255,255,.2)"></div><div class="sys">CINEMATIC DATA TERRAIN · NO STOCK PHOTOGRAPHY REQUIRED</div></div>
+</div>

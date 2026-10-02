@@ -74,6 +74,8 @@ describe("middleware auth policy", () => {
     expect(isProtectedPath("/feed")).toBe(true);
     expect(isProtectedPath("/insights")).toBe(true);
     expect(isProtectedPath("/insights/export")).toBe(true);
+    expect(isProtectedPath("/nutrition")).toBe(true);
+    expect(isProtectedPath("/nutrition/meals")).toBe(true);
     expect(isProtectedPath("/dashboard")).toBe(true);
     expect(isProtectedPath("/map")).toBe(true);
     expect(isProtectedPath("/map/live")).toBe(true);
@@ -97,5 +99,19 @@ describe("Firebase session cookie shape", () => {
     expect(hasFirebaseSessionCookie("")).toBe(false);
     expect(hasFirebaseSessionCookie(undefined)).toBe(false);
     expect(hasFirebaseSessionCookie("demo-session")).toBe(false);
+  });
+});
+
+describe("every signed-in app route is protected on the server", () => {
+  it("each app/(app)/<segment> is a protected prefix", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const dir = path.resolve(__dirname, "../../app/(app)");
+    const segments = fs
+      .readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => `/${e.name}`);
+    expect(segments.length).toBeGreaterThan(10);
+    expect(segments.filter((s) => !isProtectedPath(s))).toEqual([]);
   });
 });

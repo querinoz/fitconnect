@@ -31,7 +31,6 @@ import com.fitconnect.android.designui.components.EliteOnboardingProgress
 import com.fitconnect.android.designui.components.EliteTextField
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.auth.DemoPersona
-import com.fitconnect.android.foundation.authz.UserRole
 import com.fitconnect.android.foundation.identity.IdentityOnboarding
 import com.fitconnect.android.foundation.identity.IdentityRemote
 import com.fitconnect.android.foundation.storage.KeyValueStore
@@ -81,7 +80,8 @@ fun CoachOnboardingScreen(
             identityRemote?.putOnboarding(
                 IdentityOnboarding(
                     uid = "",
-                    role = UserRole.COACH,
+                    // Never send a coach role: Coach is a server entitlement, not a client claim.
+                    role = null,
                     step = next,
                     completed = false,
                     payload = org.json.JSONObject()
@@ -236,7 +236,7 @@ fun CoachOnboardingScreen(
                                 identityRemote?.putOnboarding(
                                     IdentityOnboarding(
                                         uid = "",
-                                        role = UserRole.COACH,
+                                        role = null,
                                         step = 5,
                                         completed = true,
                                         payload = org.json.JSONObject()

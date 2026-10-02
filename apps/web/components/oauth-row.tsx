@@ -90,13 +90,13 @@ const providers: Provider[] = [
 
 type OAuthRowProps = {
   mode?: "signin" | "signup";
-  signupRole?: "athlete" | "coach";
-  onDemoComplete?: (role: "athlete" | "coach") => void;
+  /** @deprecated athlete-first identity — every account is an athlete; kept for call-site compat. */
+  signupRole?: "athlete";
+  onDemoComplete?: () => void;
 };
 
 export function OAuthRow({
   mode = "signin",
-  signupRole = "athlete",
   onDemoComplete
 }: OAuthRowProps) {
   const t = useT();
@@ -142,7 +142,8 @@ export function OAuthRow({
     }
 
     window.setTimeout(() => {
-      onDemoComplete?.(mode === "signup" ? signupRole : provider.id === "google" ? "athlete" : "coach");
+      // No provider maps to Coach: OAuth sign-up/sign-in always resolves to an athlete.
+      onDemoComplete?.();
       setPending(null);
     }, 900);
   }

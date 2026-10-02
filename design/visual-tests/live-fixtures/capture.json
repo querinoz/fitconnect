@@ -1,0 +1,47 @@
+{
+  "baseUrl": "http://localhost:3001",
+  "viewport": "390x844@1x",
+  "evidenceLevel": "LIVE_APP_DEMO_MODE+VISUAL_TEST_FIXTURES",
+  "harnessFonts": true,
+  "capturedAt": "2026-09-24T23:48:55.194Z",
+  "results": [
+    {
+      "id": "01_FEED",
+      "route": "/feed",
+      "finalUrl": "http://localhost:3001/feed",
+      "status": 200,
+      "redirectedToSignin": false,
+      "consoleErrors": []
+    },
+    {
+      "id": "02_MAP",
+      "route": "/map",
+      "finalUrl": "http://localhost:3001/map",
+      "status": 200,
+      "redirectedToSignin": false,
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "xn: AJAXError: Failed to fetch (0): https://tiles.openfreemap.org/styles/dark\n    at wn (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/maplibre-gl@6.9.0/node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs:262:25248)\n    at async yl.loadURL (webpack-internal:///(app-pages-browser)"
+      ]
+    },
+    {
+      "id": "03_TRAIN",
+      "route": "/train",
+      "finalUrl": "http://localhost:3001/train",
+      "status": 200,
+      "redirectedToSignin": false,
+      "consoleErrors": []
+    },
+    {
+      "id": "04_ASCEND",
+      "route": "/dashboard",
+      "finalUrl": "http://localhost:3001/dashboard",
+      "status": 200,
+      "redirectedToSignin": false,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ]
+    }
+  ]
+}

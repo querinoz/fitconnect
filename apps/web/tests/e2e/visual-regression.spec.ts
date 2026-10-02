@@ -11,11 +11,10 @@ async function scrollUntilSelector(page: import("@playwright/test").Page, select
 test.describe("Elite OS visual regression @elite-os", () => {
   test("landing_hero_matches_baseline", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText(/SYS\.STATUS/i)).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByLabel("FitConnect Elite OS").getByRole("heading")).toBeVisible();
+    await expect(page.locator("#top").getByRole("heading", { level: 1 })).toBeVisible({ timeout: 15_000 });
     // Pixel baselines are OS/font specific (win32 vs ubuntu). Gate on semantics until a linux snapshot job exists.
     if (!process.env.CI) {
-      await expect(page).toHaveScreenshot("landing-hero.png", {
+      await expect(page).toHaveScreenshot("landing-hero-zenith.png", {
         fullPage: false,
         maxDiffPixelRatio: 0.08,
         animations: "disabled"
@@ -23,13 +22,13 @@ test.describe("Elite OS visual regression @elite-os", () => {
     }
   });
 
-  test("pricing_section_matches_baseline", async ({ page }) => {
+  test("landing_devices_section_matches_baseline", async ({ page }) => {
     await page.goto("/");
-    await scrollUntilSelector(page, "#pricing");
-    const pricing = page.locator("#pricing");
-    await expect(pricing).toBeVisible({ timeout: 30_000 });
+    await scrollUntilSelector(page, "#devices");
+    const devices = page.locator("#devices");
+    await expect(devices).toBeVisible({ timeout: 30_000 });
     if (!process.env.CI) {
-      await expect(pricing).toHaveScreenshot("landing-pricing.png", {
+      await expect(devices).toHaveScreenshot("landing-devices-zenith.png", {
         maxDiffPixelRatio: 0.08,
         animations: "disabled"
       });
@@ -66,7 +65,7 @@ test.describe("Elite OS a11y contrast @elite-os", () => {
   test("volt_accent_meets_contrast_on_floor", async ({ page }) => {
     await page.goto("/");
     await expect(
-      page.getByLabel("FitConnect Elite OS").locator('a[href="/signup"]')
+      page.locator("#top").locator('a[href="/signup"]')
     ).toBeVisible({
       timeout: 15_000
     });

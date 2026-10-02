@@ -33,6 +33,15 @@ function demoUserForPath(pathname: string, demoParam: string | null) {
   return null;
 }
 
+/** True when the demo auto-login effect below will sign a LOCAL_DEMO user in for this path. */
+export function demoAutoLoginApplies(pathname: string, demoParam: string | null): boolean {
+  const explicitDemo = demoParam === "1" || demoParam === "coach" || demoParam === "athlete";
+  const pathDemo =
+    pathname.startsWith("/coach") || isCoachAppPath(pathname) || isAthleteDemoPath(pathname);
+  if (!explicitDemo && !pathDemo) return false;
+  return demoUserForPath(pathname, demoParam) !== null;
+}
+
 /**
  * Client gate for app shells. Demo auto-login (?demo= / path demos) only when
  * NEXT_PUBLIC_DEMO_MODE=true. With demo off, UI cannot invent authenticated users.
@@ -83,6 +92,9 @@ export function AuthGate({ children, roles }: AuthGateProps) {
   useEffect(() => {
     if (!hydrated && !timedOut) return;
     if (!user) {
+      // LOCAL_DEMO deep links: the auto-login effect above signs the demo user in during this
+      // same commit. Redirecting now would race it and bounce first-time visitors to /signin.
+      if (isDemoMode && hydrated && !timedOut && demoAutoLoginApplies(pathname, demoParam)) return;
       const next = encodeURIComponent(pathname);
       const demoSuffix = isDemoMode
         ? isCoachAppPath(pathname)
@@ -93,7 +105,7 @@ export function AuthGate({ children, roles }: AuthGateProps) {
         : "";
       router.replace(`/signin?next=${next}${demoSuffix}`);
     }
-  }, [hydrated, timedOut, user, router, pathname, isDemoMode]);
+  }, [hydrated, timedOut, user, router, pathname, isDemoMode, demoParam]);
 
   useEffect(() => {
     if (!hydrated || !user) return;
@@ -114,7 +126,7 @@ export function AuthGate({ children, roles }: AuthGateProps) {
         <p className="text-lg font-semibold text-ink-100">Sign in required</p>
         <p className="max-w-sm text-sm text-ink-400">
           {isDemoMode
-            ? "Use demo credentials: Coach / Coach or Athlete / Athlete"
+            ? "Use the demo credentials Athlete / Athlete."
             : "Sign in with your FitConnect account to continue."}
         </p>
         <div className="flex flex-wrap justify-center gap-3">

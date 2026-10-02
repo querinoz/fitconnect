@@ -163,7 +163,15 @@ export function AthleteOsDashboard({
 
       <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="fc-dashboard-inner mx-auto max-w-[88rem] p-4 sm:p-5 md:p-8">
-          <EliteBentoMotion className="grid grid-cols-1 gap-eos-bento md:grid-cols-12">
+          <EliteBentoMotion className="grid grid-cols-1 gap-eos-bento md:grid-cols-12" data-zenith-screen="ascend">
+            <EliteBentoMotionItem className="md:col-span-12">
+              <header className="mb-2 space-y-1">
+                <h1 className="zenith-screen-title">Ascend</h1>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                  Intelligence
+                </p>
+              </header>
+            </EliteBentoMotionItem>
             <EliteBentoMotionItem className="md:col-span-12 xl:col-span-8">
               <ReadinessHeroSection
                 name={name}

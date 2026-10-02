@@ -79,7 +79,6 @@ class AthleteDemoVisualTourInstrumentationTest {
             com.fitconnect.android.foundation.auth.DemoPersona.DEMO_PASSWORD,
         )
         composeRule.onNodeWithTag("auth_submit").performClick()
-        dismissRoleSelectIfPresent()
         waitForOnboardingOrAthleteOs(30_000)
         completeOnboardingIfPresent()
         waitForTag("athlete_os", 60_000)
@@ -118,14 +117,6 @@ class AthleteDemoVisualTourInstrumentationTest {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
         bitmap.recycle()
-    }
-
-    private fun dismissRoleSelectIfPresent() {
-        if (composeRule.onAllNodesWithTag("screen_role_select").fetchSemanticsNodes().isEmpty()) return
-        composeRule.onNodeWithTag("role_select_athlete").performClick()
-        composeRule.waitUntil(30_000) {
-            composeRule.onAllNodesWithTag("screen_role_select").fetchSemanticsNodes().isEmpty()
-        }
     }
 
     private fun waitForOnboardingOrAthleteOs(timeoutMs: Long) {

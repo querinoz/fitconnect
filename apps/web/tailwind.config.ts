@@ -1,5 +1,13 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Elite Surface colors are CSS variables holding hex values, so Tailwind cannot split them
+ * into channels. `<alpha-value>` + color-mix keeps opacity modifiers working
+ * (`bg-eos-voltline/10`, `border-eos-iris/30`); without it those classes compiled to nothing.
+ */
+const eosColor = (name: string) =>
+  `color-mix(in srgb, var(--eos-${name}) calc(<alpha-value> * 100%), transparent)`;
+
 const config: Config = {
   darkMode: "class",
   content: [
@@ -107,28 +115,30 @@ const config: Config = {
           3: "var(--ink-600)"
         },
         eos: {
-          floor: "var(--eos-floor)",
-          carbon: "var(--eos-carbon)",
-          elevated: "var(--eos-elevated)",
-          surface: "var(--eos-surface)",
-          "surface-container": "var(--eos-surface-container)",
-          "surface-container-high": "var(--eos-surface-container-high)",
-          iris: "var(--eos-iris)",
-          "iris-soft": "var(--eos-iris-soft)",
-          voltline: "var(--eos-voltline)",
-          "voltline-dim": "var(--eos-voltline-dim)",
-          telemetry: "var(--eos-telemetry)",
-          "telemetry-dim": "var(--eos-telemetry-dim)",
-          performance: "var(--eos-performance)",
-          recovery: "var(--eos-recovery)",
-          alert: "var(--eos-alert)",
-          "on-surface": "var(--eos-on-surface)",
-          "on-surface-muted": "var(--eos-on-surface-muted)",
-          "on-surface-subtle": "var(--eos-on-surface-subtle)",
-          outline: "var(--eos-outline)",
-          mold: "var(--eos-mold-surface)",
-          "neu-muted": "var(--eos-neu-text-muted)",
-          "neu-primary": "var(--eos-neu-text-primary)"
+          floor: eosColor("floor"),
+          carbon: eosColor("carbon"),
+          elevated: eosColor("elevated"),
+          surface: eosColor("surface"),
+          "surface-container-low": eosColor("surface-container-low"),
+          "surface-container": eosColor("surface-container"),
+          "surface-container-high": eosColor("surface-container-high"),
+          iris: eosColor("iris"),
+          "iris-soft": eosColor("iris-soft"),
+          voltline: eosColor("voltline"),
+          "voltline-dim": eosColor("voltline-dim"),
+          connect: eosColor("connect"),
+          telemetry: eosColor("telemetry"),
+          "telemetry-dim": eosColor("telemetry-dim"),
+          performance: eosColor("performance"),
+          recovery: eosColor("recovery"),
+          alert: eosColor("alert"),
+          "on-surface": eosColor("on-surface"),
+          "on-surface-muted": eosColor("on-surface-muted"),
+          "on-surface-subtle": eosColor("on-surface-subtle"),
+          outline: eosColor("outline"),
+          mold: eosColor("mold-surface"),
+          "neu-muted": eosColor("neu-text-muted"),
+          "neu-primary": eosColor("neu-text-primary")
         }
       },
       fontFamily: {

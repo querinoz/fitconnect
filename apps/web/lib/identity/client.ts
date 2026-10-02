@@ -35,16 +35,6 @@ export async function fetchIdentityProfile(): Promise<IdentityProfile | null> {
   return (await response.json()) as IdentityProfile;
 }
 
-export async function persistIdentityRole(role: Exclude<UserRole, "admin">): Promise<UserRole | null> {
-  const response = await identityFetch("/api/v1/identity/role", {
-    method: "PUT",
-    body: JSON.stringify({ role })
-  });
-  if (!response.ok) return null;
-  const body = (await response.json()) as { role?: UserRole | null };
-  return body.role ?? null;
-}
-
 export async function fetchIdentityMe(): Promise<UnifiedIdentityMe | null> {
   const response = await identityFetch("/api/v1/identity/me");
   if (!response.ok) return null;

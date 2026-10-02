@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/api/require-auth";
 import { getOnboardingState, upsertOnboardingState } from "@/lib/identity/repository";
-import { parseAppRole } from "@/lib/identity/role-policy";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 
 export async function GET(request: Request) {
@@ -28,6 +27,11 @@ export async function GET(request: Request) {
   return NextResponse.json(result.state);
 }
 
+/**
+ * Athlete onboarding only (sport, goals, preferences). There is no role step: the onboarding
+ * identity outcome is always ATHLETE. A client-sent `role` is ignored — Coach is activated from
+ * Profile through a paid plan, never here.
+ */
 export async function PUT(request: Request) {
   const limited = await enforceRateLimit(request, "identity");
   if (limited) return limited;
@@ -42,7 +46,7 @@ export async function PUT(request: Request) {
   if (auth.demo) {
     return NextResponse.json({
       uid: auth.user.id,
-      role: parseAppRole(body.role) ?? auth.user.role,
+      role: "athlete",
       step: body.step ?? 0,
       completed: body.completed ?? false,
       payload: body.payload ?? {}
@@ -52,7 +56,7 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
   const result = await upsertOnboardingState(auth.user.id, auth.accessToken, {
-    role: parseAppRole(body.role),
+    role: "athlete",
     step: body.step,
     completed: body.completed,
     payload: body.payload

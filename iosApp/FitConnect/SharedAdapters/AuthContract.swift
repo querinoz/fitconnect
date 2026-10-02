@@ -37,22 +37,16 @@ enum AuthConfigurationState: String, Hashable {
 
 protocol AuthContract {
     var localDemoLabel: String { get }
-    func headline(for role: AppRole?) -> String
+    func headline() -> String
     func configurationState() -> AuthConfigurationState
 }
 
 struct FitConnectAuthAdapter: AuthContract {
     let localDemoLabel = "LOCAL_DEMO"
 
-    func headline(for role: AppRole?) -> String {
-        switch role {
-        case .athlete:
-            return "One login. Athlete mode is active."
-        case .coach:
-            return "One login. Coach mode is active."
-        case nil:
-            return "ONE LOGIN. Sign in once. Switch Athlete and Coach without signing out."
-        }
+    /// Athlete-first sign-in copy. There is no role choice at sign-in.
+    func headline() -> String {
+        "ONE LOGIN. Sign in once to train, recover and perform."
     }
 
     func configurationState() -> AuthConfigurationState {
@@ -70,6 +64,7 @@ struct IdentityProfile: Hashable {
     var firebaseUid: String
     var displayName: String
     var email: String?
+    /// Always contains `.athlete`. `.coach` only when the server capability says so.
     var modes: Set<AppRole>
     var provider: AuthProvider
 }
@@ -82,6 +77,8 @@ final class AppSessionStore {
     var identity: IdentityProfile?
     var lastAuthError: String?
     var pendingDeepLink: String?
+    /// Mode persisted before relaunch; re-applied once server modes are known.
+    private var restoredMode: AppRole?
 
     var activeMode: AppRole? { role }
 
@@ -90,8 +87,11 @@ final class AppSessionStore {
     }
 
     func completeSignIn(identity: IdentityProfile, active: AppRole = .athlete) {
+        // Every account is an Athlete; Coach is only ever added from server capabilities.
+        var identity = identity
+        identity.modes.insert(.athlete)
         self.identity = identity
-        role = identity.modes.contains(active) ? active : identity.modes.first
+        role = identity.modes.contains(active) ? active : .athlete
         isAuthenticated = true
         lastAuthError = nil
         KeychainStore.set(identity.firebaseUid, account: "firebase-uid")
@@ -108,7 +108,7 @@ final class AppSessionStore {
                 firebaseUid: "local-demo",
                 displayName: "Local athlete",
                 email: nil,
-                modes: [.athlete, .coach],
+                modes: [.athlete],
                 provider: .localDemo
             ),
             active: .athlete
@@ -121,9 +121,26 @@ final class AppSessionStore {
         persist()
     }
 
+    /// Re-reads server capabilities (GET /api/v1/identity/me). Failure keeps the account athlete-only.
+    func refreshModes() async {
+        guard isAuthenticated, let current = identity, current.provider != .localDemo else { return }
+        let modes = await IdentityModes.fetch()
+        guard var latest = identity, latest.firebaseUid == current.firebaseUid else { return }
+        latest.modes = modes
+        identity = latest
+        if let preferred = restoredMode, modes.contains(preferred) {
+            role = preferred
+        } else if let role, !modes.contains(role) {
+            self.role = .athlete
+        }
+        restoredMode = nil
+        persist()
+    }
+
     func signOut() {
         identity = nil
         role = nil
+        restoredMode = nil
         isAuthenticated = false
         lastAuthError = nil
         KeychainStore.delete(account: "firebase-uid")
@@ -141,16 +158,18 @@ final class AppSessionStore {
               let mode = AppRole(rawValue: raw["mode"] as? String ?? "athlete")
         else { return }
         if provider == .localDemo && !Self.localDemoAllowed { return }
+        // Athlete until the server confirms more (see refreshModes).
         completeSignIn(
             identity: IdentityProfile(
                 firebaseUid: uid,
                 displayName: name,
                 email: raw["email"] as? String,
-                modes: [.athlete, .coach],
+                modes: [.athlete],
                 provider: provider
             ),
-            active: mode
+            active: .athlete
         )
+        restoredMode = mode
     }
 
     private func persist() {

@@ -1,8 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { emptyAdminFunnel, emptyAdminKpis, getAdminFunnel, getAdminKpis, loadAdminAthletes } from "./kpis";
 
-vi.mock("next/server", () => ({
-  connection: async () => undefined
+const adminGate = vi.hoisted(() => ({ ok: true }));
+
+vi.mock("@/lib/admin/require-admin", () => ({
+  assertAdminServer: vi.fn(async () => {
+    if (!adminGate.ok) throw new Error("admin_forbidden");
+    return "admin-1";
+  })
 }));
 
 describe("admin kpis", () => {
@@ -29,6 +34,13 @@ describe("admin kpis", () => {
     expect(funnel[0]?.label).toBe("Signup");
     expect(funnel.every((s) => s.count === 0)).toBe(true);
     expect(emptyAdminFunnel()).toHaveLength(4);
+  });
+
+  it("refuses privileged admin reads for non-admins before touching Postgres", async () => {
+    adminGate.ok = false;
+    process.env.DATABASE_URL = "postgres://user:pass@db.example.com:5432/postgres";
+    await expect(loadAdminAthletes()).rejects.toThrow(/admin_forbidden/);
+    adminGate.ok = true;
   });
 
   it("does not open Postgres when DATABASE_URL hostname is docker-only `base`", async () => {

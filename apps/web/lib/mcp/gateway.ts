@@ -35,10 +35,14 @@ export type McpResult = {
   status: number;
 };
 
+/**
+ * Tool authorization follows server capabilities only (athlete always; coach only with a live coach plan,
+ * see lib/identity/access.ts). The UX role/activeMode is never an authorization source for MCP tools.
+ */
 function hasCapability(actor: McpActor, needed: string[]): boolean {
   if (needed.length === 0) return true;
   if (actor.role === "admin") return true;
-  return needed.some((c) => actor.capabilities.includes(c) || actor.role === c);
+  return needed.some((c) => actor.capabilities.includes(c));
 }
 
 export function listMcpCatalog() {

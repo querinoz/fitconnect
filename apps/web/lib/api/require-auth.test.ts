@@ -27,14 +27,27 @@ describe("require-auth", () => {
     }
   });
 
-  it("should_allow_demo_coach_with_coachId_param", async () => {
+  it("should_allow_the_demo_coach_persona_with_coachId_param", async () => {
     const result = await requireCoachId(
-      new Request("http://localhost/api/v1/sessions?coachId=t-002"),
+      new Request("http://localhost/api/v1/sessions?coachId=t-002", {
+        headers: { cookie: "fc-demo-session=coach" }
+      }),
       "t-002"
     );
     expect("coachId" in result).toBe(true);
     if ("coachId" in result) {
       expect(result.coachId).toBe("t-002");
+    }
+  });
+
+  it("should_forbid_coach_endpoints_for_demo_athletes (no coach entitlement)", async () => {
+    const result = await requireCoachId(
+      new Request("http://localhost/api/v1/sessions?coachId=t-002"),
+      "t-002"
+    );
+    expect("ok" in result && result.ok === false).toBe(true);
+    if ("ok" in result && result.ok === false) {
+      expect(result.response.status).toBe(403);
     }
   });
 

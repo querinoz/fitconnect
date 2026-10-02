@@ -22,7 +22,10 @@ struct FitConnectApp: App {
                 .preferredColorScheme(.dark)
                 .task {
                     session.restore()
-                    if let restored = await FirebaseAuthBridge().restore(), !session.isAuthenticated {
+                    if session.isAuthenticated {
+                        // Modes come from server capabilities (athlete-only until confirmed).
+                        await session.refreshModes()
+                    } else if let restored = await FirebaseAuthBridge().restore() {
                         session.completeSignIn(identity: restored)
                     }
                     if session.isAuthenticated {

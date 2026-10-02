@@ -1,0 +1,126 @@
+{
+ "assumptions": {
+  "registered": [
+   15000,
+   60000,
+   180000,
+   420000,
+   850000
+  ],
+  "plus_conv": [
+   0.04,
+   0.055,
+   0.065,
+   0.075,
+   0.08
+  ],
+  "plus_price": 6.99,
+  "coach_ratio": 0.03333333333333333,
+  "coach_adopt": [
+   0.25,
+   0.35,
+   0.45,
+   0.5,
+   0.55
+  ],
+  "coach_price": 24.99,
+  "bookings_per_coach_month": 260.0,
+  "take_rate": 0.12,
+  "churn_note": "annualised revenue shown at year-end run-rate (ARR), not cash collected"
+ },
+ "years": [
+  2027,
+  2028,
+  2029,
+  2030,
+  2031
+ ],
+ "rows": [
+  {
+   "year": 2027,
+   "reg": 15000,
+   "plus": 600.0,
+   "coaches": 500.0,
+   "coaches_paid": 125.0,
+   "arr_plus": 50328.0,
+   "arr_coach": 37485.0,
+   "gmv": 390000.0,
+   "arr_mkt": 46800.0,
+   "arr": 134613.0
+  },
+  {
+   "year": 2028,
+   "reg": 60000,
+   "plus": 3300.0,
+   "coaches": 2000.0,
+   "coaches_paid": 700.0,
+   "arr_plus": 276804.0,
+   "arr_coach": 209916.0,
+   "gmv": 2184000.0,
+   "arr_mkt": 262080.0,
+   "arr": 748800.0
+  },
+  {
+   "year": 2029,
+   "reg": 180000,
+   "plus": 11700.0,
+   "coaches": 6000.0,
+   "coaches_paid": 2700.0,
+   "arr_plus": 981396.0,
+   "arr_coach": 809676.0,
+   "gmv": 8424000.0,
+   "arr_mkt": 1010880.0,
+   "arr": 2801952.0
+  },
+  {
+   "year": 2030,
+   "reg": 420000,
+   "plus": 31500.0,
+   "coaches": 14000.0,
+   "coaches_paid": 7000.0,
+   "arr_plus": 2642220.0,
+   "arr_coach": 2099160.0,
+   "gmv": 21840000.0,
+   "arr_mkt": 2620800.0,
+   "arr": 7362180.0
+  },
+  {
+   "year": 2031,
+   "reg": 850000,
+   "plus": 68000.0,
+   "coaches": 28333.333333333332,
+   "coaches_paid": 15583.333333333334,
+   "arr_plus": 5703840.0,
+   "arr_coach": 4673130.0,
+   "gmv": 48620000.0,
+   "arr_mkt": 5834400.0,
+   "arr": 16211370.0
+  }
+ ],
+ "uof": [
+  [
+   "Security & production readiness (P0-SEC, pen test, infra hardening)",
+   25000
+  ],
+  [
+   "Senior Android/full-stack contractor, 12 months part-time",
+   48000
+  ],
+  [
+   "Design, content and the creator/coach programme",
+   18000
+  ],
+  [
+   "Infrastructure, APIs, store fees, legal, accounting",
+   22000
+  ],
+  [
+   "Paid acquisition experiments (only after time-to-aha < 48h)",
+   20000
+  ],
+  [
+   "Founder stipend",
+   17000
+  ]
+ ]
+}

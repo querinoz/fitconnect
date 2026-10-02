@@ -1,0 +1,33 @@
+{
+  "reference": "/home/claude/fitconnect/design/reference/screens/03_TRAIN.png",
+  "implementation": "/home/claude/fitconnect/design/visual-tests/live/03_TRAIN.png",
+  "width": 239,
+  "height": 519,
+  "meanAbsDiff": 24.006,
+  "mismatchRatio": 0.158891,
+  "mismatchedPixels": 19709,
+  "passMeanThreshold": 18,
+  "passMismatchThreshold": 0.12,
+  "rawPass": false,
+  "screen": "03_TRAIN",
+  "classes": {
+    "STRUCTURE": {
+      "pixelShare": 0.5172,
+      "meanAbsDiff": 20.9381,
+      "mismatchRatio": 0.132492
+    },
+    "DYNAMIC_ASSET": {
+      "pixelShare": 0.4828,
+      "meanAbsDiff": 27.2925,
+      "mismatchRatio": 0.187172
+    }
+  },
+  "dynamicAssetVariance": {
+    "pixelShare": 0.4828,
+    "meanAbsDiff": 27.2925,
+    "mismatchRatio": 0.187172
+  },
+  "gate": "STRUCTURE mismatchRatio <= 0.12 (DYNAMIC_ASSET classified separately)",
+  "pass": false,
+  "generatedAt": "2026-09-24T17:46:55.643Z"
+}

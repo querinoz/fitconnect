@@ -2,6 +2,7 @@
  * P1 API closure contracts — BOOK / SOCIAL / COACH-CALENDAR.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { testAccess } from "@/lib/identity/test-access";
 import { GET as listBookings, POST as createBooking } from "@/app/api/v1/bookings/route";
 import { GET as listComments, POST as createComment } from "@/app/api/v1/community/posts/[id]/comments/route";
 import {
@@ -63,7 +64,9 @@ function mockAuth(
       },
       supabaseUserId: userId,
       accessToken: "test-token",
-      demo
+      demo,
+      // "coach" in these fixtures = an athlete holding a live coach plan (the only way to be a coach)
+      access: testAccess({ uid: userId, coach: roleHeader === "coach", admin: roleHeader === "admin" })
     };
   });
 }

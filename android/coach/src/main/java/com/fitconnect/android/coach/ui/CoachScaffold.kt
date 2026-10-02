@@ -76,6 +76,19 @@ fun CoachOsApp(
     val activity = checkNotNull(LocalActivity.current) as ComponentActivity
     // Consume pending nested coach deep links (shell lands on HOME first).
     LaunchedEffect(navController) {
+        // Coach is a paid capability: without it, never render the Coach shell or its links.
+        // Bounce to the Athlete shell; a pending coach link becomes the athlete Profile upsell.
+        val capabilities = container.platform.sessionStore.capabilities()
+        if (!capabilities.contains(com.fitconnect.android.foundation.authz.UserRole.COACH)) {
+            val pending = com.fitconnect.android.foundation.navigation.DeepLinkInbox.peek()
+            if (pending != null && pending.path.orEmpty().contains("coach")) {
+                com.fitconnect.android.foundation.navigation.DeepLinkInbox.replacePending(
+                    android.net.Uri.parse("fitconnect://app/athlete/profile"),
+                )
+            }
+            onActiveModeChange(com.fitconnect.android.foundation.authz.UserRole.ATHLETE)
+            return@LaunchedEffect
+        }
         fun tryHandle(uri: android.net.Uri?) {
             if (uri == null) return
             val path = uri.path.orEmpty()

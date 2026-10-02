@@ -19,10 +19,17 @@ class RolePermissionTableTest {
     }
 
     @Test
-    fun coachCannotAccessAthleteOs() {
+    fun coachIsStillAnAthlete() {
         val perms = RolePermissionTable.permissionsFor(UserRole.COACH)
         assertTrue(perms.contains(AppPermission.ACCESS_COACH_OS))
-        assertFalse(perms.contains(AppPermission.ACCESS_ATHLETE_OS))
+        assertTrue(perms.contains(AppPermission.ACCESS_ATHLETE_OS))
+    }
+
+    @Test
+    fun athleteOnlyCapabilitiesCannotAccessCoachOs() {
+        val perms = RolePermissionTable.permissionsFor(setOf(UserRole.ATHLETE), UserRole.ATHLETE)
+        assertTrue(perms.contains(AppPermission.ACCESS_ATHLETE_OS))
+        assertFalse(perms.contains(AppPermission.ACCESS_COACH_OS))
     }
 
     @Test

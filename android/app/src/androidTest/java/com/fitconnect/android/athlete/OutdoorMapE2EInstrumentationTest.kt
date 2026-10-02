@@ -253,19 +253,10 @@ class OutdoorMapE2EInstrumentationTest {
             com.fitconnect.android.foundation.auth.DemoPersona.DEMO_PASSWORD,
         )
         composeRule.onNodeWithTag("auth_submit").performClick()
-        dismissRoleSelectIfPresent()
         waitForOnboardingOrAthleteOs(30_000)
         completeOnboardingIfPresent()
         waitForTag("athlete_os", 60_000, "WAIT_FOR_SCREEN")
         waitForTag("athlete_home", 30_000, "WAIT_FOR_SCREEN")
-    }
-
-    private fun dismissRoleSelectIfPresent() {
-        if (composeRule.onAllNodesWithTag("screen_role_select").fetchSemanticsNodes().isEmpty()) return
-        composeRule.onNodeWithTag("role_select_athlete").performClick()
-        composeRule.waitUntil(30_000) {
-            composeRule.onAllNodesWithTag("screen_role_select").fetchSemanticsNodes().isEmpty()
-        }
     }
 
     private fun waitForOnboardingOrAthleteOs(timeoutMs: Long) {

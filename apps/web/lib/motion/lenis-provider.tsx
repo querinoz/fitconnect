@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { isLandingPath } from "@/lib/landing/landing-path";
 import { shouldReduceMotion } from "@/lib/motion/should-reduce-motion";
 
 interface LenisProviderProps {
@@ -27,14 +28,34 @@ function afterHeroPaint(load: () => void): () => void {
   };
 }
 
-/** Smooth scroll via Lenis synced with GSAP ScrollTrigger; disabled when reduced motion. */
+/**
+ * Smooth scroll via Lenis synced with GSAP ScrollTrigger; disabled when reduced motion and on
+ * touch-first devices. On the landing Lenis runs alone (its own RAF) — GSAP is never downloaded there.
+ */
 export function LenisProvider({ children }: LenisProviderProps) {
   useEffect(() => {
     if (shouldReduceMotion()) return;
+    // Phones and tablets scroll natively (Lenis does not smooth touch by default): download nothing.
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
     let cancelled = false;
     let cleanup: (() => void) | undefined;
+    // The landing has its own tiny motion engine and no ScrollTrigger: smooth wheel only, no GSAP.
+    const landing = isLandingPath(window.location.pathname);
 
     const stopWait = afterHeroPaint(() => {
+      if (landing) {
+        void import("lenis").then(({ default: Lenis }) => {
+          if (cancelled) return;
+          const lenis = new Lenis({
+            duration: 1.15,
+            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            autoRaf: true
+          });
+          cleanup = () => lenis.destroy();
+        });
+        return;
+      }
       void Promise.all([import("lenis"), import("@/lib/motion/gsap-register")]).then(
         ([{ default: Lenis }, { registerGsapPlugins, gsap, ScrollTrigger }]) => {
           if (cancelled) return;

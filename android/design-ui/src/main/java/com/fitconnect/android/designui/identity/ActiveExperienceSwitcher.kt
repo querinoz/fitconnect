@@ -87,17 +87,17 @@ fun ActiveExperienceSwitcher(
             } else if (onUnlockCoach != null) {
                 EliteStack(spacing = EliteSpace.Sm) {
                     Text(
-                        text = "Coach experience unavailable",
+                        text = "Coach not activated",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Upgrade your plan to unlock Coach — no second login.",
+                        text = "Coach is a paid plan on top of your Athlete account — no second login.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     EliteButton(
-                        label = "VIEW PLANS",
+                        label = "BECOME A COACH",
                         onClick = onUnlockCoach,
                         variant = EliteButtonVariant.Secondary,
                         modifier = Modifier.testTag("unlock_coach_cta"),

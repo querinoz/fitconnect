@@ -108,15 +108,16 @@ class CompositeAuthRepositoryTest {
     }
 
     @Test
-    fun assignRoleAthleteAndCoach() = runBlocking {
+    fun signInIsAlwaysAthlete_noClientRoleSelfAssignment() = runBlocking {
         val session = SecureSessionStore(InMemorySecureStore())
         val local = LocalAuthRepository(session, logger, allowLocalAuth = true)
-        local.signIn(
+        val composite = CompositeAuthRepository(local, null, allowLocalAuth = true)
+        val user = composite.signIn(
             AuthProviderKind.EMAIL_PASSWORD,
             AuthCredentials(email = "a@b.com", password = "password1"),
-        )
-        val composite = CompositeAuthRepository(local, null, allowLocalAuth = true)
-        val coach = composite.assignRole(UserRole.COACH) as AppResult.Ok
-        assertEquals(UserRole.COACH, coach.value.role)
+        ) as AppResult.Ok
+        assertEquals(UserRole.ATHLETE, user.value.role)
+        assertEquals(setOf(UserRole.ATHLETE), session.capabilities())
+        assertTrue(session.setActiveMode(UserRole.COACH) is AppResult.Err)
     }
 }

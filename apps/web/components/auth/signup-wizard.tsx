@@ -4,15 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Brain,
-  Dumbbell,
-  Sparkles,
-  Target,
-  User
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Brain, Target, User } from "lucide-react";
 import {
   createDemoUserFromSignup,
   onboardingPathForRole
@@ -47,7 +39,12 @@ const GOALS = [
   "Competition prep"
 ] as const;
 
-const STEPS = ["Role", "Goals", "Experience", "AI profile", "Account"] as const;
+/**
+ * Athlete-first: there is no role step. Every account starts as an Athlete;
+ * Coach is a paid capability added later from Profile → Become a Coach.
+ */
+const STEPS = ["Goals", "Experience", "AI profile", "Account"] as const;
+const SIGNUP_ROLE = "athlete" as const;
 
 type SignupWizardProps = {
   embedded?: boolean;
@@ -61,7 +58,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
   const { reduced, uiTransition } = useEliteMotion();
 
   const [step, setStep] = useState(0);
-  const [role, setRole] = useState<"athlete" | "coach">("athlete");
+  const role = SIGNUP_ROLE;
   const [goals, setGoals] = useState<string[]>([]);
   const [experience, setExperience] = useState<"beginner" | "intermediate" | "advanced">("intermediate");
   const [aiReady, setAiReady] = useState(false);
@@ -79,8 +76,8 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
   }
 
   function nextStep() {
-    if (step === 2) {
-      setStep(3);
+    if (step === 1) {
+      setStep(2);
       setAiReady(false);
       setTimeout(() => setAiReady(true), 1200);
       return;
@@ -113,11 +110,9 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
         setError(result.message);
         return;
       }
-      const { bootstrapProfile, persistIdentityRole, persistOnboarding } = await import(
-        "@/lib/identity/client"
-      );
+      const { bootstrapProfile, persistOnboarding } = await import("@/lib/identity/client");
+      // Bootstrap resolves the account to ATHLETE server-side (no role choice).
       await bootstrapProfile({ email, displayName: name });
-      await persistIdentityRole(role);
       await persistOnboarding({
         role,
         step: 0,
@@ -146,25 +141,24 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
     router.push(onboardingPathForRole(role));
   }
 
-  function handleDemoOAuth(r: "athlete" | "coach") {
-    setOnboardingRole(r);
+  function handleDemoOAuth() {
+    setOnboardingRole(SIGNUP_ROLE);
     sessionStorage.setItem(
       "fitconnect-pending-signup",
       JSON.stringify({
-        name: r === "coach" ? "OAuth Coach" : "OAuth Athlete",
-        email: `oauth-${r}@fitconnect.local`,
+        name: "OAuth Athlete",
+        email: "oauth-athlete@fitconnect.local",
         password: "oauth-demo"
       })
     );
-    router.push(onboardingPathForRole(r));
+    router.push(onboardingPathForRole(SIGNUP_ROLE));
   }
 
   const canContinue =
-    step === 0 ||
-    (step === 1 && goals.length > 0) ||
-    step === 2 ||
-    (step === 3 && aiReady) ||
-    step === 4;
+    (step === 0 && goals.length > 0) ||
+    step === 1 ||
+    (step === 2 && aiReady) ||
+    step === 3;
 
   return (
     <div className={cn("w-full", !embedded && "eos-floor fc-marketing-hero fc-marketing-container pb-16")}>
@@ -199,54 +193,13 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
             transition={uiTransition}
           >
             {step === 0 && (
-              <div className="space-y-4">
-                <Headline>I am a…</Headline>
-                <p className="text-sm text-eos-on-surface-muted">Choose your operating mode.</p>
-                <div className="grid grid-cols-2 gap-3">
-                  {(
-                    [
-                      {
-                        id: "athlete" as const,
-                        title: "Athlete OS",
-                        desc: "Human performance cockpit · readiness telemetry",
-                        icon: Dumbbell,
-                        accent: "text-eos-voltline"
-                      },
-                      {
-                        id: "coach" as const,
-                        title: "Coach OS",
-                        desc: "Command center · roster intelligence",
-                        icon: Sparkles,
-                        accent: "text-eos-telemetry"
-                      }
-                    ] as const
-                  ).map(({ id, title, desc, icon: Icon, accent }) => (
-                    <BentoCard
-                      key={id}
-                      interactive
-                      elevation={role === id ? "glass" : "1"}
-                      padding="md"
-                      onClick={() => setRole(id)}
-                      className={cn(
-                        "text-left transition",
-                        role === id && "border-eos-voltline/35 shadow-[0_0_24px_-8px_rgba(200,255,0,0.3)]"
-                      )}
-                    >
-                      <Icon className={cn("mb-3 h-6 w-6", accent)} aria-hidden />
-                      <p className="font-display font-bold text-eos-on-surface">{title}</p>
-                      <p className="mt-1 text-xs text-eos-on-surface-muted">{desc}</p>
-                    </BentoCard>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {step === 1 && (
-              <div className="space-y-4">
+              <div className="space-y-4" data-testid="signup-step-goals">
                 <Headline className="flex items-center gap-2">
                   <Target className="h-6 w-6 text-eos-voltline" /> Your goals
                 </Headline>
-                <p className="text-sm text-eos-on-surface-muted">Pick up to 3 — we personalize from here.</p>
+                <p className="text-sm text-eos-on-surface-muted">
+                  You start as an Athlete. Pick up to 3 goals — we personalize from here.
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {GOALS.map((g) => (
                     <EliteChip
@@ -263,7 +216,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
               </div>
             )}
 
-            {step === 2 && (
+            {step === 1 && (
               <div className="space-y-4">
                 <Headline>Experience level</Headline>
                 <div className="grid gap-2">
@@ -286,7 +239,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
               </div>
             )}
 
-            {step === 3 && (
+            {step === 2 && (
               <div className="space-y-4 text-center">
                 <Brain className="mx-auto h-10 w-10 text-eos-voltline" />
                 <Headline>Building your AI profile</Headline>
@@ -295,7 +248,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
                     title="AI insight"
                     body={
                       aiReady
-                        ? `Optimized for ${role} · ${experience} · ${goals.join(", ") || "general fitness"}. Recovery-aware scheduling enabled.`
+                        ? `Optimized for your ${experience} level · ${goals.join(", ") || "general fitness"}. Recovery-aware scheduling enabled.`
                         : "Analyzing goals, experience, and readiness patterns…"
                     }
                     className="border-0 bg-transparent p-0"
@@ -304,10 +257,10 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
               </div>
             )}
 
-            {step === 4 && (
+            {step === 3 && (
               <form onSubmit={onSubmit} className="space-y-4">
                 <Headline>Create account</Headline>
-                <OAuthRow mode="signup" signupRole={role} onDemoComplete={handleDemoOAuth} />
+                <OAuthRow mode="signup" signupRole={SIGNUP_ROLE} onDemoComplete={handleDemoOAuth} />
                 <EliteAuthField
                   id="name"
                   label="Full name"
@@ -363,7 +316,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
           >
             <ArrowLeft className="h-4 w-4" /> Back
           </button>
-          {step < 4 ? (
+          {step < STEPS.length - 1 ? (
             <EliteButton type="button" onClick={nextStep} disabled={!canContinue} size="sm">
               Continue <ArrowRight className="h-4 w-4" />
             </EliteButton>

@@ -1,0 +1,99 @@
+<!-- SIZE:1600x1100 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:1100px;padding:52px 56px 44px;display:flex;flex-direction:column;gap:26px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.body3{display:grid;grid-template-columns:1fr 470px;gap:30px;flex:1}
+h2{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:12px}
+h2 em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--inkSubtle);font-family:'Plus Jakarta Sans';letter-spacing:0}
+.fam{border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:22px 24px;background:rgba(255,255,255,.02);margin-bottom:18px}
+.famhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.famname{font-family:Syne;font-weight:800;font-size:28px;letter-spacing:-.02em}
+.role{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
+.spec{font-size:13px;color:var(--inkSubtle);line-height:1.6}
+.scale{width:100%;border-collapse:collapse}
+.scale td{padding:6px 0;border-top:1px solid rgba(255,255,255,.06);vertical-align:baseline}
+.scale .k{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--inkSubtle);width:110px;white-space:nowrap}
+.scale .m{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--inkSubtle);text-align:right;width:150px;white-space:nowrap}
+.panel{border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:20px 22px;background:rgba(255,255,255,.02)}
+.note{font-size:12px;line-height:1.6;color:var(--inkSubtle)}
+.metricdemo{display:flex;align-items:flex-end;gap:26px;padding:20px 24px;border:1px solid rgba(255,255,255,.10);border-radius:14px;background:linear-gradient(180deg,rgba(200,255,0,.04),transparent)}
+.big{font-family:'Plus Jakarta Sans';font-weight:200;font-size:76px;line-height:.86;letter-spacing:-.045em;color:var(--volt);font-variant-numeric:tabular-nums}
+.unit{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inkSubtle);letter-spacing:.1em;padding-bottom:10px}
+.bad{border-left:2px solid var(--alert);padding-left:12px;font-size:12px;line-height:1.55;color:var(--inkMuted)}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · IDENTITY / 04</div><div class="disp" style="font-size:40px;margin-top:12px">TYPOGRAPHY</div></div>
+    <div class="note" style="max-width:560px;text-align:right">Three families, three jobs, no overlap. Syne states. Jakarta explains. Mono measures. A typeface used outside its job is a bug, not a style choice.</div>
+  </div>
+
+  <div class="body3">
+    <div>
+      <div class="fam">
+        <div class="famhead"><div class="famname" style="font-family:Syne">Syne</div><div class="role">DISPLAY · STATEMENT ONLY</div></div>
+        <div class="disp" style="font-size:62px;margin:6px 0 4px">TRAIN THE SIGNAL</div>
+        <div style="font-family:Syne;font-weight:700;font-size:30px;letter-spacing:-.02em;color:var(--inkMuted)">Every sport. One system.</div>
+        <div class="spec" style="margin-top:12px">Weights 700 / 800 only. Tracking −0.02 to −0.04&nbsp;em. Never below 24&nbsp;px. Never for running text, never for numbers, never italic.</div>
+      </div>
+
+      <div class="fam">
+        <div class="famhead"><div class="famname" style="font-family:'Plus Jakarta Sans';font-weight:800">Plus Jakarta Sans</div><div class="role">BODY · UI · EVERYTHING ELSE</div></div>
+        <table class="scale">
+          <tr><td class="k">TITLE</td><td style="font-size:20px;font-weight:600;letter-spacing:-.01em">Your readiness dropped 14 points overnight</td><td class="m">20 / 26 · 600</td></tr>
+          <tr><td class="k">SUBTITLE</td><td style="font-size:16px;font-weight:600">Sleep was short, not poor — you lost duration, not quality.</td><td class="m">16 / 22 · 600</td></tr>
+          <tr><td class="k">BODY</td><td style="font-size:15px;font-weight:400;color:var(--inkMuted)">Hold today's intensity at Z2 and move the interval session to Thursday. Nothing about your training is broken; your recovery window just moved.</td><td class="m">15 / 22 · 400</td></tr>
+          <tr><td class="k">CAPTION</td><td style="font-size:12px;font-weight:500;color:var(--inkSubtle)">Based on 14 nights · Health Connect + Whoop</td><td class="m">12 / 16 · 500</td></tr>
+          <tr><td class="k">OVERLINE</td><td style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--inkSubtle)">Zenith · adaptation</td><td class="m">11 / 14 · 600 · +1.2</td></tr>
+        </table>
+      </div>
+
+      <div class="fam" style="margin-bottom:0">
+        <div class="famhead"><div class="famname" style="font-family:'JetBrains Mono';font-weight:700;font-size:24px">JetBrains Mono</div><div class="role">MEASUREMENT · SYSTEM VOICE</div></div>
+        <div class="mono" style="font-size:15px;font-weight:500;letter-spacing:.02em;line-height:1.9">
+          <span style="color:var(--tele)">SYS.READINESS</span> <span style="color:var(--inkSubtle)">····</span> <span style="color:var(--volt)">72</span><br>
+          <span style="color:var(--tele)">SYS.LOAD.7D</span> <span style="color:var(--inkSubtle)">······</span> <span style="color:#fff">412 TSS</span> <span style="color:var(--perf)">↑8%</span><br>
+          <span style="color:var(--tele)">SYS.SOURCE</span> <span style="color:var(--inkSubtle)">·······</span> <span style="color:var(--connect)">HEALTH CONNECT</span>
+        </div>
+        <div class="spec" style="margin-top:12px">Labels, units, timestamps, system states, <span class="mono" style="color:var(--tele)">SYS.*</span> readouts, and any number the user might compare. Tabular figures always on. Never for sentences.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="metricdemo">
+        <div><div class="sys" style="margin-bottom:10px">HERO METRIC</div><div class="big">72</div></div>
+        <div class="unit">READINESS<br><span style="color:var(--perf)">▲ 6 vs 7-day</span></div>
+      </div>
+      <div class="panel">
+        <h2>The hero-number exception</h2>
+        <div class="note">The single hero metric on any screen is set in <b style="color:#fff">Plus Jakarta Sans ExtraLight 200</b>, not mono — <span class="mono" style="color:var(--volt)">metricHero 52/52/−1.2</span>. Mono at display size reads like a terminal; Jakarta at 200 reads like an instrument. Every <i>other</i> number on the screen stays mono.</div>
+      </div>
+
+      <div class="panel">
+        <h2>Hierarchy law</h2>
+        <div class="note">
+          <b style="color:var(--volt)">One</b> Syne display per screen.<br>
+          <b style="color:var(--volt)">One</b> hero number per screen.<br>
+          <b style="color:var(--volt)">One</b> Voltline element per screen.<br><br>
+          These three are usually the <i>same</i> idea seen three ways. If you need a second, you have two screens.
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Localisation — <em>6 locales, one rhythm</em></h2>
+        <div class="note" style="line-height:1.9">
+          <span style="color:var(--inkSubtle);font-size:10.5px;font-family:'JetBrains Mono'">EN</span> &nbsp;<b style="color:#fff">Train the signal.</b><br>
+          <span style="color:var(--inkSubtle);font-size:10.5px;font-family:'JetBrains Mono'">PT</span> &nbsp;<b style="color:#fff">Treina o sinal.</b><br>
+          <span style="color:var(--inkSubtle);font-size:10.5px;font-family:'JetBrains Mono'">ES</span> &nbsp;<b style="color:#fff">Entrena la señal.</b><br>
+          <span style="color:var(--inkSubtle);font-size:10.5px;font-family:'JetBrains Mono'">FR</span> &nbsp;<b style="color:#fff">Entraîne le signal.</b><br>
+          <span style="color:var(--inkSubtle);font-size:10.5px;font-family:'JetBrains Mono'">DE</span> &nbsp;<b style="color:#fff">Trainiere das Signal.</b><br>
+          <span style="color:var(--inkSubtle);font-size:10.5px;font-family:'JetBrains Mono'">IT</span> &nbsp;<b style="color:#fff">Allena il segnale.</b>
+        </div>
+        <div class="note" style="margin-top:12px">German runs ~30% longer. Every display lockup must survive a 1.35× string without reflowing to a third line — or it is not approved.</div>
+      </div>
+
+      <div class="bad"><b style="color:var(--alert)">NEVER —</b> Syne for body copy · italic anything (the current lockup file breaks this) · mono for sentences · two display sizes on one screen · letter-spacing added to Jakarta body · all-caps paragraphs.</div>
+    </div>
+  </div>
+</div>

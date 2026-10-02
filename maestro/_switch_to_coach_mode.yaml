@@ -1,0 +1,18 @@
+# Shared: Coach is a capability, not a login. Every account lands in the Athlete shell;
+# a coach-entitled account (e.g. Tomás seed) switches CURRENT EXPERIENCE → Coach in Profile.
+appId: com.fitconnect.android
+---
+- extendedWaitUntil:
+    visible:
+      id: "athlete_os"
+    timeout: 45000
+- tapOn:
+    id: "athlete_tab_profile"
+- scrollUntilVisible:
+    element:
+      id: "mode_option_coach"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "CURRENT EXPERIENCE"
+- tapOn:
+    id: "mode_option_coach"

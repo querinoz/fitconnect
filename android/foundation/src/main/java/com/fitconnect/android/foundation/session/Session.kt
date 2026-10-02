@@ -73,13 +73,12 @@ class SecureSessionStore(
             isAnonymous = anonymous,
             biometricUnlockEnabled = biometric,
             isLocalDemo = localDemo,
-            capabilities = if (effectiveRole == UserRole.GUEST) emptySet() else caps,
+            capabilities = if (effectiveRole == UserRole.GUEST || anonymous) emptySet() else caps,
             activeMode = when {
                 effectiveRole == UserRole.GUEST -> UserRole.GUEST
                 anonymous || effectiveRole == UserRole.ANONYMOUS -> UserRole.ANONYMOUS
                 active == UserRole.COACH && caps.contains(UserRole.COACH) -> UserRole.COACH
                 active == UserRole.ATHLETE && caps.contains(UserRole.ATHLETE) -> UserRole.ATHLETE
-                caps.contains(UserRole.COACH) && !caps.contains(UserRole.ATHLETE) -> UserRole.COACH
                 caps.contains(UserRole.ATHLETE) -> UserRole.ATHLETE
                 else -> effectiveRole
             },
@@ -119,16 +118,20 @@ class SecureSessionStore(
         } else {
             secureStore.remove(USER_KEY)
         }
-        val caps = if (snapshot.capabilities.isEmpty()) {
-            setOf(snapshot.activeMode).filter { it == UserRole.ATHLETE || it == UserRole.COACH }.toSet()
-                .ifEmpty { setOf(snapshot.role).filter { it == UserRole.ATHLETE || it == UserRole.COACH }.toSet() }
+        // Every authenticated account is an Athlete. COACH is kept only when it is listed in
+        // snapshot.capabilities (server /identity/me or the LOCAL_DEMO persona table) — it is
+        // never derived from activeMode/role, and ADMIN never implies it.
+        val authenticated = !snapshot.isAnonymous &&
+            snapshot.role != UserRole.GUEST &&
+            snapshot.role != UserRole.ANONYMOUS
+        val caps = if (authenticated) {
+            setOf(UserRole.ATHLETE) + snapshot.capabilities.filter { it == UserRole.COACH }
         } else {
-            snapshot.capabilities.filter { it == UserRole.ATHLETE || it == UserRole.COACH }.toSet()
+            emptySet<UserRole>()
         }
         val mode = when {
             caps.contains(snapshot.activeMode) -> snapshot.activeMode
             caps.contains(UserRole.ATHLETE) -> UserRole.ATHLETE
-            caps.contains(UserRole.COACH) -> UserRole.COACH
             else -> snapshot.role
         }
         write(ROLE_KEY, mode.name)?.let { return it }
@@ -160,7 +163,8 @@ class SecureSessionStore(
             )
         }
         val snap = snapshot()
-        if (!snap.capabilities.contains(mode) && snap.role != UserRole.ADMIN) {
+        // Capability-gated for everyone (ADMIN included): Coach mode needs the coach entitlement.
+        if (!snap.capabilities.contains(mode)) {
             return AppResult.Err(
                 com.fitconnect.android.foundation.common.AppError.Auth(
                     com.fitconnect.android.foundation.common.AppError.AuthKind.FORBIDDEN,
@@ -182,24 +186,17 @@ class SecureSessionStore(
         return AppResult.Ok(Unit)
     }
 
-    private fun parseCapabilities(raw: String?, fallbackRole: UserRole): Set<UserRole> {
-        if (raw.isNullOrBlank()) {
-            return when (fallbackRole) {
-                UserRole.ATHLETE, UserRole.COACH -> setOf(fallbackRole)
-                UserRole.ADMIN -> setOf(UserRole.ATHLETE, UserRole.COACH)
-                else -> emptySet()
-            }
-        }
-        return raw.split(",")
+    /**
+     * ATHLETE is always present for an authenticated account; COACH only when it was
+     * persisted from server capabilities. Never inferred from [role] (ADMIN included).
+     */
+    private fun parseCapabilities(raw: String?, role: UserRole): Set<UserRole> {
+        if (role == UserRole.GUEST || role == UserRole.ANONYMOUS) return emptySet()
+        val coach = raw.orEmpty().split(",")
             .mapNotNull { runCatching { UserRole.valueOf(it.trim()) }.getOrNull() }
-            .filter { it == UserRole.ATHLETE || it == UserRole.COACH }
+            .filter { it == UserRole.COACH }
             .toSet()
-            .ifEmpty {
-                when (fallbackRole) {
-                    UserRole.ATHLETE, UserRole.COACH -> setOf(fallbackRole)
-                    else -> emptySet()
-                }
-            }
+        return setOf(UserRole.ATHLETE) + coach
     }
 
     private suspend fun read(key: String): String? =

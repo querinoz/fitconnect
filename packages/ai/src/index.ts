@@ -148,3 +148,13 @@ export type {
 } from "./orchestrator";
 export { resolveLlmProvider } from "./llm-provider";
 export type { LLMProvider } from "./llm-provider";
+
+// Persona AI Subsystem
+export * from "./persona/types";
+export * from "./persona/tools";
+export * from "./persona/permissions";
+export * from "./persona/memory";
+export * from "./persona/safety";
+export * from "./persona/voice";
+export * from "./persona/orchestrator";
+

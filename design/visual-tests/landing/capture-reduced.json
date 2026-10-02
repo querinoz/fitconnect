@@ -1,0 +1,289 @@
+{
+  "baseUrl": "http://localhost:3002 (next start, DEMO_MODE=false)",
+  "reduced": true,
+  "harnessFonts": true,
+  "viewports": [
+    {
+      "size": "390x844-reduced",
+      "layout": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "h1": 1,
+        "h2": 13,
+        "height": 22506
+      },
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "shots": [
+        {
+          "id": "top",
+          "file": "design/visual-tests/landing/390x844-reduced-01-top.webp",
+          "stage": {
+            "scene": "run",
+            "chapter": "top"
+          },
+          "declaredScene": "run"
+        },
+        {
+          "id": "sports",
+          "file": "design/visual-tests/landing/390x844-reduced-02-sports.webp",
+          "stage": {
+            "scene": "run",
+            "chapter": "sports"
+          },
+          "declaredScene": "run"
+        },
+        {
+          "id": "how",
+          "file": "design/visual-tests/landing/390x844-reduced-03-how.webp",
+          "stage": {
+            "scene": "football",
+            "chapter": "how"
+          },
+          "declaredScene": "football"
+        },
+        {
+          "id": "recovery",
+          "file": "design/visual-tests/landing/390x844-reduced-04-recovery.webp",
+          "stage": {
+            "scene": "swim",
+            "chapter": "recovery"
+          },
+          "declaredScene": "swim"
+        },
+        {
+          "id": "train",
+          "file": "design/visual-tests/landing/390x844-reduced-05-train.webp",
+          "stage": {
+            "scene": "tennis",
+            "chapter": "train"
+          },
+          "declaredScene": "tennis"
+        },
+        {
+          "id": "map",
+          "file": "design/visual-tests/landing/390x844-reduced-06-map.webp",
+          "stage": {
+            "scene": "ride",
+            "chapter": "map"
+          },
+          "declaredScene": "ride"
+        },
+        {
+          "id": "nutrition",
+          "file": "design/visual-tests/landing/390x844-reduced-07-nutrition.webp",
+          "stage": {
+            "scene": "lift",
+            "chapter": "nutrition"
+          },
+          "declaredScene": "lift"
+        },
+        {
+          "id": "intelligence",
+          "file": "design/visual-tests/landing/390x844-reduced-08-intelligence.webp",
+          "stage": {
+            "scene": "mtb",
+            "chapter": "intelligence"
+          },
+          "declaredScene": "mtb"
+        },
+        {
+          "id": "ecosystem",
+          "file": "design/visual-tests/landing/390x844-reduced-09-ecosystem.webp",
+          "stage": {
+            "scene": "mtb",
+            "chapter": "ecosystem"
+          },
+          "declaredScene": "mtb"
+        },
+        {
+          "id": "ascend",
+          "file": "design/visual-tests/landing/390x844-reduced-10-ascend.webp",
+          "stage": {
+            "scene": "bjj",
+            "chapter": "ascend"
+          },
+          "declaredScene": "bjj"
+        },
+        {
+          "id": "coach",
+          "file": "design/visual-tests/landing/390x844-reduced-11-coach.webp",
+          "stage": {
+            "scene": "bjj",
+            "chapter": "coach"
+          },
+          "declaredScene": "bjj"
+        },
+        {
+          "id": "devices",
+          "file": "design/visual-tests/landing/390x844-reduced-12-devices.webp",
+          "stage": {
+            "scene": "summit",
+            "chapter": "devices"
+          },
+          "declaredScene": "summit"
+        },
+        {
+          "id": "world",
+          "file": "design/visual-tests/landing/390x844-reduced-13-world.webp",
+          "stage": {
+            "scene": "summit",
+            "chapter": "world"
+          },
+          "declaredScene": "summit"
+        },
+        {
+          "id": "start",
+          "file": "design/visual-tests/landing/390x844-reduced-14-start.webp",
+          "stage": {
+            "scene": "summit",
+            "chapter": "start"
+          },
+          "declaredScene": "summit"
+        }
+      ]
+    },
+    {
+      "size": "1440x900-reduced",
+      "layout": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "h1": 1,
+        "h2": 13,
+        "height": 15369
+      },
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "shots": [
+        {
+          "id": "top",
+          "file": "design/visual-tests/landing/1440x900-reduced-01-top.webp",
+          "stage": {
+            "scene": "run",
+            "chapter": "top"
+          },
+          "declaredScene": "run"
+        },
+        {
+          "id": "sports",
+          "file": "design/visual-tests/landing/1440x900-reduced-02-sports.webp",
+          "stage": {
+            "scene": "run",
+            "chapter": "sports"
+          },
+          "declaredScene": "run"
+        },
+        {
+          "id": "how",
+          "file": "design/visual-tests/landing/1440x900-reduced-03-how.webp",
+          "stage": {
+            "scene": "football",
+            "chapter": "how"
+          },
+          "declaredScene": "football"
+        },
+        {
+          "id": "recovery",
+          "file": "design/visual-tests/landing/1440x900-reduced-04-recovery.webp",
+          "stage": {
+            "scene": "swim",
+            "chapter": "recovery"
+          },
+          "declaredScene": "swim"
+        },
+        {
+          "id": "train",
+          "file": "design/visual-tests/landing/1440x900-reduced-05-train.webp",
+          "stage": {
+            "scene": "tennis",
+            "chapter": "train"
+          },
+          "declaredScene": "tennis"
+        },
+        {
+          "id": "map",
+          "file": "design/visual-tests/landing/1440x900-reduced-06-map.webp",
+          "stage": {
+            "scene": "ride",
+            "chapter": "map"
+          },
+          "declaredScene": "ride"
+        },
+        {
+          "id": "nutrition",
+          "file": "design/visual-tests/landing/1440x900-reduced-07-nutrition.webp",
+          "stage": {
+            "scene": "lift",
+            "chapter": "nutrition"
+          },
+          "declaredScene": "lift"
+        },
+        {
+          "id": "intelligence",
+          "file": "design/visual-tests/landing/1440x900-reduced-08-intelligence.webp",
+          "stage": {
+            "scene": "mtb",
+            "chapter": "intelligence"
+          },
+          "declaredScene": "mtb"
+        },
+        {
+          "id": "ecosystem",
+          "file": "design/visual-tests/landing/1440x900-reduced-09-ecosystem.webp",
+          "stage": {
+            "scene": "mtb",
+            "chapter": "ecosystem"
+          },
+          "declaredScene": "mtb"
+        },
+        {
+          "id": "ascend",
+          "file": "design/visual-tests/landing/1440x900-reduced-10-ascend.webp",
+          "stage": {
+            "scene": "bjj",
+            "chapter": "ascend"
+          },
+          "declaredScene": "bjj"
+        },
+        {
+          "id": "coach",
+          "file": "design/visual-tests/landing/1440x900-reduced-11-coach.webp",
+          "stage": {
+            "scene": "bjj",
+            "chapter": "coach"
+          },
+          "declaredScene": "bjj"
+        },
+        {
+          "id": "devices",
+          "file": "design/visual-tests/landing/1440x900-reduced-12-devices.webp",
+          "stage": {
+            "scene": "summit",
+            "chapter": "devices"
+          },
+          "declaredScene": "summit"
+        },
+        {
+          "id": "world",
+          "file": "design/visual-tests/landing/1440x900-reduced-13-world.webp",
+          "stage": {
+            "scene": "summit",
+            "chapter": "world"
+          },
+          "declaredScene": "summit"
+        },
+        {
+          "id": "start",
+          "file": "design/visual-tests/landing/1440x900-reduced-14-start.webp",
+          "stage": {
+            "scene": "summit",
+            "chapter": "start"
+          },
+          "declaredScene": "summit"
+        }
+      ]
+    }
+  ]
+}

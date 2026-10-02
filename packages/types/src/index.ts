@@ -84,7 +84,9 @@ export type {
   CapabilitySource,
   UserCapabilities,
   EntitlementSnapshot,
-  UnifiedIdentityMe
+  UnifiedIdentityMe,
+  CoachState,
+  CoachAccess
 } from "./identity";
 
 export {
@@ -92,7 +94,9 @@ export {
   resolveActiveMode,
   toUserCapabilities,
   isEntitlementLive,
-  effectiveCapabilities
+  effectiveCapabilities,
+  coachEntitlementLive,
+  coachAccessFrom
 } from "./identity";
 
 export type {
@@ -136,3 +140,27 @@ export {
   resolveStravaSportType,
   getSportMeta
 } from "./strava";
+
+export type {
+  PersonaName,
+  PersonaTone,
+  PersonaMode,
+  DataFreshness,
+  CapabilityStatus,
+  PersonaOrbState,
+  PermissionCategory,
+  PermissionStatus,
+  PermissionState,
+  PersonaProfile,
+  DeviceContext,
+  PersonaMemory,
+  PersonaContext,
+  PersonaToolContext,
+  PersonaToolDefinition,
+  SOSState,
+  SOSSignal,
+  TrainingVideoState,
+  VoiceProfile,
+  PersonaMessage
+} from "./persona";
+

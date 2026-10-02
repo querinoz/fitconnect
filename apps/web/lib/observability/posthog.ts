@@ -5,6 +5,12 @@ export type PostHogEvent =
   | "coach_profile"
   | "book_intro"
   | "signup"
+  /** Athlete-first identity: every signup is an athlete signup (no role property). */
+  | "athlete_signup"
+  | "coach_upgrade_started"
+  | "coach_plan_viewed"
+  | "coach_subscription_started"
+  | "coach_activated"
   | "email_capture"
   | "session_start"
   | "readiness_view"

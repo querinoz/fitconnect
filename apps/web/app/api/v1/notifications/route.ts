@@ -5,6 +5,8 @@ import {
   listNotifications,
   markNotificationRead
 } from "@/lib/db/user-notifications";
+import { hasEntitlement } from "@/lib/identity/access";
+import { coachCanAccessAthlete } from "@/lib/coach/roster-repository";
 
 export async function GET(req: Request) {
   const auth = await requireAuth(req);
@@ -34,8 +36,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "title_and_body_required" }, { status: 400 });
   }
   const targetUserId = body.userId?.trim() || auth.user.id;
-  if (targetUserId !== auth.user.id && auth.user.role !== "coach" && auth.user.role !== "admin") {
-    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (targetUserId !== auth.user.id && auth.user.role !== "admin") {
+    // Coach → athlete fan-out needs a live coach plan AND a consented relationship with that athlete.
+    if (!hasEntitlement(auth.access, "coach")) {
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    }
+    const link = await coachCanAccessAthlete({ coachId: auth.user.id, athleteId: targetUserId, scope: "training" });
+    if (!link.ok) {
+      return NextResponse.json({ error: "forbidden", reason: link.reason }, { status: 403 });
+    }
   }
   const row = createNotification({
     userId: targetUserId,

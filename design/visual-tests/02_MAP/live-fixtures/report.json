@@ -1,0 +1,44 @@
+{
+  "reference": "/home/claude/fitconnect/design/reference/screens/02_MAP.png",
+  "implementation": "/home/claude/fitconnect/design/visual-tests/live-fixtures/02_MAP.png",
+  "width": 239,
+  "height": 519,
+  "meanAbsDiff": 19.1263,
+  "mismatchRatio": 0.131868,
+  "mismatchedPixels": 16357,
+  "passMeanThreshold": 18,
+  "passMismatchThreshold": 0.12,
+  "rawPass": false,
+  "screen": "02_MAP",
+  "classes": {
+    "FRAME": {
+      "pixelShare": 0.0466,
+      "meanAbsDiff": 0,
+      "mismatchRatio": 0
+    },
+    "STRUCTURE": {
+      "pixelShare": 0.3764,
+      "meanAbsDiff": 24.8518,
+      "mismatchRatio": 0.155915
+    },
+    "DYNAMIC_ASSET": {
+      "pixelShare": 0.577,
+      "meanAbsDiff": 16.9353,
+      "mismatchRatio": 0.126827
+    }
+  },
+  "dynamicAssetVariance": {
+    "pixelShare": 0.577,
+    "meanAbsDiff": 16.9353,
+    "mismatchRatio": 0.126827
+  },
+  "screenRect": [
+    0.0251,
+    0,
+    0.9372,
+    1
+  ],
+  "gate": "STRUCTURE mismatchRatio <= 0.12 (DYNAMIC_ASSET classified separately; FRAME = device bezel, not scored)",
+  "pass": false,
+  "generatedAt": "2026-09-24T23:48:55.600Z"
+}

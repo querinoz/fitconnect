@@ -4,6 +4,7 @@ struct AthleteProfileView: View {
     @Bindable var session: AppSessionStore
     let notifications: [AppNotificationItem]
     var onNavigate: (AthleteRoute) -> Void
+    @State private var showCoachInfo = false
 
     var body: some View {
         ScrollView {
@@ -32,6 +33,18 @@ struct AthleteProfileView: View {
                     .background(Capsule().stroke(EosColors.iris, lineWidth: 1))
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("switch-coach")
+                } else {
+                    // Coach is a paid plan: explain it, never switch mode or fake a payment.
+                    Button("Become a Coach") {
+                        showCoachInfo = true
+                    }
+                    .font(.headline)
+                    .foregroundStyle(EosColors.textPrimary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(Capsule().stroke(EosColors.iris, lineWidth: 1))
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("become-coach")
                 }
 
                 VStack(spacing: 12) {
@@ -54,6 +67,11 @@ struct AthleteProfileView: View {
             }
             .padding(20)
             .padding(.bottom, 28)
+        }
+        .alert("Become a Coach", isPresented: $showCoachInfo) {
+            Button("Got it", role: .cancel) {}
+        } message: {
+            Text("Coach is a paid plan on top of your Athlete account — same login, same data. Once your Coach plan is active, Switch to Coach appears here.")
         }
     }
 

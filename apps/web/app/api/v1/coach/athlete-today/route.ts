@@ -5,6 +5,7 @@ import { readSportsIdentity } from "@/lib/sport-intelligence/identity-repository
 import { listTrainingCompletions } from "@/lib/sport-intelligence/completion-repository";
 import { adaptTodaySession } from "@/lib/sport-intelligence/adaptation-engine";
 import { readinessFromApi } from "@/lib/train/readiness";
+import { hasEntitlement } from "@/lib/identity/access";
 
 /**
  * Coach view of an authorized athlete.
@@ -23,7 +24,7 @@ export async function GET(request: Request) {
   }
 
   const isSelf = athleteId === auth.user.id;
-  const isCoach = auth.user.role === "coach" || auth.capabilities.includes("coach");
+  const isCoach = hasEntitlement(auth.access, "coach");
   if (!isSelf && !isCoach) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }

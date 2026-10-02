@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/api/require-auth";
 import { getConnectAccountPg, getSubscriptionPg } from "@/lib/stripe/persistence";
 import { isStripeLive } from "@/lib/stripe/server";
+import { hasEntitlement } from "@/lib/identity/access";
 
 /**
  * Stripe / Connect status port.
@@ -16,7 +17,7 @@ export async function GET(request: Request) {
 
   const subscription = live ? await getSubscriptionPg(auth.user.id) : null;
   const connectRow =
-    live && (auth.user.role === "coach" || auth.demo)
+    live && hasEntitlement(auth.access, "coach")
       ? await getConnectAccountPg(auth.user.id)
       : null;
 

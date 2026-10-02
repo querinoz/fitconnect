@@ -1,0 +1,201 @@
+<!-- SIZE:1600x900 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:900px;padding:44px 56px 30px;display:flex;flex-direction:column;gap:22px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.note{font-size:12.5px;line-height:1.6;color:var(--inkSubtle)}
+.rowp{display:flex;gap:30px;justify-content:center;flex:1;align-items:flex-start}
+.ph{width:308px;height:660px;border-radius:38px;border:1px solid rgba(255,255,255,.16);background:var(--floor);position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 7px #0c1120,0 0 0 8px rgba(255,255,255,.07)}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:82px;height:20px;border-radius:12px;background:#000;z-index:9}
+.status{padding:13px 18px 0;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--inkMuted);letter-spacing:.05em}
+.scr{padding:14px 16px 0;height:100%;display:flex;flex-direction:column}
+.tbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tbar .ttl{font-family:Syne;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.icn{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}
+.stories{display:flex;gap:10px;margin-bottom:14px}
+.st{width:54px;flex:none}
+.stc{width:54px;height:54px;border-radius:50%;padding:2.5px;background:conic-gradient(from 200deg,#C8FF00,#00DDB4,#6C63FF,#C8FF00)}
+.stc.seen{background:rgba(255,255,255,.14)}
+.sti{width:100%;height:100%;border-radius:50%;background:#1f1f28;border:2.5px solid var(--floor);display:grid;place-items:center;font-family:Syne;font-weight:800;font-size:15px;color:var(--inkMuted)}
+.st .nm{font-size:9px;color:var(--inkSubtle);text-align:center;margin-top:5px;overflow:hidden;white-space:nowrap}
+.post{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:var(--surface)}
+.media{height:190px;position:relative;background:
+ radial-gradient(70% 90% at 22% 20%,rgba(108,99,255,.5),transparent 60%),
+ radial-gradient(80% 70% at 82% 78%,rgba(0,221,180,.42),transparent 62%),
+ linear-gradient(140deg,#10162a,#070B14)}
+.media .ov{position:absolute;left:12px;bottom:12px;display:flex;gap:7px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.1em;padding:5px 8px;border-radius:6px;background:rgba(7,11,20,.66);border:1px solid rgba(255,255,255,.13);color:#fff;backdrop-filter:blur(8px)}
+.pill.v{color:var(--volt);border-color:rgba(200,255,0,.34)}
+.pmeta{padding:11px 13px}
+.pu{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#6C63FF,#00DDB4)}
+.pn{font-size:12px;font-weight:600}
+.pt{font-size:11.5px;color:var(--inkMuted);line-height:1.45}
+.pacts{display:flex;gap:16px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--inkSubtle)}
+.nav{position:absolute;left:14px;right:14px;bottom:16px;height:58px;border-radius:20px;background:rgba(19,18,27,.78);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-around;padding:0 12px}
+.nb{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:.08em;color:var(--inkSubtle)}
+.nb .i{width:18px;height:18px;border-radius:5px;border:1.4px solid var(--inkSubtle)}
+.nb.on{color:var(--volt)}.nb.on .i{border-color:var(--volt);background:rgba(200,255,0,.12)}
+.fab{width:58px;height:58px;border-radius:20px;background:var(--volt);display:grid;place-items:center;font-family:Syne;font-weight:800;font-size:11px;color:#0f1400;box-shadow:0 0 26px rgba(200,255,0,.42);margin-top:-22px;letter-spacing:.02em}
+/* dashboard */
+.hero{border-radius:20px;padding:18px;background:linear-gradient(165deg,rgba(200,255,0,.09),rgba(255,255,255,.02));border:1px solid rgba(200,255,0,.2);margin-bottom:12px;position:relative;overflow:hidden}
+.hnum{font-family:'Plus Jakarta Sans';font-weight:200;font-size:64px;line-height:.84;letter-spacing:-.05em;color:var(--volt)}
+.ring{position:absolute;right:-26px;top:-26px;width:132px;height:132px;border-radius:50%;border:1.5px solid rgba(200,255,0,.22)}
+.ring2{position:absolute;right:-8px;top:-8px;width:96px;height:96px;border-radius:50%;border:1px solid rgba(200,255,0,.12)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.mini{border-radius:14px;border:1px solid rgba(255,255,255,.08);background:var(--surface);padding:12px 13px}
+.mini .l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.12em;color:var(--inkSubtle);margin-bottom:7px}
+.mini .v{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:300;color:#fff}
+.mini .v small{font-size:9px;color:var(--inkSubtle)}
+.chartc{border-radius:16px;border:1px solid rgba(255,255,255,.08);background:var(--surface);padding:14px 13px 12px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:64px;margin-top:10px}
+.bars div{flex:1;border-radius:3px}
+.zcard{border-radius:16px;border:1px solid rgba(108,99,255,.3);background:linear-gradient(165deg,rgba(108,99,255,.13),rgba(255,255,255,.015));padding:14px 14px}
+.orb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#c4c0ff,#6C63FF);box-shadow:0 0 15px rgba(108,99,255,.55);flex:none}
+.label{text-align:center;margin-top:14px}
+.label .t{font-family:Syne;font-weight:700;font-size:15px}
+.label .d{font-size:11px;color:var(--inkSubtle);margin-top:3px}
+.zchat{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.bub{border-radius:14px;padding:11px 12px;font-size:11.5px;line-height:1.5}
+.bub.u{background:rgba(255,255,255,.06);align-self:flex-end;max-width:78%;border:1px solid rgba(255,255,255,.08)}
+.bub.z{background:linear-gradient(165deg,rgba(108,99,255,.16),rgba(255,255,255,.02));border:1px solid rgba(108,99,255,.24)}
+.attr{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.attr span{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:.09em;padding:3px 6px;border-radius:4px;border:1px solid rgba(255,255,255,.12);color:var(--inkSubtle)}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · PRODUCT / 10</div><div class="disp" style="font-size:38px;margin-top:12px">THE ATHLETE SURFACE</div></div>
+    <div class="note" style="max-width:620px;text-align:right">Social first, then progress, then performance. Feed is never a metrics dashboard — numbers appear as <i>context inside a moment</i>. Analytical depth lives one tab away.</div>
+  </div>
+
+  <div class="rowp">
+    <div>
+      <div class="ph">
+        <div class="notch"></div>
+        <div class="status"><span>09:41</span><span>ᯤ &nbsp;▮</span></div>
+        <div class="scr">
+          <div class="tbar"><div style="display:flex;align-items:center;gap:9px"><img src="mark-flat.svg" style="width:26px"><div class="ttl">Feed</div></div><div style="display:flex;gap:8px"><div class="icn"></div><div class="icn"></div></div></div>
+          <div class="stories">
+            <div class="st"><div class="stc"><div class="sti">M</div></div><div class="nm">You</div></div>
+            <div class="st"><div class="stc"><div class="sti">A</div></div><div class="nm">ana.rx</div></div>
+            <div class="st"><div class="stc"><div class="sti">T</div></div><div class="nm">tiago</div></div>
+            <div class="st"><div class="stc seen"><div class="sti">K</div></div><div class="nm">kite.pt</div></div>
+          </div>
+          <div class="post">
+            <div class="media"><div class="ov"><div class="pill">TRAIL RUN</div><div class="pill v">18.4 KM</div><div class="pill">SERRA</div></div></div>
+            <div class="pmeta">
+              <div class="pu"><div class="av"></div><div><div class="pn">Ana Reis</div><div style="font-family:'JetBrains Mono';font-size:8px;color:var(--inkSubtle);letter-spacing:.08em">2H AGO · GERÊS</div></div></div>
+              <div class="pt">Legs said no at km 12. Went anyway. Negative split on the back half.</div>
+              <div class="pacts"><span>♡ 84</span><span>◌ 12</span><span>↗ SHARE</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="nav">
+          <div class="nb on"><div class="i"></div>FEED</div>
+          <div class="nb"><div class="i"></div>ASCEND</div>
+          <div class="fab">TRAIN</div>
+          <div class="nb"><div class="i"></div>DASH</div>
+          <div class="nb"><div class="i"></div>PROFILE</div>
+        </div>
+      </div>
+      <div class="label"><div class="t">Feed</div><div class="d">What is happening?</div></div>
+    </div>
+
+    <div>
+      <div class="ph">
+        <div class="notch"></div>
+        <div class="status"><span>09:41</span><span>ᯤ &nbsp;▮</span></div>
+        <div class="scr">
+          <div class="tbar"><div class="ttl">Dashboard</div><div class="icn"></div></div>
+          <div class="hero">
+            <div class="ring"></div><div class="ring2"></div>
+            <div style="font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.14em;color:var(--inkSubtle);margin-bottom:10px">SYS.READINESS</div>
+            <div class="hnum">72</div>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:11px"><span style="font-family:'JetBrains Mono';font-size:10px;color:var(--perf)">▲ 6</span><span style="font-family:'JetBrains Mono';font-size:9px;color:var(--inkSubtle);letter-spacing:.08em">VS 7-DAY AVG</span></div>
+          </div>
+          <div class="g2">
+            <div class="mini"><div class="l">HRV</div><div class="v">68 <small>ms</small></div></div>
+            <div class="mini"><div class="l">SLEEP</div><div class="v">6:12 <small>h</small></div></div>
+            <div class="mini"><div class="l">RESTING HR</div><div class="v">48 <small>bpm</small></div></div>
+            <div class="mini"><div class="l">LOAD 7D</div><div class="v">412 <small>tss</small></div></div>
+          </div>
+          <div class="chartc">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:'JetBrains Mono';font-size:8px;letter-spacing:.12em;color:var(--inkSubtle)">TIME IN ZONE · 7D</div><div style="font-family:'JetBrains Mono';font-size:9px;color:#fff">8h 22m</div></div>
+            <div class="bars">
+              <div style="height:34%;background:#5b9bd1"></div><div style="height:72%;background:#5dcaa5"></div>
+              <div style="height:26%;background:#5b9bd1"></div><div style="height:88%;background:#97c459"></div>
+              <div style="height:100%;background:#C8FF00"></div><div style="height:48%;background:#5dcaa5"></div>
+              <div style="height:16%;background:#262f47"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:7px;font-family:'JetBrains Mono';font-size:7.5px;color:#5b6478;letter-spacing:.08em"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+          </div>
+        </div>
+        <div class="nav">
+          <div class="nb"><div class="i"></div>FEED</div>
+          <div class="nb"><div class="i"></div>ASCEND</div>
+          <div class="fab">TRAIN</div>
+          <div class="nb on"><div class="i"></div>DASH</div>
+          <div class="nb"><div class="i"></div>PROFILE</div>
+        </div>
+      </div>
+      <div class="label"><div class="t">Dashboard</div><div class="d">How am I performing?</div></div>
+    </div>
+
+    <div>
+      <div class="ph">
+        <div class="notch"></div>
+        <div class="status"><span>09:41</span><span>ᯤ &nbsp;▮</span></div>
+        <div class="scr">
+          <div class="tbar"><div style="display:flex;align-items:center;gap:9px"><div class="orb"></div><div class="ttl">Zenith</div></div><div class="icn"></div></div>
+          <div class="zcard" style="margin-bottom:12px">
+            <div style="font-family:'JetBrains Mono';font-size:8px;letter-spacing:.14em;color:var(--irisSoft);margin-bottom:9px">TODAY'S ADAPTATION</div>
+            <div style="font-size:13px;line-height:1.55;color:var(--ink)">Readiness is down 14 overnight. The cause is <b style="color:#fff">duration, not quality</b> — you slept 6:12 against a 7:40 baseline.</div>
+            <div style="height:1px;background:rgba(255,255,255,.09);margin:12px 0"></div>
+            <div style="font-size:13px;line-height:1.55;color:var(--ink)">Hold today at <b style="color:var(--volt)">Z2, 55 min</b>. Move Thursday's intervals forward. Your block is intact.</div>
+            <div class="attr"><span>14 NIGHTS</span><span>HRV · SLEEP · LOAD</span><span style="color:var(--perf);border-color:rgba(0,224,144,.3)">HIGH CONFIDENCE</span></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:14px">
+            <div style="flex:1;background:var(--volt);color:#0f1400;font-weight:700;font-size:12px;padding:11px;border-radius:11px;text-align:center">Apply to plan</div>
+            <div style="border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:600;padding:11px 14px;border-radius:11px">Why?</div>
+          </div>
+          <div class="zchat">
+            <div class="bub u">Can I still race Sunday?</div>
+            <div class="bub z">Yes. Sunday is 4 days out and your 28-day load is trending flat, not spiking. The risk isn't fitness — it's the two hard sessions you have stacked on Wed/Thu. Drop one.
+              <div class="attr"><span>ACWR 0.94</span><span>28D LOAD</span><span>PLAN</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="nav">
+          <div class="nb"><div class="i"></div>FEED</div>
+          <div class="nb"><div class="i"></div>ASCEND</div>
+          <div class="fab">TRAIN</div>
+          <div class="nb"><div class="i"></div>DASH</div>
+          <div class="nb"><div class="i"></div>PROFILE</div>
+        </div>
+      </div>
+      <div class="label"><div class="t">Zenith</div><div class="d">Signal → interpretation → action</div></div>
+    </div>
+
+    <div style="width:330px;display:flex;flex-direction:column;gap:14px;padding-top:6px">
+      <div style="border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:17px 18px;background:rgba(255,255,255,.02)">
+        <div style="font-family:Syne;font-weight:700;font-size:14px;margin-bottom:11px">UX copy law</div>
+        <div class="note" style="line-height:1.9">
+          <b style="color:var(--tele)">SIGNAL</b> — what changed<br>
+          <b style="color:var(--irisSoft)">INTERPRETATION</b> — what it means<br>
+          <b style="color:var(--volt)">ACTION</b> — what to do next
+        </div>
+        <div class="note" style="margin-top:12px">Never <span style="color:var(--alert)">metric → metric → metric</span>. A number the user can't act on is decoration, and decoration erodes trust in every other number on the screen.</div>
+      </div>
+      <div style="border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:17px 18px;background:rgba(255,255,255,.02)">
+        <div style="font-family:Syne;font-weight:700;font-size:14px;margin-bottom:11px">Attribution is mandatory</div>
+        <div class="note">Every Zenith statement ships with its <b style="color:#fff">inputs</b>, its <b style="color:#fff">window</b>, and its <b style="color:#fff">confidence</b>. An unattributed insight is indistinguishable from a guess — and users only need to catch one guess to stop believing all of them.</div>
+      </div>
+      <div style="border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:17px 18px;background:rgba(255,255,255,.02)">
+        <div style="font-family:Syne;font-weight:700;font-size:14px;margin-bottom:11px">One Voltline per screen</div>
+        <div class="note">Feed: the TRAIN button. Dashboard: the readiness number. Zenith: the accepted action. Count the Voltline objects in any mockup — if there are two, the screen is wrong.</div>
+      </div>
+      <div style="border-left:2px solid var(--alert);padding-left:12px;font-size:11.5px;line-height:1.55;color:var(--inkMuted)">Strava appears here only as a <b style="color:#fff">personal sync source</b> — never as a social layer. That is an architecture rule and a legal one: Strava's API agreement bars third-party apps from showing a user's Strava data to anyone but that user, and bars its use in AI models.</div>
+    </div>
+  </div>
+</div>

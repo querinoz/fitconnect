@@ -13,6 +13,9 @@ import { startSubscription } from "@/lib/stripe/client";
 import { cn } from "@/lib/utils";
 import { resolveDashboardAthleteId } from "@/lib/dashboard/resolve-scope";
 import { BentoCard } from "@/components/elite-os/bento-card";
+import { PersonaOnboarding } from "@/components/persona";
+import type { PersonaName } from "@fitconnect/types";
+
 
 const SPORTS = ["Running", "Cycling", "Swimming", "Strength", "Triathlon", "Climbing"];
 const LEVELS = ["Beginner", "Intermediate", "Advanced"] as const;
@@ -77,12 +80,13 @@ export default function AthleteOnboardingPage() {
     router.replace(dashboardPathForRole("athlete"));
   }
 
+  // ── Step 1 — Sports ─────────────────────────────────────────────────────────
   if (step === 1) {
     return (
       <OnboardingShell
         step={1}
-        totalSteps={5}
-        stepLabels={["Sports", "Goal", "Wearables", "Plan", "Done"]}
+        totalSteps={6}
+        stepLabels={["Desportos", "Objetivo", "Persona AI", "Wearables", "Plano", "Pronto"]}
         title="What do you train?"
         subtitle="Pick sports and your current level so we can match coaches."
         onNext={() => setStep(2)}
@@ -131,12 +135,13 @@ export default function AthleteOnboardingPage() {
     );
   }
 
+  // ── Step 2 — Goal ────────────────────────────────────────────────────────────
   if (step === 2) {
     return (
       <OnboardingShell
         step={2}
-        totalSteps={5}
-        stepLabels={["Sports", "Goal", "Wearables", "Plan", "Done"]}
+        totalSteps={6}
+        stepLabels={["Desportos", "Objetivo", "Persona AI", "Wearables", "Plano", "Pronto"]}
         title="Your 90-day goal"
         subtitle="One sentence — we'll surface it on your dashboard."
         onBack={() => setStep(1)}
@@ -154,17 +159,27 @@ export default function AthleteOnboardingPage() {
     );
   }
 
+  // ── Step 3 — Persona AI (Leo / Maya) ─────────────────────────────────────────
   if (step === 3) {
+    return (
+      <PersonaOnboarding
+        onConfirm={(_persona: PersonaName) => setStep(4)}
+      />
+    );
+  }
+
+  // ── Step 4 — Wearables ────────────────────────────────────────────────────────
+  if (step === 4) {
     const athleteId = resolveDashboardAthleteId(user);
     return (
       <OnboardingShell
-        step={3}
-        totalSteps={5}
-        stepLabels={["Sports", "Goal", "Wearables", "Plan", "Done"]}
+        step={4}
+        totalSteps={6}
+        stepLabels={["Desportos", "Objetivo", "Persona AI", "Wearables", "Plano", "Pronto"]}
         title="Connect Strava & wearables"
         subtitle="Strava syncs activities automatically. Wearables feed your Readiness Score."
-        onBack={() => setStep(2)}
-        onNext={() => setStep(4)}
+        onBack={() => setStep(3)}
+        onNext={() => setStep(5)}
         nextLabel="Continue"
       >
         <div className="grid gap-3 sm:grid-cols-2">
@@ -192,7 +207,7 @@ export default function AthleteOnboardingPage() {
         </div>
         <button
           type="button"
-          onClick={() => setStep(4)}
+          onClick={() => setStep(5)}
           className="text-sm text-ink-400 underline-offset-2 hover:underline"
         >
           Skip for now
@@ -201,16 +216,17 @@ export default function AthleteOnboardingPage() {
     );
   }
 
-  if (step === 4) {
+  // ── Step 5 — Plan ─────────────────────────────────────────────────────────────
+  if (step === 5) {
     return (
       <OnboardingShell
-        step={4}
-        totalSteps={5}
-        stepLabels={["Sports", "Goal", "Wearables", "Plan", "Done"]}
+        step={5}
+        totalSteps={6}
+        stepLabels={["Desportos", "Objetivo", "Persona AI", "Wearables", "Plano", "Pronto"]}
         title="Choose your plan"
         subtitle="Browse free or unlock Pro with unlimited coach messaging."
-        onBack={() => setStep(3)}
-        onNext={() => setStep(5)}
+        onBack={() => setStep(4)}
+        onNext={() => setStep(6)}
       >
         <div className="grid gap-3 sm:grid-cols-2">
           {(
@@ -240,14 +256,15 @@ export default function AthleteOnboardingPage() {
     );
   }
 
+  // ── Step 6 — Done ─────────────────────────────────────────────────────────────
   return (
     <OnboardingShell
-      step={5}
-      totalSteps={5}
-      stepLabels={["Sports", "Goal", "Wearables", "Plan", "Done"]}
+      step={6}
+      totalSteps={6}
+      stepLabels={["Desportos", "Objetivo", "Persona AI", "Wearables", "Plano", "Pronto"]}
       title="You're set"
       subtitle="Your athlete dashboard is ready — coaches can see your goal and sports."
-      onBack={() => setStep(4)}
+      onBack={() => setStep(5)}
       onNext={finish}
       nextLabel={busy ? "Finishing…" : "Go to dashboard"}
       nextDisabled={busy}
@@ -260,3 +277,4 @@ export default function AthleteOnboardingPage() {
     </OnboardingShell>
   );
 }
+

@@ -79,7 +79,6 @@ class P1AuthSessionInstrumentationTest {
         composeRule.onNodeWithTag("auth_submit").performClick()
 
         waitForPostAuthDestination(timeoutMs = 90_000)
-        dismissRoleSelectIfPresent()
         waitForOnboardingOrAthleteOs(timeoutMs = 30_000)
         completeOnboardingIfPresent()
         waitForTag("athlete_os", timeoutMs = 60_000)
@@ -95,7 +94,6 @@ class P1AuthSessionInstrumentationTest {
     private fun waitForPostAuthDestination(timeoutMs: Long) {
         composeRule.waitUntil(timeoutMs) {
             val tags = listOf(
-                "screen_role_select",
                 "screen_onboarding",
                 "athlete_os",
                 "auth_error",
@@ -110,7 +108,7 @@ class P1AuthSessionInstrumentationTest {
         }
         if (composeRule.onAllNodesWithTag("screen_home").fetchSemanticsNodes().isNotEmpty()) {
             throw AssertionError(
-                "Post-auth landed on screen_home (role unresolved). Visible tags: ${visibleTestTags()}",
+                "Post-auth landed on screen_home (no athlete shell). Visible tags: ${visibleTestTags()}",
             )
         }
     }
@@ -128,14 +126,6 @@ class P1AuthSessionInstrumentationTest {
         }
         composeRule.onNodeWithTag("athlete_sign_out").performClick()
         waitForTag("screen_guest", timeoutMs = 30_000)
-    }
-
-    private fun dismissRoleSelectIfPresent() {
-        if (composeRule.onAllNodesWithTag("screen_role_select").fetchSemanticsNodes().isEmpty()) return
-        composeRule.onNodeWithTag("role_select_athlete").performClick()
-        composeRule.waitUntil(30_000) {
-            composeRule.onAllNodesWithTag("screen_role_select").fetchSemanticsNodes().isEmpty()
-        }
     }
 
     private fun completeOnboardingIfPresent() {
@@ -215,7 +205,6 @@ class P1AuthSessionInstrumentationTest {
         val known = listOf(
             "screen_guest",
             "screen_auth",
-            "screen_role_select",
             "screen_onboarding",
             "athlete_os",
             "screen_home",

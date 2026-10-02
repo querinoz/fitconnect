@@ -1,0 +1,110 @@
+/**
+ * Zenith layer — Canva parity measurements (design/tokens/zenith-visual.ts).
+ * Hues are ALIASES of the canonical Elite Surface tokens (ADR-001: --eos-* is the
+ * single source of truth). Never put a raw brand hex here.
+ */
+:root {
+  --zenith-floor: var(--eos-floor);
+  --zenith-voltline: var(--eos-voltline);
+  --zenith-iris: var(--eos-iris);
+  --zenith-telemetry: var(--eos-telemetry);
+  --zenith-text-primary: #ffffff;
+  --zenith-text-secondary: rgba(255, 255, 255, 0.7);
+  --zenith-text-muted: rgba(255, 255, 255, 0.45);
+  --zenith-glass-fill: rgba(255, 255, 255, 0.06);
+  --zenith-glass-border: rgba(255, 255, 255, 0.1);
+  --zenith-glass-elevated: rgba(255, 255, 255, 0.09);
+  --zenith-blur-md: 20px;
+  --zenith-radius-card: 20px;
+  --zenith-radius-sheet: 24px;
+  --zenith-radius-pill: 9999px;
+  --zenith-nav-dock-height: 68px;
+  --zenith-fab-size: 64px;
+  --zenith-button-primary-height: 48px;
+  --zenith-space-screen-x: 16px;
+}
+
+/* .zenith-glass lives in elite-os.css (single definition). */
+
+.zenith-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--zenith-button-primary-height);
+  padding: 0 1.25rem;
+  border-radius: var(--zenith-radius-pill);
+  background: var(--zenith-voltline);
+  color: var(--zenith-floor);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+.zenith-screen-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--zenith-text-primary);
+  text-transform: uppercase;
+}
+
+/* Canva section row: "STORIES · View all", "AT A GLANCE · Edit" */
+.zenith-section-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zenith-text-muted);
+}
+
+.zenith-section-action {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zenith-text-secondary);
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.zenith-section-action:hover,
+.zenith-section-action:focus-visible {
+  color: var(--zenith-voltline);
+}
+
+/* Zenith cards: Canva 16–24px radius, hairline rim, restrained blur. */
+.zenith-card {
+  border-radius: var(--zenith-radius-card);
+  border: 1px solid var(--zenith-glass-border);
+  background: color-mix(in srgb, var(--eos-carbon) 55%, transparent);
+}
+
+.zenith-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.875rem;
+  border-radius: var(--zenith-radius-pill);
+  border: 1px solid var(--zenith-glass-border);
+  background: var(--zenith-glass-fill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--zenith-text-secondary);
+  white-space: nowrap;
+}
+
+.zenith-chip[aria-pressed="true"],
+.zenith-chip[data-active="true"] {
+  background: var(--zenith-voltline);
+  border-color: var(--zenith-voltline);
+  color: var(--zenith-floor);
+}
+
+.zenith-ring-arc {
+  transition: stroke-dashoffset var(--eos-duration-ui, 220ms) ease-out;
+}
+
+html[data-motion="reduced"] .zenith-ring-arc {
+  transition: none;
+}

@@ -8,6 +8,7 @@ import { useLocale } from "@/lib/i18n-provider";
 import {
   getShellNavItems,
   resolveActiveNavItem,
+  routeOwnsScreenHeader,
   shellGreeting
 } from "@/lib/shell/nav-config";
 import { EliteFloatingNav } from "./elite-floating-nav";
@@ -17,8 +18,10 @@ import { EliteSideRail } from "./elite-side-rail";
 import { ShellMain, ShellWorkspace } from "./elite-shell-layout";
 import { StitchMobileChrome } from "@/components/mobile/stitch-mobile-chrome";
 import { getEffectiveMotionDataset } from "@/lib/motion/should-reduce-motion";
+import { PersonaFloatingButton, PersonaSheet, PersonaVideoOverlay } from "@/components/persona";
 
 const FALLBACK_AVATAR = "/brand/fitconnect-logo-192.png";
+
 
 /**
  * Elite OS authenticated shell — side rail (desktop), floating nav, mobile dock.
@@ -67,7 +70,9 @@ export function EliteAppShell({
       <EliteSideRail items={items} roleHome={roleHome} />
 
       <div className="eos-app-shell__workspace relative flex min-w-0 flex-1 flex-col lg:min-h-dvh">
-        <StitchMobileChrome role={role} name={name} avatarUrl={avatarUrl} />
+        {routeOwnsScreenHeader(pathname) ? null : (
+          <StitchMobileChrome role={role} name={name} avatarUrl={avatarUrl} />
+        )}
 
         <div className="hidden lg:block">
           <EliteFloatingNav
@@ -84,7 +89,10 @@ export function EliteAppShell({
           />
         </div>
 
-        <ShellMain className="px-0 sm:px-0 lg:px-eos-gutter">
+        <ShellMain
+          className="px-0 sm:px-0 lg:px-eos-gutter"
+          data-zenith-owned={routeOwnsScreenHeader(pathname) ? "" : undefined}
+        >
           <ShellWorkspace>
             <EliteRouteTransition>{children}</EliteRouteTransition>
           </ShellWorkspace>
@@ -96,7 +104,13 @@ export function EliteAppShell({
           trainHref={role === "athlete" ? "/train" : undefined}
           trainLabel={mobileApp.nav.train}
         />
+
+        {/* Multimodal Persona AI Companion (Leo / Maya) */}
+        <PersonaFloatingButton />
+        <PersonaSheet />
+        <PersonaVideoOverlay />
       </div>
     </div>
   );
 }
+

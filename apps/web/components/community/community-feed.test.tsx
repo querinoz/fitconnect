@@ -1,7 +1,13 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { en } from "@/lib/i18n/locales/en";
 import { CommunityFeed } from "./community-feed";
+
+vi.mock("@/lib/i18n-provider", () => ({
+  useT: () => (group: string, key: string) =>
+    (en as unknown as Record<string, Record<string, string>>)[group]?.[key] ?? `${group}.${key}`
+}));
 
 vi.mock("@/lib/realtime/use-channel", () => ({
   useChannel: () => ({ messages: [], send: vi.fn() })
@@ -33,6 +39,9 @@ describe("CommunityFeed", () => {
     );
     render(<CommunityFeed filteredIds={null} />);
     expect(await screen.findByText(/your squad is quiet/i)).toBeInTheDocument();
+    // Composer is collapsed to one row (Canva feed hierarchy) until the athlete opens it.
+    expect(screen.queryByPlaceholderText(/share a pr/i)).not.toBeInTheDocument();
+    await user.click(screen.getByTestId("feed-composer-open"));
     await user.type(screen.getByPlaceholderText(/share a pr/i), "New PR");
     await user.click(screen.getByRole("button", { name: /post to feed/i }));
     expect(await screen.findByText(/sign in to post/i)).toBeInTheDocument();
@@ -72,9 +81,10 @@ describe("CommunityFeed", () => {
     const user = userEvent.setup();
     render(<CommunityFeed filteredIds={null} />);
     expect(await screen.findByText(/easy miles/i)).toBeInTheDocument();
-    expect(screen.getByText("🔥 2")).toBeInTheDocument();
-    expect(screen.getByText("👏 0")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /comments/i }));
+    expect(screen.getByRole("button", { name: "React 🔥, 2" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "React 👏, 0" })).toBeInTheDocument();
+    const comments = screen.getByRole("button", { name: "Comments (9)" });
+    await user.click(comments);
     expect(await screen.findByText(/no comments yet/i)).toBeInTheDocument();
   });
 });

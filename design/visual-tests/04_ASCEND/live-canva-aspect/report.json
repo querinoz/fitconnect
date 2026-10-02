@@ -1,0 +1,44 @@
+{
+  "reference": "/home/claude/fitconnect/design/reference/screens/04_ASCEND.png",
+  "implementation": "/home/claude/fitconnect/design/visual-tests/live-canva-aspect/04_ASCEND.png",
+  "width": 239,
+  "height": 519,
+  "meanAbsDiff": 19.8523,
+  "mismatchRatio": 0.149878,
+  "mismatchedPixels": 18591,
+  "passMeanThreshold": 18,
+  "passMismatchThreshold": 0.12,
+  "rawPass": false,
+  "screen": "04_ASCEND",
+  "classes": {
+    "FRAME": {
+      "pixelShare": 0.0353,
+      "meanAbsDiff": 0,
+      "mismatchRatio": 0
+    },
+    "STRUCTURE": {
+      "pixelShare": 0.4433,
+      "meanAbsDiff": 18.0104,
+      "mismatchRatio": 0.099309
+    },
+    "DYNAMIC_ASSET": {
+      "pixelShare": 0.5214,
+      "meanAbsDiff": 22.7635,
+      "mismatchRatio": 0.203031
+    }
+  },
+  "dynamicAssetVariance": {
+    "pixelShare": 0.5214,
+    "meanAbsDiff": 22.7635,
+    "mismatchRatio": 0.203031
+  },
+  "screenRect": [
+    0.0042,
+    0,
+    0.9665,
+    1
+  ],
+  "gate": "STRUCTURE mismatchRatio <= 0.12 (DYNAMIC_ASSET classified separately; FRAME = device bezel, not scored)",
+  "pass": true,
+  "generatedAt": "2026-09-24T23:49:56.518Z"
+}

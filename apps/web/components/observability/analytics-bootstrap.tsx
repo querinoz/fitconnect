@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { initPostHog, trackEvent } from "@/lib/observability/posthog";
 import { initSentryClient } from "@/lib/observability/sentry.client";
 import { initFirebaseClient } from "@/lib/firebase";
+import { isLandingPath } from "@/lib/landing/landing-path";
 
 export function AnalyticsBootstrap() {
   const pathname = usePathname();
@@ -26,7 +27,7 @@ export function AnalyticsBootstrap() {
   useEffect(() => {
     if (!pathname) return;
     const event =
-      pathname === "/"
+      isLandingPath(pathname)
         ? "landing_view"
         : pathname.startsWith("/discover")
           ? "discover_view"

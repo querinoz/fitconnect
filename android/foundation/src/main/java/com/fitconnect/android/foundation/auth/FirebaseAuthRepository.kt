@@ -247,22 +247,6 @@ class FirebaseAuthRepository(
         return AppResult.Ok(parseProviders(stored).toLinked())
     }
 
-    override suspend fun assignRole(role: UserRole): AppResult<AuthUser> {
-        if (role != UserRole.ATHLETE && role != UserRole.COACH) {
-            return AuthErrorMapper.err(AppError.AuthKind.FORBIDDEN)
-        }
-        val snap = sessionStore.snapshot()
-        val uid = snap.userId ?: return AuthErrorMapper.err(AppError.AuthKind.UNAUTHENTICATED)
-        when (val remote = identityRemote?.setRole(role)) {
-            is AppResult.Err -> logger.w("FirebaseAuth", "role persist failed")
-            is AppResult.Ok -> Unit
-            null -> Unit
-        }
-        sessionStore.save(snap.copy(role = role))
-        keyValueStore?.set(PreferenceKeys.identityRoleSelected(uid), "1")
-        return currentUser()
-    }
-
     private suspend fun persistIdentity(
         result: AppResult<IdentitySnapshot>,
         fromSignUp: Boolean = false,
@@ -271,11 +255,12 @@ class FirebaseAuthRepository(
         is AppResult.Ok -> {
             val identity = result.value
             isolation?.wipeForAccountSwitch(identity.uid)
-            val existingRole = sessionStore.snapshot().takeIf { it.userId == identity.uid }?.role
-            // Unified identity: never gate on "choose Athlete/Coach" after Firebase auth.
-            keyValueStore?.set(PreferenceKeys.identityRoleSelected(identity.uid), "1")
-            var role = existingRole?.takeIf { it == UserRole.ATHLETE || it == UserRole.COACH }
-                ?: UserRole.ATHLETE
+            // Every account is an Athlete; there is no Athlete/Coach choice after Firebase auth.
+            // COACH only ever comes from server capabilities: the bootstrap below, or this uid's
+            // cached server set while bootstrap is unreachable (e.g. offline restore).
+            val existing = sessionStore.snapshot().takeIf { it.userId == identity.uid }
+            val cachedCaps = existing?.capabilities.orEmpty() + UserRole.ATHLETE
+            var role = existing?.activeMode?.takeIf { cachedCaps.contains(it) } ?: UserRole.ATHLETE
             val tokens = AuthTokens(
                 accessToken = identity.idToken,
                 refreshToken = identity.refreshToken,
@@ -287,7 +272,7 @@ class FirebaseAuthRepository(
                     userId = identity.uid,
                     role = role,
                     activeMode = role,
-                    capabilities = setOf(role),
+                    capabilities = cachedCaps,
                     tokens = tokens,
                     isAnonymous = false,
                     biometricUnlockEnabled = false,
@@ -300,13 +285,12 @@ class FirebaseAuthRepository(
             )
             when (val remote = identityRemote?.bootstrap(identity.displayName, identity.email, identity.photoUrl)) {
                 is AppResult.Ok -> {
-                    remote.value.role?.takeIf { it == UserRole.ATHLETE || it == UserRole.COACH }?.let {
-                        role = it
-                    }
-                    val caps = remote.value.capabilities.ifEmpty {
-                        setOf(role)
-                    }
-                    val mode = remote.value.activeMode?.takeIf { caps.contains(it) } ?: role
+                    // Server capabilities are authoritative; `role` never grants COACH.
+                    val caps = remote.value.capabilities + UserRole.ATHLETE
+                    val mode = remote.value.activeMode?.takeIf { caps.contains(it) }
+                        ?: role.takeIf { caps.contains(it) }
+                        ?: UserRole.ATHLETE
+                    role = mode
                     sessionStore.save(
                         sessionStore.snapshot().copy(
                             role = mode,
@@ -334,7 +318,6 @@ class FirebaseAuthRepository(
     }
 
     private suspend fun SessionSnapshot.toAuthUser(): AuthUser {
-        val selected = userId?.let { keyValueStore?.get(PreferenceKeys.identityRoleSelected(it)) }
         val stored = userId?.let { keyValueStore?.get(PreferenceKeys.identityProviders(it)) }.orEmpty()
         return AuthUser(
             id = userId ?: "unknown",

@@ -7,10 +7,13 @@ import com.fitconnect.android.foundation.common.Logger
 import com.fitconnect.android.foundation.session.SecureSessionStore
 import com.fitconnect.android.foundation.support.InMemorySecureStore
 import kotlinx.coroutines.runBlocking
+import com.fitconnect.android.foundation.identity.HttpIdentityRemote
 import com.fitconnect.android.foundation.identity.IdentityOnboarding
 import com.fitconnect.android.foundation.identity.IdentityProfile
 import com.fitconnect.android.foundation.identity.IdentityRemote
+import com.fitconnect.android.foundation.network.ApiClient
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -190,9 +193,13 @@ class FirebaseAuthRepositoryTest {
     }
 
     @Test
-    fun bootstrapAppliesServerRoleAndLogoutClearsCredentials() = runBlocking {
+    fun bootstrapAppliesServerCapabilitiesAndLogoutClearsCredentials() = runBlocking {
         var cleared = false
-        val remote = FakeIdentityRemote(role = UserRole.COACH)
+        val remote = FakeIdentityRemote(
+            role = UserRole.COACH,
+            capabilities = setOf(UserRole.ATHLETE, UserRole.COACH),
+            activeMode = UserRole.COACH,
+        )
         val repo = FirebaseAuthRepository(
             FakeFirebaseAuthGateway(),
             SecureSessionStore(InMemorySecureStore()),
@@ -206,6 +213,82 @@ class FirebaseAuthRepositoryTest {
         assertTrue(!created.value.needsRoleSelection)
         repo.logout()
         assertTrue(cleared)
+    }
+
+    @Test
+    fun serverRoleCoachWithoutCoachCapabilityStaysAthlete() = runBlocking {
+        val session = SecureSessionStore(InMemorySecureStore())
+        val repo = FirebaseAuthRepository(
+            FakeFirebaseAuthGateway(),
+            session,
+            logger,
+            identityRemote = FakeIdentityRemote(role = UserRole.COACH, activeMode = UserRole.COACH),
+        )
+        val created = repo.signUp("a@b.com", "password1", "password1") as AppResult.Ok
+        assertEquals(UserRole.ATHLETE, created.value.role)
+        assertEquals(setOf(UserRole.ATHLETE), session.capabilities())
+    }
+
+    @Test
+    fun freshSignInWithEmptyServerCapabilitiesIsAthleteOnly() = runBlocking {
+        val session = SecureSessionStore(InMemorySecureStore())
+        val api = JsonIdentityApi(
+            // Legacy/odd payload: role says coach, capabilities empty — must NOT grant Coach.
+            """{"uid":"uid-1","role":"coach","activeMode":"coach","capabilities":[],"admin":false}""",
+        )
+        val repo = FirebaseAuthRepository(
+            FakeFirebaseAuthGateway(),
+            session,
+            logger,
+            identityRemote = HttpIdentityRemote(api = { api }, logger = logger),
+        )
+        repo.signUp("a@b.com", "password1", "password1") as AppResult.Ok
+        assertEquals(UserRole.ATHLETE, session.activeMode())
+        assertEquals(setOf(UserRole.ATHLETE), session.capabilities())
+        assertTrue(session.setActiveMode(UserRole.COACH) is AppResult.Err)
+        assertEquals(UserRole.ATHLETE, session.activeMode())
+    }
+
+    @Test
+    fun freshSignInWithAthleteServerCapabilityDeniesCoachMode() = runBlocking {
+        val session = SecureSessionStore(InMemorySecureStore())
+        val api = JsonIdentityApi(
+            """{"uid":"uid-1","role":"athlete","activeMode":"athlete","capabilities":["athlete"],"admin":false""" +
+                ""","coach":{"state":"CHECKOUT_REQUIRED","entitled":false,"planId":null,"billing":"NOT_CONFIGURED"}}""",
+        )
+        val remote = HttpIdentityRemote(api = { api }, logger = logger)
+        val repo = FirebaseAuthRepository(FakeFirebaseAuthGateway(), session, logger, identityRemote = remote)
+        val user = repo.signUp("a@b.com", "password1", "password1") as AppResult.Ok
+        assertEquals(UserRole.ATHLETE, user.value.role)
+        assertEquals(setOf(UserRole.ATHLETE), session.capabilities())
+        assertFalse(session.capabilities().contains(UserRole.COACH))
+        assertTrue(session.setActiveMode(UserRole.COACH) is AppResult.Err)
+        val me = (remote.getMe() as AppResult.Ok).value
+        assertEquals("CHECKOUT_REQUIRED", me.coach?.state)
+        assertFalse(me.coach?.entitled ?: true)
+        assertEquals("NOT_CONFIGURED", me.coach?.billing)
+    }
+
+    @Test
+    fun coachAppearsOnlyWhenServerCapabilitiesIncludeCoach() = runBlocking {
+        val session = SecureSessionStore(InMemorySecureStore())
+        val api = JsonIdentityApi(
+            """{"uid":"uid-1","role":"athlete","activeMode":"athlete","capabilities":["athlete","coach"]""" +
+                ""","admin":false,"coach":{"state":"COACH_ACTIVE","entitled":true,"billing":"CONFIGURED"}}""",
+        )
+        val repo = FirebaseAuthRepository(
+            FakeFirebaseAuthGateway(),
+            session,
+            logger,
+            identityRemote = HttpIdentityRemote(api = { api }, logger = logger),
+        )
+        repo.signUp("a@b.com", "password1", "password1") as AppResult.Ok
+        // Still lands as an Athlete; Coach is a mode switch, not a sign-in choice.
+        assertEquals(UserRole.ATHLETE, session.activeMode())
+        assertEquals(setOf(UserRole.ATHLETE, UserRole.COACH), session.capabilities())
+        val switched = session.setActiveMode(UserRole.COACH) as AppResult.Ok
+        assertEquals(UserRole.COACH, switched.value.activeMode)
+        assertTrue(session.capabilities().contains(UserRole.ATHLETE))
     }
 
     @Test
@@ -241,6 +324,8 @@ class FirebaseAuthRepositoryTest {
 
 private class FakeIdentityRemote(
     private val role: UserRole? = UserRole.ATHLETE,
+    private val capabilities: Set<UserRole> = emptySet(),
+    private val activeMode: UserRole? = null,
 ) : IdentityRemote {
     var bootstrapped = false
     var deleted = false
@@ -263,6 +348,8 @@ private class FakeIdentityRemote(
                 role = role,
                 onboardingCompleted = false,
                 onboardingStep = 0,
+                capabilities = capabilities,
+                activeMode = activeMode,
             ),
         )
     }
@@ -271,9 +358,6 @@ private class FakeIdentityRemote(
         bootstrap(null, null, null)
 
     override suspend fun getMe(): AppResult<IdentityProfile> = getProfile()
-
-    override suspend fun setRole(role: UserRole): AppResult<IdentityProfile> =
-        bootstrap(null, null, null)
 
     override suspend fun setActiveMode(mode: UserRole): AppResult<IdentityProfile> =
         bootstrap(null, null, null)
@@ -288,6 +372,31 @@ private class FakeIdentityRemote(
         deleted = true
         return AppResult.Ok(Unit)
     }
+}
+
+/** Serves one identity JSON body for every identity call (bootstrap POST, /me GET, PUTs). */
+private class JsonIdentityApi(private val body: String) : ApiClient {
+    override suspend fun get(path: String, headers: Map<String, String>): AppResult<String> =
+        AppResult.Ok(body)
+
+    override suspend fun post(
+        path: String,
+        body: String,
+        headers: Map<String, String>,
+        mediaType: String,
+    ): AppResult<String> = AppResult.Ok(this.body)
+
+    override suspend fun put(
+        path: String,
+        body: String,
+        headers: Map<String, String>,
+        mediaType: String,
+    ): AppResult<String> = AppResult.Ok(this.body)
+
+    override suspend fun delete(path: String, headers: Map<String, String>): AppResult<String> =
+        AppResult.Ok("{}")
+
+    override fun cancelAll() = Unit
 }
 
 private class FakeFederatedHost(

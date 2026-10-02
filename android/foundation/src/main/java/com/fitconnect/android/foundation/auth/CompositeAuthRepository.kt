@@ -1,6 +1,5 @@
 package com.fitconnect.android.foundation.auth
 
-import com.fitconnect.android.foundation.authz.UserRole
 import com.fitconnect.android.foundation.common.AppError
 import com.fitconnect.android.foundation.common.AppResult
 import com.fitconnect.android.foundation.common.Logger
@@ -153,13 +152,6 @@ class CompositeAuthRepository(
             return liveLinked
         }
         return local.linkedProviders()
-    }
-
-    override suspend fun assignRole(role: UserRole): AppResult<AuthUser> {
-        val liveAssigned = live?.assignRole(role)
-        if (liveAssigned is AppResult.Ok) return liveAssigned
-        if (allowLocalAuth) return local.assignRole(role)
-        return liveAssigned ?: AuthErrorMapper.err(AppError.AuthKind.FORBIDDEN)
     }
 
     private fun adapterFor(provider: AuthProviderKind, email: String?): AuthRepository? {

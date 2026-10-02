@@ -16,6 +16,7 @@ import com.fitconnect.android.athlete.ui.daily.DailyActivityScreen
 import com.fitconnect.android.athlete.ui.discover.DiscoverScreen
 import com.fitconnect.android.athlete.ui.feed.FeedScreen
 import com.fitconnect.android.athlete.ui.home.HomeScreen
+import com.fitconnect.android.athlete.ui.map.SportsIntelligenceMapScreen
 import com.fitconnect.android.athlete.ui.notifications.NotificationsScreen
 import com.fitconnect.android.athlete.ui.nutrition.NutritionScreen
 import com.fitconnect.android.athlete.ui.profile.ProfileScreen
@@ -34,9 +35,10 @@ import com.fitconnect.android.athlete.ui.vault.PerformanceVaultScreen
 import com.fitconnect.android.athlete.ui.workout.StrengthWorkoutScreen
 
 /**
- * Social-first IA (Zenith):
- * PRIMARY bottom: Feed · Ascend · (Train FAB) · Dashboard · Profile
- * SECONDARY: Discover, Programs, Sports, Settings, Notifications, etc.
+ * Canva Zenith IA:
+ * PRIMARY bottom: Feed · Map · (Train FAB) · Ascend · Profile
+ * Ascend tab → athlete intelligence (DASHBOARD route). Progression Ascend is secondary.
+ * SECONDARY: Ascend progression, Discover, Programs, Sports, Settings, etc.
  */
 enum class AthleteDest(
     val route: String,
@@ -46,15 +48,21 @@ enum class AthleteDest(
 ) {
     /** Social home — app start destination. */
     FEED("athlete/feed", "Feed", "F", bottom = true),
-    /** Progression / achievements / goals. */
-    ASCEND("athlete/ascend", "Ascend", "A", bottom = true),
-    /** Performance telemetry OS (former Today/Home). */
-    DASHBOARD("athlete/dashboard", "Dashboard", "D", bottom = true),
+    /** Sports Intelligence Map™ — first-class discovery surface. */
+    MAP("athlete/map", "Map", "M", bottom = true),
+    /**
+     * Athlete intelligence hub (Canva "ASCEND / INTELLIGENCE").
+     * Dock label is Ascend; route remains dashboard for deep-link stability.
+     */
+    DASHBOARD("athlete/dashboard", "Ascend", "A", bottom = true),
     PROFILE("athlete/profile", "Profile", "Y", bottom = true),
+
+    /** Progression / achievements / goals — secondary (not dock). */
+    ASCEND("athlete/ascend", "Progress", "P", bottom = false),
 
     // Train action (FAB / not a tab)
     ACTIVITY("athlete/activity", "Train", "T", bottom = false),
-    ACTIVITY_ROUTE("athlete/activity/route/{activityId}", "Route", "M", bottom = false),
+    ACTIVITY_ROUTE("athlete/activity/route/{activityId}", "Route", "R", bottom = false),
     SPORT_SELECTOR("athlete/sport-selector", "Sport", "Z", bottom = false),
     TRAIN_PLAN("athlete/train-plan", "Plan", "L", bottom = false),
     ROUTES("athlete/routes", "Routes", "G", bottom = false),
@@ -71,20 +79,20 @@ enum class AthleteDest(
     SPORTS("athlete/sports", "Sports", "S"),
     COMMUNITY("athlete/community", "Community", "O"),
     RECOVERY("athlete/recovery", "Recover", "R"),
-    TELEMETRY("athlete/telemetry", "Telemetry", "M"),
+    TELEMETRY("athlete/telemetry", "Telemetry", "Y"),
     AI("athlete/ai", "AI", "I"),
     NOTIFICATIONS("athlete/notifications", "Alerts", "N"),
     SLEEP("athlete/sleep", "Sleep", "Z"),
-    DAILY("athlete/daily", "Daily", "Y"),
+    DAILY("athlete/daily", "Daily", "D"),
     SETTINGS("athlete/settings", "Settings", "G"),
-    /** Legacy vault path — redirects to Ascend content. */
+    /** Legacy vault path — redirects to Ascend progression content. */
     VAULT("athlete/vault", "Achievements", "V"),
     /** Legacy Today path aliases Dashboard. */
     HOME("athlete/home", "Today", "H");
 
     companion object {
-        /** Exactly four primary destinations; Train is the center FAB. */
-        val bottomTabs = listOf(FEED, ASCEND, DASHBOARD, PROFILE)
+        /** Exactly four primary destinations; Train is the center FAB. Canva: Feed·Map·Ascend·Profile */
+        val bottomTabs = listOf(FEED, MAP, DASHBOARD, PROFILE)
     }
 }
 
@@ -115,6 +123,15 @@ fun AthleteNavHost(
                 onOpenCommunityLegacy = { navController.navigate(AthleteDest.COMMUNITY.route) },
                 onOpenActivity = { navController.navigate(AthleteDest.ACTIVITY.route) },
             )
+        }
+        composable(
+            AthleteDest.MAP.route,
+            deepLinks = listOf(
+                navDeepLink { uriPattern = "fitconnect://app/athlete/map" },
+                navDeepLink { uriPattern = "fitconnect://app/map" },
+            ),
+        ) {
+            SportsIntelligenceMapScreen()
         }
         composable(
             AthleteDest.ASCEND.route,
@@ -286,7 +303,11 @@ fun AthleteNavHost(
             AthleteDest.AI.route,
             deepLinks = listOf(navDeepLink { uriPattern = "fitconnect://app/athlete/ai" }),
         ) { AthleteAiScreen() }
-        composable(AthleteDest.PROFILE.route) {
+        composable(
+            AthleteDest.PROFILE.route,
+            // Coach links without the coach capability land here (Become a Coach upsell).
+            deepLinks = listOf(navDeepLink { uriPattern = "fitconnect://app/athlete/profile" }),
+        ) {
             ProfileScreen(
                 onOpenTelemetry = { navController.navigate(AthleteDest.TELEMETRY.route) },
                 onOpenAi = { navController.navigate(AthleteDest.AI.route) },

@@ -39,7 +39,6 @@ object PreferenceKeys {
     val HEALTH_CONNECT_WRITE_OPT_IN = stringPreferencesKey("hc.write_opt_in")
 
     fun flagKey(flag: String) = stringPreferencesKey("flag.$flag")
-    fun identityRoleSelected(uid: String) = stringPreferencesKey("identity.role_selected.$uid")
     fun identityProviders(uid: String) = stringPreferencesKey("identity.providers.$uid")
 }
 

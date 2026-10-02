@@ -1,0 +1,11 @@
+# Default owners for FitConnect (private repo)
+
+# HUMAN_DECISION_REQUIRED: replace with real GitHub handles / team once org is finalized.
+
+* @querinoz
+
+/apps/web/ @querinoz
+/android/ @querinoz
+/supabase/ @querinoz
+/docs/security/ @querinoz
+/docs/investor-readiness/ @querinoz

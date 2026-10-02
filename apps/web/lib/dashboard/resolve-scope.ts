@@ -19,3 +19,22 @@ export function resolveDashboardCoachId(user: { coachId?: string; id?: string } 
   if (isLocalDemo()) return "t-001";
   return user?.id ?? "";
 }
+
+/**
+ * Which dashboard surface to render. The legacy desktop OS dashboard reads the seeded demo store,
+ * so it is only allowed in LOCAL_DEMO; real athletes always get the intelligence hub on real
+ * endpoints (Ascend), on every viewport. An active live session keeps its own surface.
+ */
+export function dashboardSurface({
+  compact,
+  sessionActive,
+  localDemo
+}: {
+  compact: boolean;
+  sessionActive: boolean;
+  localDemo: boolean;
+}): "intelligence-hub" | "live-session" | "demo-os" {
+  if (sessionActive) return compact || !localDemo ? "live-session" : "demo-os";
+  if (compact || !localDemo) return "intelligence-hub";
+  return "demo-os";
+}

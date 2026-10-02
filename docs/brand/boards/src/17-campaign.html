@@ -1,0 +1,134 @@
+<!-- SIZE:1600x1080 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:1080px;padding:46px 56px 34px;display:flex;flex-direction:column;gap:22px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.note{font-size:12.5px;line-height:1.6;color:var(--inkSubtle)}
+h2{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:12px}
+.wrap{display:grid;grid-template-columns:1fr 390px;gap:28px;flex:1}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--inkSubtle);margin-top:9px}
+/* OOH */
+.ooh{height:250px;border-radius:14px;border:1px solid rgba(255,255,255,.1);position:relative;overflow:hidden;background:radial-gradient(60% 120% at 84% 50%,rgba(108,99,255,.2),transparent 62%),linear-gradient(100deg,#070B14 40%,#0c1426)}
+.oohin{position:absolute;inset:0;padding:32px 38px;display:flex;align-items:center;justify-content:space-between}
+.oohl{font-family:Syne;font-weight:800;font-size:52px;line-height:.94;letter-spacing:-.04em}
+.oohl .v{color:var(--volt)}
+.devs{display:flex;gap:11px;align-items:center}
+.dev{width:74px;height:74px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.dev .n{font-family:'Plus Jakarta Sans';font-weight:200;font-size:25px;letter-spacing:-.04em;color:var(--inkMuted)}
+.dev .u{font-family:'JetBrains Mono',monospace;font-size:6.5px;letter-spacing:.12em;color:var(--inkSubtle)}
+.arrow{font-family:'JetBrains Mono',monospace;color:var(--inkSubtle);font-size:18px}
+.devx{width:92px;height:92px;border-radius:22px;border:1px solid rgba(200,255,0,.4);background:rgba(200,255,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 0 34px rgba(200,255,0,.16)}
+.devx .n{font-family:'Plus Jakarta Sans';font-weight:200;font-size:36px;letter-spacing:-.05em;color:var(--volt)}
+.devx .u{font-family:'JetBrains Mono',monospace;font-size:6.5px;letter-spacing:.12em;color:var(--volt)}
+/* ads */
+.ads{display:flex;gap:14px}
+.ad{flex:1;border-radius:14px;border:1px solid rgba(255,255,255,.1);overflow:hidden;position:relative;height:264px;background:linear-gradient(175deg,#0b1223,#070B14);padding:20px;display:flex;flex-direction:column}
+.adk{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;color:var(--tele);margin-bottom:12px}
+.adh{font-family:Syne;font-weight:800;font-size:23px;line-height:1.06;letter-spacing:-.03em;margin-bottom:11px}
+.adb{font-size:11.5px;line-height:1.5;color:var(--inkMuted)}
+.adc{margin-top:auto;background:var(--volt);color:#0f1400;font-weight:700;font-size:11.5px;padding:10px;border-radius:9px;text-align:center}
+.adg{margin-top:auto;border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:11.5px;padding:10px;border-radius:9px;text-align:center}
+.panel{border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:17px 19px;background:rgba(255,255,255,.02);margin-bottom:13px}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl td{padding:7px 8px 7px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--inkMuted);line-height:1.45;vertical-align:top}
+.tbl td:first-child{color:#fff;font-weight:600;white-space:nowrap;width:74px}
+.li{display:flex;gap:10px;font-size:12px;line-height:1.55;color:var(--inkMuted);margin-bottom:9px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--alert);margin-top:6px;flex:none}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · MARKETING / 17</div><div class="disp" style="font-size:38px;margin-top:12px">CAMPAIGN: SIX DEVICES</div></div>
+    <div class="note" style="max-width:560px;text-align:right">One argument, carried across every format: you already own the evidence, and it doesn't agree with itself. The campaign never mentions a competitor — the six devices are unbranded on purpose.</div>
+  </div>
+
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div>
+        <h2>Out of home — 48 sheet / digital billboard</h2>
+        <div class="ooh">
+          <div class="oohin">
+            <div>
+              <div class="oohl">SIX DEVICES.<br><span class="v">ONE ANSWER.</span></div>
+              <div style="display:flex;align-items:center;gap:13px;margin-top:24px">
+                <img src="mark-flat.svg" style="width:34px">
+                <div style="font-family:Syne;font-weight:800;font-size:19px;letter-spacing:-.03em"><span style="color:#fff">Fit</span><span style="color:var(--volt)">Connect</span></div>
+                <div style="width:1px;height:18px;background:rgba(255,255,255,.2)"></div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:var(--inkSubtle)">FITCONNECT.APP</div>
+              </div>
+            </div>
+            <div class="devs">
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="display:flex;gap:9px"><div class="dev"><div class="n">68</div><div class="u">RECOVERY</div></div><div class="dev"><div class="n">81</div><div class="u">READINESS</div></div><div class="dev"><div class="n">44</div><div class="u">SLEEP SCORE</div></div></div>
+                <div style="display:flex;gap:9px"><div class="dev"><div class="n">7.2</div><div class="u">BODY BATTERY</div></div><div class="dev"><div class="n">3</div><div class="u">STRAIN</div></div><div class="dev"><div class="n">—</div><div class="u">NO DATA</div></div></div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="devx"><div class="n">72</div><div class="u">READINESS</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="lbl">OOH · the six numbers are deliberately unbranded — the point is the disagreement, not the vendor</div>
+      </div>
+
+      <div>
+        <h2>Paid social — three concepts</h2>
+        <div class="ads">
+          <div class="ad">
+            <div class="adk">META · 4:5 · COLD</div>
+            <div class="adh">Your watch says one thing. Your ring says another.</div>
+            <div class="adb">One system reads both — and tells you what to change about today's session, with the reasoning attached.</div>
+            <div class="adc">Start free</div>
+          </div>
+          <div class="ad">
+            <div class="adk" style="color:var(--irisSoft)">TIKTOK · 9:16 · TEACHING</div>
+            <div class="adh">Your HRV dropped. That doesn't mean what you think.</div>
+            <div class="adb">25 seconds of actual physiology. The product appears at second 22, or it isn't earning the watch time.</div>
+            <div class="adg">Soft CTA only</div>
+          </div>
+          <div class="ad">
+            <div class="adk" style="color:var(--connect)">LINKEDIN · 1:1 · COACH</div>
+            <div class="adh">You can't coach what you can't see.</div>
+            <div class="adb">Readiness, load and sleep for your whole roster — before the session, not after it went badly.</div>
+            <div class="adc">Claim your roster</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Campaign architecture</h2>
+        <table class="tbl">
+          <tr><td>Insight</td><td>Athletes aren't short of data. They're short of agreement between their sources.</td></tr>
+          <tr><td>Claim</td><td>Six devices. One answer.</td></tr>
+          <tr><td>Proof</td><td>Health Connect core · 50+ sports · attributed recommendations · free export</td></tr>
+          <tr><td>Audience</td><td>Multi-device athletes, 25–45, already paying for at least one subscription</td></tr>
+          <tr><td>Channel</td><td>OOH in 3 cities (Porto, Lisbon, one test market) · Meta · TikTok · YouTube pre-roll · LinkedIn for coach</td></tr>
+          <tr><td>Metric</td><td>Branded search lift + install → device-connection rate. <b style="color:#fff">Not impressions.</b></td></tr>
+          <tr><td>Duration</td><td>6 weeks, with a 2-week read before scaling spend</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Format ladder — same argument, different lengths</h2>
+        <div class="note" style="line-height:1.95">
+          <b style="color:var(--volt)">5 s</b> — six numbers collapse into one<br>
+          <b style="color:var(--volt)">15 s</b> — + the adaptation appears<br>
+          <b style="color:var(--volt)">30 s</b> — + the plan visibly moves<br>
+          <b style="color:var(--volt)">OOH</b> — the collapse, frozen<br>
+          <b style="color:var(--volt)">Static social</b> — the collapse, as one frame<br>
+          <b style="color:var(--volt)">Landing page</b> — the collapse, then the proof
+        </div>
+        <div class="note" style="margin-top:12px">Every cut-down is the <i>same</i> visual argument. A campaign where the 5-second and the 30-second say different things is two campaigns with one budget.</div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0">
+        <h2>Campaign law</h2>
+        <div class="li"><div class="dot"></div><div>No competitor brand, logo, device silhouette or product name in any asset. The six devices are generic by design.</div></div>
+        <div class="li"><div class="dot"></div><div>No fabricated statistic. The six numbers on the OOH are illustrative and are never captioned as research.</div></div>
+        <div class="li"><div class="dot"></div><div>No health outcome claim, no before/after, no testimonial we did not record.</div></div>
+        <div class="li" style="margin-bottom:0"><div class="dot"></div><div>Paid does not start until time-to-aha is under 48h. Buying installs into a slow funnel burns money at a measurable rate.</div></div>
+      </div>
+    </div>
+  </div>
+</div>

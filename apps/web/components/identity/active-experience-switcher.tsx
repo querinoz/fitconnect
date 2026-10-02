@@ -7,7 +7,8 @@ import { BentoCard, EliteButton } from "@/components/elite-os";
 import { dashboardPathForRole, type UserRole } from "@/lib/auth";
 import { useAuthStore } from "@/lib/auth-store";
 import { fetchIdentityMe, persistActiveMode } from "@/lib/identity/client";
-import { isDemoModeEnv } from "@/lib/auth/middleware-auth";
+import { useT } from "@/lib/i18n-provider";
+import { trackEvent } from "@/lib/observability/posthog";
 import { cn } from "@/lib/utils";
 
 type Mode = "athlete" | "coach";
@@ -17,39 +18,30 @@ function asMode(role: UserRole | null | undefined): Mode {
 }
 
 /**
- * Profile CURRENT EXPERIENCE switcher — capability-gated, not a second login.
- * Mirrors Android ActiveExperienceSwitcher.
+ * Profile CURRENT EXPERIENCE switcher — not a second login and never a role choice.
+ * Athlete is always present. The Coach option appears only when the SERVER says the coach
+ * entitlement is live (GET /api/v1/identity/me → capabilities / coach.entitled); otherwise the
+ * athlete sees "Become a Coach". Mirrors Android ActiveExperienceSwitcher.
  */
 export function ActiveExperienceSwitcher() {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const login = useAuthStore((s) => s.login);
-  const [capabilities, setCapabilities] = useState<Set<Mode>>(new Set());
+  const t = useT();
+  const [capabilities, setCapabilities] = useState<Set<Mode>>(new Set(["athlete"]));
   const [activeMode, setActiveMode] = useState<Mode>(asMode(user?.role));
   const [switching, setSwitching] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    const demo = isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE);
-    if (demo) {
-      setCapabilities(new Set(["athlete", "coach"]));
-      setActiveMode(asMode(user?.role));
-      return;
-    }
-
     void fetchIdentityMe().then((me) => {
       if (cancelled) return;
-      if (!me) {
-        setCapabilities(new Set([asMode(user?.role)]));
-        return;
-      }
-      const next = new Set<Mode>();
-      if (me.capabilities.includes("athlete")) next.add("athlete");
-      if (me.capabilities.includes("coach")) next.add("coach");
-      if (next.size === 0) next.add(asMode(me.activeMode ?? user?.role));
+      // Backend truth wins. Without an answer the account is an athlete — never a guessed coach.
+      const next = new Set<Mode>(["athlete"]);
+      if (me && (me.coach?.entitled ?? me.capabilities.includes("coach"))) next.add("coach");
       setCapabilities(next);
-      setActiveMode(asMode(me.activeMode ?? user?.role));
+      setActiveMode(next.has("coach") ? asMode(me?.activeMode ?? user?.role) : "athlete");
     });
 
     return () => {
@@ -59,7 +51,7 @@ export function ActiveExperienceSwitcher() {
 
   const hasAthlete = capabilities.has("athlete");
   const hasCoach = capabilities.has("coach");
-  if (!user || (!hasAthlete && !hasCoach)) return null;
+  if (!user) return null;
 
   async function selectMode(next: Mode) {
     if (next === activeMode || switching || !user) return;
@@ -112,14 +104,16 @@ export function ActiveExperienceSwitcher() {
             onClick={() => void selectMode("coach")}
           />
         ) : (
-          <div className="space-y-3 rounded-2xl border border-white/10 p-4">
-            <p className="font-semibold text-ink-50">Coach experience unavailable</p>
-            <p className="text-sm text-ink-400">
-              Upgrade your plan to unlock Coach — no second login.
-            </p>
+          <div className="space-y-3 rounded-2xl border border-white/10 p-4" data-testid="coach_not_active">
+            <p className="font-semibold text-ink-50">{t("coachUpgrade", "coachNotActive")}</p>
+            <p className="text-sm text-ink-400">{t("coachUpgrade", "coachPitch")}</p>
             <EliteButton asChild variant="secondary" size="sm">
-              <Link href="/pricing" data-testid="unlock_coach_cta">
-                View plans
+              <Link
+                href="/profile/coach"
+                data-testid="unlock_coach_cta"
+                onClick={() => trackEvent("coach_upgrade_started", { from: "profile_switcher" })}
+              >
+                {t("coachUpgrade", "becomeCoach")}
               </Link>
             </EliteButton>
           </div>

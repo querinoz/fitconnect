@@ -35,7 +35,8 @@ export function BrandLockup({
         className
       )}
     >
-      <BrandLogo size={logoSize} title={title} className="shrink-0" />
+      {/* The wordmark beside it already names the brand, so the mark is decorative here (no duplicate alt). */}
+      <BrandLogo size={logoSize} title="" className="shrink-0" />
       <Wordmark
         size={textSize}
         title={title}

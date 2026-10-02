@@ -110,7 +110,7 @@ final class AppleSignInCoordinator: NSObject, ASAuthorizationControllerDelegate,
                 firebaseUid: uid,
                 displayName: name.isEmpty ? "Apple user" : name,
                 email: credential.email,
-                modes: [.athlete, .coach],
+                modes: [.athlete],
                 provider: .signInWithApple
             )))
             self.continuation = nil

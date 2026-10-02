@@ -1,50 +1,11 @@
-import dynamic from "next/dynamic";
-import { LandingPageContent } from "@/components/landing/landing-page-content";
+import { LandingPage } from "@/components/landing/zenith/landing-page";
+import { DEFAULT_LANG } from "@/lib/i18n/types";
 
-// Minimal server-rendered hero placeholder for SEO and smoke-tests.
-function HeroPlaceholder() {
-  return (
-    <header className="sr-only">
-      <div id="fc-kinetic" />
-      <div className="fc-headline-line">Elite human performance OS</div>
-    </header>
-  );
-}
-
-function DashboardPreviewPlaceholder() {
-  return (
-    <div id="dashboard-preview" className="sr-only">
-      <h2 id="fc-dashboard-preview-title">Dashboard Preview</h2>
-    </div>
-  );
-}
-
-const Footer = dynamic(
-  () => import("@/components/footer").then((m) => m.Footer),
-  { loading: () => <footer className="h-48 border-t border-ink-800/60" aria-hidden /> }
-);
-
-/** Landing — Lando Norris–inspired editorial redesign (Voltline). */
+/**
+ * Landing — FitConnect™ Zenith cinematic experience (design/landing/DIRECTION.md).
+ * In production `/` is served by the per-language prerender at app/landing/[lang] (middleware.ts
+ * rewrite). This static default-language render is the fallback if the middleware is bypassed.
+ */
 export default function Home() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "FitConnect",
-    applicationCategory: "HealthApplication",
-    operatingSystem: "Web, Android",
-    offers: { "@type": "Offer", price: "12", priceCurrency: "EUR" }
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <HeroPlaceholder />
-      <DashboardPreviewPlaceholder />
-      <LandingPageContent />
-      <Footer />
-    </>
-  );
+  return <LandingPage lang={DEFAULT_LANG} />;
 }

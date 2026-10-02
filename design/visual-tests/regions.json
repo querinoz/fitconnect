@@ -1,0 +1,230 @@
+{
+  "$comment": "Normalized [x0,y0,x1,y1] rectangles on the 239x519 Canva crops. DYNAMIC_ASSET = user/environment content (photos, basemap tiles, names, metric values, badge art). Everything else is STRUCTURE (layout, typography, components, color, navigation). Slot geometry is still reviewed on overlay.png.",
+  "screens": {
+    "01_FEED": [
+      {
+        "id": "header-avatar",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.02,
+          0.015,
+          0.13,
+          0.065
+        ]
+      },
+      {
+        "id": "story-people",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.19,
+          0.12,
+          1.0,
+          0.22
+        ]
+      },
+      {
+        "id": "activity-card-content",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.02,
+          0.255,
+          0.9,
+          0.6
+        ]
+      },
+      {
+        "id": "next-action-data",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.05,
+          0.675,
+          0.95,
+          0.79
+        ]
+      }
+    ],
+    "02_MAP": [
+      {
+        "id": "basemap-and-markers",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.0,
+          0.19,
+          1.0,
+          0.525
+        ]
+      },
+      {
+        "id": "spot-photo",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.02,
+          0.555,
+          0.28,
+          0.775
+        ]
+      },
+      {
+        "id": "spot-details",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.3,
+          0.565,
+          0.98,
+          0.765
+        ]
+      },
+      {
+        "id": "spot-stats",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.02,
+          0.84,
+          0.75,
+          0.895
+        ]
+      }
+    ],
+    "03_TRAIN": [
+      {
+        "id": "selected-sport-data",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.02,
+          0.09,
+          0.62,
+          0.165
+        ]
+      },
+      {
+        "id": "todays-workout-data",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.03,
+          0.225,
+          0.95,
+          0.38
+        ]
+      },
+      {
+        "id": "readiness-data",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.03,
+          0.515,
+          0.48,
+          0.64
+        ]
+      },
+      {
+        "id": "recovery-data",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.52,
+          0.515,
+          0.97,
+          0.69
+        ]
+      },
+      {
+        "id": "progress-data",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.03,
+          0.725,
+          0.97,
+          0.815
+        ]
+      },
+      {
+        "id": "best-spot-data",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.03,
+          0.86,
+          0.97,
+          0.93
+        ]
+      }
+    ],
+    "04_ASCEND": [
+      {
+        "id": "glance-rings",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.04,
+          0.145,
+          0.97,
+          0.25
+        ]
+      },
+      {
+        "id": "insight-text",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.04,
+          0.31,
+          0.97,
+          0.405
+        ]
+      },
+      {
+        "id": "nutrition-data",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.04,
+          0.47,
+          0.97,
+          0.585
+        ]
+      },
+      {
+        "id": "achievement-badges",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.04,
+          0.64,
+          0.97,
+          0.745
+        ]
+      },
+      {
+        "id": "device-and-vitals",
+        "class": "DYNAMIC_ASSET",
+        "rect": [
+          0.04,
+          0.8,
+          0.97,
+          0.93
+        ]
+      }
+    ]
+  },
+  "$screenRectComment": "screenRects: where the phone SCREEN sits inside each 239x519 Canva crop (the crop also contains device bezel and inter-phone background, measured from the bright rim columns). The live 390x844 capture is mapped into this rect; pixels outside it are class FRAME and never scored.",
+  "screenRects": {
+    "01_FEED": [
+      0.0251,
+      0,
+      0.9456,
+      1
+    ],
+    "02_MAP": [
+      0.0251,
+      0,
+      0.9372,
+      1
+    ],
+    "03_TRAIN": [
+      0.0377,
+      0,
+      0.9623,
+      1
+    ],
+    "04_ASCEND": [
+      0.0042,
+      0,
+      0.9665,
+      1
+    ]
+  }
+}

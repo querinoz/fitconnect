@@ -1,0 +1,40 @@
+@font-face{font-family:Syne;font-weight:400;src:url(../node_modules/@fontsource/syne/files/syne-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:Syne;font-weight:600;src:url(../node_modules/@fontsource/syne/files/syne-latin-600-normal.woff2)format('woff2')}
+@font-face{font-family:Syne;font-weight:700;src:url(../node_modules/@fontsource/syne/files/syne-latin-700-normal.woff2)format('woff2')}
+@font-face{font-family:Syne;font-weight:800;src:url(../node_modules/@fontsource/syne/files/syne-latin-800-normal.woff2)format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200;src:url(../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-200-normal.woff2)format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:300;src:url(../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-300-normal.woff2)format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400;src:url(../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:500;src:url(../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2)format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:600;src:url(../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2)format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:700;src:url(../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2)format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:800;src:url(../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2)format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:300;src:url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-300-normal.woff2)format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;src:url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2)format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;src:url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:700;src:url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)format('woff2')}
+
+:root{
+--floor:#070B14;--carbon:#111827;--elevated:#151b2d;--surface:#13121b;
+--sc:#1f1f28;--sch:#2a2933;--schh:#35343e;
+--mold:#0d1321;--neuHi:#161f34;--neuLo:#020408;
+--volt:#C8FF00;--volt400:#d0ff33;--volt600:#a8d700;--onVolt:#0f1400;
+--iris:#6C63FF;--irisSoft:#c4c0ff;
+--tele:#3CD7FF;--connect:#00DDB4;
+--perf:#00E090;--rec:#FFB020;--alert:#FF3A5C;
+--ink:#E4E1EE;--inkMuted:#C7C4D8;--inkSubtle:rgba(228,225,238,.52);
+--glass:rgba(255,255,255,.07);--glassB:rgba(255,255,255,.13);
+--z1:#5b9bd1;--z2:#5dcaa5;--z3:#97c459;--z4:#ef9f27;--z5:#e24b4a;
+--cs1:#00a2c4;--cs2:#7ea200;--cs3:#7f80ff;--cs4:#c38400;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--floor);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.board{position:relative;overflow:hidden;background:var(--floor)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.vign{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,rgba(108,99,255,.10),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(200,255,0,.06),transparent 60%);pointer-events:none}
+.sys{font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--inkSubtle)}
+.disp{font-family:Syne,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:.95}
+.hdl{font-family:Syne,sans-serif;font-weight:700;letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono',monospace}
+.rule{height:1px;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0))}
+.cap{position:absolute;left:56px;bottom:40px;display:flex;gap:18px;align-items:center}

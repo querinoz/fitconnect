@@ -1,14 +1,11 @@
 import type { UserRole } from "@/lib/auth";
 
-const ASSIGNABLE: ReadonlySet<string> = new Set(["athlete", "coach"]);
+/** Athlete-first identity: the only client-assignable role is athlete (the base identity). */
+const ASSIGNABLE: ReadonlySet<string> = new Set(["athlete"]);
 
 /**
- * First-time role selection OR re-affirming the same role.
- * Unified identity: adding a *second* capability is handled by grantCapability /
- * plan entitlements — not by flipping this lock.
- *
- * `canAssignAppRole(athlete, coach)` remains false so clients cannot silently
- * replace athlete with coach via the legacy role endpoint. Use capabilities grant.
+ * Re-affirming the athlete base identity. Coach is never client-assigned: it is derived on the
+ * server from a live coach plan (see lib/identity/access.ts). Admin is server-assigned only.
  */
 export function canAssignAppRole(
   current: UserRole | null | undefined,
@@ -19,12 +16,12 @@ export function canAssignAppRole(
   return current === next;
 }
 
-/** Whether the account may add this capability (self-serve athlete/coach only). */
+/** Only the athlete base capability is self-serve; paid capabilities come from the plan webhook. */
 export function canGrantCapability(
   existing: ReadonlyArray<string>,
   next: string
-): next is "athlete" | "coach" {
-  if (next !== "athlete" && next !== "coach") return false;
+): next is "athlete" {
+  if (next !== "athlete") return false;
   return !existing.includes(next);
 }
 

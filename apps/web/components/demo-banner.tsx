@@ -30,9 +30,7 @@ export function DemoBanner() {
           </span>
         </p>
         <Link
-          href="https://github.com/querinoz/fitconnect"
-          target="_blank"
-          rel="noreferrer"
+          href="/investors"
           className="inline-flex items-center gap-1 rounded-full border border-ink-800 bg-ink-950/60 px-2.5 py-0.5 font-semibold text-ink-100 hover:border-brand-400/50 hover:text-brand-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60"
         >
           {t("demo", "cta")}

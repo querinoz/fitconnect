@@ -146,7 +146,9 @@ export async function grantCapability(
   capability: AppCapability,
   source: string = "grant"
 ): Promise<{ ok: boolean; error: string | null; status: number }> {
-  if (capability !== "athlete" && capability !== "coach") {
+  // Athlete is the only self-serve capability. Coach comes from a live plan (Stripe webhook,
+  // service role) — see lib/stripe/persistence.ts grantPlanCapabilitiesPg + lib/identity/access.ts.
+  if (capability !== "athlete") {
     return { ok: false, error: "capability_not_self_assignable", status: 403 };
   }
   const client = createSupabaseRlsClient(accessToken);
@@ -208,15 +210,15 @@ export function canSetActiveMode(
 }
 
 /**
- * First-time capability grant from RoleSelect.
- * Adding a second capability is allowed (unified identity) — no longer role_locked XOR.
+ * Ensure the athlete base capability + role mirror exist (legacy /identity/role path).
+ * Coach is never granted here.
  */
 export async function ensureCapabilityFromRoleAssign(
   uid: string,
   accessToken: string,
   role: Exclude<UserRole, "admin">
 ): Promise<{ ok: boolean; error: string | null; status: number }> {
-  if (role !== "athlete" && role !== "coach") {
+  if (role !== "athlete") {
     return { ok: false, error: "role_not_allowed", status: 403 };
   }
   const granted = await grantCapability(uid, accessToken, role, "legacy_role");

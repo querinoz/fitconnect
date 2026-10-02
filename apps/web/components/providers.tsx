@@ -3,7 +3,6 @@
 import { useEffect, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { LanguageProvider } from "@/lib/i18n-provider";
 import { AuthStoreProvider } from "@/components/auth-store-provider";
 import { ToastHost } from "@/components/ui/toast-host";
 import { AppearanceProvider } from "@/lib/theme/appearance-provider";
@@ -11,7 +10,10 @@ import { ThemeProvider } from "@/lib/theme/theme-provider";
 import { LenisProvider } from "@/lib/motion/lenis-provider";
 import { AppIntroSplash } from "@/components/brand/app-intro-splash";
 import type { Lang } from "@/lib/i18n";
+import { isLandingPath } from "@/lib/landing/landing-path";
 
+// The landing never needs the app dictionaries: only other routes load the language shell.
+const AppLanguageShell = dynamic(() => import("@/components/app-language-shell").then((m) => m.AppLanguageShell));
 const ConvexClientProvider = dynamic(
   () => import("@/components/convex-client-provider").then((m) => m.ConvexClientProvider),
   { ssr: false }
@@ -49,7 +51,7 @@ function DevServiceWorkerCleanup() {
  */
 function OptionalRuntimeSdks({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  if (pathname === "/") {
+  if (isLandingPath(pathname)) {
     return <>{children}</>;
   }
   if (pathname === "/ios") {
@@ -70,6 +72,12 @@ function OptionalRuntimeSdks({ children }: { children: ReactNode }) {
   );
 }
 
+function LanguageLayer({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) {
+  const pathname = usePathname();
+  if (isLandingPath(pathname)) return <>{children}</>;
+  return <AppLanguageShell initialLang={initialLang}>{children}</AppLanguageShell>;
+}
+
 export function Providers({
   children,
   initialLang
@@ -80,7 +88,7 @@ export function Providers({
   return (
     <AppearanceProvider>
       <ThemeProvider>
-        <LanguageProvider initialLang={initialLang}>
+        <LanguageLayer initialLang={initialLang}>
           <LenisProvider>
             <AuthStoreProvider>
               <OptionalRuntimeSdks>
@@ -91,7 +99,7 @@ export function Providers({
               </OptionalRuntimeSdks>
             </AuthStoreProvider>
           </LenisProvider>
-        </LanguageProvider>
+        </LanguageLayer>
       </ThemeProvider>
     </AppearanceProvider>
   );

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "./brand-logo";
 import { shouldReduceMotion } from "@/lib/motion/should-reduce-motion";
 import { cn } from "@/lib/utils";
+import { isLandingPath } from "@/lib/landing/landing-path";
 
 const INTRO_KEY = "fc-intro-seen";
 const INTRO_MS = 3200;
@@ -13,7 +14,7 @@ export function AppIntroSplash() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && (window.location.pathname === "/" || window.location.pathname === "/ios")) return;
+    if (typeof window !== "undefined" && (isLandingPath(window.location.pathname) || window.location.pathname === "/ios")) return;
     if (shouldReduceMotion()) return;
     try {
       if (sessionStorage.getItem(INTRO_KEY)) return;

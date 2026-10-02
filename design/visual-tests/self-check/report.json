@@ -1,0 +1,13 @@
+{
+  "reference": "D:\\fitconnect\\design\\reference\\screens\\01_FEED.png",
+  "implementation": "D:\\fitconnect\\design\\reference\\screens\\01_FEED.png",
+  "width": 239,
+  "height": 519,
+  "meanAbsDiff": 0,
+  "mismatchRatio": 0,
+  "mismatchedPixels": 0,
+  "passMeanThreshold": 18,
+  "passMismatchThreshold": 0.12,
+  "pass": true,
+  "generatedAt": "2026-09-24T09:06:04.954Z"
+}

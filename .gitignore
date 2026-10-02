@@ -101,3 +101,27 @@ iosApp/AppStore/ExportOptions.generated.plist
 **/*.cer
 !iosApp/AppStore/ExportOptions.plist
 
+# Investor confidential packaging (keep index/README only)
+investor-materials/internal/**
+!investor-materials/internal/.gitkeep
+investor-materials/data-room/**
+!investor-materials/data-room/DATA_ROOM_INDEX.md
+!investor-materials/data-room/.gitkeep
+
+
+# Build/QA binaries anywhere in the tree (APKs, decompiled dex dumps) — evidence lives in CI artifacts,
+# never in git (docs/qa/physical held ~1.3 GB of APKs; docs/qa/apk-dex held a decompiled APK).
+**/*.apk
+**/*.aab
+docs/qa/apk-dex/
+
+# Ad-hoc screenshots dropped at the repo root (canonical evidence lives under design/visual-tests/ and qa/evidence/)
+/athlete_*.png
+/compare_*.png
+/smoke_*.png
+
+# Assistant scratch exports — every file in it duplicates a canonical repo file (see FINAL_PRODUCT_AUDIT.md §Repository cleanup)
+/Claude outputs/
+
+# Files an agent could not delete on the device (deletion permission not granted) are parked here for a human to remove
+/_to_delete/

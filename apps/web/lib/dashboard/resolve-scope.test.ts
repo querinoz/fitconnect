@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { resolveDashboardAthleteId, resolveDashboardCoachId } from "./resolve-scope";
+import { dashboardSurface, resolveDashboardAthleteId, resolveDashboardCoachId } from "./resolve-scope";
 
 describe("dashboard athlete scope", () => {
   it("never falls back to the demo athlete outside LOCAL_DEMO", () => {
@@ -28,5 +28,23 @@ describe("dashboard coach scope", () => {
     vi.stubEnv("NEXT_PUBLIC_DEMO_MODE", "true");
     expect(resolveDashboardCoachId(null)).toBe("t-001");
     vi.unstubAllEnvs();
+  });
+});
+
+
+describe("dashboardSurface — demo store never reaches real athletes", () => {
+  it("real athletes get the intelligence hub on desktop and mobile", () => {
+    expect(dashboardSurface({ compact: false, sessionActive: false, localDemo: false })).toBe("intelligence-hub");
+    expect(dashboardSurface({ compact: true, sessionActive: false, localDemo: false })).toBe("intelligence-hub");
+  });
+
+  it("the seeded OS dashboard is LOCAL_DEMO desktop only", () => {
+    expect(dashboardSurface({ compact: false, sessionActive: false, localDemo: true })).toBe("demo-os");
+    expect(dashboardSurface({ compact: true, sessionActive: false, localDemo: true })).toBe("intelligence-hub");
+  });
+
+  it("an active live session keeps its live surface outside the demo", () => {
+    expect(dashboardSurface({ compact: false, sessionActive: true, localDemo: false })).toBe("live-session");
+    expect(dashboardSurface({ compact: true, sessionActive: true, localDemo: true })).toBe("live-session");
   });
 });

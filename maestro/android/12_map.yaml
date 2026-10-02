@@ -8,8 +8,7 @@ appId: com.fitconnect.android.debug
     timeout: 10000
 - tapOn:
     id: "screen_guest_primary"
-- tapOn:
-    id: "screen_auth_primary"
+- runFlow: ../_unified_email_login_athlete.yaml
 - runFlow: _complete_onboarding.yaml
 - extendedWaitUntil:
     visible:

@@ -32,20 +32,6 @@ class HttpIdentityRemote(
     override suspend fun getMe(): AppResult<IdentityProfile> =
         parseProfile(api().get("/api/v1/identity/me"))
 
-    override suspend fun setRole(role: UserRole): AppResult<IdentityProfile> {
-        if (role != UserRole.ATHLETE && role != UserRole.COACH) {
-            return AppResult.Err(AppError.Auth(AppError.AuthKind.FORBIDDEN))
-        }
-        val body = JSONObject().put("role", role.name.lowercase())
-        return when (val result = api().put("/api/v1/identity/role", body.toString())) {
-            is AppResult.Err -> result
-            is AppResult.Ok -> getMe().let { profile ->
-                if (profile is AppResult.Ok) profile
-                else parseRoleOnly(result.value)
-            }
-        }
-    }
-
     override suspend fun setActiveMode(mode: UserRole): AppResult<IdentityProfile> {
         if (mode != UserRole.ATHLETE && mode != UserRole.COACH) {
             return AppResult.Err(AppError.Auth(AppError.AuthKind.FORBIDDEN))
@@ -98,8 +84,10 @@ class HttpIdentityRemote(
                     role = role,
                     onboardingCompleted = json.optBoolean("onboardingCompleted"),
                     onboardingStep = json.optInt("onboardingStep"),
-                    capabilities = parseCapabilities(json.optJSONArray("capabilities"), role),
+                    capabilities = parseCapabilities(json.optJSONArray("capabilities")),
                     activeMode = active,
+                    admin = json.optBoolean("admin"),
+                    coach = parseCoach(json.optJSONObject("coach")),
                 ),
             )
         }.getOrElse {
@@ -108,18 +96,29 @@ class HttpIdentityRemote(
         }
     }
 
-    private fun parseCapabilities(arr: JSONArray?, fallback: UserRole?): Set<UserRole> {
-        if (arr == null || arr.length() == 0) {
-            return when (fallback) {
-                UserRole.ATHLETE, UserRole.COACH -> setOf(fallback)
-                else -> emptySet()
+    /**
+     * Every account is an Athlete: ATHLETE is always present. COACH only when the server lists
+     * "coach" (live coach entitlement) — never inferred from `role`/`activeMode`, never from ADMIN.
+     */
+    private fun parseCapabilities(arr: JSONArray?): Set<UserRole> {
+        val out = mutableSetOf(UserRole.ATHLETE)
+        if (arr != null) {
+            for (i in 0 until arr.length()) {
+                if (parseRole(arr.optString(i)) == UserRole.COACH) out.add(UserRole.COACH)
             }
         }
-        val out = mutableSetOf<UserRole>()
-        for (i in 0 until arr.length()) {
-            parseRole(arr.optString(i))?.let { out.add(it) }
-        }
-        return out.filter { it == UserRole.ATHLETE || it == UserRole.COACH }.toSet()
+        return out
+    }
+
+    /** Optional `coach` object; every field is optional and absence is tolerated. */
+    private fun parseCoach(obj: JSONObject?): CoachEntitlement? {
+        if (obj == null) return null
+        return CoachEntitlement(
+            state = obj.optString("state").ifBlank { "NOT_COACH" },
+            entitled = obj.optBoolean("entitled", false),
+            planId = obj.optString("planId").takeIf { it.isNotBlank() && it != "null" },
+            billing = obj.optString("billing").takeIf { it.isNotBlank() && it != "null" },
+        )
     }
 
     private fun parseRoleOnly(raw: String): AppResult<IdentityProfile> = runCatching {
@@ -137,7 +136,7 @@ class HttpIdentityRemote(
                 role = role,
                 onboardingCompleted = false,
                 onboardingStep = 0,
-                capabilities = parseCapabilities(json.optJSONArray("capabilities"), role),
+                capabilities = parseCapabilities(json.optJSONArray("capabilities")),
                 activeMode = parseRole(json.optString("activeMode")) ?: role,
             ),
         )

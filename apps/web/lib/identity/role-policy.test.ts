@@ -9,7 +9,8 @@ import { canAssignAppRole, canGrantCapability, parseAppRole } from "./role-polic
 describe("capabilitiesFromPlan", () => {
   it("maps known plans", () => {
     expect(capabilitiesFromPlan("athlete")).toEqual(["athlete"]);
-    expect(capabilitiesFromPlan("coach")).toEqual(["coach"]);
+    // Every plan keeps the athlete base identity.
+    expect(capabilitiesFromPlan("coach")).toEqual(["athlete", "coach"]);
     expect(capabilitiesFromPlan("team")).toEqual(["athlete", "coach"]);
   });
 });
@@ -24,10 +25,10 @@ describe("resolveActiveMode", () => {
     ).toBe("coach");
   });
 
-  it("falls back for single capability", () => {
+  it("athlete is the default mode; coach only with the coach capability", () => {
     expect(resolveActiveMode({ capabilities: ["athlete"] })).toBe("athlete");
-    expect(resolveActiveMode({ capabilities: ["coach"] })).toBe("coach");
-    expect(resolveActiveMode({ capabilities: [] })).toBeNull();
+    expect(resolveActiveMode({ capabilities: ["athlete"], preferred: "coach" })).toBe("athlete");
+    expect(resolveActiveMode({ capabilities: [] })).toBe("athlete");
   });
 });
 
@@ -39,10 +40,10 @@ describe("toUserCapabilities", () => {
   });
 });
 
-describe("identity role policy (unified)", () => {
-  it("allows first athlete or coach assignment", () => {
+describe("identity role policy (athlete-first)", () => {
+  it("only the athlete base identity is client-assignable", () => {
     expect(canAssignAppRole(null, "athlete")).toBe(true);
-    expect(canAssignAppRole(undefined, "coach")).toBe(true);
+    expect(canAssignAppRole(undefined, "coach")).toBe(false);
   });
 
   it("denies admin and unknown roles", () => {
@@ -56,9 +57,10 @@ describe("identity role policy (unified)", () => {
     expect(canAssignAppRole("athlete", "athlete")).toBe(true);
   });
 
-  it("allows granting a second capability", () => {
-    expect(canGrantCapability(["athlete"], "coach")).toBe(true);
-    expect(canGrantCapability(["athlete", "coach"], "coach")).toBe(false);
+  it("coach cannot be self-granted (paid capability via plan only)", () => {
+    expect(canGrantCapability(["athlete"], "coach")).toBe(false);
+    expect(canGrantCapability([], "athlete")).toBe(true);
+    expect(canGrantCapability(["athlete"], "athlete")).toBe(false);
   });
 
   it("parses stored role values", () => {

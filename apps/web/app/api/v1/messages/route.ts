@@ -12,6 +12,7 @@ import {
 import { publishDirectMessage } from "@/lib/realtime/publish-message";
 import { getPrisma } from "@/lib/db/client";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
+import { hasEntitlement } from "@/lib/identity/access";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -66,7 +67,7 @@ export async function POST(req: Request) {
   let coachId: string;
   let from: "athlete" | "coach";
 
-  if (auth.user.role === "coach" || auth.user.role === "admin") {
+  if (hasEntitlement(auth.access, "coach") || auth.user.role === "admin") {
     const resolved = await requireCoachId(req);
     if (isAuthFailure(resolved)) return resolved.response;
     coachId = resolved.coachId;

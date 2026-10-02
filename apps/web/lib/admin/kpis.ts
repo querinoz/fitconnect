@@ -1,4 +1,4 @@
-import { connection } from "next/server";
+import { assertAdminServer } from "@/lib/admin/require-admin";
 import { pgQuery } from "@/lib/db/pg-pool";
 import { isDatabaseConfigured } from "@/lib/db/client";
 
@@ -37,8 +37,9 @@ export type FunnelStep = {
 };
 
 /** Abort SSG even if a parent layout is a Client Component (the 5d627a4 failure). */
+/** Privileged Postgres reads: dynamic render + verified ADMIN (throws before any query otherwise). */
 async function requireAdminRuntime(): Promise<void> {
-  await connection();
+  await assertAdminServer();
 }
 
 const EMPTY_KPIS: AdminKpis = {

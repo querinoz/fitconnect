@@ -1,12 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
-import {
-  createDemoUserFromSignup,
-  dashboardPathForRole
-} from "@/lib/auth";
+import { dashboardPathForRole } from "@/lib/auth";
+import { fetchIdentityMe } from "@/lib/identity/client";
 import { useAuthStore } from "@/lib/auth-store";
 import { useVerificationStore } from "@/lib/coach/verification-store";
 import { useOnboardingStore } from "@/lib/onboarding/store";
@@ -18,13 +16,24 @@ export default function CoachOnboardingPage() {
   const router = useRouter();
   const { coach, patchCoach, reset } = useOnboardingStore();
   const login = useAuthStore((s) => s.login);
-  const registerDemo = useAuthStore((s) => s.registerDemo);
   const user = useAuthStore((s) => s.user);
   const submitCase = useVerificationStore((s) => s.submitCase);
   const [step, setStep] = useState(1);
   const [busy, setBusy] = useState(false);
   const [docs, setDocs] = useState<string[]>([]);
   const [stripeError, setStripeError] = useState<string | null>(null);
+
+  // Coach onboarding happens only AFTER Coach is activated (paid capability) — never at sign-up.
+  useEffect(() => {
+    let cancelled = false;
+    void fetchIdentityMe().then((me) => {
+      if (cancelled) return;
+      if (!me?.coach?.entitled) router.replace("/profile/coach");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [router]);
 
   function toggleSport(sport: string) {
     const sports = coach.sports.includes(sport)
@@ -103,12 +112,7 @@ export default function CoachOnboardingPage() {
       documentsUploaded: coach.documentsUploaded
     });
 
-    if (!user && pending) {
-      const cred = createDemoUserFromSignup({ ...pending, role: "coach" });
-      registerDemo(cred);
-      login(cred);
-      sessionStorage.removeItem("fitconnect-pending-signup");
-    }
+    if (user) login({ ...user, role: "coach", coachId: user.coachId ?? user.id });
 
     reset();
     router.replace(dashboardPathForRole("coach"));

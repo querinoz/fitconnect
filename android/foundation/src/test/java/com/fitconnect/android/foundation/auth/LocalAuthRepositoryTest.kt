@@ -77,34 +77,40 @@ class LocalAuthRepositoryTest {
     @Test
     fun adminCannotBeGrantedFromEmail() = runBlocking {
         val session = SecureSessionStore(InMemorySecureStore())
-        val auth = LocalAuthRepository(session, logger, allowLocalCoachElevation = true, allowLocalAuth = true)
+        val auth = LocalAuthRepository(session, logger, allowLocalAuth = true)
         val user = auth.signIn(
             AuthProviderKind.EMAIL_PASSWORD,
             AuthCredentials(email = "admin@fitconnect.app", password = "password1"),
         ) as AppResult.Ok
         assertEquals(UserRole.ATHLETE, user.value.role)
+        assertEquals(setOf(UserRole.ATHLETE), session.capabilities())
     }
 
     @Test
-    fun coachElevationDisabledInReleaseMode() = runBlocking {
+    fun coachEmailNeverElevatesToCoach() = runBlocking {
         val session = SecureSessionStore(InMemorySecureStore())
-        val auth = LocalAuthRepository(session, logger, allowLocalCoachElevation = false, allowLocalAuth = true)
+        val auth = LocalAuthRepository(session, logger, allowLocalAuth = true)
         val user = auth.signIn(
             AuthProviderKind.EMAIL_PASSWORD,
             AuthCredentials(email = "coach@fitconnect.app", password = "password1"),
         ) as AppResult.Ok
         assertEquals(UserRole.ATHLETE, user.value.role)
+        assertEquals(setOf(UserRole.ATHLETE), session.capabilities())
+        assertEquals(UserRole.ATHLETE, session.activeMode())
     }
 
     @Test
-    fun coachElevationAllowedOnlyWhenDebugFlagSet() = runBlocking {
+    fun tomasSeedGetsCoachOnlyFromPersonaTable() = runBlocking {
         val session = SecureSessionStore(InMemorySecureStore())
-        val auth = LocalAuthRepository(session, logger, allowLocalCoachElevation = true, allowLocalAuth = true)
+        val auth = LocalAuthRepository(session, logger, allowLocalAuth = true)
         val user = auth.signIn(
             AuthProviderKind.EMAIL_PASSWORD,
-            AuthCredentials(email = "coach@fitconnect.app", password = "password1"),
+            AuthCredentials(email = DemoPersona.TOMAS.email, password = DemoPersona.DEMO_PASSWORD),
         ) as AppResult.Ok
-        assertEquals(UserRole.COACH, user.value.role)
+        // Signs in as an Athlete; Coach is an entitlement switched to from Profile.
+        assertEquals(UserRole.ATHLETE, user.value.role)
+        assertEquals(UserRole.ATHLETE, session.activeMode())
+        assertEquals(setOf(UserRole.ATHLETE, UserRole.COACH), session.capabilities())
     }
 
     @Test
@@ -172,14 +178,15 @@ class LocalAuthRepositoryTest {
     }
 
     @Test
-    fun coachElevationEmailWorksWhenAllowLocalCoachElevation() = runBlocking {
+    fun tomasSubstringEmailDoesNotElevateToCoach() = runBlocking {
         val session = SecureSessionStore(InMemorySecureStore())
-        val auth = LocalAuthRepository(session, logger, allowLocalCoachElevation = true, allowLocalAuth = true)
+        val auth = LocalAuthRepository(session, logger, allowLocalAuth = true)
         val user = auth.signIn(
             AuthProviderKind.EMAIL_PASSWORD,
-            AuthCredentials(email = "coach@fitconnect.app", password = "password1"),
+            AuthCredentials(email = "tomas.coach@example.com", password = "password1"),
         ) as AppResult.Ok
-        assertEquals(UserRole.COACH, user.value.role)
+        assertEquals(UserRole.ATHLETE, user.value.role)
+        assertFalse(session.capabilities().contains(UserRole.COACH))
     }
 
     @Test

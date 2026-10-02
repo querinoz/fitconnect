@@ -1,0 +1,11 @@
+﻿# Physical Runtime QA — handoff
+
+- Device: Redmi Note 9S (curtana) · Android 11 (API 30)
+- ADB: WiFi `adb-44dc5ec6-ipogZP._adb-tls-connect._tcp` · status device
+- APK pushed: `/sdcard/Download/FitConnect-Zenith-ONE-LOGIN.apk` (149181409 bytes · 2026-09-09 10:29)
+- Package: `com.fitconnect.android` · versionName `0.1.0-rc.1` · versionCode `13`
+- `adb install`: INSTALL_FAILED_USER_RESTRICTED (MIUI) — manual install required
+- Currently installed lastUpdateTime: 2026-09-09 10:18:34 (pre-push; reinstall to refresh if needed)
+- Architecture lock: ONE LOGIN — no role/persona at auth
+
+Awaiting manual install + open before runtime smoke.

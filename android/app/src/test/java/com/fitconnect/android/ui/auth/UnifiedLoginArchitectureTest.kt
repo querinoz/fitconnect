@@ -31,7 +31,14 @@ class UnifiedLoginArchitectureTest {
     }
 
     @Test
-    fun coachOnlySeedDoesNotImplyAthleteLoginChooser() {
-        assertEquals(setOf(UserRole.COACH), DemoPersona.TOMAS.capabilities)
+    fun tomasSeedIsAthletePlusCoachEntitlement_notCoachOnly() {
+        assertEquals(setOf(UserRole.ATHLETE, UserRole.COACH), DemoPersona.TOMAS.capabilities)
+    }
+
+    @Test
+    fun everySeedIsAnAthlete() {
+        DemoPersona.entries.forEach { persona ->
+            assertTrue(persona.capabilities.contains(UserRole.ATHLETE))
+        }
     }
 }

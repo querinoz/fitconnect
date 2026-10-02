@@ -174,7 +174,6 @@ class DefaultAppContainer(
             sessionStore = sessionStore,
             logger = logger,
             isolation = accountIsolation,
-            allowLocalCoachElevation = config.isDebuggable && config.allowLocalAuth,
             allowLocalAuth = config.allowLocalAuth,
             keyValueStore = keyValueStore,
         )

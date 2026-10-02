@@ -1,0 +1,407 @@
+{
+  "date": "2026-09-25",
+  "harness": "Lighthouse 12.8.2, simulated throttling (mobile: Slow 4G, 4x CPU; desktop preset), headless Chromium 1194, next start on localhost (HTTP/1.1), DEMO_MODE=false, 2-CPU sandbox shared with the server. Side-by-side runs alternate new/HEAD to cancel load drift.",
+  "groups": {
+    "new_landing_mobile_final": {
+      "runs": [
+        {
+          "run": "final2-m1",
+          "scores": {
+            "performance": 85,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.5\u00a0s",
+          "LCP": "3.6\u00a0s",
+          "TBT": "250\u00a0ms",
+          "CLS": "0",
+          "SI": "1.9\u00a0s",
+          "bytes": 421367,
+          "dom": 1334
+        },
+        {
+          "run": "final2-m2",
+          "scores": {
+            "performance": 88,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.7\u00a0s",
+          "LCP": "3.7\u00a0s",
+          "TBT": "120\u00a0ms",
+          "CLS": "0",
+          "SI": "1.8\u00a0s",
+          "bytes": 421365,
+          "dom": 1334
+        },
+        {
+          "run": "final2-m3",
+          "scores": {
+            "performance": 91,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.5\u00a0s",
+          "LCP": "3.1\u00a0s",
+          "TBT": "180\u00a0ms",
+          "CLS": "0",
+          "SI": "1.7\u00a0s",
+          "bytes": 421365,
+          "dom": 1334
+        }
+      ],
+      "performance_min": 85,
+      "performance_median": 88,
+      "performance_max": 91
+    },
+    "new_landing_mobile_side_by_side": {
+      "runs": [
+        {
+          "run": "cmp-new-m1",
+          "scores": {
+            "performance": 84,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.7\u00a0s",
+          "LCP": "3.8\u00a0s",
+          "TBT": "220\u00a0ms",
+          "CLS": "0",
+          "SI": "1.7\u00a0s",
+          "bytes": 421287,
+          "dom": 1334
+        },
+        {
+          "run": "cmp-new-m2",
+          "scores": {
+            "performance": 88,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.7\u00a0s",
+          "LCP": "3.8\u00a0s",
+          "TBT": "50\u00a0ms",
+          "CLS": "0",
+          "SI": "1.7\u00a0s",
+          "bytes": 421285,
+          "dom": 1334
+        },
+        {
+          "run": "cmp-new-m3",
+          "scores": {
+            "performance": 86,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.7\u00a0s",
+          "LCP": "3.8\u00a0s",
+          "TBT": "170\u00a0ms",
+          "CLS": "0",
+          "SI": "1.9\u00a0s",
+          "bytes": 421285,
+          "dom": 1334
+        },
+        {
+          "run": "cmp-new-m4",
+          "scores": {
+            "performance": 86,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.7\u00a0s",
+          "LCP": "3.8\u00a0s",
+          "TBT": "150\u00a0ms",
+          "CLS": "0",
+          "SI": "1.8\u00a0s",
+          "bytes": 421287,
+          "dom": 1334
+        },
+        {
+          "run": "cmp-new-m5",
+          "scores": {
+            "performance": 86,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.7\u00a0s",
+          "LCP": "3.8\u00a0s",
+          "TBT": "140\u00a0ms",
+          "CLS": "0",
+          "SI": "1.7\u00a0s",
+          "bytes": 421285,
+          "dom": 1334
+        }
+      ],
+      "performance_min": 84,
+      "performance_median": 86,
+      "performance_max": 88
+    },
+    "previous_landing_HEAD_mobile_side_by_side": {
+      "runs": [
+        {
+          "run": "cmp-head-m1",
+          "scores": {
+            "performance": 85,
+            "accessibility": 94,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.4\u00a0s",
+          "LCP": "3.9\u00a0s",
+          "TBT": "150\u00a0ms",
+          "CLS": "0.001",
+          "SI": "2.9\u00a0s",
+          "bytes": 426160,
+          "dom": 254
+        },
+        {
+          "run": "cmp-head-m2",
+          "scores": {
+            "performance": 88,
+            "accessibility": 94,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.4\u00a0s",
+          "LCP": "3.7\u00a0s",
+          "TBT": "140\u00a0ms",
+          "CLS": "0.001",
+          "SI": "1.4\u00a0s",
+          "bytes": 426159,
+          "dom": 254
+        },
+        {
+          "run": "cmp-head-m3",
+          "scores": {
+            "performance": 89,
+            "accessibility": 94,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.4\u00a0s",
+          "LCP": "3.7\u00a0s",
+          "TBT": "90\u00a0ms",
+          "CLS": "0.001",
+          "SI": "1.4\u00a0s",
+          "bytes": 426159,
+          "dom": 254
+        },
+        {
+          "run": "cmp-head-m4",
+          "scores": {
+            "performance": 88,
+            "accessibility": 94,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.4\u00a0s",
+          "LCP": "3.7\u00a0s",
+          "TBT": "130\u00a0ms",
+          "CLS": "0.001",
+          "SI": "1.4\u00a0s",
+          "bytes": 426161,
+          "dom": 254
+        },
+        {
+          "run": "cmp-head-m5",
+          "scores": {
+            "performance": 88,
+            "accessibility": 94,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.4\u00a0s",
+          "LCP": "3.7\u00a0s",
+          "TBT": "150\u00a0ms",
+          "CLS": "0.001",
+          "SI": "1.4\u00a0s",
+          "bytes": 426159,
+          "dom": 254
+        }
+      ],
+      "performance_min": 85,
+      "performance_median": 88,
+      "performance_max": 89
+    },
+    "new_landing_desktop": {
+      "runs": [
+        {
+          "run": "final2-d1",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "0.4\u00a0s",
+          "LCP": "0.8\u00a0s",
+          "TBT": "0\u00a0ms",
+          "CLS": "0",
+          "SI": "0.6\u00a0s",
+          "bytes": 429342,
+          "dom": 1422
+        },
+        {
+          "run": "cmp-new-d1",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "0.4\u00a0s",
+          "LCP": "0.9\u00a0s",
+          "TBT": "0\u00a0ms",
+          "CLS": "0",
+          "SI": "0.7\u00a0s",
+          "bytes": 429262,
+          "dom": 1422
+        },
+        {
+          "run": "cmp-new-d2",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "0.4\u00a0s",
+          "LCP": "0.8\u00a0s",
+          "TBT": "0\u00a0ms",
+          "CLS": "0",
+          "SI": "0.6\u00a0s",
+          "bytes": 429260,
+          "dom": 1422
+        }
+      ],
+      "performance_min": 99,
+      "performance_median": 99,
+      "performance_max": 100
+    },
+    "previous_landing_HEAD_desktop": {
+      "runs": [
+        {
+          "run": "cmp-head-d1",
+          "scores": {
+            "performance": 98,
+            "accessibility": 94,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "0.4\u00a0s",
+          "LCP": "0.9\u00a0s",
+          "TBT": "50\u00a0ms",
+          "CLS": "0",
+          "SI": "1.3\u00a0s",
+          "bytes": 541105,
+          "dom": 255
+        },
+        {
+          "run": "cmp-head-d2",
+          "scores": {
+            "performance": 99,
+            "accessibility": 94,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "0.4\u00a0s",
+          "LCP": "0.8\u00a0s",
+          "TBT": "0\u00a0ms",
+          "CLS": "0",
+          "SI": "1.2\u00a0s",
+          "bytes": 928182,
+          "dom": 255
+        }
+      ],
+      "performance_min": 98,
+      "performance_median": 98.5,
+      "performance_max": 99
+    },
+    "new_landing_with_temporary_video_fixtures_mobile": {
+      "runs": [
+        {
+          "run": "fix-m1",
+          "scores": {
+            "performance": 84,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.7\u00a0s",
+          "LCP": "3.9\u00a0s",
+          "TBT": "210\u00a0ms",
+          "CLS": "0",
+          "SI": "2.1\u00a0s",
+          "bytes": 733451,
+          "dom": 1342
+        },
+        {
+          "run": "fix-m2",
+          "scores": {
+            "performance": 85,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.7\u00a0s",
+          "LCP": "3.8\u00a0s",
+          "TBT": "200\u00a0ms",
+          "CLS": "0",
+          "SI": "2.0\u00a0s",
+          "bytes": 428421,
+          "dom": 1342
+        },
+        {
+          "run": "fix-m3",
+          "scores": {
+            "performance": 83,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "1.7\u00a0s",
+          "LCP": "3.8\u00a0s",
+          "TBT": "260\u00a0ms",
+          "CLS": "0",
+          "SI": "1.9\u00a0s",
+          "bytes": 733449,
+          "dom": 1342
+        }
+      ],
+      "performance_min": 83,
+      "performance_median": 84,
+      "performance_max": 85
+    },
+    "new_landing_with_temporary_video_fixtures_desktop": {
+      "runs": [
+        {
+          "run": "fix-d1",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "FCP": "0.4\u00a0s",
+          "LCP": "0.9\u00a0s",
+          "TBT": "10\u00a0ms",
+          "CLS": "0",
+          "SI": "0.8\u00a0s",
+          "bytes": 1389213,
+          "dom": 1430
+        }
+      ],
+      "performance_min": 99,
+      "performance_median": 99,
+      "performance_max": 99
+    }
+  }
+}

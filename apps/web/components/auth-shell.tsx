@@ -30,7 +30,7 @@ import {
   signInWithPassword,
   signUpWithPassword
 } from "@/lib/auth/supabase-browser-auth";
-import { applyIdentityToAuthUser, bootstrapProfile, persistIdentityRole, persistOnboarding } from "@/lib/identity/client";
+import { applyIdentityToAuthUser, bootstrapProfile, persistOnboarding } from "@/lib/identity/client";
 import { logoutAuthSession } from "@/lib/auth/use-supabase-auth-sync";
 import { useAuthStore } from "@/lib/auth-store";
 import { useAuthHydrated } from "@/lib/use-auth-hydrated";
@@ -40,12 +40,11 @@ import { OAuthRow } from "./oauth-row";
 import {
   EliteAuthAlert,
   EliteAuthField,
-  EliteAuthPanel,
-  EliteAuthRoleToggle
+  EliteAuthPanel
 } from "@/components/auth/elite";
 import { EliteButton } from "@/components/elite-os/elite-button";
 import { EliteChip } from "@/components/elite-os/elite-chip";
-import { BodyText, Headline, LabelCaps } from "@/components/elite-os/typography";
+import { BodyText, Headline } from "@/components/elite-os/typography";
 import { useEliteMotion } from "@/lib/motion/use-elite-motion";
 import { isDemoModeEnv } from "@/lib/auth/middleware-auth";
 import { cn } from "@/lib/utils";
@@ -90,7 +89,9 @@ export function AuthShell({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [signupRole, setSignupRole] = useState<"athlete" | "coach">("athlete");
+  // Athlete-first identity: every new account is an Athlete. No role choice at sign-up or login;
+  // Coach is a paid capability added later from Profile → Become a Coach.
+  const signupRole = "athlete" as const;
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [magicLink, setMagicLink] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -195,8 +196,8 @@ export function AuthShell({
         setError(result.ok ? t("auth", "invalidCredentials") : result.message);
         return;
       }
+      // Bootstrap resolves the account to ATHLETE server-side.
       await bootstrapProfile({ email, displayName: name });
-      await persistIdentityRole(signupRole);
       await persistOnboarding({ role: signupRole, step: 0, completed: false });
       setOnboardingRole(signupRole);
       persistClientAuthSession(result.user, { persistDemoCookie: false });
@@ -226,21 +227,21 @@ export function AuthShell({
     router.push(onboardingPathForRole(signupRole));
   }
 
-  function handleDemoOAuth(role: "athlete" | "coach") {
+  function handleDemoOAuth() {
     if (mode === "signup") {
-      setOnboardingRole(role);
+      setOnboardingRole(signupRole);
       sessionStorage.setItem(
         "fitconnect-pending-signup",
         JSON.stringify({
-          name: role === "coach" ? "OAuth Coach" : "OAuth Athlete",
-          email: `oauth-${role}@fitconnect.local`,
+          name: "OAuth Athlete",
+          email: "oauth-athlete@fitconnect.local",
           password: "oauth-demo"
         })
       );
-      router.push(onboardingPathForRole(role));
+      router.push(onboardingPathForRole(signupRole));
       return;
     }
-    const demoUser = validateCredentials(role === "coach" ? "Coach" : "Athlete", role === "coach" ? "Coach" : "Athlete");
+    const demoUser = validateCredentials("Athlete", "Athlete");
     if (demoUser) {
       void completeLogin(demoUser);
     }
@@ -394,14 +395,9 @@ export function AuthShell({
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
                     placeholder="Inês M."
                   />
-                  <fieldset>
-                    <legend>
-                      <LabelCaps className="text-eos-on-surface-subtle">I am a</LabelCaps>
-                    </legend>
-                    <div className="mt-2">
-                      <EliteAuthRoleToggle value={signupRole} onChange={setSignupRole} />
-                    </div>
-                  </fieldset>
+                  <p className="text-xs text-eos-on-surface-muted" data-testid="signup-athlete-default">
+                    You start as an Athlete. Want to coach others? Become a Coach later from your profile.
+                  </p>
                 </>
               )}
 

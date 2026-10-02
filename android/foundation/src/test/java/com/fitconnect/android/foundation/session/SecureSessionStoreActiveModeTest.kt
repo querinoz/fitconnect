@@ -49,6 +49,25 @@ class SecureSessionStoreActiveModeTest {
     }
 
     @Test
+    fun coachIsNeverInferredFromRoleOrActiveMode() = runBlocking {
+        val store = SecureSessionStore(InMemorySecureStore())
+        store.save(
+            SessionSnapshot(
+                userId = "u1",
+                role = UserRole.COACH,
+                tokens = AuthTokens("a", "r"),
+                isAnonymous = false,
+                biometricUnlockEnabled = false,
+                capabilities = emptySet(),
+                activeMode = UserRole.COACH,
+            ),
+        )
+        assertEquals(setOf(UserRole.ATHLETE), store.capabilities())
+        assertEquals(UserRole.ATHLETE, store.activeMode())
+        assertTrue(store.setActiveMode(UserRole.COACH) is AppResult.Err)
+    }
+
+    @Test
     fun anonymousSessionDoesNotEscalateToAthleteMode() = runBlocking {
         val store = SecureSessionStore(InMemorySecureStore())
         store.save(

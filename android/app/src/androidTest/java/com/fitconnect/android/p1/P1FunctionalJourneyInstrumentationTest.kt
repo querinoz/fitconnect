@@ -12,7 +12,7 @@ import org.junit.rules.TestRule
 /**
  * P1 functional journey (LOCAL_DEMO) — navigates athlete surfaces that host
  * booking / social entry points. Mutation correctness is covered by web
- * BOOK-*/SOCIAL-* API tests; this certifies UI reachability + loading states.
+ * BOOK-* and SOCIAL-* API tests; this certifies UI reachability + loading states.
  *
  *   adb shell pm clear com.fitconnect.android.debug
  *   cd android && .\gradlew.bat :app:connectedDebugAndroidTest
@@ -65,23 +65,10 @@ class P1FunctionalJourneyInstrumentationTest {
             com.fitconnect.android.foundation.auth.DemoPersona.DEMO_PASSWORD,
         )
         composeRule.onNodeWithTag("auth_submit").performClick()
-        dismissRoleSelectIfPresent()
+        composeRule.waitForIdle()
         waitForOnboardingOrAthleteOs(30_000)
         completeOnboardingIfPresent()
         waitForTag("athlete_os", 60_000)
-    }
-
-    private fun dismissRoleSelectIfPresent() {
-        composeRule.waitForIdle()
-        val deadline = System.currentTimeMillis() + 5_000
-        while (System.currentTimeMillis() < deadline) {
-            val athlete = composeRule.onAllNodesWithTag("role_select_athlete").fetchSemanticsNodes()
-            if (athlete.isNotEmpty()) {
-                composeRule.onNodeWithTag("role_select_athlete").performClick()
-                return
-            }
-            Thread.sleep(200)
-        }
     }
 
     private fun completeOnboardingIfPresent() {

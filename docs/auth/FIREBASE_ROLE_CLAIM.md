@@ -1,3 +1,5 @@
+> **HISTORICAL — superseded.** This report describes a role-selection step (Athlete vs Coach) that **no longer exists**. Canonical identity model: [docs/architecture/IDENTITY_AND_ACCESS.md](../architecture/IDENTITY_AND_ACCESS.md) — every account is an Athlete, Coach is a paid capability, Admin is a server-assigned role. Keep for audit trail only.
+
 # Firebase `role: authenticated` claim (Supabase bridge)
 
 **Project:** `fitconnect-5d2ba`
@@ -233,7 +235,7 @@ Expected: `BACKFILL=PASS`, `FAILED=0`.
 
 ```powershell
 $env:P1_AUTH_TEST_EMAIL = "p1auth.new.$(Get-Date -Format 'yyyyMMddHHmmss')@fitconnect-qa.invalid"
-$env:P1_AUTH_TEST_PASSWORD = "FcP1NewUserCert9z"
+$env:P1_AUTH_TEST_PASSWORD = [guid]::NewGuid().ToString("N")   # one-off value per run; never commit a literal
 pnpm p1-auth:bridge
 ```
 

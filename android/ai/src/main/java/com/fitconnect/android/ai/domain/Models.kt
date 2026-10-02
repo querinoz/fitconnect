@@ -131,3 +131,28 @@ data class ModelMetadata(
     val supportsTools: Boolean,
     val supportsStructuredOutput: Boolean,
 )
+
+// ── Persona AI (Leo / Maya) Domain Models ────────────────────────────────────
+
+enum class PersonaName { LEO, MAYA }
+
+enum class PersonaTone { FRIENDLY, COACH, TECHNICAL, ENERGETIC, CALM }
+
+enum class PersonaOrbState { IDLE, LISTENING, THINKING, SPEAKING, TOOL_RUNNING, OFFLINE, SOS }
+
+data class PersonaProfile(
+    val userId: String,
+    val name: PersonaName = PersonaName.LEO,
+    val tone: PersonaTone = PersonaTone.FRIENDLY,
+    val language: String = "pt-BR",
+    val proactiveEnabled: Boolean = true,
+    val memoryEnabled: Boolean = true,
+)
+
+data class PersonaState(
+    val profile: PersonaProfile,
+    val orbState: PersonaOrbState = PersonaOrbState.IDLE,
+    val isOnline: Boolean = true,
+    val activeEmergencyState: Boolean = false,
+)
+

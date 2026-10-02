@@ -1,0 +1,33 @@
+{
+  "reference": "/home/claude/fitconnect/design/reference/screens/02_MAP.png",
+  "implementation": "/home/claude/fitconnect/design/visual-tests/live/02_MAP.png",
+  "width": 239,
+  "height": 519,
+  "meanAbsDiff": 19.3094,
+  "mismatchRatio": 0.132126,
+  "mismatchedPixels": 16389,
+  "passMeanThreshold": 18,
+  "passMismatchThreshold": 0.12,
+  "rawPass": false,
+  "screen": "02_MAP",
+  "classes": {
+    "STRUCTURE": {
+      "pixelShare": 0.423,
+      "meanAbsDiff": 22.3365,
+      "mismatchRatio": 0.139525
+    },
+    "DYNAMIC_ASSET": {
+      "pixelShare": 0.577,
+      "meanAbsDiff": 17.09,
+      "mismatchRatio": 0.126701
+    }
+  },
+  "dynamicAssetVariance": {
+    "pixelShare": 0.577,
+    "meanAbsDiff": 17.09,
+    "mismatchRatio": 0.126701
+  },
+  "gate": "STRUCTURE mismatchRatio <= 0.12 (DYNAMIC_ASSET classified separately)",
+  "pass": false,
+  "generatedAt": "2026-09-24T17:46:55.322Z"
+}

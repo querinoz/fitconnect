@@ -28,7 +28,12 @@ vi.mock("@/lib/api/require-auth", async (importOriginal) => {
         },
         supabaseUserId: userId,
         accessToken: "test-token",
-        demo: false
+        demo: false,
+        access: (await import("@/lib/identity/test-access")).testAccess({
+          uid: userId,
+          coach: roleHeader === "coach",
+          admin: roleHeader === "admin"
+        })
       };
     }),
     requireAthleteId: vi.fn(async (req: Request) => {

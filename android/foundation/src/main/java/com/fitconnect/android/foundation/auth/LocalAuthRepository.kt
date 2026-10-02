@@ -17,7 +17,8 @@ import java.util.UUID
 
 /**
  * Local/dev auth adapter. Roles are NEVER elevated to ADMIN from client input.
- * Coach elevation is debug-only. Production builds must set [allowLocalAuth] false.
+ * Every account is an Athlete; COACH comes only from the [DemoPersona] entitlement table
+ * (never from email text). Production builds must set [allowLocalAuth] false.
  *
  * Google/Apple are **not** simulated here — those providers must go through the live IdP.
  */
@@ -25,7 +26,6 @@ class LocalAuthRepository(
     private val sessionStore: SessionStore,
     private val logger: Logger,
     private val isolation: AccountIsolationController? = null,
-    private val allowLocalCoachElevation: Boolean = false,
     /** Fail-closed default. Debug wiring must pass true explicitly. */
     private val allowLocalAuth: Boolean = false,
     private val keyValueStore: KeyValueStore? = null,
@@ -46,10 +46,9 @@ class LocalAuthRepository(
                 AuthValidators.email(credentials.email)?.let { return AuthErrorMapper.err(it) }
                 AuthValidators.password(credentials.password)?.let { return AuthErrorMapper.err(it) }
                 val email = credentials.email!!.trim()
-                val role = DemoPersona.resolveRole(email, allowLocalCoachElevation)
                 persistUser(
                     email = email,
-                    role = role,
+                    role = UserRole.ATHLETE,
                     anonymous = false,
                     providers = setOf(AuthProviderKind.EMAIL_PASSWORD),
                 )
@@ -202,27 +201,6 @@ class LocalAuthRepository(
         return AppResult.Ok(parseProviders(stored).toLinked())
     }
 
-    override suspend fun assignRole(role: UserRole): AppResult<AuthUser> {
-        if (role != UserRole.ATHLETE && role != UserRole.COACH) {
-            return AuthErrorMapper.err(AppError.AuthKind.FORBIDDEN)
-        }
-        val snap = sessionStore.snapshot()
-        if (snap.tokens == null) return AuthErrorMapper.err(AppError.AuthKind.UNAUTHENTICATED)
-        val uid = snap.userId ?: return AuthErrorMapper.err(AppError.AuthKind.UNAUTHENTICATED)
-        val caps = (snap.capabilities + role).filter {
-            it == UserRole.ATHLETE || it == UserRole.COACH
-        }.toSet()
-        sessionStore.save(
-            snap.copy(
-                role = role,
-                activeMode = role,
-                capabilities = caps.ifEmpty { setOf(role) },
-            ),
-        )
-        keyValueStore?.set(PreferenceKeys.identityRoleSelected(uid), "1")
-        return currentUser()
-    }
-
     override suspend fun linkProvider(
         provider: AuthProviderKind,
         credentials: AuthCredentials,
@@ -245,10 +223,9 @@ class LocalAuthRepository(
             refreshToken = "refresh-${UUID.randomUUID()}",
             expiresAtEpochMs = System.currentTimeMillis() + 3_600_000,
         )
-        val personaCaps = email?.let { DemoPersona.fromEmail(it)?.capabilities }
-        val caps = (personaCaps ?: setOf(role)).filter {
-            it == UserRole.ATHLETE || it == UserRole.COACH
-        }.toSet().ifEmpty { setOf(role) }
+        // LOCAL_DEMO entitlements: ATHLETE for everyone; COACH only via the persona table.
+        val personaCaps = email?.let { DemoPersona.fromEmail(it)?.capabilities }.orEmpty()
+        val caps = if (role == UserRole.ATHLETE) personaCaps + UserRole.ATHLETE else setOf(role)
         val result = sessionStore.save(
             SessionSnapshot(
                 userId = id,
@@ -261,7 +238,6 @@ class LocalAuthRepository(
                 activeMode = role,
             ),
         )
-        keyValueStore?.set(PreferenceKeys.identityRoleSelected(id), "1")
         keyValueStore?.set(PreferenceKeys.identityProviders(id), providers.joinToString(",") { it.name })
         val user = AuthUser(
             id = id,

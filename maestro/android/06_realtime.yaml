@@ -9,8 +9,9 @@ appId: com.fitconnect.android.debug
     timeout: 10000
 - tapOn:
     id: "screen_guest_primary"
-- tapOn:
-    id: "screen_auth_secondary"
+- runFlow: ../_unified_email_login_coach.yaml
+- runFlow: _complete_onboarding.yaml
+- runFlow: ../_switch_to_coach_mode.yaml
 - runFlow: _complete_coach_onboarding.yaml
 - extendedWaitUntil:
     visible:

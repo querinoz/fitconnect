@@ -1,8 +1,8 @@
 import {
-  Activity,
   Bell,
   Calendar,
   Home,
+  Map as MapIcon,
   Trophy,
   UserRound,
   UsersRound,
@@ -27,12 +27,25 @@ export function getShellNavItems(
     ];
   }
 
-    return [
-      { href: "/feed", label: nav.feed, icon: UsersRound },
-      { href: "/achievements", label: nav.ascend, icon: Trophy },
-      { href: "/dashboard", label: nav.dashboard, icon: Activity },
-      { href: "/profile", label: nav.profile, icon: UserRound }
-    ];
+  // Canva Zenith reference: Feed · Map · [TRAIN FAB] · Ascend · Profile
+  return [
+    { href: "/feed", label: nav.feed, icon: Home },
+    { href: "/map", label: nav.map ?? "Map", icon: MapIcon },
+    { href: "/dashboard", label: nav.ascend, icon: Trophy },
+    { href: "/profile", label: nav.profile, icon: UserRound }
+  ];
+}
+
+/**
+ * Zenith core screens render their own Canva header (FEED · search capsule · TRAIN ·
+ * ASCEND INTELLIGENCE). The global mobile brand header must not stack on top of them.
+ */
+export const ZENITH_SCREEN_ROUTES = ["/feed", "/map", "/train", "/dashboard"] as const;
+
+export function routeOwnsScreenHeader(pathname: string): boolean {
+  return ZENITH_SCREEN_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
 }
 
 export function resolveActiveNavItem(pathname: string, items: ShellNavItem[]) {

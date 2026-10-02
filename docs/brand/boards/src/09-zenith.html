@@ -1,0 +1,118 @@
+<!-- SIZE:1600x1000 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:1000px;padding:48px 56px 38px;display:flex;flex-direction:column;gap:24px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.note{font-size:12.5px;line-height:1.6;color:var(--inkSubtle)}
+h2{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:12px}
+.wrap{display:grid;grid-template-columns:430px 1fr 400px;gap:26px;flex:1}
+.panel{border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.02)}
+.orbstage{position:relative;height:300px;border-radius:16px;border:1px solid rgba(108,99,255,.24);background:radial-gradient(70% 70% at 50% 45%,rgba(108,99,255,.16),transparent 65%),rgba(255,255,255,.012);display:grid;place-items:center;overflow:hidden}
+.orbBig{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#e6e4ff 0%,#c4c0ff 18%,#6C63FF 62%,#3b34a8 100%);box-shadow:0 0 60px rgba(108,99,255,.55),inset -10px -14px 34px rgba(0,0,0,.4)}
+.halo{position:absolute;border-radius:50%;border:1px solid rgba(108,99,255,.3)}
+.tick{position:absolute;width:1px;background:rgba(108,99,255,.35)}
+.flow{display:flex;align-items:stretch;gap:0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.fstep{flex:1;padding:16px 15px;position:relative}
+.fstep .k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;margin-bottom:8px}
+.fstep .v{font-size:12px;line-height:1.5;color:var(--inkMuted)}
+.fstep+.fstep{border-left:1px solid rgba(255,255,255,.08)}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col .ttl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;margin-bottom:10px}
+.q{border-radius:11px;padding:12px 13px;font-size:12.5px;line-height:1.5;margin-bottom:9px}
+.q.g{border:1px solid rgba(0,224,144,.28);background:rgba(0,224,144,.05);color:var(--ink)}
+.q.b{border:1px solid rgba(255,58,92,.28);background:rgba(255,58,92,.04);color:var(--inkMuted)}
+.li{display:flex;gap:10px;font-size:12px;line-height:1.55;color:var(--inkMuted);margin-bottom:10px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--iris);margin-top:6px;flex:none}
+.dot.r{background:var(--alert)}
+.statebox{display:flex;gap:10px;flex-wrap:wrap}
+.state{border:1px solid rgba(255,255,255,.11);border-radius:11px;padding:11px 13px;flex:1;min-width:110px}
+.state .n{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.12em;color:var(--inkSubtle);margin-bottom:8px}
+.so{width:26px;height:26px;border-radius:50%;margin-bottom:8px}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · ZENITH / 09</div><div class="disp" style="font-size:38px;margin-top:12px">THE INTELLIGENCE LAYER</div></div>
+    <div class="note" style="max-width:600px;text-align:right">Every competitor shipped an AI coach this cycle. The differentiator is no longer <i>that</i> it reasons — it's whether you can check its reasoning. Zenith is built to be audited by the athlete.</div>
+  </div>
+
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="orbstage">
+        <div class="halo" style="width:180px;height:180px"></div>
+        <div class="halo" style="width:238px;height:238px;border-color:rgba(108,99,255,.16)"></div>
+        <div class="tick" style="height:16px;top:32px;left:50%"></div>
+        <div class="tick" style="height:16px;bottom:32px;left:50%"></div>
+        <div class="tick" style="width:16px;height:1px;left:32px;top:50%"></div>
+        <div class="tick" style="width:16px;height:1px;right:32px;top:50%"></div>
+        <div class="orbBig"></div>
+        <div style="position:absolute;bottom:16px;left:0;right:0;text-align:center" class="sys">THE IRIS ORB · ZENITH'S ONLY VISUAL SIGNATURE</div>
+      </div>
+      <div class="panel">
+        <h2>Presence states</h2>
+        <div class="statebox">
+          <div class="state"><div class="so" style="background:radial-gradient(circle at 34% 28%,#8e88ff,#3b34a8);opacity:.5"></div><div class="n">DORMANT</div><div class="note" style="font-size:11px">Nothing changed. Zenith says nothing.</div></div>
+          <div class="state"><div class="so" style="background:radial-gradient(circle at 34% 28%,#c4c0ff,#6C63FF);box-shadow:0 0 16px rgba(108,99,255,.6)"></div><div class="n">SPEAKING</div><div class="note" style="font-size:11px">New signal, attributed.</div></div>
+          <div class="state"><div class="so" style="background:radial-gradient(circle at 34% 28%,#d9ff8a,#C8FF00);box-shadow:0 0 16px rgba(200,255,0,.5)"></div><div class="n">ACTIONED</div><div class="note" style="font-size:11px">You accepted. It turns Volt — once.</div></div>
+        </div>
+        <div class="note" style="margin-top:12px">The orb never animates while the user is reading. Motion means <i>state changed</i>, never "I'm thinking" theatre.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div>
+        <h2>The Zenith chain — <span style="font-weight:400;font-size:11.5px;color:var(--inkSubtle);font-family:'Plus Jakarta Sans'">every output walks all four steps or it doesn't ship</span></h2>
+        <div class="flow">
+          <div class="fstep"><div class="k" style="color:var(--tele)">01 · DATA</div><div class="v">Health Connect core. Watch, ring, strap, manual entry, coach notes, Strava personal sync.</div></div>
+          <div class="fstep"><div class="k" style="color:var(--connect)">02 · UNDERSTANDING</div><div class="v">Normalised against <i>your</i> baseline, not a population average. Windows are named.</div></div>
+          <div class="fstep"><div class="k" style="color:var(--irisSoft)">03 · ADAPTATION</div><div class="v">The plan changes. Not a tip — an edit to a real session on a real date.</div></div>
+          <div class="fstep"><div class="k" style="color:var(--volt)">04 · ACTION</div><div class="v">One tap to accept, one tap to ask why. The "why" is always available.</div></div>
+        </div>
+      </div>
+
+      <div class="panel" style="flex:1">
+        <h2>Zenith voice — <span style="font-weight:400;font-size:11.5px;color:var(--inkSubtle);font-family:'Plus Jakarta Sans'">specific, bounded, never flattering</span></h2>
+        <div class="say">
+          <div class="col">
+            <div class="ttl" style="color:var(--perf)">✓ SOUNDS LIKE ZENITH</div>
+            <div class="q g">"You lost sleep duration, not quality. Hold today at Z2, 55 min."</div>
+            <div class="q g">"Your 7-day load is 18% above your 28-day. That's a build, not a problem — yet."</div>
+            <div class="q g">"I only have 4 nights of HRV. Treat this as directional."</div>
+            <div class="q g" style="margin-bottom:0">"You've moved this session three times. Want to reschedule the block instead?"</div>
+          </div>
+          <div class="col">
+            <div class="ttl" style="color:var(--alert)">✕ NEVER ZENITH</div>
+            <div class="q b">"Great job today, champion! 💪 Keep crushing it!"</div>
+            <div class="q b">"Your body is telling you something. Listen to it."</div>
+            <div class="q b">"Based on my analysis of your biometrics, you may be overtrained."</div>
+            <div class="q b">"Hi! I'm Zenith, your AI companion. How are you feeling today?"</div>
+            <div class="q b" style="margin-bottom:0">"Your HRV suggests early signs of illness."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="panel">
+        <h2>Hard limits</h2>
+        <div class="li"><div class="dot r"></div><div><b style="color:#fff">No diagnosis, ever.</b> Zenith describes training signals. It does not name conditions, suggest illness, or imply a medical finding — including by hint.</div></div>
+        <div class="li"><div class="dot r"></div><div><b style="color:#fff">No invented certainty.</b> Thin data gets a stated confidence, not a rounder number.</div></div>
+        <div class="li"><div class="dot r"></div><div><b style="color:#fff">No personality.</b> No name-tag greeting, no emoji, no first-person feelings, no persistent character.</div></div>
+        <div class="li"><div class="dot r"></div><div><b style="color:#fff">No fear.</b> Never motivate by threat — "you're losing fitness", "don't break your streak".</div></div>
+        <div class="li" style="margin-bottom:0"><div class="dot r"></div><div><b style="color:#fff">No third-party AI training.</b> Data arriving under a partner's terms — Strava's included — is never fed to a model. This is written into the pipeline, not the policy page.</div></div>
+      </div>
+
+      <div class="panel" style="flex:1">
+        <h2>Naming inside Zenith</h2>
+        <div class="note" style="line-height:1.95">
+          <span style="color:var(--perf);font-family:'JetBrains Mono';font-size:10px">✓</span> <b style="color:#fff">Adaptation</b> · the plan edit<br>
+          <span style="color:var(--perf);font-family:'JetBrains Mono';font-size:10px">✓</span> <b style="color:#fff">Signal</b> · a change worth naming<br>
+          <span style="color:var(--perf);font-family:'JetBrains Mono';font-size:10px">✓</span> <b style="color:#fff">Window</b> · the period analysed<br>
+          <span style="color:var(--perf);font-family:'JetBrains Mono';font-size:10px">✓</span> <b style="color:#fff">Confidence</b> · high / moderate / directional<br>
+          <span style="color:var(--alert);font-family:'JetBrains Mono';font-size:10px">✕</span> Insight · Smart · Magic · Brain · Copilot · Assistant
+        </div>
+        <div class="note" style="margin-top:14px">"Insight" is banned because it promises value without committing to any. Zenith either changes the plan or stays quiet.</div>
+      </div>
+    </div>
+  </div>
+</div>

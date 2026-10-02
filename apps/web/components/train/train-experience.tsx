@@ -44,11 +44,22 @@ import {
   setsForHistory
 } from "@/lib/train/persistence";
 import { readinessFromApi } from "@/lib/train/readiness";
-import { recommendPlan } from "@/lib/train/recommend";
 import type { ReadinessView, TrainPlan, TrainSnapshot } from "@/lib/train/types";
 import { TRAIN_PHASE_LABEL } from "@/lib/train/types";
 import { CombatBriefing, CombatLiveBlock } from "@/components/train/combat-session";
-import { TodaySportEngine } from "@/components/train/today-sport-engine";
+import { TodaySessionDetails } from "@/components/train/today-sport-engine";
+import {
+  TrainBestSpot,
+  TrainReadinessRecovery,
+  TrainSelectedSport,
+  TrainTodayWorkout,
+  TrainWeekProgress
+} from "@/components/train/train-today";
+import { ZenithSportSelector } from "@/components/train/zenith-sport-selector";
+import { useTodaySportEngine } from "@/lib/train/use-today-sport-engine";
+import { weekActivity } from "@/lib/train/week-activity";
+import { useT } from "@/lib/i18n-provider";
+import { SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const FILTER_CHIPS = [
@@ -103,6 +114,15 @@ export function TrainExperience() {
   const [combatMuted, setCombatMuted] = useState(false);
   const restored = useRef(false);
   const saveStartedFor = useRef<string | null>(null);
+  const [sportPickerOpen, setSportPickerOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [historyVersion, setHistoryVersion] = useState(0);
+  const t = useT();
+  const engine = useTodaySportEngine({
+    readiness,
+    userId: user?.id ?? "anonymous",
+    legacySportFilter: sport
+  });
 
   const dispatch = useCallback((command: Parameters<typeof reduceTrain>[1]) => {
     setSnapshot((current) => reduceTrain(current, command));
@@ -169,7 +189,13 @@ export function TrainExperience() {
     setRpe(null);
   }, [slotKey, nextReps, nextLoad]);
 
-  const recommendation = useMemo(() => recommendPlan(readiness, undefined, sport), [readiness, sport]);
+  const recommendedPlanId = engine.card.session.legacyPlanId ?? null;
+  // Real completions recorded on this device (history persistence is device-first; cloud sync is separate).
+  const week = useMemo(
+    () => weekActivity(listLocalHistory().map((item) => item.completedAtMs)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [historyVersion, snapshot.phase]
+  );
   const plans = useMemo(
     () =>
       filterPlans({
@@ -335,48 +361,64 @@ export function TrainExperience() {
 
   return (
     <div
-      className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-28 lg:pb-10"
+      className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10"
       data-testid="train-experience"
+      data-zenith-screen="train"
     >
-      <header className="space-y-3">
-        <p className="eos-label-caps text-eos-voltline">TRAIN</p>
-        <h1 className="eos-headline text-4xl italic tracking-tight text-eos-on-surface sm:text-6xl">
+      <header className="relative flex min-h-12 items-center justify-center">
+        <h1 className="zenith-screen-title">{t("zenith", "trainTitle")}</h1>
+        {/* Phase stays announced for assistive tech; the visible title matches the Zenith reference. */}
+        <p className="sr-only" aria-live="polite" data-testid="train-phase">
           {snapshot.phase === "complete" || snapshot.phase === "completing"
             ? "Session in the book."
             : live
               ? "Stay with this block."
               : "Your session is about to begin."}
-        </h1>
-        <p className="max-w-2xl text-sm text-eos-on-surface-muted sm:text-base">
-          Sport Training Engine — today&apos;s session, readiness-aware adaptation, then execute.
-          Heart rate, HRV and calories stay blank unless a connected source provides them.
         </p>
-        <div className="flex flex-wrap gap-2">
-          <StatusChip
-            label={readiness.available && readiness.band ? readiness.band : "DATA UNAVAILABLE"}
-            tone={readiness.available ? "live" : "muted"}
-          />
+        {snapshot.phase === "idle" ? (
+          <a
+            href="#train-library"
+            aria-label={t("zenith", "sessionOptions")}
+            className="absolute right-0 flex size-11 items-center justify-center rounded-full text-white/70 hover:text-white"
+          >
+            <SlidersHorizontal className="h-5 w-5" aria-hidden />
+          </a>
+        ) : null}
+      </header>
+      {offline || snapshot.phase !== "idle" ? (
+        <div className="flex flex-wrap justify-center gap-2">
           {offline ? <StatusChip label="OFFLINE" tone="warn" /> : null}
           {snapshot.phase !== "idle" ? (
             <StatusChip label={TRAIN_PHASE_LABEL[snapshot.phase]} tone={live ? "live" : "muted"} />
           ) : null}
         </div>
-      </header>
+      ) : null}
 
       {snapshot.phase === "idle" ? (
         <>
-          <TodaySportEngine
-            readiness={readiness}
-            userId={user?.id ?? "anonymous"}
-            legacySportFilter={sport}
-            onStartLegacyPlan={(planId) => dispatch({ type: "select_plan", planId })}
+          <TrainSelectedSport sportId={engine.sportId} onChange={() => setSportPickerOpen(true)} />
+          <TrainTodayWorkout
+            engine={engine}
+            onStart={(planId) => dispatch({ type: "select_plan", planId })}
+            detailsOpen={detailsOpen}
+            onToggleDetails={() => setDetailsOpen((v) => !v)}
           />
-          <ReadinessCard readiness={readiness} recommendation={recommendation} onOpen={() => dispatch({ type: "select_plan", planId: recommendation.plan.id })} />
+          {detailsOpen ? <TodaySessionDetails engine={engine} /> : null}
+          <TrainReadinessRecovery readiness={readiness} />
+          <TrainWeekProgress week={week} sourceLabel="Completed sessions on this device" />
+          <TrainBestSpot sportId={engine.sportId} />
+          <ZenithSportSelector
+            open={sportPickerOpen}
+            current={engine.sportId}
+            onSelect={engine.selectSport}
+            onClose={() => setSportPickerOpen(false)}
+          />
         </>
       ) : null}
 
       {snapshot.phase === "idle" && (
-        <>
+        <div id="train-library" className="scroll-mt-4 space-y-4 pt-4">
+          <h2 className="zenith-section-label">{t("zenith", "sessionOptions")}</h2>
           <FilterBar
             sport={sport}
             difficulty={difficulty}
@@ -401,14 +443,14 @@ export function TrainExperience() {
                 <WorkoutCard
                   key={item.id}
                   plan={item}
-                  recommended={item.id === recommendation.plan.id}
+                  recommended={item.id === recommendedPlanId}
                   selected={item.id === snapshot.planId}
                   onSelect={() => dispatch({ type: "select_plan", planId: item.id })}
                 />
               ))
             )}
           </section>
-        </>
+        </div>
       )}
 
       {snapshot.phase === "prep" && plan ? (
@@ -578,6 +620,7 @@ export function TrainExperience() {
           prs={devicePrs(snapshot.sets, listLocalHistory(), snapshot.sessionId)}
           onRetry={() => void saveCompletion(snapshot)}
           onNew={() => {
+            setHistoryVersion((v) => v + 1);
             saveStartedFor.current = null;
             clearTrainSnapshot();
             setAscendNote(null);
@@ -614,41 +657,6 @@ export function TrainExperience() {
 
       {snapshot.phase === "idle" ? <LocalHistory /> : null}
     </div>
-  );
-}
-
-function ReadinessCard({
-  readiness,
-  recommendation,
-  onOpen
-}: {
-  readiness: ReadinessView;
-  recommendation: ReturnType<typeof recommendPlan>;
-  onOpen: () => void;
-}) {
-  return (
-    <BentoCard label="NOW" elevation="2" className="overflow-hidden">
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div>
-          <p className="eos-headline text-4xl text-eos-voltline">
-            {readiness.band ?? "STANDBY"}
-          </p>
-          <p className="mt-2 text-sm text-eos-on-surface-muted">{readiness.detail}</p>
-          <p className="mt-4 text-sm">{recommendation.reason}</p>
-        </div>
-        <div className="rounded-2xl border border-eos-outline bg-eos-floor/60 p-4">
-          <p className="eos-label-caps text-eos-connect">Recommended</p>
-          <p className="mt-2 font-display text-xl">{recommendation.plan.title}</p>
-          <p className="text-sm text-eos-on-surface-muted">
-            {recommendation.plan.durationMin} min · {recommendation.plan.difficulty} ·{" "}
-            {recommendation.adapted ? "adapted" : "catalog default"}
-          </p>
-          <PrimaryButton className="mt-4" onClick={onOpen}>
-            Open prep
-          </PrimaryButton>
-        </div>
-      </div>
-    </BentoCard>
   );
 }
 

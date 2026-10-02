@@ -7,6 +7,7 @@ import { useAuthStore } from "@/lib/auth-store";
 import { persistClientAuthSession } from "@/lib/auth/complete-login";
 import { authBackend } from "@/lib/auth/auth-backend";
 import { isAllowedDemoSessionId } from "@/lib/auth/demo-session";
+import { isLandingPath } from "@/lib/landing/landing-path";
 
 const AuthStoreFirebaseSync = dynamic(
   () => import("@/components/auth-store-firebase-sync").then((m) => m.AuthStoreFirebaseSync),
@@ -51,7 +52,7 @@ export function AuthStoreProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   return (
     <AuthStoreRehydrate>
-      {pathname !== "/" ? <AuthStoreFirebaseSync /> : null}
+      {!isLandingPath(pathname) ? <AuthStoreFirebaseSync /> : null}
       {children}
     </AuthStoreRehydrate>
   );

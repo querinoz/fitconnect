@@ -1,0 +1,124 @@
+<!-- SIZE:1600x920 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:920px;padding:46px 56px 34px;display:flex;flex-direction:column;gap:24px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.note{font-size:12.5px;line-height:1.6;color:var(--inkSubtle)}
+h2{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:13px}
+.wrap{display:grid;grid-template-columns:1fr 380px;gap:30px;flex:1}
+.row{display:flex;gap:20px;align-items:flex-start;margin-bottom:24px}
+.it{display:flex;flex-direction:column;align-items:center;gap:9px}
+.it .cap{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.11em;color:var(--inkSubtle);text-align:center;line-height:1.5}
+.icon{background:linear-gradient(162deg,#131c30,#070B14);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.09)}
+.icon::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 108%,rgba(200,255,0,.22),transparent 62%)}
+.i120{width:120px;height:120px;border-radius:27px}
+.i84{width:84px;height:84px;border-radius:19px}
+.i64{width:64px;height:64px;border-radius:15px}
+.i64c{width:64px;height:64px;border-radius:50%}
+.i40{width:40px;height:40px;border-radius:9px}
+.i28{width:28px;height:28px;border-radius:7px}
+/* watch */
+.watch{width:150px;height:178px;border-radius:42px;background:linear-gradient(160deg,#2a2f3c,#13161e);padding:9px;box-shadow:0 20px 44px rgba(0,0,0,.6)}
+.wface{width:100%;height:100%;border-radius:34px;background:#000;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.wring{position:absolute;width:118px;height:118px;border-radius:50%;border:5px solid rgba(255,255,255,.07)}
+.wring2{position:absolute;width:118px;height:118px;border-radius:50%;border:5px solid transparent;border-top-color:var(--volt);border-right-color:var(--volt);transform:rotate(34deg);box-shadow:0 0 16px rgba(200,255,0,.35)}
+.wnum{font-family:'Plus Jakarta Sans';font-weight:200;font-size:40px;line-height:.9;letter-spacing:-.05em;color:#fff;position:relative}
+.wlbl{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.16em;color:var(--inkSubtle);position:relative}
+/* splash */
+.splash{width:172px;height:300px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:radial-gradient(80% 50% at 50% 88%,rgba(200,255,0,.14),transparent 60%),linear-gradient(180deg,#0a1020,#070B14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative}
+.splash .wm{font-family:Syne;font-weight:800;font-size:17px;letter-spacing:-.03em}
+.splash .tl{position:absolute;bottom:22px;font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:.2em;color:var(--inkSubtle)}
+.panel{border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:17px 19px;background:rgba(255,255,255,.02);margin-bottom:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl td{padding:7px 8px 7px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--inkMuted);line-height:1.45;vertical-align:top}
+.tbl td:first-child{color:var(--inkSubtle);font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.11em;white-space:nowrap;width:96px;padding-top:9px}
+.li{display:flex;gap:10px;font-size:12px;line-height:1.55;color:var(--inkMuted);margin-bottom:9px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--volt);margin-top:6px;flex:none}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · IDENTITY / 02</div><div class="disp" style="font-size:38px;margin-top:12px">DIGITAL TOUCHPOINTS</div></div>
+    <div class="note" style="max-width:540px;text-align:right">The mark lives in a container, never floating. The container is always floor-to-carbon with one Voltline glow rising from the bottom edge — so the icon reads as an instrument face lit from below.</div>
+  </div>
+
+  <div class="wrap">
+    <div>
+      <h2>App icon system</h2>
+      <div class="row">
+        <div class="it"><div class="icon i120"><img src="mark-flat.svg" style="width:76px;position:relative"></div><div class="cap">iOS APP ICON<br>1024 · 27px radius @120</div></div>
+        <div class="it"><div class="icon i120" style="border-radius:50%"><img src="mark-flat.svg" style="width:70px;position:relative"></div><div class="cap">ANDROID ADAPTIVE<br>108dp · safe zone 66dp</div></div>
+        <div class="it"><div class="icon i84"><img src="mark-flat.svg" style="width:54px;position:relative"></div><div class="cap">PLAY STORE<br>512</div></div>
+        <div class="it"><div class="icon i64c"><img src="mark-flat.svg" style="width:40px;position:relative"></div><div class="cap">SOCIAL AVATAR<br>circular crop</div></div>
+        <div class="it"><div class="icon i40"><img src="mark-flat.svg" style="width:26px;position:relative"></div><div class="cap">NOTIFICATION<br>24 · mono</div></div>
+        <div class="it"><div class="icon i28"><img src="mark-flat.svg" style="width:18px;position:relative"></div><div class="cap">FAVICON<br>16 / 32</div></div>
+      </div>
+
+      <h2>Wear &amp; launch</h2>
+      <div class="row" style="margin-bottom:0;align-items:flex-end">
+        <div class="it">
+          <div class="watch"><div class="wface">
+            <div class="wring"></div><div class="wring2"></div>
+            <div class="wlbl">READINESS</div><div class="wnum">72</div>
+            <div class="wlbl" style="color:var(--perf)">▲ 6</div>
+          </div></div>
+          <div class="cap">WEAR OS WATCH FACE<br>one ring · one number</div>
+        </div>
+        <div class="it">
+          <div class="watch"><div class="wface" style="justify-content:flex-start;padding-top:26px;gap:9px">
+            <div class="wlbl">Z3 · INTERVAL 4/8</div>
+            <div class="wnum" style="font-size:34px;color:var(--volt)">1:42</div>
+            <div style="display:flex;gap:3px;position:relative">
+              <div style="width:8px;height:22px;border-radius:2px;background:#5b9bd1"></div><div style="width:8px;height:30px;border-radius:2px;background:#97c459"></div>
+              <div style="width:8px;height:38px;border-radius:2px;background:#C8FF00"></div><div style="width:8px;height:26px;border-radius:2px;background:#5dcaa5"></div>
+            </div>
+            <div class="wlbl" style="margin-top:4px">HR 168 · 91% MAX</div>
+          </div></div>
+          <div class="cap">WEAR · LIVE SESSION<br>legible at a glance, at speed</div>
+        </div>
+        <div class="it">
+          <div class="splash">
+            <img src="mark.svg" style="width:78px">
+            <div class="wm"><span style="color:#fff">Fit</span><span style="color:var(--volt)">Connect</span></div>
+            <div class="tl">TRAIN THE SIGNAL</div>
+          </div>
+          <div class="cap">SPLASH · 400ms<br>mark settles, never bounces</div>
+        </div>
+        <div class="it">
+          <div class="splash" style="justify-content:flex-end;padding-bottom:34px;gap:0">
+            <div style="position:absolute;top:0;left:0;right:0;height:150px;background:radial-gradient(60% 70% at 50% 30%,rgba(108,99,255,.28),transparent 64%)"></div>
+            <img src="mark-flat.svg" style="width:34px;position:absolute;top:22px;left:22px">
+            <div style="font-family:Syne;font-weight:800;font-size:20px;line-height:1.05;letter-spacing:-.03em;text-align:left;width:100%;padding:0 20px">Bring<br>everything<br><span style="color:var(--volt)">you own.</span></div>
+            <div style="width:calc(100% - 40px);background:var(--volt);color:#0f1400;font-weight:700;font-size:11px;padding:10px;border-radius:9px;text-align:center;margin-top:16px">Connect a device</div>
+          </div>
+          <div class="cap">ONBOARDING · STEP 1<br>one decision per screen</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Container rules</h2>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">The icon container is never pure black</b> and never Voltline. Floor-to-carbon gradient, 162°, with a Volt glow rising from the bottom edge at 22% maximum.</div></div>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">The mark occupies 62–66% of the container width.</b> Tighter reads as cramped; looser reads as a placeholder.</div></div>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">Android adaptive:</b> the mark must survive the circle, squircle, rounded-square and teardrop masks. Keep everything inside the 66dp safe zone — the ECG tail is the first thing to get clipped.</div></div>
+        <div class="li" style="margin-bottom:0"><div class="dot"></div><div><b style="color:#fff">Never place the wordmark in an app icon.</b> At 40 px it becomes a smudge and the mark loses its only job.</div></div>
+      </div>
+
+      <div class="panel">
+        <h2>Wear doctrine</h2>
+        <table class="tbl">
+          <tr><td>GLANCE</td><td>One number, one ring, one delta. Anything a third element adds, it subtracts from legibility at 3 m/s.</td></tr>
+          <tr><td>AOD</td><td>Mono white on pure black. No Voltline in always-on — it burns and it drains.</td></tr>
+          <tr><td>SESSION</td><td>Elapsed or remaining in Volt; everything else mono. Zone colour is the only other hue on screen.</td></tr>
+          <tr><td>COMPLICATION</td><td>Flat mark, 24 px, mono. No glow, no ring.</td></tr>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-bottom:0">
+        <h2>Splash motion</h2>
+        <div class="note">Mark fades in at 0 ms and settles over <b style="color:#fff">400 ms</b> on <span class="mono" style="color:var(--volt);font-family:'JetBrains Mono'">kinetic</span> easing. The ECG pulse draws once, left to right, over the last 180 ms.<br><br>It does <b style="color:var(--alert)">not</b> bounce, scale past 1.0, or rotate. <span class="mono" style="font-family:'JetBrains Mono';color:var(--inkSubtle)">snap</span> easing is forbidden here — the mark contains a number's worth of meaning and overshoot reads as instability.<br><br>Reduced motion: the mark is simply present.</div>
+      </div>
+    </div>
+  </div>
+</div>

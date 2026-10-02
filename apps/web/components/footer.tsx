@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Instagram } from "lucide-react";
+import { Instagram, Map as MapIcon } from "lucide-react";
 import { Logo } from "./brand/logo";
 import { Wordmark } from "./brand/wordmark";
 import { useT } from "@/lib/i18n-provider";
@@ -26,6 +26,7 @@ export function Footer() {
   const company = [
     { label: t("nav", "forCoaches"), href: "/trainer" },
     { label: t("footer", "about"), href: "/#methodology" },
+    { label: "Investors", href: "/investors" },
     {
       label: t("footer", "careers"),
       href: `mailto:${FITCONNECT_CONTACT_EMAIL}?subject=${encodeURIComponent("FitConnect careers")}`
@@ -48,12 +49,7 @@ export function Footer() {
   ];
 
   const social = [
-    { label: "Instagram", icon: Instagram, href: FITCONNECT_INSTAGRAM_URL },
-    {
-      label: "GitHub",
-      icon: Github,
-      href: "https://github.com/querinoz/fitconnect"
-    }
+    { label: "Instagram", icon: Instagram, href: FITCONNECT_INSTAGRAM_URL }
   ];
 
   return (
@@ -141,11 +137,11 @@ export function Footer() {
             {t("footer", "buildBody")}
           </p>
           <Link
-            href="https://github.com/querinoz/fitconnect"
+            href="/investors"
             className="inline-flex items-center gap-1.5 mt-3 text-sm text-brand-300 hover:text-brand-200 font-semibold"
           >
-            <Github aria-hidden="true" className="h-4 w-4" />
-            {t("footer", "seeRepo")}
+            <MapIcon aria-hidden="true" className="h-4 w-4" />
+            {t("footer", "seeRoadmap")}
           </Link>
         </div>
       </div>

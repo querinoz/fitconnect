@@ -4,6 +4,7 @@ import {
   cancelCoachSession,
   rescheduleCoachSession
 } from "@/lib/db/sessions-mutate";
+import { hasEntitlement } from "@/lib/identity/access";
 
 /**
  * Coach-owned session mutations.
@@ -36,7 +37,7 @@ async function mutateSession(
   if (!auth.ok) return auth.response;
 
   // Athletes cannot perform coach-only mutations
-  if (!auth.demo && auth.user.role !== "coach" && auth.user.role !== "admin") {
+  if (!hasEntitlement(auth.access, "coach") && auth.user.role !== "admin") {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 

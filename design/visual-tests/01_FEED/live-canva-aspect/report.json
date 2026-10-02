@@ -1,0 +1,44 @@
+{
+  "reference": "/home/claude/fitconnect/design/reference/screens/01_FEED.png",
+  "implementation": "/home/claude/fitconnect/design/visual-tests/live-canva-aspect/01_FEED.png",
+  "width": 239,
+  "height": 519,
+  "meanAbsDiff": 27.3155,
+  "mismatchRatio": 0.210398,
+  "mismatchedPixels": 26098,
+  "passMeanThreshold": 18,
+  "passMismatchThreshold": 0.12,
+  "rawPass": false,
+  "screen": "01_FEED",
+  "classes": {
+    "FRAME": {
+      "pixelShare": 0.0696,
+      "meanAbsDiff": 0,
+      "mismatchRatio": 0
+    },
+    "STRUCTURE": {
+      "pixelShare": 0.427,
+      "meanAbsDiff": 29.6591,
+      "mismatchRatio": 0.190995
+    },
+    "DYNAMIC_ASSET": {
+      "pixelShare": 0.5033,
+      "meanAbsDiff": 29.1055,
+      "mismatchRatio": 0.255962
+    }
+  },
+  "dynamicAssetVariance": {
+    "pixelShare": 0.5033,
+    "meanAbsDiff": 29.1055,
+    "mismatchRatio": 0.255962
+  },
+  "screenRect": [
+    0.0251,
+    0,
+    0.9456,
+    1
+  ],
+  "gate": "STRUCTURE mismatchRatio <= 0.12 (DYNAMIC_ASSET classified separately; FRAME = device bezel, not scored)",
+  "pass": false,
+  "generatedAt": "2026-09-24T23:49:55.949Z"
+}

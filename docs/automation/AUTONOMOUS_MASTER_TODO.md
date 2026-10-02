@@ -136,7 +136,7 @@ Anonymous write surface: **0**.
 
 - [x] MapLibre reachability re-analysed properly (direct/transitive, bundle, server vs
       client, reachable API) — verdict reversed and the upgrade applied.
-- [x] ONE LOGIN verified on web: role selection is signup-only; the persona-OAuth shortcut
+- [x] *(Superseded 2026-09-24: there is no role selection at all — see docs/architecture/IDENTITY_AND_ACCESS.md.)* ONE LOGIN verified on web: role selection is signup-only; the persona-OAuth shortcut
       is gated by `authBackend() !== "demo"`; zero forbidden markers.
 - [x] `lib/db/client.ts` — Prisma construction error no longer logs `DATABASE_URL`.
 - [x] Logging sweep: 4 `console.*` calls, two dev-only, zero secret-shaped.

@@ -18,7 +18,7 @@ struct AuthView: View {
                         Text("FitConnect")
                             .font(.system(size: 34, weight: .bold, design: .rounded))
                             .foregroundStyle(EosColors.textPrimary)
-                        Text(services.auth.headline(for: nil))
+                        Text(services.auth.headline())
                             .font(.title3)
                             .foregroundStyle(EosColors.textSecondary)
                     }
@@ -77,7 +77,7 @@ struct AuthView: View {
                             .foregroundStyle(EosColors.alert)
                     }
 
-                    Text("Athlete and Coach are modes of one identity. There is no separate coach login.")
+                    Text("One FitConnect account on every device. Sign in with email or Apple.")
                         .font(.footnote)
                         .foregroundStyle(EosColors.muted)
                 }

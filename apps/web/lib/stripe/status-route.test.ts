@@ -1,13 +1,17 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { GET } from "@/app/api/stripe/status/route";
 
-vi.mock("@/lib/api/require-auth", () => ({
-  requireAuth: vi.fn(async () => ({
-    ok: true as const,
-    user: { id: "u1", role: "coach", email: "c@fitconnect.local" },
-    demo: false
-  }))
-}));
+vi.mock("@/lib/api/require-auth", async () => {
+  const { testAccess } = await import("@/lib/identity/test-access");
+  return {
+    requireAuth: vi.fn(async () => ({
+      ok: true as const,
+      user: { id: "u1", role: "coach", email: "c@fitconnect.local" },
+      demo: false,
+      access: testAccess({ uid: "u1", coach: true })
+    }))
+  };
+});
 
 vi.mock("@/lib/stripe/persistence", () => ({
   getSubscriptionPg: vi.fn(async () => ({
@@ -27,6 +31,8 @@ vi.mock("@/lib/stripe/server", () => ({
 }));
 
 import { isStripeLive } from "@/lib/stripe/server";
+import { requireAuth } from "@/lib/api/require-auth";
+import { testAccess } from "@/lib/identity/test-access";
 import { getConnectAccountPg, getSubscriptionPg } from "@/lib/stripe/persistence";
 
 describe("stripe status route fail-closed", () => {
@@ -57,5 +63,18 @@ describe("stripe status route fail-closed", () => {
       payoutsEnabled: true,
       onboardingComplete: true
     });
+  });
+
+  it("does not surface coach connect data to an athlete whose role mirror says coach", async () => {
+    vi.mocked(isStripeLive).mockReturnValue(true);
+    vi.mocked(requireAuth).mockResolvedValueOnce({
+      ok: true as const,
+      user: { id: "u2", role: "coach", email: "a@fitconnect.local" },
+      demo: false,
+      access: testAccess({ uid: "u2", coach: false })
+    } as never);
+    const res = await GET(new Request("http://localhost/api/stripe/status"));
+    const json = await res.json();
+    expect(json.connect).toBeNull();
   });
 });

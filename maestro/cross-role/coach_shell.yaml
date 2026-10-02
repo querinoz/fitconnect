@@ -8,14 +8,37 @@ appId: com.fitconnect.android
     timeout: 20000
 - tapOn: "Continue"
 - runFlow: ../_unified_email_login_coach.yaml
+# Every account lands as an Athlete: finish athlete onboarding, then switch to Coach in Profile.
+- repeat:
+    times: 8
+    commands:
+      - runFlow:
+          when:
+            visible: "Continue"
+          commands:
+            - tapOn: "Continue"
+      - runFlow:
+          when:
+            visible: "Skip for now"
+          commands:
+            - tapOn: "Skip for now"
+      - runFlow:
+          when:
+            visible:
+              id: "onboarding_finish"
+          commands:
+            - tapOn:
+                id: "onboarding_finish"
+- runFlow: ../_switch_to_coach_mode.yaml
 - repeat:
     times: 16
     commands:
       - runFlow:
           when:
-            visible: "ACTIVE EXPERIENCE"
+            visible: "CURRENT EXPERIENCE"
           commands:
-            - tapOn: "Coach"
+            - tapOn:
+                id: "mode_option_coach"
       - runFlow:
           when:
             visible: "Enter Coach OS"

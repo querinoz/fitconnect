@@ -2,6 +2,7 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import { requireCoachId, requireAthleteId, requireAuth } from "./require-auth";
 import { encodeUnsignedTestJwt } from "@/lib/auth/firebase-id-token";
 import { lookupIdentityRole } from "@/lib/identity/repository";
+import { resolveEntitlements } from "@/lib/identity/entitlements";
 
 vi.mock("@/lib/auth/supabase/client", () => ({
   isDemoMode: () => false
@@ -22,9 +23,26 @@ vi.mock("@/lib/identity/entitlements", async () => {
   return {
     ...actual,
     listCapabilities: vi.fn(async () => [] as const),
-    readPreferredActiveMode: vi.fn(async () => null)
+    readPreferredActiveMode: vi.fn(async () => null),
+    resolveEntitlements: vi.fn(async () => ATHLETE_ONLY)
   };
 });
+
+const ATHLETE_ONLY = {
+  planId: "athlete",
+  planCapabilities: ["athlete"],
+  status: "none",
+  gracePeriodEndsAt: null,
+  live: false
+} as const;
+
+const LIVE_COACH_PLAN = {
+  planId: "coach",
+  planCapabilities: ["athlete", "coach"],
+  status: "active",
+  gracePeriodEndsAt: null,
+  live: true
+} as const;
 
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),
@@ -55,13 +73,35 @@ describe("require-auth production IDOR", () => {
     }
   });
 
-  it("returns the authenticated coach when no param is supplied", async () => {
-    vi.mocked(lookupIdentityRole).mockResolvedValue("coach");
+  it("returns the authenticated coach when no param is supplied (live coach plan)", async () => {
+    vi.mocked(lookupIdentityRole).mockResolvedValue("athlete");
+    vi.mocked(resolveEntitlements).mockResolvedValueOnce({ ...LIVE_COACH_PLAN, planCapabilities: [...LIVE_COACH_PLAN.planCapabilities] });
     const result = await requireCoachId(authedRequest("coach-self", "/api/v1/roster"));
     expect("coachId" in result).toBe(true);
     if ("coachId" in result) {
       expect(result.coachId).toBe("coach-self");
     }
+  });
+
+  it("a legacy user_roles 'coach' row without a live plan is NOT a coach", async () => {
+    vi.mocked(lookupIdentityRole).mockResolvedValue("coach");
+    const result = await requireCoachId(authedRequest("coach-self", "/api/v1/roster"));
+    expect("ok" in result && result.ok === false).toBe(true);
+    if ("ok" in result && result.ok === false) {
+      expect(result.response.status).toBe(403);
+    }
+  });
+
+  it("an expired coach plan loses coach endpoints", async () => {
+    vi.mocked(lookupIdentityRole).mockResolvedValue("athlete");
+    vi.mocked(resolveEntitlements).mockResolvedValueOnce({
+      ...LIVE_COACH_PLAN,
+      planCapabilities: [...LIVE_COACH_PLAN.planCapabilities],
+      status: "canceled",
+      live: false
+    });
+    const result = await requireCoachId(authedRequest("coach-self", "/api/v1/roster"));
+    expect("ok" in result && result.ok === false).toBe(true);
   });
 
   it("allows admin to target another coach", async () => {

@@ -1,0 +1,66 @@
+{
+  "source": "Canva FitConnect Zenith™ visual reference (user-supplied)",
+  "canvaUrl": "https://www.canva.com/M/MAHWGD2s4NE",
+  "localPath": "design/reference/canva-zenith-reference.jpg",
+  "screenCrops": [
+    "design/reference/screens/01_FEED.png",
+    "design/reference/screens/02_MAP.png",
+    "design/reference/screens/03_TRAIN.png",
+    "design/reference/screens/04_ASCEND.png"
+  ],
+  "figmaFile": "https://www.figma.com/design/ZynrYiAZztfSagbTQZotFA",
+  "immutable": true,
+  "retrievedAt": "2026-09-24",
+  "dimensions": { "width": 1024, "height": 575, "unit": "px" },
+  "aspectRatio": "≈1.78 (four phone mockups side-by-side)",
+  "screenCount": 4,
+  "approxScreenBoundaries": [
+    { "id": "01_FEED", "xNorm": [0.0, 0.25], "label": "FEED" },
+    { "id": "02_MAP", "xNorm": [0.25, 0.5], "label": "SPORTS INTELLIGENCE MAP™" },
+    { "id": "03_TRAIN", "xNorm": [0.5, 0.75], "label": "TRAIN" },
+    { "id": "04_ASCEND", "xNorm": [0.75, 1.0], "label": "ASCEND INTELLIGENCE" }
+  ],
+  "palette": {
+    "floor": "#070B14",
+    "voltline": "#C8FF00",
+    "iris": "#6C63FF",
+    "telemetry": "#3CD7FF",
+    "glassFill": "rgba(255,255,255,0.06)",
+    "glassBorder": "rgba(255,255,255,0.10)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255,255,255,0.70)",
+    "textMuted": "rgba(255,255,255,0.45)"
+  },
+  "observations": {
+    "navigation": "5 slots — Feed · Map · TRAIN (elevated Volt FAB with chevron) · Ascend · Profile",
+    "trainFab": "Large circular Voltline button, black chevron-up, breaks above dock",
+    "cards": "16–24px radius glass surfaces, 1px hairline border, soft blur ~20–30px",
+    "map": "Search capsule + sport icon chips + type/skill chips + star Master markers + bottom sheet",
+    "dataRule": "Reference metrics are visual examples — production must show MISSING/UNAVAILABLE/NOT_CONNECTED when real data absent"
+  },
+  "componentInventory": [
+    "AppShell",
+    "BottomNavigation",
+    "TrainFab",
+    "FeedHeader",
+    "StoriesRow",
+    "ActivityCard",
+    "NextActionCard",
+    "MapSearch",
+    "SportChipRow",
+    "FilterChipRow",
+    "SpotMarker",
+    "SpotDetailSheet",
+    "TrainSportHeader",
+    "TodayWorkoutCard",
+    "ReadinessRing",
+    "RecoveryCard",
+    "WeekProgress",
+    "BestSpotStrip",
+    "AscendGlanceRings",
+    "AiInsightCard",
+    "NutritionCard",
+    "AchievementHex",
+    "ConnectedDevicesCard"
+  ]
+}

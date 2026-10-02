@@ -1,0 +1,93 @@
+<!-- SIZE:1600x1060 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:1060px;padding:48px 56px 38px;display:flex;flex-direction:column;gap:22px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.note{font-size:12.5px;line-height:1.6;color:var(--inkSubtle)}
+.wrap{display:grid;grid-template-columns:760px 1fr;gap:32px;flex:1}
+.map{position:relative;border:1px solid rgba(255,255,255,.10);border-radius:16px;background:
+  radial-gradient(70% 60% at 78% 22%,rgba(200,255,0,.10),transparent 62%),rgba(255,255,255,.015);height:100%}
+.ax{position:absolute;background:rgba(255,255,255,.14)}
+.axv{left:50%;top:34px;bottom:34px;width:1px}
+.axh{top:50%;left:34px;right:34px;height:1px}
+.axlbl{position:absolute;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--inkSubtle)}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px}
+.node .d{width:9px;height:9px;border-radius:50%;background:var(--inkMuted);box-shadow:0 0 0 4px rgba(255,255,255,.05)}
+.node .n{font-size:11.5px;font-weight:600;color:var(--inkMuted);white-space:nowrap}
+.node.us .d{width:15px;height:15px;background:var(--volt);box-shadow:0 0 22px rgba(200,255,0,.7),0 0 0 6px rgba(200,255,0,.12)}
+.node.us .n{font-family:Syne;font-weight:800;font-size:16px;color:var(--volt);letter-spacing:-.01em}
+.zone{position:absolute;border:1px dashed rgba(200,255,0,.35);border-radius:18px;background:rgba(200,255,0,.045)}
+.zonelbl{position:absolute;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--volt)}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--inkSubtle);padding:0 9px 8px 0;font-weight:500}
+.tbl td{padding:9px 9px 9px 0;border-top:1px solid rgba(255,255,255,.07);vertical-align:top;line-height:1.45;color:var(--inkMuted)}
+.tbl td b{color:#fff;font-weight:600}
+.panel{border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:17px 19px;background:rgba(255,255,255,.02)}
+h2{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:12px}
+.fact{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.12em;color:var(--perf);border:1px solid rgba(0,224,144,.3);padding:2px 6px;border-radius:4px;margin-right:6px}
+.rec{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.12em;color:var(--rec);border:1px solid rgba(255,176,32,.3);padding:2px 6px;border-radius:4px;margin-right:6px}
+.li{display:flex;gap:10px;font-size:12px;line-height:1.55;color:var(--inkMuted);margin-bottom:10px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--volt);margin-top:6px;flex:none}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · STRATEGY / 06</div><div class="disp" style="font-size:38px;margin-top:12px">THE WHITESPACE</div></div>
+    <div class="note" style="max-width:540px;text-align:right">Everyone is racing to own <i>one</i> body and <i>one</i> ecosystem. Nobody is trying to be the layer that works across all of them — because the incumbents are structurally unable to.</div>
+  </div>
+
+  <div class="wrap">
+    <div class="map">
+      <div class="ax axv"></div><div class="ax axh"></div>
+      <div class="axlbl" style="left:50%;top:12px;transform:translateX(-50%)">OPEN · SOURCE-AGNOSTIC</div>
+      <div class="axlbl" style="left:50%;bottom:12px;transform:translateX(-50%)">CLOSED · OWNS THE HARDWARE</div>
+      <div class="axlbl" style="left:20px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center">SOLO · MY BODY</div>
+      <div class="axlbl" style="right:-12px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center">SOCIAL · MY WORLD</div>
+
+      <div class="zone" style="right:56px;top:66px;width:300px;height:220px"></div>
+      <div class="zonelbl" style="right:70px;top:78px">UNCLAIMED · OPEN + SOCIAL + ALL-SPORT</div>
+
+      <div class="node us" style="left:76%;top:22%"><div class="d"></div><div class="n">FitConnect</div></div>
+
+      <div class="node" style="left:24%;top:76%"><div class="d"></div><div class="n">WHOOP</div></div>
+      <div class="node" style="left:32%;top:86%"><div class="d"></div><div class="n">Oura</div></div>
+      <div class="node" style="left:44%;top:70%"><div class="d"></div><div class="n">Garmin</div></div>
+      <div class="node" style="left:30%;top:60%"><div class="d"></div><div class="n">Google Health / Fitbit</div></div>
+      <div class="node" style="left:26%;top:46%"><div class="d"></div><div class="n">Apple Fitness+</div></div>
+      <div class="node" style="left:66%;top:56%"><div class="d"></div><div class="n">Strava</div></div>
+      <div class="node" style="left:58%;top:82%"><div class="d"></div><div class="n">Peloton</div></div>
+      <div class="node" style="left:70%;top:88%"><div class="d"></div><div class="n">Nike NRC / NTC</div></div>
+      <div class="node" style="left:60%;top:34%"><div class="d"></div><div class="n">ABC Trainerize</div></div>
+      <div class="node" style="left:40%;top:30%"><div class="d"></div><div class="n">MyFitnessPal</div></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="panel">
+        <h2>What the incumbents can't do — <em style="font-style:normal;font-weight:400;font-size:11px;color:var(--inkSubtle);font-family:'Plus Jakarta Sans'">and why it's structural, not lazy</em></h2>
+        <table class="tbl">
+          <tr><th style="width:118px">Player</th><th>What they own</th><th>Where the door is open</th></tr>
+          <tr><td><b>WHOOP</b></td><td>Recovery &amp; strain, "The Best Obsess", elite-adjacent identity</td><td>Their own strap only. No social graph. Subscription-gated hardware lock-in.</td></tr>
+          <tr><td><b>Oura</b></td><td>Readiness + a "translation device for your body"; repositioned to holistic health</td><td>Sleep-and-readiness frame; not a training system, no sport specificity, no coaches.</td></tr>
+          <tr><td><b>Garmin</b></td><td>Device depth, multi-sport hardware credibility</td><td>Connect+ put AI insight behind a paywall on devices people already paid four figures for. Trust debt.</td></tr>
+          <tr><td><b>Strava</b></td><td>The social graph of movement; "a world connected through movement"</td><td>Nov 2024 API terms: third parties may show a user's Strava data <i>only to that user</i>, and may not use it in AI models. They closed the ecosystem they built.</td></tr>
+          <tr><td><b>Google Health<br>(ex-Fitbit)</b></td><td>Gemini health coach; mass-market wellness</td><td>General wellness, not sport performance. Android-ecosystem gravity, no coach marketplace.</td></tr>
+          <tr><td><b>Apple</b></td><td>Default position on the wrist; Fitness+ content</td><td>Walled by definition. An AI coaching tier has been widely reported for 2026 but is unannounced.</td></tr>
+          <tr><td><b>Peloton /<br>Nike</b></td><td>Content, instructors, brand heat</td><td>Content libraries, not operating systems. No interoperability story.</td></tr>
+          <tr><td><b>ABC Trainerize</b></td><td>The coach's back office</td><td>B2B tool. Athletes tolerate it; they don't love it. No consumer pull.</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>The claim FitConnect can defend</h2>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">Your performance data should work for you, wherever it comes from.</b> Not a slogan — a product constraint. Health Connect is the data core; every other source is a peer, not a master.</div></div>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">Every sport, not every workout.</b> 50+ sport types as first-class citizens, not a "other activity" dropdown.</div></div>
+        <div class="li"><div class="dot"></div><div><b style="color:#fff">The people are part of the system.</b> Coach, club and feed in the same OS as the telemetry — nobody else has both halves.</div></div>
+        <div class="li" style="margin-bottom:0"><div class="dot"></div><div><b style="color:#fff">Intelligence that shows its work.</b> Zenith attributes every claim. In a year when every competitor shipped an AI coach, attribution is the differentiator — not the AI.</div></div>
+      </div>
+
+      <div class="panel" style="padding:14px 18px">
+        <div class="note"><span class="fact">FACT</span>Strava API terms (Nov 2024) · Garmin Connect+ launch &amp; backlash (2025) · Google Health rebrand + Gemini coach (2026) · WHOOP "The Best Obsess" · Oura repositioning. &nbsp;<span class="rec">RECOMMENDATION</span>Axis placement and the whitespace claim are strategic judgement, not measured data.</div>
+      </div>
+    </div>
+  </div>
+</div>

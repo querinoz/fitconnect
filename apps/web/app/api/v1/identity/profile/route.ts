@@ -6,6 +6,7 @@ import {
   getIdentityProfile,
   updateIdentityProfile
 } from "@/lib/identity/repository";
+import { ensureCapabilityFromRoleAssign } from "@/lib/identity/entitlements";
 
 export async function GET(request: Request) {
   const limited = await enforceRateLimit(request, "identity");
@@ -22,6 +23,10 @@ export async function GET(request: Request) {
       timezone: null,
       accent: null,
       role: auth.user.role,
+      capabilities: auth.access.capabilities,
+      activeMode: auth.access.activeMode,
+      admin: auth.access.admin,
+      coach: auth.access.coach,
       onboardingCompleted: true,
       onboardingStep: 0
     });
@@ -33,7 +38,14 @@ export async function GET(request: Request) {
   if (!result.profile) {
     return NextResponse.json({ error: result.error }, { status: result.status });
   }
-  return NextResponse.json(result.profile);
+  return NextResponse.json({
+    ...result.profile,
+    role: auth.user.role,
+    capabilities: auth.access.capabilities,
+    activeMode: auth.access.activeMode,
+    admin: auth.access.admin,
+    coach: auth.access.coach
+  });
 }
 
 export async function POST(request: Request) {
@@ -42,7 +54,15 @@ export async function POST(request: Request) {
   const auth = await requireAuth(request);
   if (!auth.ok) return auth.response;
   if (auth.demo) {
-    return NextResponse.json({ ok: true, uid: auth.user.id, role: auth.user.role });
+    return NextResponse.json({
+      ok: true,
+      uid: auth.user.id,
+      role: auth.user.role,
+      capabilities: auth.access.capabilities,
+      activeMode: auth.access.activeMode,
+      admin: auth.access.admin,
+      coach: auth.access.coach
+    });
   }
   if (!auth.accessToken) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -68,7 +88,18 @@ export async function POST(request: Request) {
   if (!result.profile) {
     return NextResponse.json({ error: result.error }, { status: result.status });
   }
-  return NextResponse.json(result.profile);
+  // Every new account resolves to ATHLETE — no role choice. Idempotent for returning users.
+  if (!auth.access.admin) {
+    await ensureCapabilityFromRoleAssign(auth.user.id, auth.accessToken, "athlete");
+  }
+  return NextResponse.json({
+    ...result.profile,
+    role: auth.user.role,
+    capabilities: auth.access.capabilities,
+    activeMode: auth.access.activeMode,
+    admin: auth.access.admin,
+    coach: auth.access.coach
+  });
 }
 
 export async function PUT(request: Request) {

@@ -1,3 +1,5 @@
+> **HISTORICAL — superseded.** This report describes a role-selection step (Athlete vs Coach) that **no longer exists**. Canonical identity model: [docs/architecture/IDENTITY_AND_ACCESS.md](../../architecture/IDENTITY_AND_ACCESS.md) — every account is an Athlete, Coach is a paid capability, Admin is a server-assigned role. Keep for audit trail only.
+
 # Firebase Auth — Human Handoff
 
 ## AGENT COMPLETED

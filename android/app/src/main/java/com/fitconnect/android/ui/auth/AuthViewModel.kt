@@ -8,7 +8,6 @@ import com.fitconnect.android.foundation.auth.AuthCredentials
 import com.fitconnect.android.foundation.auth.AuthProviderKind
 import com.fitconnect.android.foundation.auth.AuthRepository
 import com.fitconnect.android.foundation.auth.AuthUser
-import com.fitconnect.android.foundation.auth.DemoPersona
 import com.fitconnect.android.foundation.auth.FederatedAuthHost
 import com.fitconnect.android.foundation.common.AppError
 import com.fitconnect.android.foundation.common.AppResult
@@ -135,17 +134,6 @@ class AuthViewModel(
                 is AppResult.Err -> fail(result.error)
             }
         }
-    }
-
-    /**
-     * LOCAL_DEMO seed sign-in via email/password only — never exposed as Athlete/Coach
-     * login chooser buttons. Capabilities come from [DemoPersona] entitlement map.
-     */
-    fun demoPersona(persona: DemoPersona) {
-        launchProvider(
-            AuthProviderKind.EMAIL_PASSWORD,
-            AuthCredentials(email = persona.email, password = DemoPersona.DEMO_PASSWORD),
-        )
     }
 
     private fun launchProvider(provider: AuthProviderKind, credentials: AuthCredentials) {

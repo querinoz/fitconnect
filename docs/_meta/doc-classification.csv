@@ -1,0 +1,543 @@
+path,class,duplicate_of,reason
+AGENTS.md,CANONICAL,,Non-negotiable architecture rules
+AGENT_PROGRESS.md,ARCHIVE,,Stub pointing to docs/archive/root copy
+CHANGELOG.md,SUPPORTING,,Product changelog (Unreleased section current)
+CLAUDE.md,CANONICAL,,"Agent project memory; status block 2026-09-10, body historical"
+CONTRIBUTING.md,SUPPORTING,,Contribution guide
+README.md,CANONICAL,,Repository entry point
+SECURITY.md,SUPPORTING,,Vulnerability reporting policy
+docs/01-strava-2026.md,SUPPORTING,,Strava 2026 compliance checklist
+docs/03-ux-m3-expressive.md,OBSOLETE,,Tabs Today/Analysis/Achievements + EliteTrainFab gone from AthleteNav.kt
+docs/DECISION-LOG.md,SUPPORTING,,Elite OS decision log
+docs/DESIGN_SYSTEM.md,CANONICAL,,Self-declared single source of truth for visual identity
+docs/HUMAN_FINAL_CONFIGURATION.md,SUPPORTING,,Hardware/console human setup steps; linked from README
+docs/README.md,CANONICAL,,Documentation map (rewritten 2026-09-25)
+docs/ROLLBACK.md,SUPPORTING,,Rollback plans for critical paths
+docs/adr/ADR-001-token-unification.md,CANONICAL,,Decision record (Accepted); single source for its decision
+docs/adr/ADR-002-token-format.md,CANONICAL,,Decision record (Accepted); single source for its decision
+docs/adr/ADR-003-stack-modernization.md,HISTORICAL,,Status banner: HISTORICAL / SUPERSEDED IN PART
+docs/adr/ADR-004-windows-pwa-strategy.md,CANONICAL,,Decision record (Accepted); single source for its decision
+docs/adr/ADR-005-expo-to-native-android.md,CANONICAL,,Decision record (Accepted); single source for its decision
+docs/adr/ADR-006-elite-core-rust.md,CANONICAL,,Decision record (Proposed); single source for its decision
+docs/adr/ADR-007-naming-elite-os-surface.md,CANONICAL,,Decision record (Proposed); single source for its decision
+docs/adr/ADR-008-maps-maplibre.md,CANONICAL,,Decision record (Proposed); single source for its decision
+docs/adr/ADR-009-database-supabase-postgres.md,CANONICAL,,Decision record (Accepted); single source for its decision
+docs/adr/ADR-010-multiplatform-surfaces.md,CANONICAL,,Decision record (Proposed); single source for its decision
+docs/adr/ADR-011-realtime-sync-session-ownership.md,CANONICAL,,Decision record (Proposed); single source for its decision
+docs/android/ANDROID_ARCHITECTURE.md,SUPPORTING,,Layer overview; auth row cites removed SupabaseAuthRepository
+docs/android/ANDROID_DEVICE_CENTER.md,SUPPORTING,,Device Center (watch card) behaviour
+docs/android/ANDROID_EMULATOR_VALIDATION.md,HISTORICAL,,Dated 2026-08-10 emulator validation run
+docs/android/ANDROID_HUMAN_PENDING.md,HISTORICAL,,Dated 2026-08-15 pending list; blockers now in FINAL_PRODUCT_AUDIT
+docs/android/ANDROID_LOCAL_DEMO_GUIDE.md,SUPPORTING,,Local demo APK install guide
+docs/android/ANDROID_LOCAL_QR_DISTRIBUTION.md,SUPPORTING,,Debug APK QR distribution guide
+docs/android/ANDROID_NAVIGATION_MATRIX.md,SUPPORTING,,Routes exist; tab column predates Feed/Map/Ascend/Profile dock
+docs/android/ANDROID_WEAR_STATUS.md,HISTORICAL,,Status banner: HISTORICAL snapshot (2026-08-15)
+docs/android/HEALTH_CONNECT.md,SUPPORTING,,Health Connect integration (data core per AGENTS.md)
+docs/android/HUMAN_FINAL_CONFIGURATION.md,SUPPORTING,,Android human configuration items
+docs/android/README.md,SUPPORTING,,Android docs index
+docs/android/auth/FIREBASE_AUTH_ARCHITECTURE_AUDIT.md,HISTORICAL,,"Banner: HISTORICAL, superseded by IDENTITY_AND_ACCESS"
+docs/android/auth/FIREBASE_AUTH_CONFIGURATION.md,SUPPORTING,,"Firebase Android configuration (package ids, secrets rules)"
+docs/android/auth/FIREBASE_AUTH_EXIT_GATE.md,HISTORICAL,,Dated 2026-08-17 exit gate; superseded by FINAL_PRODUCT_AUDIT
+docs/android/auth/FIREBASE_AUTH_HUMAN_HANDOFF.md,HISTORICAL,,"Banner: HISTORICAL, superseded by IDENTITY_AND_ACCESS"
+docs/android/auth/FIREBASE_AUTH_IMPLEMENTATION_REPORT.md,HISTORICAL,,"Banner: HISTORICAL, superseded by IDENTITY_AND_ACCESS"
+docs/android/wear/WEAR_ARCHITECTURE.md,SUPPORTING,,Wear OS spec / setup (module android/wear present)
+docs/android/wear/WEAR_EMULATOR_SETUP.md,SUPPORTING,,Wear OS spec / setup (module android/wear present)
+docs/android/wear/WEAR_GPS_SPEC.md,SUPPORTING,,Wear OS spec / setup (module android/wear present)
+docs/android/wear/WEAR_HEALTH_DATA_SPEC.md,SUPPORTING,,Wear OS spec / setup (module android/wear present)
+docs/android/wear/WEAR_PRIVACY_MODEL.md,LEGAL,,Wear data privacy model
+docs/android/wear/WEAR_PRODUCT_GAP_ANALYSIS.md,SUPPORTING,,Wear OS spec / setup (module android/wear present)
+docs/android/wear/WEAR_SYNC_PROTOCOL.md,SUPPORTING,,Wear OS spec / setup (module android/wear present)
+docs/architecture/ADAPTIVE_TRAINING_ENGINE.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/ADR-002-UNIFIED-IDENTITY.md,CANONICAL,,"Accepted ADR, amended 2026-09-24 by IDENTITY_AND_ACCESS"
+docs/architecture/AGENT_SKILLS_MATRIX.md,SUPPORTING,,Current agent skills matrix (2026-09-24)
+docs/architecture/AGENT_SKILL_MATRIX.md,HISTORICAL,,Older 2026-09-08 matrix; superseded by AGENT_SKILLS_MATRIX.md
+docs/architecture/AI_AGENT_PLATFORM.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/APPS_MOBILE_DEPENDENCY_AUDIT.md,OBSOLETE,,Audits apps/mobile; moved to _archive/apps-mobile-frozen-adr005
+docs/architecture/COACH_PLATFORM.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/FITCONNECT_AGENT_CONTEXT.md,SUPPORTING,,Agent context required before UI/AI/MCP changes
+docs/architecture/FITCONNECT_INFORMATION_ARCHITECTURE_V12.md,SUPPORTING,,"V12 product IA; dock since changed (Map added, see code)"
+docs/architecture/FITCONNECT_PLATFORM_FINAL_ARCHITECTURE.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/FITCONNECT_V10_V11_ARCHITECTURE.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/FULL_MOBILE_FUNCTION_INVENTORY.md,SUPPORTING,,Mobile function inventory (2026-09-08 baseline)
+docs/architecture/FUTURE_IOS_ARCHITECTURE.md,SUPPORTING,,"iOS SwiftUI architecture (build blocked, H5)"
+docs/architecture/IDENTITY_AND_ACCESS.md,CANONICAL,,Canonical identity and access contract
+docs/architecture/KMP_WEAR_ARCHITECTURE.md,SUPPORTING,,Wear/shared architecture as implemented
+docs/architecture/MOBILE_FUNCTION_INVENTORY.md,SUPPORTING,,Alias pointer to FULL_MOBILE_FUNCTION_INVENTORY.md
+docs/architecture/NUTRITION_DOMAIN_MODEL.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/NUTRITION_INTELLIGENCE_ENGINE.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/REALTIME_SPORTS_INTELLIGENCE.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/REFERENCE_LICENSE_REGISTRY.md,LEGAL,,Reference/licence registry
+docs/architecture/ROADMAP_V10_V11_MASTER.md,HISTORICAL,,V10-V11 roadmap tracker; superseded by V12 and FINAL_PRODUCT_AUDIT
+docs/architecture/SPORTS_NETWORK.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/SPORT_DOMAIN_MODEL.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/TELEMETRY_PIPELINE.md,SUPPORTING,,Telemetry pipeline architecture
+docs/architecture/UNIFFI_ANDROID_TELEMETRY_BRIDGE.md,SUPPORTING,,elite-core UniFFI telemetry bridge
+docs/architecture/UNIFIED_ATHLETE_MODEL.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/UNIFIED_DEVICE_DATA_PLATFORM.md,SUPPORTING,,V10-V12 domain/platform architecture note
+docs/architecture/WATCH_MOBILE_SYNC.md,SUPPORTING,,Wear Data Layer sync (unverified on device)
+docs/architecture/ZENITH_21ST_INTEGRATION_V2.md,SUPPORTING,,21st component integration registry
+docs/architecture/ZENITH_DESIGN_CONTRACT.md,SUPPORTING,,Cross-surface Zenith design concepts
+docs/architecture/ZENITH_EXPERIENCE_ENGINE.md,SUPPORTING,,Zenith Experience Engine rule stack (implemented)
+docs/architecture/ZENITH_EXPERIENCE_ENGINE_REPORT.md,HISTORICAL,,Dated 2026-09-16 release report; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_FINAL_CLOSURE_V3.md,HISTORICAL,,Dated 2026-09-16 release report; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_FINAL_RELEASE_EVIDENCE.md,HISTORICAL,,Dated 2026-09-16 release report; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_MASTER_V2_REPORT.md,HISTORICAL,,Dated 2026-09-16 release report; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_RELEASE_CLOSURE.md,HISTORICAL,,Dated 2026-09-16 release report; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_V4_RELEASE_HARDENING.md,HISTORICAL,,Dated 2026-09-16 release report; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_V5_RELEASE_GATE.md,HISTORICAL,,Dated 2026-09-16 release report; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_V8_5_FINAL_EVIDENCE.md,HISTORICAL,,V8.5 (2026-09-18) evidence; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_V8_5_SPORT_INTELLIGENCE_FINAL.md,HISTORICAL,,V8.5 (2026-09-18) evidence; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_V9_COMPONENT_TRACEABILITY.md,HISTORICAL,,V9 (2026-09-18) report/traceability; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_V9_DESIGN_CONTRACT.md,SUPPORTING,,V9 design contract; brand rules still apply
+docs/architecture/ZENITH_V9_FEATURE_TRACEABILITY.md,HISTORICAL,,V9 (2026-09-18) report/traceability; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_V9_FINAL_EVIDENCE.md,HISTORICAL,,V9 (2026-09-18) report/traceability; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_V9_MASTER_REPORT.md,HISTORICAL,,V9 (2026-09-18) report/traceability; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/ZENITH_V9_SCREEN_TRACEABILITY.md,HISTORICAL,,V9 (2026-09-18) report/traceability; superseded by FINAL_PRODUCT_AUDIT
+docs/architecture/entitlements.md,OBSOLETE,,Says coach plan = coach only; code grants athlete+coach
+docs/architecture/unified-identity.md,SUPPORTING,,Identity API overview; IDENTITY_AND_ACCESS is authoritative
+docs/ascend/ASCEND_ACHIEVEMENTS.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_ARCHITECTURE.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_ATHLETE_DNA.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_CHALLENGES.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_DOMAIN_MODEL.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_LOCAL_DEMO.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_MAP.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_MOTIVATION.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_SECURITY.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_STREAKS.md,SUPPORTING,,ASCEND gamification spec
+docs/ascend/ASCEND_TEST_PLAN.md,QA,,ASCEND test plan
+docs/ascend/ASCEND_XP_RULES.md,SUPPORTING,,ASCEND gamification spec
+docs/audit/A11Y_PERFORMANCE_READINESS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/ARCHITECTURE_RISKS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/CURRENT_ARCHITECTURE_TRUTH.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/CURRENT_STATE_MASTER_MATRIX.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/DESIGN_CURRENT_STATE.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/FINAL_DIRECTION.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/FITCONNECT_PRODUCT_CURRENT_STATE.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/FULL_QA_READINESS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/HUMAN_DEPENDENCIES.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/HUMAN_INFRA_READINESS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_APP_IDENTITY_AUDIT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_FULL_QA_REPORT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_FUNCTIONAL_BLOCKERS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_FUNCTIONAL_COMPLETION_BASELINE.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_FUNCTIONAL_COMPLETION_MATRIX.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_FUNCTIONAL_COMPLETION_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_FUNCTIONAL_COMPLETION_WAVE2_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_FUNCTIONAL_GAPS_CLOSED.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_P1_API_CLOSURE_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_P1_API_GAPS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_PHYSICAL_SMOKE_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_PRODUCTION_GAPS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/MOBILE_RUNTIME_MATRIX.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/NEXT_IMPLEMENTATION_PLAN.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/NEXT_PHASE_BLOCKERS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/NEXT_PHASE_DECISION.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/NEXT_PHASE_DEPENDENCY_GRAPH.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/NEXT_PHASE_READINESS_FINAL.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/NEXT_PHASE_READINESS_MATRIX.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/OPEN_GYM_CURRENT_GAP.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/OPEN_GYM_FEATURE_GAP.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/P1_AUTH_EXECUTION_REPORT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/P2_CORE_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/P2_GPS_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/P2_MAP_E2E_HARDENING_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/P2_MAP_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/README.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/REALTIME_READINESS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/RECONCILIATION_BASELINE.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/RECONCILIATION_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/TECHNICAL_DEBT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/WEAR_IMPLEMENTATION_BLOCKER.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/WEAR_READINESS.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/WORKOUT_ENGINE_WAVE2_RESULT.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/WORKTREE_COMMIT_MAP.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/audit/WORKTREE_RECONCILIATION.md,HISTORICAL,,Dated 2026-09-02..07 audit snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/auth/AUTH_IMPLEMENTATION_REPORT.md,HISTORICAL,,Dated 2026-08-29 report; superseded by FINAL_PRODUCT_AUDIT
+docs/auth/FIREBASE_ROLE_CLAIM.md,HISTORICAL,,"Banner: HISTORICAL, superseded by IDENTITY_AND_ACCESS"
+docs/auth/GOOGLE_FIREBASE_SETUP.md,SUPPORTING,,Google + Firebase setup guide
+docs/auth/HUMAN_AUTH_CONFIGURATION.md,SUPPORTING,,Human auth configuration checklist
+docs/auth/HUMAN_DEPENDENCIES_P1_AUTH.md,HISTORICAL,,Dated 2026-09-02 dependency snapshot; blockers now in FINAL_PRODUCT_AUDIT
+docs/auth/P1_AUTH_ARCHITECTURE.md,SUPPORTING,,Firebase-to-Supabase auth bridge architecture
+docs/auth/P1_AUTH_EXIT.md,HISTORICAL,,Dated 2026-08-29 exit gate; superseded by FINAL_PRODUCT_AUDIT
+docs/auth/P1_AUTH_FINAL_REPORT.md,HISTORICAL,,Dated 2026-08-31 report; superseded by FINAL_PRODUCT_AUDIT
+docs/auth/P1_AUTH_FINAL_UNBLOCK_REPORT.md,HISTORICAL,,Dated 2026-08-31 report; superseded by FINAL_PRODUCT_AUDIT
+docs/auth/P1_AUTH_IDENTITY_FLOW.md,SUPPORTING,,Firebase UID to identity_profiles to RLS flow
+docs/auth/P1_AUTH_REAL_DEVICE_TEST.md,QA,,Real-device auth test plan; device run still pending (H4)
+docs/auth/P1_AUTH_SECURITY.md,SUPPORTING,,Auth security notes
+docs/auth/P1_AUTH_TEST_MATRIX.md,HISTORICAL,,Dated 2026-09-02 evidence matrix; superseded by FINAL_PRODUCT_AUDIT
+docs/automation/AUTONOMOUS_DECISIONS.md,SUPPORTING,,Autonomous decision log (through 2026-09-24)
+docs/automation/AUTONOMOUS_MASTER_TODO.md,SUPPORTING,,Living work queue referenced by CLAUDE.md
+docs/automation/AUTONOMOUS_WORK_STATE.md,SUPPORTING,,Agent work state (2026-09-24)
+docs/automation/CI_YML_PENDING.md,SUPPORTING,,Pending ci.yml promotion; still open per FINAL_PRODUCT_AUDIT
+docs/automation/HUMAN_HANDOFF.md,SUPPORTING,,Human handoff list (2026-09-24)
+docs/automation/SESSION_5_FINAL_CLOSURE.md,HISTORICAL,,Session 5 (2026-09-12) closure; superseded by FINAL_PRODUCT_AUDIT
+docs/automation/SESSION_5_FINAL_STATUS.md,HISTORICAL,,Dated 2026-09-12 status; superseded by FINAL_PRODUCT_AUDIT
+docs/brand/00_BRAND_BLUEPRINT.md,SUPPORTING,,Brand and marketing system
+docs/brand/01_MASTER_BRAND_BOOK.md,SUPPORTING,,Brand and marketing system
+docs/brand/02_MARKETING_PLAYBOOK.md,SUPPORTING,,Brand and marketing system
+docs/brand/03_COPY_LIBRARY.md,SUPPORTING,,Brand and marketing system
+docs/brand/04_WEBSITE_MESSAGING.md,SUPPORTING,,Brand and marketing system
+docs/brand/05_STORE_PACKAGE.md,SUPPORTING,,Brand and marketing system
+docs/brand/06_BRAND_GOVERNANCE.md,SUPPORTING,,Brand and marketing system
+docs/brand/07_COMPETITIVE_RESEARCH.md,SUPPORTING,,Brand and marketing system
+docs/brand/README.md,SUPPORTING,,Brand and marketing system
+docs/brand/pt/00_BLUEPRINT_PT.md,SUPPORTING,,Brand blueprint (PT-PT translation)
+docs/business/BUSINESS_MODEL.md,INVESTOR,,Business model (current / near-term / future)
+docs/business/CAP_TABLE.md,INVESTOR,,Empty cap-table template; owner decision H9
+docs/business/FINANCIAL_MODEL.md,INVESTOR,,Financial model skeleton; no measured revenue
+docs/business/FUNDING_STRATEGY.md,INVESTOR,,Raise parameters all HUMAN_DECISION_REQUIRED (H9)
+docs/business/MARKET_ANALYSIS.md,INVESTOR,,Market analysis; TAM needs cited data
+docs/business/THIRD_PARTY_SERVICES.md,INVESTOR,,Third-party services list for diligence
+docs/business/TRACTION.md,INVESTOR,,Traction metrics: all NOT YET MEASURED
+docs/data/DATA_UNIFICATION_REPORT.md,HISTORICAL,,Banner: superseded by P1_DATA exit gate / final report
+docs/data/P1_DATA_ARCHITECTURE.md,SUPPORTING,,P1-DATA architecture/strategy reference
+docs/data/P1_DATA_CONTRACTS.md,SUPPORTING,,P1-DATA architecture/strategy reference
+docs/data/P1_DATA_EXIT_GATE.md,HISTORICAL,,Dated 2026-09-01 gate/report; superseded by FINAL_PRODUCT_AUDIT
+docs/data/P1_DATA_FINAL_REPORT.md,HISTORICAL,,Dated 2026-09-01 gate/report; superseded by FINAL_PRODUCT_AUDIT
+docs/data/P1_DATA_MIGRATION.md,SUPPORTING,,P1-DATA architecture/strategy reference
+docs/data/P1_DATA_OFFLINE.md,SUPPORTING,,P1-DATA architecture/strategy reference
+docs/data/P1_DATA_REALTIME.md,SUPPORTING,,P1-DATA architecture/strategy reference
+docs/data/P1_DATA_RECONCILIATION.md,HISTORICAL,,Dated 2026-09-02 reconciliation record; superseded by FINAL_PRODUCT_AUDIT
+docs/data/P1_DATA_RLS.md,SUPPORTING,,P1-DATA architecture/strategy reference
+docs/data/P1_DATA_SCHEMA_RECONCILIATION.md,HISTORICAL,,Dated 2026-09-01 gate/report; superseded by FINAL_PRODUCT_AUDIT
+docs/data/P1_DATA_WORKTREE_RECONCILIATION.md,HISTORICAL,,Dated 2026-09-01 gate/report; superseded by FINAL_PRODUCT_AUDIT
+docs/deploy-vercel.md,SUPPORTING,,Vercel monorepo deploy guide
+docs/design-reference/ZENITH_CANVA_PROGRESS_REPORT.md,HISTORICAL,,Canva checkpoint; superseded by FINAL_PRODUCT_AUDIT + visual-tests MATRIX
+docs/design-system/ZENITH_CANVA_PARITY.md,SUPPORTING,,Canva parity design-system reference
+docs/design/ACESSIBILIDADE-MAQUETES.md,HISTORICAL,,Dated 2026-08-18 mockup accessibility audit
+docs/design/CROSS_PLATFORM_DESIGN_CONTRACT.md,SUPPORTING,,Cross-platform token mapping (2026-09-24)
+docs/design/ELITE_OS_HANDOFF.md,SUPPORTING,,Locked deviations from Elite OS v2 visual spec
+docs/design/ELITE_OS_MOTION_LANGUAGE.md,SUPPORTING,,Motion language (normative proposal)
+docs/design/ELITE_OS_NEU_GLASS.md,CANONICAL,,Canonical Android neu-glass spec
+docs/design/FIGMA_IMPLEMENTATION_AUDIT.md,HISTORICAL,,Partial Figma audit; newer Figma status in FINAL_PRODUCT_AUDIT
+docs/design/FITCONNECT_ACCENT_PERSONALIZATION.md,SUPPORTING,,Accent personalization rules
+docs/design/FITCONNECT_LAYOUT_SYSTEM.md,SUPPORTING,,Layout/spacing tokens
+docs/design/FITCONNECT_SURFACE_SYSTEM.md,SUPPORTING,,Surface/elevation system
+docs/design/INTERACTION_MATRIX.md,SUPPORTING,,Living interaction inventory
+docs/design/MOBILE_DESIGN_SYSTEM.md,SUPPORTING,,Mobile (Compose/SwiftUI) design system
+docs/design/MOBILE_REDESIGN_REPORT.md,HISTORICAL,,Dated 2026-09-08 redesign report; superseded by FINAL_PRODUCT_AUDIT
+docs/design/MOBILE_REDESIGN_SYSTEM.md,SUPPORTING,,Mobile redesign rules
+docs/design/VISUAL_CONTRACT_GAP_CLOSURE.md,HISTORICAL,,Dated 2026-09-08 gap-closure report
+docs/design/ZENITH_MOBILE_IA.md,SUPPORTING,,Zenith mobile IA; dock since gained Map (see code)
+docs/design/ZENITH_MOBILE_VISUAL_DNA.md,SUPPORTING,,Compose visual DNA contract
+docs/design/ZENITH_VISUAL_CONTRACT_MOBILE.md,SUPPORTING,,Approved mobile visual contract (2026-09-08)
+docs/design/visual-contract/LIVE_VS_PHASE0.md,HISTORICAL,,Dated 2026-09-08 match verification report
+docs/documentation/DOCUMENTATION_CLEANUP_REPORT.md,HISTORICAL,,Dated 2026-09-01 cleanup report
+docs/fitconnect-mobile-master-checklist.md,HISTORICAL,,Dated 2026-09-08 progress checklist; superseded by FINAL_PRODUCT_AUDIT
+docs/implementation/IMPLEMENTATION_PLAN.md,SUPPORTING,,Living implementation plan (2026-09-24)
+docs/implementation/OFFLINE_TRAINING_GAP_MAP.md,SUPPORTING,,Offline training gap map (2026-09-24)
+docs/integrations/platform-capabilities.md,SUPPORTING,,Platform capability matrix
+docs/integrations/strava-api-analysis.md,SUPPORTING,,Strava API analysis
+docs/investor-readiness/01-current-state-audit.md,INVESTOR,,Investor-facing current-state audit (2026-09-24)
+docs/investor-readiness/02-release-baseline.md,INVESTOR,,Investor-facing release baseline (2026-09-24)
+docs/investor-readiness/HUMAN_DECISIONS_REQUIRED.md,INVESTOR,,Investor-readiness owner decisions
+docs/investor-readiness/PUBLIC_PRIVATE_BOUNDARY.md,INVESTOR,,What may be public vs private
+docs/investor/DEFENSIBILITY.md,INVESTOR,,Defensibility table; unproven items labelled
+docs/investor/DEMO_SMOKE_CHECKLIST.md,INVESTOR,,Investor demo smoke checklist (PENDING_RUN)
+docs/investor/DEMO_VIDEO_SCRIPT.md,INVESTOR,,90-second demo video script
+docs/investor/DEMO_VIDEO_SHOT_LIST.md,INVESTOR,,Demo video shot list
+docs/investor/DUE_DILIGENCE_CHECKLIST.md,INVESTOR,,Due-diligence checklist with owner-input gaps
+docs/investor/FAQ.md,INVESTOR,,Investor FAQ; traction NOT YET MEASURED
+docs/investor/GAMMA_PASTE.md,INVESTOR,,Gamma deck paste source; draft round figures unconfirmed (H9)
+docs/investor/INVESTOR_MEETING_GUIDE.md,INVESTOR,,Meeting talk tracks and demo path
+docs/investor/ONE_PAGER.md,INVESTOR,,Investor one-pager; founder approval before sharing
+docs/investor/OUTREACH_SYSTEM.md,INVESTOR,,Outreach templates; founder approves every send
+docs/investor/PRODUCT_NARRATIVE.md,INVESTOR,,Product narrative and demo story
+docs/investor/README.md,INVESTOR,,"Investor folder index; was md5-identical to GAMMA_PASTE.md, rewritten"
+docs/investor/RISK_REGISTER.md,INVESTOR,,Investor risk register
+docs/investor/TECHNICAL_DUE_DILIGENCE.md,INVESTOR,,Sanitized technical due diligence
+docs/ip/BRAND_AND_TRADEMARK_CHECKLIST.md,LEGAL,,Trademark checklist; search and filing pending (H9)
+docs/ip/BRAND_REGISTER.md,LEGAL,,Brand asset register
+docs/ip/DESIGN_OWNERSHIP.md,LEGAL,,Design ownership record
+docs/ip/DIGITAL_ASSET_REGISTER.md,LEGAL,,Digital asset register
+docs/ip/IP_ASSET_REGISTER.md,LEGAL,,IP asset register
+docs/ip/IP_RISK_REGISTER.md,LEGAL,,IP risk register
+docs/ip/OPEN_SOURCE_REGISTER.md,LEGAL,,Open-source dependency register
+docs/ip/OPEN_SOURCE_RISK_REPORT.md,LEGAL,,Open-source licence risk report
+docs/ip/SOFTWARE_OWNERSHIP.md,LEGAL,,Software ownership record
+docs/ip/TRADE_SECRET_CLASSIFICATION.md,LEGAL,,Trade-secret classification
+docs/ip/TRADE_SECRET_REGISTER.md,LEGAL,,Trade-secret candidate register
+docs/launch-checklist.md,SUPPORTING,,"Future launch checklist (PLANNED, not a GO)"
+docs/legal/DATA_PRIVACY_AUDIT.md,LEGAL,,Engineering data-privacy audit; legal review pending
+docs/legal/THIRD_PARTY_COMPONENT_MATRIX.md,LEGAL,,Third-party component licence matrix
+docs/maps/SPORTS_INTELLIGENCE_MAP.md,SUPPORTING,,Sports Intelligence Map spec (2026-09-24)
+docs/master-plan/00_EXECUTIVE_SUMMARY.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/01_REPOSITORY_INVENTORY.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/02_ARCHITECTURE_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/03_PRODUCT_STATUS.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/04_SKILLS_INTELLIGENCE.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/05_SKILL_INSTALLATION_PLAN.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/06_MCP_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/07_DESIGN_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/08_SOCIAL_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/09_SQUAD_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/10_ASCEND_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/11_WATCH_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/12_SECURITY_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/13_PERFORMANCE_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/14_ACCESSIBILITY_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/15_QA_GAP_ANALYSIS.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/16_PRODUCTION_INFRASTRUCTURE_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/17_HUMAN_ACTION_PLAN.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/18_TECHNOLOGY_DECISIONS.md,SUPPORTING,,Frozen technology decisions; still match current stack
+docs/master-plan/19_DEAD_CODE_AUDIT.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/20_MASTER_GAP_MATRIX.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/21_FINAL_ROADMAP.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/22_PHASE_EXIT_GATES.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/master-plan/23_GO_NO_GO.md,HISTORICAL,,Frozen 2026-08-20 master plan; superseded by FINAL_PRODUCT_AUDIT
+docs/mobile/android-validation.md,HISTORICAL,,Dated 2026-09-08 validation run
+docs/mobile/wear-os-validation.md,HISTORICAL,,Dated 2026-09-08 validation run
+docs/nutrition/EVIDENCE_REGISTRY.md,SUPPORTING,,Nutrition engine spec / evidence registry
+docs/nutrition/FOOD_DATA_SOURCES.md,SUPPORTING,,Nutrition engine spec / evidence registry
+docs/nutrition/NUTRITION_INTELLIGENCE_ENGINE.md,SUPPORTING,,Nutrition engine spec / evidence registry
+docs/operations/FINAL_PRODUCT_AUDIT.md,CANONICAL,,Only release report; replaces partial status reports
+docs/phase-00/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-01/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-02/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-03/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-04/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-05/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-06/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-07/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-08/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-10/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-11/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-12/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-13/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-13r/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-14/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-16/README.md,ARCHIVE,,Stub pointing to docs/archive copy of this phase
+docs/phase-17/DELETION_MANIFEST.md,HISTORICAL,,Phase 17 folder marked HISTORICAL (kept for reporting scripts)
+docs/phase-17/DOCUMENTATION_INDEX.md,HISTORICAL,,Phase 17 folder marked HISTORICAL (kept for reporting scripts)
+docs/phase-17/FINAL_REPOSITORY_STRUCTURE.md,HISTORICAL,,Phase 17 folder marked HISTORICAL (kept for reporting scripts)
+docs/phase-17/PHASE_17_FINAL_REPORT.md,HISTORICAL,,Phase 17 folder marked HISTORICAL (kept for reporting scripts)
+docs/phase-17/PHASE_17_PRE_CLEANUP_STATE.md,HISTORICAL,,Phase 17 folder marked HISTORICAL (kept for reporting scripts)
+docs/phase-17/README.md,HISTORICAL,,Phase 17 folder marked HISTORICAL (kept for reporting scripts)
+docs/phase-17/REPOSITORY_INVENTORY.md,HISTORICAL,,Phase 17 folder marked HISTORICAL (kept for reporting scripts)
+docs/phase-17/SECURITY_FINDINGS.md,HISTORICAL,,Phase 17 folder marked HISTORICAL (kept for reporting scripts)
+docs/phase-17/WEARABLE_SUPPORT_MATRIX.md,HISTORICAL,,Phase 17 folder marked HISTORICAL (kept for reporting scripts)
+docs/phase-17/WHATSAPP_SETUP.md,SUPPORTING,,Setup for scripts/reporting/send-whatsapp.mjs (still present)
+docs/plans/2026-09-07-max-safe-skill-polish-design.md,HISTORICAL,,Dated 2026-09-07 session plan
+docs/product/ACTIVITY_SYNC_018.md,SUPPORTING,,Product/engine contract
+docs/product/COACH_REMOTE_DATA.md,SUPPORTING,,Product/engine contract
+docs/product/GPS_DATA_CONTRACT.md,SUPPORTING,,Product/engine contract
+docs/product/GPS_OFFLINE_SYNC.md,SUPPORTING,,Product/engine contract
+docs/product/GPS_PRIVACY.md,LEGAL,,GPS data privacy rules
+docs/product/GUIDED_WORKOUT_STATE_MACHINE.md,SUPPORTING,,Product/engine contract
+docs/product/HEALTH_CONNECT_CANONICAL_DATA.md,SUPPORTING,,Product/engine contract
+docs/product/MAP_PRIVACY.md,LEGAL,,Map/spot privacy rules
+docs/product/OFFLINE_WORKOUT_SYNC.md,SUPPORTING,,Product/engine contract
+docs/product/P2_CORE_ARCHITECTURE.md,SUPPORTING,,Product/engine contract
+docs/product/P2_GPS_ARCHITECTURE.md,SUPPORTING,,Product/engine contract
+docs/product/P2_MAP_ARCHITECTURE.md,SUPPORTING,,Product/engine contract
+docs/product/REALTIME_CURRENT_ARCHITECTURE.md,SUPPORTING,,Product/engine contract
+docs/product/ROUTE_VISUALIZATION.md,SUPPORTING,,Product/engine contract
+docs/product/WEAR_CURRENT_ARCHITECTURE.md,SUPPORTING,,Product/engine contract
+docs/product/WORKOUT_ENGINE_WAVE2.md,SUPPORTING,,Product/engine contract
+docs/product/WORKOUT_TEST_MATRIX.md,QA,,Workout engine test matrix
+docs/product/WORKOUT_WAVE2_ARCHITECTURE.md,SUPPORTING,,Product/engine contract
+docs/product/open-gym-gap-analysis/01_REFERENCE_FEATURE_INVENTORY.md,SUPPORTING,,openGym gap analysis (2026-09-01 reference)
+docs/product/open-gym-gap-analysis/02_FITCONNECT_GAP_MATRIX.md,SUPPORTING,,openGym gap analysis (2026-09-01 reference)
+docs/product/open-gym-gap-analysis/03_PRIORITY_MATRIX.md,SUPPORTING,,openGym gap analysis (2026-09-01 reference)
+docs/product/open-gym-gap-analysis/04_IMPLEMENTATION_PLAN.md,SUPPORTING,,openGym gap analysis (2026-09-01 reference)
+docs/product/open-gym-gap-analysis/05_ARCHITECTURE_IMPACT.md,SUPPORTING,,openGym gap analysis (2026-09-01 reference)
+docs/product/open-gym-gap-analysis/06_LICENSE_ANALYSIS.md,LEGAL,,openGym licence analysis
+docs/product/open-gym-gap-analysis/07_FEATURE_IMPLEMENTATION_STATUS.md,HISTORICAL,,Dated 2026-09-01 status; superseded by FINAL_PRODUCT_AUDIT
+docs/product/open-gym-gap-analysis/FINAL_FEATURE_MATRIX.md,SUPPORTING,,openGym gap analysis (2026-09-01 reference)
+docs/product/open-gym-gap-analysis/MASTER_IMPLEMENTATION_REPORT.md,HISTORICAL,,Dated 2026-09-01 report; superseded by FINAL_PRODUCT_AUDIT
+docs/product/workout-engine/EXERCISE_MODEL_SPEC.md,SUPPORTING,,Strength workout engine specification
+docs/product/workout-engine/IMPORT_EXPORT_SPEC.md,SUPPORTING,,Strength workout engine specification
+docs/product/workout-engine/MUSCLE_LOAD_SPEC.md,SUPPORTING,,Strength workout engine specification
+docs/product/workout-engine/ONE_RM_SPEC.md,SUPPORTING,,Strength workout engine specification
+docs/product/workout-engine/PROGRESSION_ENGINE_SPEC.md,SUPPORTING,,Strength workout engine specification
+docs/product/workout-engine/RPE_RIR_SPEC.md,SUPPORTING,,Strength workout engine specification
+docs/product/workout-engine/SET_MODEL_SPEC.md,SUPPORTING,,Strength workout engine specification
+docs/product/workout-engine/WORKOUT_ENGINE_SPEC.md,SUPPORTING,,Strength workout engine specification
+docs/qa/ACCESSIBILITY_FUNCTIONAL_QA.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/ANON_WAS_NOT_READ_ONLY.md,QA,,Anon-grant finding; checked by migration chain RLS checks
+docs/qa/ATHLETE_FULL_JOURNEY.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/AUTONOMOUS_FINAL_REPORT.md,QA,,Phase 1 offline evidence (2026-09-24); linked from CLAUDE.md
+docs/qa/CI_RECONCILIATION.md,HISTORICAL,,Dated 2026-09-12 CI reconciliation snapshot
+docs/qa/CI_ROOT_CAUSE_ANALYSIS.md,QA,,CI root cause; referenced by AUTONOMOUS_MASTER_TODO
+docs/qa/COACH_FULL_JOURNEY.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/ENVIRONMENT.md,HISTORICAL,,Dated 2026-08-18 environment-limits note
+docs/qa/FITCONNECT_MASTER_BUTTON_AUDIT_V12.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_MASTER_COMPONENT_AUDIT_V12.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_MASTER_DATA_TRACEABILITY_V12.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_MASTER_E2E_V12.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_MASTER_FEATURE_TRACEABILITY_V12.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_MASTER_PERFORMANCE_AUDIT_V12.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_MASTER_SCREEN_AUDIT_V12.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_MASTER_SECURITY_AUDIT_V12.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_MASTER_VISUAL_AUDIT_V12.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_MOBILE_SUPER_AGENT_FINAL_REPORT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_V10_V11_FINAL_QA.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FITCONNECT_V12_FINAL_RELEASE_GATE.md,HISTORICAL,,V12 release gate (2026-09-20); FINAL_PRODUCT_AUDIT is only release report
+docs/qa/FITCONNECT_V12_INFORMATION_ARCHITECTURE_FINAL.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FULL_MOBILE_QA_360_DEFECTS.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FULL_MOBILE_QA_360_MATRIX.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FULL_MOBILE_QA_360_RESULT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/FULL_MOBILE_QA_RELEASE_GATE.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/GITHUB_CI_STATE.md,HISTORICAL,,Dated 2026-09-11 CI state snapshot
+docs/qa/LIGHTHOUSE_PERFORMANCE_ANALYSIS.md,QA,,Latest Lighthouse analysis; perf not re-measured since
+docs/qa/LIGHTHOUSE_ROOT_CAUSE.md,QA,,Latest Lighthouse SEO root cause; perf not re-measured since
+docs/qa/MASTER_PRODUCTION_GAPS.md,HISTORICAL,,Dated 2026-08-19 gap snapshot; superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MIGRATION_CHAIN_REPRODUCIBILITY.md,QA,,Explains db-migration-chain-check used by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_AUTOMATED_TEST_MATRIX.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_DUPLICATE_APP_RESOLUTION.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_FEATURE_COMPLETENESS_REPORT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_FULL_QA.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_FULL_QA_REPORT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_FULL_USER_JOURNEYS.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_FUNCTIONAL_JOURNEY_TRANSCRIPT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_FUNCTIONAL_WAVE2_MATRIX.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_PHYSICAL_DEVICE_MATRIX.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_POLISH_AUDIT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_POLISH_REPORT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_PRE_QA_READINESS.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_REDESIGN_QA.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_SCREENSHOT_INDEX.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_WAVE_2_CHECKPOINT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_WAVE_2_IMPLEMENTATION_REPORT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/MOBILE_WAVE_3_COMPLETENESS_REPORT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/OFFLINE_SYNC_QA.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/P2_MAP_E2E.md,QA,,How to run OutdoorMapE2EInstrumentationTest (test present)
+docs/qa/P2_MAP_E2E_HARDENING.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/PHYSICAL_GPS_RESULT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/PHYSICAL_REDMi_SMOKE_RESULT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/PRODUCTION_SCHEMA_RECONCILIATION.md,QA,,Schema-in-force verification method; referenced by master TODO
+docs/qa/RELEASE_E2E.md,QA,,Release-critical Playwright suite definition
+docs/qa/RELEASE_FINAL_REPORT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/RELEASE_GATE_COVERAGE.md,QA,,Release-gate coverage analysis; gate logic still in CI
+docs/qa/SECURITY_RECOVERY_REPORT.md,HISTORICAL,,Dated 2026-09-10 report; superseded by FINAL_PRODUCT_AUDIT
+docs/qa/SERVER_ONLY_GRANT_RECONCILIATION.md,QA,,Migration 030 grant analysis; still enforced by chain check
+docs/qa/SM_GATE_STATUS.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/TEST_DEBT.md,QA,,Web E2E test-debt register
+docs/qa/UNIFIED_IDENTITY_FINAL_REPORT.md,HISTORICAL,,Dated 2026-09-09 report; superseded by IDENTITY_AND_ACCESS / FINAL_PRODUCT_AUDIT
+docs/qa/V8_5_END_TO_END.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/V8_5_FINAL_E2E.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/V8_5_SPORT_NUTRITION_QA.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/V8_5_TEST_DEBT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/V9_BUTTON_INVENTORY.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/V9_TEST_DEBT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/WAVE_3_CI_CLOSEOUT_REPORT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/ZENITH_V9_FINAL_QA.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/ZENITH_V9_QA_REPORT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/ZENITH_V9_TEST_DEBT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/ZENITH_V9_VISUAL_QA.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/cowork/APP_INVENTORY.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/CO_WORK_TOOLING_PLAN.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/HUMAN_FINAL_ACTIONS.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/MASTER_COWORK_QA_REPORT.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/MASTER_TEST_MATRIX.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/01_ENVIRONMENT.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/02_TOOLING_USED.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/03_ANDROID_APP_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/04_ATHLETE_OS_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/05_COACH_OS_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/06_SOCIAL_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/07_SQUAD_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/08_ASCEND_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/09_GPS_MAP_TELEMETRY_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/10_AUTH_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/11_OFFLINE_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/12_REALTIME_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/13_WATCH_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/14_PHONE_WATCH_SYNC_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/15_WEB_REGRESSION_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/16_LANDING_REGRESSION_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/17_VISUAL_COHESION_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/18_ACCESSIBILITY_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/19_PERFORMANCE_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/20_SECURITY_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/21_EXPLORATORY_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/22_FINAL_REGRESSION_QA.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/23_NATIVE_RUN_2_MASTER_REPORT.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/24_RUN1_VS_RUN2_COMPARISON.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/25_HUMAN_ACTIONS.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/cowork/native-run-2/26_NATIVE_BOOT_RUN2b.md,HISTORICAL,,Dated 2026-08-24 Cowork QA run
+docs/qa/e2e-matrix.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/evidence/mobile-polish/README.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/honeycomb-bench.md,HISTORICAL,,Dated 2026-08-17 frame-budget bench
+docs/qa/mobile-full-audit.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/physical/V12_ADB_WAIT.md,HISTORICAL,,QA cycle output (Sep 4-19 cycles); superseded by FINAL_PRODUCT_AUDIT
+docs/qa/screenshots/README.md,QA,,QA screenshot folder note
+docs/qa/screenshots/ios/README.md,QA,,iOS capture folder note (needs macOS)
+docs/qa/ultimate/00_EXECUTIVE_SUMMARY.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/01_ENVIRONMENT.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/08_ATHLETE_QA.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/09_GPS_MAP_TELEMETRY_QA.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/10_SOCIAL_QA.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/11_SQUAD_QA.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/15_REALTIME_QA.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/16_CROSS_PLATFORM_QA.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/17_PHONE_WATCH_QA.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/18_VISUAL_MOTION_A11Y_PERF_QA.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/23_SECURITY_QA.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/29_REMEDIATION_LOG.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/31_HUMAN_ACTIONS.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/APPLICATION_INVENTORY.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/MASTER_DEFECT_REGISTER.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/README.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/ultimate/TOOLING_REGISTRY.md,HISTORICAL,,Dated 2026-08-27/28 Ultimate QA run
+docs/qa/unified-identity-qa.md,OBSOLETE,,Describes coach-only accounts; code always grants athlete (identity.ts)
+docs/recovery/REPOSITORY_RECONCILIATION.md,HISTORICAL,,Dated 2026-08-29 reconciliation report
+docs/release/ENGINEERING_FREEZE.md,HISTORICAL,,Dated 2026-08-19 freeze note; superseded by FINAL_PRODUCT_AUDIT
+docs/release/FITCONNECT_V10_V11_CHANGELOG.md,HISTORICAL,,V10-V11 release changelog; root CHANGELOG.md is current
+docs/release/FITCONNECT_V10_V11_FINAL_EVIDENCE.md,HISTORICAL,,V10-V12 release status (<=2026-09-19); superseded by FINAL_PRODUCT_AUDIT
+docs/release/FITCONNECT_V10_V11_FINAL_STATUS.md,HISTORICAL,,V10-V12 release status (<=2026-09-19); superseded by FINAL_PRODUCT_AUDIT
+docs/release/FITCONNECT_V12_FINAL_RELEASE_STATUS.md,HISTORICAL,,V10-V12 release status (<=2026-09-19); superseded by FINAL_PRODUCT_AUDIT
+docs/release/FITCONNECT_V12_INFORMATION_ARCHITECTURE_RELEASE.md,HISTORICAL,,V10-V12 release status (<=2026-09-19); superseded by FINAL_PRODUCT_AUDIT
+docs/release/FITCONNECT_V12_MOBILE_APK_ARTIFACT.md,HISTORICAL,,V10-V12 release status (<=2026-09-19); superseded by FINAL_PRODUCT_AUDIT
+docs/release/FITCONNECT_V12_MOBILE_REAL_DEVICE_SMOKE_TEST.md,HISTORICAL,,V10-V12 release status (<=2026-09-19); superseded by FINAL_PRODUCT_AUDIT
+docs/release/FITCONNECT_V12_TRAIN_NUTRITION_FINAL_STATUS.md,HISTORICAL,,V10-V12 release status (<=2026-09-19); superseded by FINAL_PRODUCT_AUDIT
+docs/release/HUMAN_FINAL_ACTIONS.md,HISTORICAL,,Dated 2026-08-19 actions; H1-H12 now in FINAL_PRODUCT_AUDIT
+docs/release/MOBILE_RELEASE_READINESS.md,HISTORICAL,,Path A (2026-09-08) readiness verdict; superseded by FINAL_PRODUCT_AUDIT
+docs/release/P1_AUTH_DATA_EXIT_GATE.md,HISTORICAL,,Dated 2026-08-20 exit gate; superseded by FINAL_PRODUCT_AUDIT
+docs/release/release-readiness.md,HISTORICAL,,Path A wave readiness verdict; superseded by FINAL_PRODUCT_AUDIT
+docs/reports/MOBILE_FULL_POLISH_QA_REPORT.md,HISTORICAL,,Dated 2026-09-08 session report; superseded by FINAL_PRODUCT_AUDIT
+docs/reports/ZENITH_AUDIT_BEFORE_IMPLEMENTATION.md,HISTORICAL,,Dated 2026-09-08 session report; superseded by FINAL_PRODUCT_AUDIT
+docs/reports/ZENITH_MOBILE_2_PROGRESS.md,HISTORICAL,,Dated 2026-09-08 session report; superseded by FINAL_PRODUCT_AUDIT
+docs/reports/ZENITH_SKILLS_USAGE.md,HISTORICAL,,Dated 2026-09-08 session report; superseded by FINAL_PRODUCT_AUDIT
+docs/research/GYMMANE_FEATURE_ANALYSIS.md,SUPPORTING,,Reference-app feature analysis (licence noted)
+docs/roadmap/INVESTOR_PRODUCT_ROADMAP.md,INVESTOR,,Investor-facing product roadmap
+docs/security/AUTH_RLS_SECURITY_REPORT.md,HISTORICAL,,Dated 2026-08-20 report; superseded by FINAL_PRODUCT_AUDIT
+docs/security/DEPENDENCY_SECURITY_MATRIX.md,HISTORICAL,,2026-09-11 advisory snapshot; current audit in FINAL_PRODUCT_AUDIT
+docs/security/DEPENDENCY_TRIAGE_RESULT.md,HISTORICAL,,Dated 2026-09-12 result; superseded by FINAL_PRODUCT_AUDIT
+docs/security/P0_SEC_EXIT_GATE.md,HISTORICAL,,Dated 2026-08-29 P0-SEC evidence; P0-SEC re-opened 2026-09-10
+docs/security/P0_SEC_FINAL_REPORT.md,HISTORICAL,,Dated 2026-08-29 P0-SEC evidence; P0-SEC re-opened 2026-09-10
+docs/security/P0_SEC_RLS_LIVE_CERTIFICATION.md,HISTORICAL,,Dated 2026-08-29 P0-SEC evidence; P0-SEC re-opened 2026-09-10
+docs/security/P0_SEC_TEST_EVIDENCE.md,HISTORICAL,,Dated 2026-08-29 P0-SEC evidence; P0-SEC re-opened 2026-09-10
+docs/security/SECRET_EXPOSURE_AUDIT.md,SUPPORTING,,Secret exposure audit (2026-09-24)
+docs/security/role-capability-model.md,SUPPORTING,,Role vs capability trust model
+docs/security/security-audit.md,HISTORICAL,,Dated 2026-09-08 spot audit; superseded by FINAL_PRODUCT_AUDIT
+docs/social/FITCONNECT_FEED_SPEC.md,SUPPORTING,,Social OS spec
+docs/social/FITCONNECT_FULL_QA_REPORT.md,HISTORICAL,,Dated 2026-08-17 social-slice report
+docs/social/FITCONNECT_GAMIFICATION_SPEC.md,SUPPORTING,,Social OS spec
+docs/social/FITCONNECT_NOTIFICATION_SPEC.md,SUPPORTING,,Social OS spec
+docs/social/FITCONNECT_PRIVACY_SPEC.md,LEGAL,,Social privacy spec
+docs/social/FITCONNECT_PRODUCTION_READINESS.md,HISTORICAL,,2026-08-17 social-slice status; superseded by FINAL_PRODUCT_AUDIT
+docs/social/FITCONNECT_PROFILE_SPEC.md,SUPPORTING,,Social OS spec
+docs/social/FITCONNECT_SECURITY_AUDIT.md,HISTORICAL,,2026-08-17 social-slice status; superseded by FINAL_PRODUCT_AUDIT
+docs/social/FITCONNECT_SOCIAL_ARCHITECTURE.md,SUPPORTING,,Social OS spec
+docs/social/FITCONNECT_SOCIAL_GRAPH_SPEC.md,SUPPORTING,,Social OS spec
+docs/social/FITCONNECT_SOCIAL_PRODUCT_AUDIT.md,HISTORICAL,,Dated 2026-08-17 social-slice report
+docs/social/FITCONNECT_SOCIAL_ROADMAP.md,SUPPORTING,,Social OS spec
+docs/social/FITCONNECT_SQUAD_SPEC.md,SUPPORTING,,Social OS spec
+docs/social/FITCONNECT_VISUAL_QA.md,HISTORICAL,,Dated 2026-08-17 social-slice report
+docs/sports-metrics.md,CANONICAL,,"Normative metrics spec elite-core implements (draft, review pending)"
+docs/squad/SQUAD_OS_MEGA_PROMPT.md,SUPPORTING,,Squad OS build prompt (PLANNED feature)
+docs/strava-integration.md,SUPPORTING,,Strava package integration notes
+docs/training/SPORT_TRAINING_ENGINE.md,SUPPORTING,,Sport training engine spec
+docs/training/SPORT_TRAINING_EVIDENCE.md,SUPPORTING,,Sport training evidence registry
+docs/ux/mode-switching.md,CANONICAL,,Canonical mode-switching UX (rewritten 2026-09-24)
+docs/wear/WATCH_SETUP.md,SUPPORTING,,Wear OS setup guide
+docs/zenith/ADR-001-ZENITH-ARCHITECTURE.md,CANONICAL,,Accepted Zenith architecture decision record
+docs/zenith/ZENITH_AUDIT.md,HISTORICAL,,Dated 2026-09-08 pre-implementation audit
+docs/zenith/ai.md,SUPPORTING,,Zenith core engine note
+docs/zenith/architecture.md,SUPPORTING,,Zenith core engine note
+docs/zenith/readiness.md,SUPPORTING,,Zenith core engine note
+docs/zenith/recovery.md,SUPPORTING,,Zenith core engine note
+docs/zenith/training-load.md,SUPPORTING,,Zenith core engine note
+design/landing/DIRECTION.md,CANONICAL,,Canonical public landing spec (outside docs/)

@@ -1,13 +1,14 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Home, Trophy, UserRound, Activity } from "lucide-react";
+import { Home, Map as MapIcon, Trophy, UserRound } from "lucide-react";
 import { EliteMobileDock } from "./elite-mobile-dock";
 import type { ShellNavItem } from "@/lib/shell/nav-config";
 
+/** Canva Zenith: Feed · Map · [TRAIN] · Ascend · Profile */
 const items: ShellNavItem[] = [
-  { href: "/dashboard", label: "Today", icon: Home },
-  { href: "/insights", label: "Analysis", icon: Activity },
-  { href: "/achievements", label: "Achievements", icon: Trophy },
+  { href: "/feed", label: "Feed", icon: Home },
+  { href: "/map", label: "Map", icon: MapIcon },
+  { href: "/dashboard", label: "Ascend", icon: Trophy },
   { href: "/profile", label: "Profile", icon: UserRound }
 ];
 
@@ -29,17 +30,20 @@ vi.mock("next/link", () => ({
 }));
 
 describe("<EliteMobileDock />", () => {
-  it("keeps four destinations and adds a Train FAB", () => {
+  it("keeps four destinations and adds a Train FAB with ChevronUp", () => {
     render(
       <EliteMobileDock
         items={items}
-        active="/dashboard"
+        active="/feed"
         trainHref="/train"
         trainLabel="Train"
       />
     );
-    expect(screen.getByLabelText("Today")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByLabelText("Feed")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByLabelText("Map")).toHaveAttribute("href", "/map");
+    expect(screen.getByLabelText("Ascend")).toHaveAttribute("href", "/dashboard");
     expect(screen.getByLabelText("Train")).toHaveAttribute("href", "/train");
+    expect(screen.getByTestId("zenith-train-fab")).toBeInTheDocument();
     expect(screen.getAllByRole("link")).toHaveLength(5);
   });
 

@@ -69,7 +69,8 @@ object RolePermissionTable {
         UserRole.GUEST -> guest
         UserRole.ANONYMOUS -> anonymous
         UserRole.ATHLETE -> guest + athleteShell
-        UserRole.COACH -> guest + coachShell
+        // A Coach is still an Athlete: coach capability adds the Coach OS on top.
+        UserRole.COACH -> guest + athleteShell + coachShell
         UserRole.ADMIN -> admin
     }
 

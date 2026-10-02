@@ -65,14 +65,15 @@ fun ProfileScreen(
     var profile by remember { mutableStateOf<CoachProfile?>(null) }
     var docs by remember { mutableStateOf<List<CoachFileRef>>(emptyList()) }
     var confirmDelete by remember { mutableStateOf(false) }
-    var capabilities by remember { mutableStateOf(setOf(UserRole.COACH)) }
+    // A Coach is still an Athlete; COACH is only added from the server/session capabilities.
+    var capabilities by remember { mutableStateOf(setOf(UserRole.ATHLETE)) }
     var activeMode by remember { mutableStateOf(UserRole.COACH) }
     var switchingMode by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         container.platform.analytics.screen("coach_profile")
         val snap = container.platform.sessionStore.snapshot()
-        capabilities = snap.capabilities.ifEmpty { setOf(snap.activeMode) }
+        capabilities = snap.capabilities + UserRole.ATHLETE
         activeMode = snap.activeMode
         profile = (container.coachRepository.profile() as? AppResult.Ok)?.value
         docs = (container.coachRepository.documents() as? AppResult.Ok)?.value.orEmpty()
@@ -114,23 +115,36 @@ fun ProfileScreen(
                         container.platform.analytics.track(
                             AnalyticsEvent("mode_switch_attempt", mapOf("to" to next.name)),
                         )
-                        when (val local = container.platform.sessionStore.setActiveMode(next)) {
-                            is AppResult.Ok -> {
-                                if (!container.platform.sessionStore.snapshot().isLocalDemo) {
-                                    container.platform.identityRemote.setActiveMode(next)
-                                }
-                                activeMode = next
-                                container.platform.analytics.track(
-                                    AnalyticsEvent("mode_switch_success", mapOf("to" to next.name)),
+                        val snap = container.platform.sessionStore.snapshot()
+                        // Backend-first (same as athlete Profile): LOCAL_DEMO switches locally;
+                        // live sessions apply the mode only after the server accepts it.
+                        val switched = if (snap.isLocalDemo) {
+                            container.platform.sessionStore.setActiveMode(next) is AppResult.Ok
+                        } else {
+                            val remote = container.platform.identityRemote.setActiveMode(next)
+                            val serverCaps = (remote as? AppResult.Ok)?.value?.capabilities
+                                ?.plus(UserRole.ATHLETE)
+                            if (serverCaps != null && serverCaps.contains(next)) {
+                                capabilities = serverCaps
+                                container.platform.sessionStore.save(
+                                    snap.copy(activeMode = next, role = next, capabilities = serverCaps),
                                 )
-                                onModeSwitch(next)
+                                true
+                            } else {
+                                false
                             }
-                            is AppResult.Err -> {
-                                container.platform.analytics.track(
-                                    AnalyticsEvent("mode_switch_denied", mapOf("to" to next.name)),
-                                )
-                                switchingMode = false
-                            }
+                        }
+                        if (switched) {
+                            activeMode = next
+                            container.platform.analytics.track(
+                                AnalyticsEvent("mode_switch_success", mapOf("to" to next.name)),
+                            )
+                            onModeSwitch(next)
+                        } else {
+                            container.platform.analytics.track(
+                                AnalyticsEvent("mode_switch_denied", mapOf("to" to next.name)),
+                            )
+                            switchingMode = false
                         }
                     }
                 },

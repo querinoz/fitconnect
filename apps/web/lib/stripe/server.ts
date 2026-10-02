@@ -133,11 +133,16 @@ export async function createLiveSubscription(
     email: string;
     plan?: SubscriptionPlan;
     period?: BillingPeriod;
+    /** Same-origin paths only (e.g. "/profile/coach"). */
+    successPath?: string;
+    cancelPath?: string;
   }
 ) {
   const stripe = getStripe();
   const origin = appOrigin(request);
   const plan = input.plan ?? "athlete";
+  const successPath = input.successPath?.startsWith("/") ? input.successPath : "/dashboard";
+  const cancelPath = input.cancelPath?.startsWith("/") ? input.cancelPath : "/pricing";
   const period = input.period ?? "monthly";
   const priceId = resolveStripePriceId(plan, period);
   const amountCents = planAmountCents(plan, period);
@@ -160,8 +165,8 @@ export async function createLiveSubscription(
     mode: "subscription",
     customer_email: input.email,
     line_items: lineItems,
-    success_url: `${origin}/dashboard?subscription=success&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/pricing?subscription=cancel`,
+    success_url: `${origin}${successPath}?subscription=success&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}${cancelPath}?subscription=cancel`,
     metadata: {
       kind: "subscription",
       userId: input.userId,

@@ -1,0 +1,22 @@
+{
+  "posts": [
+    {
+      "id": "fixture-post-1",
+      "author": {
+        "name": "Fixture Athlete",
+        "avatar": "fixture://fixture-avatar.png",
+        "sport": "Running"
+      },
+      "kind": "Check-in",
+      "text": "Ridge loop at golden hour \u2014 steady climb, easy descent.",
+      "imageUrl": "fixture://fixture-landscape.png",
+      "likes": 12,
+      "comments": 8,
+      "ago": "2h ago",
+      "highlight": {
+        "label": "Distance",
+        "value": "21.4 km"
+      }
+    }
+  ]
+}

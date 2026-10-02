@@ -16,13 +16,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.DynamicFeed
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.TripOrigin
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.DynamicFeed
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.TripOrigin
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -256,13 +256,13 @@ fun AthleteOsApp(
         val selected = current?.startsWith(dest.route) == true ||
             (dest == AthleteDest.PROFILE && current == AthleteDest.SETTINGS.route) ||
             (dest == AthleteDest.DASHBOARD && current == AthleteDest.HOME.route) ||
-            (dest == AthleteDest.ASCEND && current == AthleteDest.VAULT.route) ||
+            (dest == AthleteDest.MAP && current == AthleteDest.DISCOVER.route) ||
             (dest == AthleteDest.FEED && current == AthleteDest.COMMUNITY.route)
         EliteNavItem(
             label = dest.label,
             icon = when (dest) {
                 AthleteDest.FEED -> if (selected) Icons.Filled.DynamicFeed else Icons.Outlined.DynamicFeed
-                AthleteDest.ASCEND -> if (selected) Icons.Filled.TripOrigin else Icons.Outlined.TripOrigin
+                AthleteDest.MAP -> if (selected) Icons.Filled.Map else Icons.Outlined.Map
                 AthleteDest.DASHBOARD -> if (selected) Icons.Filled.Dashboard else Icons.Outlined.Dashboard
                 AthleteDest.PROFILE -> if (selected) Icons.Filled.Person else Icons.Outlined.Person
                 else -> Icons.Outlined.DynamicFeed

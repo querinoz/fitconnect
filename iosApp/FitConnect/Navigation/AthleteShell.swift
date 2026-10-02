@@ -86,7 +86,7 @@ struct AthleteShell: View {
                 case .map:
                     AthleteMapActivityView(snapshot: services.map.athleteRoute())
                 case .settings:
-                    AthleteSettingsView(sections: services.api.athleteSettings())
+                    AthleteSettingsView(sections: athleteSettingsSections)
                 case .bookings:
                     NativeBookingView()
                 case .martialArts:
@@ -137,9 +137,27 @@ struct AthleteShell: View {
             selection = .dashboard
             path.append(.bookings)
         case "coach":
-            session.switchMode(to: .coach)
+            // Coach is a paid capability: without it, land on Profile (Become a Coach).
+            if session.identity?.modes.contains(.coach) == true {
+                session.switchMode(to: .coach)
+            } else {
+                selection = .profile
+            }
         default:
             selection = .train
+        }
+    }
+
+    /// Coach-only rows (e.g. coach notifications glance) are hidden until the coach capability is live.
+    private var athleteSettingsSections: [SettingsSectionModel] {
+        let sections = services.api.athleteSettings()
+        guard session.identity?.modes.contains(.coach) != true else { return sections }
+        return sections.map { section in
+            SettingsSectionModel(
+                id: section.id,
+                title: section.title,
+                rows: section.rows.filter { $0.id != "glance-coach" }
+            )
         }
     }
 }

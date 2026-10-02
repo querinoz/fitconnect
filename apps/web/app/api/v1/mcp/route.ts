@@ -59,7 +59,8 @@ export async function POST(request: Request) {
     {
       uid: auth.user.id,
       role: auth.user.role,
-      capabilities: auth.capabilities ?? [auth.user.role]
+      // Entitlement-derived (athlete always; coach only with a live plan) — never the client role.
+      capabilities: auth.access.capabilities
     },
     { tool: body.tool, arguments: body.arguments }
   );

@@ -1,28 +1,36 @@
-# FITCONNECT
+# FitConnect™
+
+**Sports Intelligence Platform**
 
 Connect. Train. Perform.
 
-Elite OS coaching platform: athlete + coach surfaces, Health Connect as the data core, Strava as an own-athlete adapter only.
+Athlete + coach surfaces on one login. Health Connect is the fitness-data core. Strava is an own-athlete adapter only — never social.
 
-**Production URL (hosted demo / preview, not a GO launch):** https://fitconnect-phi.vercel.app
+| | |
+|--|--|
+| Hosted preview | https://fitconnect-phi.vercel.app |
+| Health | `/api/health` |
+| Investor hub (public) | `/investors` |
+| Status | **PRODUCTION NO-GO** — engineering advanced; release gates open |
+| Docs | [docs/README.md](docs/README.md) · [Investor readiness](docs/investor-readiness/) |
 
-**Health:** `/api/health`
-
-Canonical docs: [docs/README.md](docs/README.md)
+Canonical architecture rules: [AGENTS.md](AGENTS.md) · [SECURITY.md](SECURITY.md)
 
 ---
 
 ## 1. Product
 
-FitConnect is a coaching SaaS and specialist marketplace with science-grade athlete/coach tooling (readiness, sessions, programs, telemetry, AI-assisted planning).
+FitConnect is a sports intelligence and coaching platform: training, recovery, wearables, nutrition, location (Sports Intelligence Map™), AI adaptation, and coach tooling — with a specialist marketplace path.
 
 It is **not** a Strava clone. Social features must never expose Strava-origin sessions to anyone except the athlete who owns them.
 
+**Core athlete surfaces:** Feed · Map · TRAIN · Ascend/Dashboard · Profile (Nutrition and AI are contextual, not decorative).
+
 ## 2. Vision
 
-**Elite OS / Human Performance** — OLED-dark product UI on `--eos-*` tokens (`#070B14` floor, `#C8FF00` voltline). Athlete information architecture: **Today · Analysis · Achievements · Profile**, with **Train** as a FAB menu (not a fifth tab).
+**Elite OS / Zenith** — OLED-dark product UI on `--eos-*` / Zenith tokens (`#070B14` floor, `#C8FF00` voltline, `#6C63FF` iris, `#3CD7FF` telemetry).
 
-Health Connect is the fitness-data core. Providers are adapters behind `FitnessProvider`. Wear OS and web dashboards are additional surfaces, not a second product.
+Health Connect is the fitness-data core. Providers are adapters behind `FitnessProvider`. Wear OS and web are additional surfaces, not a second product.
 
 ## 3. Current State
 

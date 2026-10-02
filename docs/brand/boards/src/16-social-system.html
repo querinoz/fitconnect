@@ -1,0 +1,133 @@
+<!-- SIZE:1600x880 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:880px;padding:46px 56px 34px;display:flex;flex-direction:column;gap:22px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.note{font-size:12.5px;line-height:1.6;color:var(--inkSubtle)}
+h2{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:12px}
+.wrap{display:grid;grid-template-columns:repeat(4,1fr) 380px;gap:20px;flex:1;align-items:start}
+.card{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:var(--floor);position:relative}
+.sq{aspect-ratio:4/5}
+.st{aspect-ratio:9/16}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--inkSubtle);margin-top:9px}
+/* A — hero stat */
+.a{position:absolute;inset:0;padding:24px;background:radial-gradient(80% 60% at 80% 14%,rgba(108,99,255,.25),transparent 62%),linear-gradient(180deg,#070B14,#0b1120);display:flex;flex-direction:column;justify-content:space-between}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.16em;color:var(--volt)}
+.bignum{font-family:'Plus Jakarta Sans';font-weight:200;font-size:88px;line-height:.84;letter-spacing:-.055em;color:#fff}
+.under{font-family:Syne;font-weight:800;font-size:21px;line-height:1.05;letter-spacing:-.025em}
+/* B — quote */
+.b{position:absolute;inset:0;padding:24px;background:linear-gradient(165deg,#0e1524,#070B14);display:flex;flex-direction:column;justify-content:space-between}
+.quote{font-family:Syne;font-weight:800;font-size:21px;line-height:1.08;letter-spacing:-.03em}
+.quote .v{color:var(--volt)}
+/* C — teaching card */
+.c{position:absolute;inset:0;padding:22px;background:linear-gradient(180deg,#070B14,#0a1220);display:flex;flex-direction:column;gap:14px}
+.crow{display:flex;gap:9px;align-items:flex-start}
+.cnum{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tele);border:1px solid rgba(60,215,255,.3);border-radius:4px;padding:2px 5px;flex:none;margin-top:2px}
+/* D — story */
+.d{position:absolute;inset:0;padding:22px 20px;background:radial-gradient(70% 45% at 50% 100%,rgba(200,255,0,.16),transparent 62%),linear-gradient(180deg,#0b1020,#070B14);display:flex;flex-direction:column;justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.12em;color:var(--inkMuted)}
+.ctaS{background:var(--volt);color:#0f1400;font-weight:700;font-size:12px;padding:11px;border-radius:10px;text-align:center}
+.panel{border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:17px 19px;background:rgba(255,255,255,.02);margin-bottom:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl td{padding:7px 8px 7px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--inkMuted);line-height:1.45;vertical-align:top}
+.tbl td:first-child{color:#fff;font-weight:600;white-space:nowrap;width:78px}
+.mark{position:absolute;right:18px;top:18px;width:26px;opacity:.9}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · MARKETING / 16</div><div class="disp" style="font-size:38px;margin-top:12px">SOCIAL SYSTEM</div></div>
+    <div class="note" style="max-width:600px;text-align:right">Four reusable frames. Every post is one of them — which means a non-designer can ship on-brand work, and the grid still reads as one voice from six feet away.</div>
+  </div>
+
+  <div class="wrap">
+    <div>
+      <div class="card sq">
+        <div class="a">
+          <img src="mark-flat.svg" class="mark">
+          <div><div class="kicker">SYS.LOAD · WEEK 34</div></div>
+          <div>
+            <div class="bignum">412</div>
+            <div class="under" style="margin-top:12px;color:var(--ink)">TSS in a week<br><span style="color:var(--volt)">across four sports.</span></div>
+          </div>
+          <div class="note" style="font-size:10px;color:var(--inkSubtle)">One system counted all of it.</div>
+        </div>
+      </div>
+      <div class="lbl">FRAME A · THE NUMBER · 4:5 · IG feed, LinkedIn</div>
+    </div>
+
+    <div>
+      <div class="card sq">
+        <div class="b">
+          <img src="mark-flat.svg" class="mark">
+          <div class="kicker">ATHLETE · ANA R. · TRAIL</div>
+          <div class="quote">"My watch, my ring and my coach finally <span class="v">agree on something.</span>"</div>
+          <div style="display:flex;gap:7px"><div class="chip">GERÊS</div><div class="chip">18.4 KM</div></div>
+        </div>
+      </div>
+      <div class="lbl">FRAME B · THE VOICE · 4:5 · IG, X</div>
+    </div>
+
+    <div>
+      <div class="card sq">
+        <div class="c">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div class="kicker" style="color:var(--tele)">READ YOUR OWN DATA</div><img src="mark-flat.svg" style="width:24px;opacity:.9">
+          </div>
+          <div class="under" style="font-size:19px">HRV dropped.<br>Here's what it<br>actually means.</div>
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div class="crow"><div class="cnum">01</div><div class="note" style="font-size:11px;color:var(--inkMuted)">One low night is noise. Three is a signal.</div></div>
+            <div class="crow"><div class="cnum">02</div><div class="note" style="font-size:11px;color:var(--inkMuted)">Compare to <i>your</i> baseline, never to someone else's number.</div></div>
+            <div class="crow"><div class="cnum">03</div><div class="note" style="font-size:11px;color:var(--inkMuted)">Low HRV + low resting HR is usually fatigue, not illness.</div></div>
+          </div>
+          <div class="note" style="font-size:10px;color:var(--inkSubtle);margin-top:auto">Not medical advice. Training signal only.</div>
+        </div>
+      </div>
+      <div class="lbl">FRAME C · THE LESSON · 4:5 · carousel slide 1</div>
+    </div>
+
+    <div>
+      <div class="card st">
+        <div class="d">
+          <div style="display:flex;justify-content:space-between;align-items:center"><img src="mark-flat.svg" style="width:26px"><div class="chip">SWIPE UP</div></div>
+          <div>
+            <div class="kicker" style="margin-bottom:14px">ZENITH · TODAY</div>
+            <div class="under" style="font-size:24px;line-height:1.06">Your block<br>isn't broken.<br><span style="color:var(--volt)">The window<br>moved.</span></div>
+            <div class="note" style="font-size:11px;margin-top:16px;line-height:1.5">Sleep was short, not poor. Hold at Z2 today; the intervals wait until Thursday.</div>
+          </div>
+          <div class="ctaS">Get FitConnect — free</div>
+        </div>
+      </div>
+      <div class="lbl">FRAME D · THE ADAPTATION · 9:16 · Story, Reel, TikTok</div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Channel doctrine</h2>
+        <table class="tbl">
+          <tr><td>TikTok</td><td>Teaching, not hype. "What your data actually says" — 20–35s, one idea, hook in 1.2s. <b style="color:#fff">Highest priority.</b></td></tr>
+          <tr><td>Instagram</td><td>Reels for reach, carousels for saves, grid for identity. Frame A/B/C only.</td></tr>
+          <tr><td>YouTube</td><td>Long-form credibility: device interoperability tests, coach interviews, Zenith explained. Drives SEO more than subs.</td></tr>
+          <tr><td>Reddit</td><td>r/Garmin, r/whoop, r/running, r/advancedrunning. <b style="color:var(--alert)">Participate, never post marketing.</b> The API/paywall grievances are real conversations — join them honestly or stay out.</td></tr>
+          <tr><td>LinkedIn</td><td>Coaches, clubs, B2B partnerships, European tech story. Frame A works as-is.</td></tr>
+          <tr><td>X</td><td>Product changelog + replies. Low investment, high signal.</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Caption system</h2>
+        <div class="note" style="line-height:1.85">
+          <b style="color:var(--tele)">LINE 1</b> — the signal, no wind-up<br>
+          <b style="color:var(--irisSoft)">LINE 2–3</b> — what it means for them<br>
+          <b style="color:var(--volt)">LINE 4</b> — one action, one link<br>
+          <span style="color:var(--inkSubtle)">Max 3 hashtags. Never a hashtag wall. Never "Double tap if…". Never fake urgency.</span>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0">
+        <h2>Grid law</h2>
+        <div class="note">No more than <b style="color:#fff">one Frame A</b> in any three consecutive posts — a grid of giant numbers stops meaning anything. Alternate <b style="color:#fff">number → voice → lesson</b>. Voltline appears in roughly one post in three, never two in a row.</div>
+      </div>
+    </div>
+  </div>
+</div>

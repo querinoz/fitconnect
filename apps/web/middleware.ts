@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { STORAGE_KEY } from "@/lib/i18n/server";
+import { resolveLang, STORAGE_KEY } from "@/lib/i18n/server";
 import { SUPPORTED_LANGS, type Lang } from "@/lib/i18n";
+import { LANDING_ROUTE_PREFIX } from "@/lib/landing/landing-path";
 import {
   isDemoModeEnv,
   resolveProtectedRouteGate,
@@ -14,19 +15,41 @@ function isLang(value: string | null): value is Lang {
   return value !== null && (SUPPORTED_LANGS as readonly string[]).includes(value);
 }
 
+const LANG_COOKIE = { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" as const };
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const langParam = request.nextUrl.searchParams.get("lang");
+
+  // `/` is served by the landing prerendered for the visitor's language (app/landing/[lang]).
+  // The URL stays `/`; `?lang=` (the hreflang alternates) wins, then the cookie, then Accept-Language.
+  if (pathname === "/") {
+    const explicit = langParam && isLang(langParam) ? langParam : null;
+    const lang = explicit ?? resolveLang(request.cookies.get(STORAGE_KEY)?.value, request.headers.get("accept-language"));
+    const target = request.nextUrl.clone();
+    target.pathname = `${LANDING_ROUTE_PREFIX}${lang}`;
+    target.searchParams.delete("lang");
+    const response = NextResponse.rewrite(target);
+    if (explicit) response.cookies.set(STORAGE_KEY, explicit, LANG_COOKIE);
+    response.headers.set("Vary", "Cookie, Accept-Language");
+    return response;
+  }
+
+  // The per-language route is an implementation detail, not a public URL.
+  if (pathname.startsWith(LANDING_ROUTE_PREFIX)) {
+    const lang = pathname.slice(LANDING_ROUTE_PREFIX.length).replace(/\/$/, "");
+    const home = request.nextUrl.clone();
+    home.pathname = "/";
+    home.search = isLang(lang) ? `?lang=${lang}` : "";
+    return NextResponse.redirect(home);
+  }
+
   if (langParam && isLang(langParam)) {
     const clean = request.nextUrl.clone();
     clean.searchParams.delete("lang");
     const response = NextResponse.redirect(clean);
-    response.cookies.set(STORAGE_KEY, langParam, {
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: "lax"
-    });
+    response.cookies.set(STORAGE_KEY, langParam, LANG_COOKIE);
     return response;
   }
 

@@ -1,0 +1,41 @@
+{
+  "evidenceLevel": "LIVE_APP_DEMO_MODE",
+  "capturedAt": "2026-09-24T23:33:22.194Z",
+  "results": [
+    {
+      "name": "01_SIGNIN",
+      "route": "/signin",
+      "finalUrl": "http://localhost:3001/signin",
+      "forbiddenHits": [],
+      "becomeCoach": false
+    },
+    {
+      "name": "02_SIGNUP",
+      "route": "/signup",
+      "finalUrl": "http://localhost:3001/signup",
+      "forbiddenHits": [],
+      "becomeCoach": false
+    },
+    {
+      "name": "03_PROFILE_ATHLETE",
+      "route": "/profile?demo=athlete",
+      "finalUrl": "http://localhost:3001/profile?demo=athlete",
+      "forbiddenHits": [],
+      "becomeCoach": true
+    },
+    {
+      "name": "04_BECOME_COACH",
+      "route": "/profile/coach?demo=athlete",
+      "finalUrl": "http://localhost:3001/profile/coach?demo=athlete",
+      "forbiddenHits": [],
+      "becomeCoach": true
+    },
+    {
+      "name": "05_COACH_DASHBOARD_AS_ATHLETE",
+      "route": "/coach/dashboard?demo=athlete",
+      "finalUrl": "http://localhost:3001/profile/coach",
+      "forbiddenHits": [],
+      "becomeCoach": true
+    }
+  ]
+}

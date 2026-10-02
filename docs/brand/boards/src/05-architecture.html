@@ -1,0 +1,114 @@
+<!-- SIZE:1600x1000 -->
+<link rel="stylesheet" href="base.css">
+<style>
+.board{width:1600px;height:1000px;padding:52px 56px 44px;display:flex;flex-direction:column;gap:24px}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.note{font-size:12.5px;line-height:1.6;color:var(--inkSubtle)}
+h2{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 520px;gap:34px;flex:1}
+.tree{position:relative;padding-top:6px}
+.master{display:flex;align-items:center;gap:18px;padding:22px 26px;border:1px solid rgba(200,255,0,.4);border-radius:16px;background:linear-gradient(180deg,rgba(200,255,0,.09),rgba(200,255,0,.02));box-shadow:0 0 40px rgba(200,255,0,.09)}
+.master .nm{font-family:Syne;font-weight:800;font-size:34px;letter-spacing:-.03em}
+.master .nm .b{color:var(--volt)}
+.stem{width:1px;height:26px;background:rgba(255,255,255,.2);margin-left:60px}
+.zen{display:flex;align-items:center;gap:16px;padding:18px 24px;border:1px solid rgba(108,99,255,.45);border-radius:14px;background:linear-gradient(180deg,rgba(108,99,255,.12),rgba(108,99,255,.02))}
+.zen .nm{font-family:Syne;font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--irisSoft)}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.leaf{border:1px solid rgba(255,255,255,.11);border-radius:12px;padding:14px 15px;background:rgba(255,255,255,.025)}
+.leaf .t{font-family:Syne;font-weight:700;font-size:14px;letter-spacing:-.01em;margin-bottom:6px}
+.leaf .t span{color:var(--inkSubtle);font-weight:400}
+.leaf .d{font-size:11px;line-height:1.5;color:var(--inkSubtle)}
+.rulebox{border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.02)}
+.li{display:flex;gap:11px;font-size:12.5px;line-height:1.55;color:var(--inkMuted);margin-bottom:10px}
+.li b{color:#fff;font-weight:600}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--volt);margin-top:7px;flex:none}
+.dot.r{background:var(--alert)}
+.namebox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nc{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 13px;background:rgba(255,255,255,.02)}
+.nc .y{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--perf);margin-bottom:7px}
+.nc .n{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--alert);margin-bottom:7px}
+.nc .v{font-size:12px;line-height:1.7;color:var(--inkMuted)}
+</style>
+<div class="board">
+  <div class="grid-bg"></div><div class="vign"></div>
+  <div class="head">
+    <div><div class="sys">FITCONNECT™ · STRATEGY / 05</div><div class="disp" style="font-size:40px;margin-top:12px">BRAND ARCHITECTURE</div></div>
+    <div class="note" style="max-width:520px;text-align:right">A branded house with exactly one named sub-brand. Everything else is a capability of FitConnect, described in plain language — not a mascot with a logo.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="tree">
+      <div class="master">
+        <img src="mark.svg" style="width:74px">
+        <div>
+          <div class="nm"><span>Fit</span><span class="b">Connect</span><span style="font-family:'JetBrains Mono';font-size:12px;color:var(--inkSubtle);vertical-align:super;letter-spacing:0">™</span></div>
+          <div class="note" style="margin-top:4px;color:var(--inkMuted)">MASTER BRAND · the All-Sports performance OS · owns every relationship</div>
+        </div>
+      </div>
+      <div class="stem"></div>
+      <div class="zen">
+        <div style="width:56px;height:56px;border-radius:50%;border:1.5px solid var(--iris);display:grid;place-items:center;position:relative;flex:none">
+          <div style="width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4c0ff,#6C63FF);box-shadow:0 0 20px rgba(108,99,255,.6)"></div>
+          <div style="position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(108,99,255,.25)"></div>
+        </div>
+        <div>
+          <div class="nm">Zenith</div>
+          <div class="note" style="margin-top:3px;color:var(--inkMuted)">THE INTELLIGENCE LAYER · the only named sub-brand · never sold separately</div>
+        </div>
+      </div>
+      <div class="stem"></div>
+      <div class="row4">
+        <div class="leaf"><div class="t">FitConnect <span>Performance</span></div><div class="d">Training, load, readiness, recovery. Descriptor — used in copy, never as a separate logo.</div></div>
+        <div class="leaf"><div class="t">FitConnect <span>Social</span></div><div class="d">Feed, clubs, spots, challenges. Descriptor.</div></div>
+        <div class="leaf"><div class="t">FitConnect <span>Coach</span></div><div class="d">Marketplace, programming, roster, booking. Descriptor + the commercial surface for coaches.</div></div>
+        <div class="leaf"><div class="t">FitConnect <span>Live</span></div><div class="d">Realtime sessions, events, streams. Descriptor.</div></div>
+      </div>
+      <div class="rulebox" style="margin-top:22px">
+        <h2>Architecture law</h2>
+        <div class="li"><div class="dot"></div><div><b>One logo.</b> Descriptors are set in Plus Jakarta Sans beside the master lockup — they never get their own mark, colour or icon.</div></div>
+        <div class="li"><div class="dot"></div><div><b>Zenith is the only exception</b>, because intelligence has to be trustable on its own terms. It carries a visual signature (the iris orb), never a second logo.</div></div>
+        <div class="li"><div class="dot r"></div><div><b>Never launch a fifth descriptor</b> without retiring one. Four is the ceiling — past that, users stop hearing "FitConnect" and start hearing a portfolio.</div></div>
+        <div class="li" style="margin-bottom:0"><div class="dot r"></div><div><b>Never brand a feature.</b> Features get verbs, not names: "plan a session", not "SessionForge™".</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="rulebox">
+        <h2>Naming system</h2>
+        <div class="namebox">
+          <div class="nc"><div class="y">APPROVED SHAPE</div><div class="v">
+            Plain English verb or noun<br>
+            One or two syllables<br>
+            Pronounceable in 6 locales<br>
+            Survives lowercase in a URL<br>
+            <span style="color:#fff">Readiness · Load · Spots · Ascend · Train · Roster</span></div></div>
+          <div class="nc"><div class="n">REJECTED SHAPE</div><div class="v">
+            Invented sci-fi compounds<br>
+            Trailing X / AI / Pro / Max<br>
+            Anything needing a glossary<br>
+            Anything already owned in sport<br>
+            <span style="color:#fff">NeuroSync · FitAI Pro · OptimaX</span></div></div>
+        </div>
+        <div class="note" style="margin-top:12px">Zenith earns its name because it is an <i>English word about a summit</i> — not a coined one. Any future name must clear the same bar.</div>
+      </div>
+
+      <div class="rulebox">
+        <h2>How the name is written</h2>
+        <div class="note" style="line-height:2">
+          <span style="color:var(--perf);font-family:'JetBrains Mono';font-size:10px">✓</span> <b style="color:#fff">FitConnect</b> — one word, two capitals, always<br>
+          <span style="color:var(--perf);font-family:'JetBrains Mono';font-size:10px">✓</span> <b style="color:#fff">FitConnect™</b> on first use per surface<br>
+          <span style="color:var(--perf);font-family:'JetBrains Mono';font-size:10px">✓</span> <b style="color:#fff">Zenith</b> — standalone, never "FitConnect Zenith AI"<br>
+          <span style="color:var(--alert);font-family:'JetBrains Mono';font-size:10px">✕</span> Fitconnect · FITCONNECT in body copy · Fit Connect · FC
+        </div>
+      </div>
+
+      <div class="rulebox" style="flex:1">
+        <h2>What Zenith is allowed to be</h2>
+        <div class="li"><div class="dot"></div><div><b>A layer, not a character.</b> No avatar, no face, no name-tag, no "Hi, I'm Zenith!".</div></div>
+        <div class="li"><div class="dot"></div><div><b>Attributed.</b> Every Zenith statement shows the signals it came from and how confident it is.</div></div>
+        <div class="li"><div class="dot"></div><div><b>Quiet by default.</b> Zenith speaks when the data changed, not on a schedule.</div></div>
+        <div class="li" style="margin-bottom:0"><div class="dot r"></div><div><b>Never diagnostic.</b> Zenith describes training signals. It does not describe health conditions, and it never says the word "diagnosis".</div></div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -23,6 +23,18 @@ interface LanguageContextValue {
 
 const STORAGE_KEY = "fitconnect.lang";
 
+/**
+ * The server reads the same key as a cookie (middleware.ts, lib/i18n/server.ts): the landing is
+ * prerendered per language and picked from it, so the explicit choice must live there too.
+ */
+function writeLangCookie(l: Lang) {
+  try {
+    document.cookie = `${STORAGE_KEY}=${l}; path=/; max-age=31536000; samesite=lax`;
+  } catch {
+    /* cookies may be blocked */
+  }
+}
+
 function isLang(value: string | null): value is Lang {
   return value !== null && (SUPPORTED_LANGS as string[]).includes(value);
 }
@@ -42,6 +54,7 @@ export function LanguageProvider({
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (!isLang(saved)) return;
+      writeLangCookie(saved);
       void loadLocale(saved).then(() => {
         setLangState(saved);
         document.documentElement.lang = saved;
@@ -55,6 +68,7 @@ export function LanguageProvider({
 
   const setLang = useCallback((l: Lang) => {
     void loadLocale(l).then(() => {
+      writeLangCookie(l);
       setLangState(l);
       try {
         window.localStorage.setItem(STORAGE_KEY, l);

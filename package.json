@@ -2,7 +2,7 @@
   "name": "fitconnect",
   "version": "1.0.0",
   "private": true,
-  "description": "FitConnect monorepo — web + mobile + shared packages",
+  "description": "FitConnect monorepo \u2014 web + mobile + shared packages",
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "dev": "turbo dev --filter=@fitconnect/web",
@@ -85,7 +85,8 @@
     "p1-auth:cleanup-test-users": "node scripts/p1-auth-cleanup-test-users.mjs",
     "p1-auth:provision-android-user": "node scripts/p1-auth-provision-android-test-user.mjs",
     "test:auth-prod": "pnpm --filter @fitconnect/web test:auth-prod",
-    "tooling:health": "node scripts/tooling-health-check.mjs"
+    "tooling:health": "node scripts/tooling-health-check.mjs",
+    "visual:compare": "node scripts/visual-compare.mjs"
   },
   "devDependencies": {
     "@prisma/client": "^7.8.0",
@@ -95,6 +96,7 @@
     "firebase-admin": "^13.4.0",
     "lighthouse": "^12.6.0",
     "pg": "^8.13.1",
+    "pngjs": "^7.0.0",
     "prisma": "^7.8.0",
     "sharp": "^0.35.4",
     "tsx": "^4.22.2",
@@ -121,7 +123,20 @@
       "nanoid@>=3 <4": "^3.3.18",
       "browserslist@>=4 <5": "^4.28.7",
       "baseline-browser-mapping@>=2 <3": "^2.11.15",
-      "@babel/core@>=7 <8": "^7.29.6"
+      "@babel/core@>=7 <8": "^7.29.6",
+      "hono@>=4 <5": "^4.13.5",
+      "@hono/node-server@>=1 <2": "^1.19.15",
+      "mysql2@>=3 <4": "^3.23.1",
+      "valibot@>=1 <2": "^1.4.2",
+      "postcss@>=8 <9": "^8.5.23",
+      "@opentelemetry/exporter-logs-otlp-http>@opentelemetry/core": "^2.8.0",
+      "@opentelemetry/resources>@opentelemetry/core": "^2.8.0",
+      "@opentelemetry/sdk-logs>@opentelemetry/core": "^2.8.0",
+      "@opentelemetry/otlp-transformer>@opentelemetry/core": "^2.8.0",
+      "@opentelemetry/otlp-exporter-base>@opentelemetry/core": "^2.8.0",
+      "@opentelemetry/sdk-metrics>@opentelemetry/core": "^2.8.0",
+      "@opentelemetry/sdk-trace-base>@opentelemetry/core": "^2.8.0",
+      "@opentelemetry/api-logs>@opentelemetry/core": "^2.8.0"
     },
     "peerDependencyRules": {
       "allowedVersions": {

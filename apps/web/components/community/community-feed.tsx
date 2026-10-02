@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CommunityPost, Sport } from "@/lib/data";
 import { useChannel } from "@/lib/realtime/use-channel";
 import { Button } from "@/components/ui/button";
-import { PremiumCard } from "@/components/ui-glass/premium-system";
-import { cn } from "@/lib/utils";
-import { Heart, MessageCircle, Share2, Flag } from "lucide-react";
+import { useT } from "@/lib/i18n-provider";
+import { MessageCircle, Share2, Flag, PenLine } from "lucide-react";
+
+/** Dispatch on window to open the Feed composer (e.g. from the Stories "Add" button). */
+export const COMPOSE_EVENT = "fitconnect:community-compose";
 
 type FeedPost = CommunityPost & { reactions: Record<string, number> };
 
@@ -41,7 +43,21 @@ export function CommunityFeed({
   const [draft, setDraft] = useState("");
   const [kind, setKind] = useState<CommunityPost["kind"]>("Check-in");
   const [offline, setOffline] = useState(false);
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [openComments, setOpenComments] = useState<Record<string, boolean>>({});
+  const composerRef = useRef<HTMLTextAreaElement | null>(null);
+  const t = useT();
   const { messages, send } = useChannel("community:feed");
+
+  // Feed "Add story" (and other entry points) open the composer without a second post UI.
+  useEffect(() => {
+    function onCompose() {
+      setComposerOpen(true);
+      window.setTimeout(() => composerRef.current?.focus(), 0);
+    }
+    window.addEventListener(COMPOSE_EVENT, onCompose);
+    return () => window.removeEventListener(COMPOSE_EVENT, onCompose);
+  }, []);
 
   useEffect(() => {
     const onStatus = () => setOffline(typeof navigator !== "undefined" && navigator.onLine === false);
@@ -234,144 +250,196 @@ export function CommunityFeed({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {offline ? (
         <p role="status" className="text-sm text-eos-recovery">
           Offline — new posts, comments, and reactions will not publish.
         </p>
       ) : null}
-      <PremiumCard className="p-4 space-y-3">
-        <p className="text-sm font-semibold text-ink-100">Create post</p>
-        <div className="flex flex-wrap gap-1.5">
-          {(["PR", "Check-in", "Race", "Question"] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setKind(k)}
-              className={cn(
-                "rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase",
-                kind === k
-                  ? "border-plasma-400/50 bg-plasma-500/15 text-plasma-200"
-                  : "border-ink-800 text-ink-500"
-              )}
-            >
-              {k}
-            </button>
-          ))}
-        </div>
-        <textarea
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          rows={3}
-          placeholder="Share a PR, check-in, or race report…"
-          className="w-full rounded-xl border border-ink-800 bg-ink-950/60 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400/60"
-        />
-        <Button type="button" size="sm" onClick={() => void publish()} disabled={!draft.trim() || offline}>
-          Post to feed
-        </Button>
-        {postError ? (
-          <p className="text-xs text-eos-alert" role="alert">
-            {postError}
-          </p>
-        ) : (
-          <p className="text-[10px] text-ink-500">
-            Strava activities never appear here. Failed posts are not shown as published.
-          </p>
-        )}
-      </PremiumCard>
-
-      {loading ? (
-        <p className="text-sm text-ink-500">Loading community feed…</p>
-      ) : null}
-
-      {error ? (
-        <PremiumCard className="p-5 space-y-2">
-          <p className="font-semibold text-ink-100">Feed unavailable</p>
-          <p className="text-sm text-ink-400">{error}</p>
-        </PremiumCard>
-      ) : null}
-
-      {!loading && !error && visible.length === 0 ? (
-        <PremiumCard className="p-5 space-y-2">
-          <p className="font-semibold text-ink-100">Your squad is quiet</p>
-          <p className="text-sm text-ink-400">
-            Post a check-in to start the Feed. Training metrics live on Dashboard — never here.
-          </p>
-        </PremiumCard>
-      ) : null}
-
-      {visible.map((post) => (
-        <PremiumCard key={post.id} className="p-5 space-y-3">
-          <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={post.author.avatar}
-              alt=""
-              className="h-10 w-10 rounded-full ring-2 ring-ink-800 object-cover"
-            />
-            <div>
-              <p className="font-semibold text-ink-100">{post.author.name}</p>
-              <p className="text-xs text-ink-500">
-                {post.author.sport} · {post.ago}
-              </p>
-            </div>
-            <span className="ml-auto rounded-full border border-ink-800 px-2 py-0.5 text-[10px] uppercase tracking-wide text-ink-400">
-              {post.kind}
-            </span>
-          </div>
-          {post.highlight && (
-            <p className="text-sm font-bold text-volt-400">
-              {post.highlight.label}: {post.highlight.value}
-            </p>
-          )}
-          <p className="text-sm text-ink-200 leading-relaxed">{post.text}</p>
-          <div className="flex flex-wrap gap-2">
-            {["🔥", "💪", "👏"].map((emoji) => (
+      {composerOpen ? (
+        <section className="zenith-card space-y-3 p-4" data-testid="feed-composer" aria-label="Create post">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Post type">
+            {(["PR", "Check-in", "Race", "Question"] as const).map((k) => (
               <button
-                key={emoji}
+                key={k}
                 type="button"
-                onClick={() => void react(post.id, emoji)}
-                className="min-h-11 rounded-full border border-ink-800 bg-ink-950/50 px-2.5 py-1 text-xs hover:border-brand-400/40"
+                onClick={() => setKind(k)}
+                aria-pressed={kind === k}
+                className="zenith-chip min-h-8 px-3 text-[11px] uppercase"
               >
-                {emoji} {post.reactions[emoji] ?? 0}
+                {k}
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-4 text-xs text-ink-500 pt-2 border-t border-ink-800">
-            <span className="inline-flex items-center gap-1">
-              <Heart className="h-3.5 w-3.5" aria-hidden />
-              {Object.values(post.reactions).reduce((a, b) => a + b, 0)}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden />
-              {post.comments}
-            </span>
-            <button
-              type="button"
-              className="inline-flex min-h-11 items-center gap-1 hover:text-ink-300"
-              onClick={() => void share(post)}
-            >
-              <Share2 className="h-3.5 w-3.5" aria-hidden />
-              Share
-            </button>
-            <button
-              type="button"
-              className="inline-flex min-h-11 items-center gap-1 hover:text-eos-alert"
-              onClick={() => void report(post.id)}
-            >
-              <Flag className="h-3.5 w-3.5" aria-hidden />
-              Report
-            </button>
+          <textarea
+            ref={composerRef}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            rows={3}
+            placeholder={t("zenith", "composerCta")}
+            aria-label={t("zenith", "composerCta")}
+            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-eos-voltline/60"
+          />
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[10px] text-white/40">
+              Strava activities never appear here. Failed posts are not shown as published.
+            </p>
+            <Button type="button" size="sm" onClick={() => void publish()} disabled={!draft.trim() || offline}>
+              Post to feed
+            </Button>
           </div>
-          <CommentsThread postId={post.id} />
-        </PremiumCard>
-      ))}
+          {postError ? (
+            <p className="text-xs text-eos-alert" role="alert">
+              {postError}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+      {!composerOpen && postError ? (
+        <p className="text-xs text-eos-alert" role="alert">
+          {postError}
+        </p>
+      ) : null}
+
+      {loading ? (
+        <p className="text-sm text-white/45" role="status">Loading community feed…</p>
+      ) : null}
+
+      {error ? (
+        <section className="zenith-card space-y-1.5 p-4" data-testid="feed-state" data-state="UNAVAILABLE">
+          <p className="font-semibold text-white">Feed unavailable</p>
+          <p className="text-sm text-white/55">{error}</p>
+        </section>
+      ) : null}
+
+      {!loading && !error && visible.length === 0 ? (
+        <section className="zenith-card space-y-1.5 p-4" data-testid="feed-state" data-state="EMPTY">
+          <p className="font-semibold text-white">Your squad is quiet</p>
+          <p className="text-sm text-white/55">
+            Post a check-in to start the Feed. Training metrics live on Dashboard — never here.
+          </p>
+          {!composerOpen ? (
+            <button
+              type="button"
+              onClick={() => {
+                setComposerOpen(true);
+                window.setTimeout(() => composerRef.current?.focus(), 0);
+              }}
+              className="zenith-chip mt-1 min-h-11 gap-2"
+              data-testid="feed-composer-open"
+            >
+              <PenLine className="h-4 w-4 text-eos-voltline" aria-hidden />
+              {t("zenith", "composerCta")}
+            </button>
+          ) : null}
+        </section>
+      ) : null}
+
+      {visible.map((post) => {
+        const total = Object.values(post.reactions).reduce((acc, n) => acc + n, 0);
+        return (
+          <article key={post.id} className="zenith-card space-y-2.5 overflow-hidden p-4 pb-1" data-testid="feed-post">
+            <header className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={post.author.avatar}
+                alt=""
+                className="h-10 w-10 rounded-full object-cover ring-2 ring-white/15"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[15px] font-semibold text-white">{post.author.name}</p>
+                <p className="truncate text-xs text-white/50">
+                  {post.author.sport} · {post.ago}
+                </p>
+              </div>
+              <span className="zenith-chip min-h-6 px-2.5 text-[10px] uppercase tracking-wide">{post.kind}</span>
+            </header>
+            <p className="line-clamp-3 text-base font-semibold leading-snug text-white">{post.text}</p>
+            {post.highlight && !post.imageUrl ? (
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-[1.375rem] font-bold tabular-nums text-white">
+                  {post.highlight.value}
+                </span>
+                <span className="text-xs text-white/50">{post.highlight.label}</span>
+              </div>
+            ) : null}
+            {post.imageUrl ? (
+              // Canva activity media slot: full-bleed inside the card, 16:10, cover crop, floor gradients.
+              <div className="relative -mx-4 aspect-[19/10] overflow-hidden" data-testid="feed-post-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={post.imageUrl}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-eos-carbon/80 via-transparent to-eos-carbon/80"
+                  aria-hidden
+                />
+                {post.highlight ? (
+                  <div className="absolute left-4 top-3 flex flex-col">
+                    <span className="font-display text-[1.375rem] font-bold tabular-nums leading-tight text-white">
+                      {post.highlight.value}
+                    </span>
+                    <span className="text-[11px] text-white/60">{post.highlight.label}</span>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+            <footer className="flex items-center gap-1.5 text-xs text-white/60">
+              {["🔥", "💪", "👏"].map((emoji) => (
+                <button
+                  key={emoji}
+                  type="button"
+                  onClick={() => void react(post.id, emoji)}
+                  aria-label={`React ${emoji}, ${post.reactions[emoji] ?? 0}`}
+                  className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 hover:text-white"
+                >
+                  <span aria-hidden>{emoji}</span>
+                  <span className="tabular-nums">{post.reactions[emoji] ?? 0}</span>
+                </button>
+              ))}
+              <span className="sr-only">{total} reactions</span>
+              <span className="flex-1" />
+              <button
+                type="button"
+                aria-expanded={Boolean(openComments[post.id])}
+                aria-controls={`comments-${post.id}`}
+                aria-label={`Comments (${post.comments})`}
+                onClick={() => setOpenComments((prev) => ({ ...prev, [post.id]: !prev[post.id] }))}
+                className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden />
+                <span className="tabular-nums">{post.comments}</span>
+              </button>
+              <button
+                type="button"
+                aria-label="Share"
+                className="flex size-11 items-center justify-center rounded-full hover:text-white"
+                onClick={() => void share(post)}
+              >
+                <Share2 className="h-4 w-4" aria-hidden />
+              </button>
+              <button
+                type="button"
+                aria-label="Report"
+                className="flex size-11 items-center justify-center rounded-full hover:text-eos-alert"
+                onClick={() => void report(post.id)}
+              >
+                <Flag className="h-4 w-4" aria-hidden />
+              </button>
+            </footer>
+            <CommentsThread postId={post.id} open={Boolean(openComments[post.id])} />
+          </article>
+        );
+      })}
     </div>
   );
 }
 
-function CommentsThread({ postId }: { postId: string }) {
-  const [open, setOpen] = useState(false);
+function CommentsThread({ postId, open }: { postId: string; open: boolean }) {
   const [comments, setComments] = useState<PostComment[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -396,6 +464,12 @@ function CommentsThread({ postId }: { postId: string }) {
     setComments(body.comments);
     setLoading(false);
   }
+
+  useEffect(() => {
+    if (open) void load();
+    // load is stable per postId; re-run only when the thread opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, postId]);
 
   async function submit() {
     if (!draft.trim()) return;
@@ -423,40 +497,29 @@ function CommentsThread({ postId }: { postId: string }) {
   }
 
   return (
-    <div className="space-y-2">
-      <button
-        type="button"
-        className="min-h-11 text-xs uppercase tracking-wider text-eos-telemetry"
-        onClick={() => {
-          const next = !open;
-          setOpen(next);
-          if (next) void load();
-        }}
-      >
-        {open ? "Hide comments" : "Comments"}
-      </button>
+    <div className="space-y-2" id={`comments-${postId}`}>
       {open ? (
         <div className="space-y-2">
-          {loading ? <p className="text-xs text-ink-500">Loading comments…</p> : null}
+          {loading ? <p className="text-xs text-white/45">Loading comments…</p> : null}
           {error ? (
             <p className="text-xs text-eos-alert" role="alert">
               {error}
             </p>
           ) : null}
           {comments.map((comment) => (
-            <p key={comment.id} className="text-sm text-ink-200">
+            <p key={comment.id} className="text-sm text-white/80">
               {comment.text}
             </p>
           ))}
           {!loading && !error && comments.length === 0 ? (
-            <p className="text-xs text-ink-500">No comments yet.</p>
+            <p className="text-xs text-white/45">No comments yet.</p>
           ) : null}
           <textarea
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             rows={2}
             placeholder="Write a comment…"
-            className="w-full rounded-xl border border-ink-800 bg-ink-950/60 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-white/10 bg-white/[0.04] text-white placeholder:text-white/40 px-3 py-2 text-sm"
           />
           <Button type="button" size="sm" onClick={() => void submit()} disabled={!draft.trim()}>
             Comment

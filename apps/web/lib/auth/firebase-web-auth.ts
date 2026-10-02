@@ -113,7 +113,8 @@ export async function signUpWithPassword(input: {
   email: string;
   password: string;
   name: string;
-  role: UserRole;
+  /** @deprecated ignored — every new account is an athlete (athlete-first identity). */
+  role?: UserRole;
 }): Promise<AuthResult> {
   if (authBackend() === "demo") return { ok: true, mode: "demo" };
   if (authBackend() !== "firebase") {
@@ -125,7 +126,8 @@ export async function signUpWithPassword(input: {
     const cred = await createUserWithEmailAndPassword(auth, input.email, input.password);
     await sendEmailVerification(cred.user).catch(() => undefined);
     await persistServerSession(cred.user);
-    const user = mapFirebaseUser(cred.user, input.role === "coach" ? "coach" : "athlete");
+    // Athlete is the base identity of every account; Coach is unlocked later via a paid plan.
+    const user = mapFirebaseUser(cred.user, "athlete");
     user.name = input.name || user.name;
     return { ok: true, mode: "firebase", user };
   } catch (error) {

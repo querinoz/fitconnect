@@ -1,0 +1,44 @@
+{
+  "reference": "/home/claude/fitconnect/design/reference/screens/02_MAP.png",
+  "implementation": "/home/claude/fitconnect/design/visual-tests/live-canva-aspect/02_MAP.png",
+  "width": 239,
+  "height": 519,
+  "meanAbsDiff": 18.5369,
+  "mismatchRatio": 0.129884,
+  "mismatchedPixels": 16111,
+  "passMeanThreshold": 18,
+  "passMismatchThreshold": 0.12,
+  "rawPass": false,
+  "screen": "02_MAP",
+  "classes": {
+    "FRAME": {
+      "pixelShare": 0.0466,
+      "meanAbsDiff": 0,
+      "mismatchRatio": 0
+    },
+    "STRUCTURE": {
+      "pixelShare": 0.3764,
+      "meanAbsDiff": 22.4747,
+      "mismatchRatio": 0.139938
+    },
+    "DYNAMIC_ASSET": {
+      "pixelShare": 0.577,
+      "meanAbsDiff": 17.4646,
+      "mismatchRatio": 0.133813
+    }
+  },
+  "dynamicAssetVariance": {
+    "pixelShare": 0.577,
+    "meanAbsDiff": 17.4646,
+    "mismatchRatio": 0.133813
+  },
+  "screenRect": [
+    0.0251,
+    0,
+    0.9372,
+    1
+  ],
+  "gate": "STRUCTURE mismatchRatio <= 0.12 (DYNAMIC_ASSET classified separately; FRAME = device bezel, not scored)",
+  "pass": false,
+  "generatedAt": "2026-09-24T23:49:56.147Z"
+}

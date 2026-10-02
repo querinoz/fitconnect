@@ -95,7 +95,11 @@ COMMENT ON FUNCTION public.fc_haversine_m IS
   'FitConnect Sports Intelligence — great-circle distance meters. PostGIS optional later.';
 
 -- Public view: never exact coords; never secrets; expose intelligence columns safely.
-CREATE OR REPLACE VIEW public.training_spots_public AS
+-- DROP + CREATE (not CREATE OR REPLACE): the column list changes shape vs 033/034, and
+-- CREATE OR REPLACE VIEW cannot insert columns ("cannot change name of view column").
+-- creator_id is intentionally NOT exposed publicly (creator Firebase UIDs stay private).
+DROP VIEW IF EXISTS public.training_spots_public;
+CREATE VIEW public.training_spots_public AS
 SELECT
   id,
   name,
@@ -119,7 +123,6 @@ SELECT
   last_verified_at,
   verified_by,
   verified_at,
-  creator_id,
   is_secret,
   moderation_state,
   region,
