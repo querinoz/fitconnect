@@ -1,20 +1,31 @@
 name: iOS TestFlight
 
+# NEUTRALIZED 2026-10-04 (reversible): production side effects; manual-only until the release gate is approved.
+# ORIGINAL TRIGGERS (restore after release gate approval, see docs/ops/WORKFLOW_NEUTRALIZATION_2026-10-04.md):
+# on:
+#   workflow_dispatch:
+#   push:
+#     branches: [feat/elite-os-v2, main, master]
+#     paths:
+#       - "iosApp/**"
+#       - ".github/workflows/ios-testflight.yml"
+#       - "scripts/ios-inject-ci-secrets.py"
+#       - "scripts/ios-testflight-archive.sh"
+#       - "scripts/ios-require-xcode26.mjs"
+#       - "scripts/ios-require-xcode26.sh"
+#       - "scripts/asc-testflight.mjs"
+#       - "scripts/set-ios-testflight-url.mjs"
+#       - "scripts/lib/testflight-join-url.mjs"
+#       - "scripts/check-ios-testflight.mjs"
+# END ORIGINAL TRIGGERS
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/elite-os-v2, main, master]
-    paths:
-      - "iosApp/**"
-      - ".github/workflows/ios-testflight.yml"
-      - "scripts/ios-inject-ci-secrets.py"
-      - "scripts/ios-testflight-archive.sh"
-      - "scripts/ios-require-xcode26.mjs"
-      - "scripts/ios-require-xcode26.sh"
-      - "scripts/asc-testflight.mjs"
-      - "scripts/set-ios-testflight-url.mjs"
-      - "scripts/lib/testflight-join-url.mjs"
-      - "scripts/check-ios-testflight.mjs"
+    inputs:
+      confirm_production:
+        description: 'Type exactly: I understand this uploads to TestFlight and changes Vercel production'
+        required: true
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -26,6 +37,8 @@ concurrency:
 jobs:
   secrets-gate:
     name: TestFlight secrets present?
+    # Production guard (2026-10-04): runs only on manual dispatch with the exact confirmation phrase.
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_production == 'I understand this uploads to TestFlight and changes Vercel production'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -65,7 +78,7 @@ jobs:
   testflight-upload:
     name: Archive + App Store Connect upload
     needs: secrets-gate
-    if: needs.secrets-gate.outputs.ready == 'true'
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_production == 'I understand this uploads to TestFlight and changes Vercel production' && needs.secrets-gate.outputs.ready == 'true'
     runs-on: macos-26
     timeout-minutes: 150
     outputs:
@@ -99,7 +112,7 @@ jobs:
   vercel-ios-url:
     name: Set Vercel IOS_TESTFLIGHT_URL
     needs: testflight-upload
-    if: needs.testflight-upload.outputs.public_link != ''
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_production == 'I understand this uploads to TestFlight and changes Vercel production' && needs.testflight-upload.outputs.public_link != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
