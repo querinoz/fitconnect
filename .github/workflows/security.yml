@@ -1,15 +1,28 @@
 name: Security DAST
 
+# NEUTRALIZED 2026-10-04 (reversible): production side effects; manual-only until the release gate is approved.
+# ORIGINAL TRIGGERS (restore after release gate approval, see docs/ops/WORKFLOW_NEUTRALIZATION_2026-10-04.md):
+# on:
+#   schedule:
+#     - cron: "0 2 * * 1"
+#   workflow_dispatch:
+#   push:
+#     branches: [main, master]
+# END ORIGINAL TRIGGERS
 on:
-  schedule:
-    - cron: "0 2 * * 1"
   workflow_dispatch:
-  push:
-    branches: [main, master]
+    inputs:
+      confirm_production:
+        description: 'Type exactly: I understand this scans the live production site'
+        required: true
+        type: string
+        default: ''
 
 jobs:
   zap-scan:
     name: OWASP ZAP full scan
+    # Production guard (2026-10-04): runs only on manual dispatch with the exact confirmation phrase.
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_production == 'I understand this scans the live production site'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

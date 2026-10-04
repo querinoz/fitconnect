@@ -1,9 +1,20 @@
 name: Vercel Production
 
+# NEUTRALIZED 2026-10-04 (reversible): production side effects; manual-only until the release gate is approved.
+# ORIGINAL TRIGGERS (restore after release gate approval, see docs/ops/WORKFLOW_NEUTRALIZATION_2026-10-04.md):
+# on:
+#   push:
+#     branches: [main, master, feature/fitconnect, feat/elite-os-v2]
+#   workflow_dispatch:
+# END ORIGINAL TRIGGERS
 on:
-  push:
-    branches: [main, master, feature/fitconnect, feat/elite-os-v2]
   workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: 'Type exactly: I understand this deploys production'
+        required: true
+        type: string
+        default: ''
 
 concurrency:
   group: vercel-prod-${{ github.ref }}
@@ -43,6 +54,8 @@ env:
 jobs:
   deploy:
     name: Deploy @fitconnect/web
+    # Production guard (2026-10-04): runs only on manual dispatch with the exact confirmation phrase.
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_production == 'I understand this deploys production'
     runs-on: ubuntu-latest
     environment: production
     steps:
