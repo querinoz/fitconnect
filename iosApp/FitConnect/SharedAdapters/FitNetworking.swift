@@ -46,7 +46,7 @@ enum KeychainStore {
     }
 }
 
-enum FitAPIError: Equatable {
+enum FitAPIError: Error, Equatable {
     case notConfigured
     case unauthorized
     case unavailable

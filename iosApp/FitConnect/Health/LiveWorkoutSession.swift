@@ -5,8 +5,7 @@ import Combine
 import HealthKit
 #endif
 
-/// Live Apple workout: `HKWorkoutSession` + `HKLiveWorkoutBuilder`.
-/// An active session can continue in the background and keep receiving sensor samples.
+/// Live Apple workout: `HKWorkoutSession` + `HKLiveWorkoutBuilder` (iOS 26+).
 /// Heart rate is MISSING until HealthKit delivers a quantity. IMU is never force.
 final class LiveWorkoutController: NSObject, ObservableObject {
     enum Activity: String {
@@ -14,6 +13,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         case martialArts
 
         #if canImport(HealthKit)
+        @available(iOS 26.0, *)
         var hkType: HKWorkoutActivityType {
             switch self {
             case .traditional: return .traditionalStrengthTraining
@@ -30,13 +30,19 @@ final class LiveWorkoutController: NSObject, ObservableObject {
     #if canImport(HealthKit)
     private let store = HKHealthStore()
     private var session: HKWorkoutSession?
-    private var builder: HKLiveWorkoutBuilder?
+    /// `HKLiveWorkoutBuilder` requires iOS 26; held as `AnyObject` for older deployment targets.
+    private var builderBox: AnyObject?
     #endif
 
     func start(activity: Activity = .traditional) {
         lastError = nil
         lastHeartRateBpm = nil
         #if canImport(HealthKit)
+        guard #available(iOS 26.0, *) else {
+            sessionState = "unavailable"
+            lastError = "DATA UNAVAILABLE"
+            return
+        }
         guard HKHealthStore.isHealthDataAvailable() else {
             sessionState = "unavailable"
             lastError = "DATA UNAVAILABLE"
@@ -52,7 +58,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
             session.delegate = self
             builder.delegate = self
             self.session = session
-            self.builder = builder
+            self.builderBox = builder
             session.startActivity(with: Date())
             builder.beginCollection(withStart: Date()) { [weak self] _, error in
                 if let error {
@@ -87,12 +93,16 @@ final class LiveWorkoutController: NSObject, ObservableObject {
 
     func end() {
         #if canImport(HealthKit)
-        session?.end()
-        builder?.endCollection(withEnd: Date()) { [weak self] _, _ in
-            self?.builder?.finishWorkout { _, _ in }
+        if #available(iOS 26.0, *) {
+            session?.end()
+            let builder = builderBox as? HKLiveWorkoutBuilder
+            builder?.endCollection(withEnd: Date()) { [weak self] _, _ in
+                builder?.finishWorkout { _, _ in }
+                self?.builderBox = nil
+            }
         }
         session = nil
-        builder = nil
+        builderBox = nil
         #endif
         sessionState = "ended"
     }
@@ -104,6 +114,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
 }
 
 #if canImport(HealthKit)
+@available(iOS 26.0, *)
 extension LiveWorkoutController: HKWorkoutSessionDelegate, HKLiveWorkoutBuilderDelegate {
     func workoutSession(_ workoutSession: HKWorkoutSession, didChangeTo toState: HKWorkoutSessionState, from fromState: HKWorkoutSessionState, date: Date) {
         switch toState {

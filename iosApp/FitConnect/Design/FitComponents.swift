@@ -205,7 +205,6 @@ struct FitStatusBanner: View {
     }
 }
 
-typealias LocalDemoBanner = FitStatusBanner
 typealias FitDialog = FitErrorState
 typealias FitSheet = FitCard
 typealias FitTab = FitChip

@@ -36,6 +36,8 @@ enum EosColors {
             return iris
         case .telemetry:
             return telemetry
+        case .connect:
+            return iris
         case .success:
             return success
         case .warning:
@@ -50,6 +52,7 @@ enum EosAccent: String, Hashable, CaseIterable {
     case voltline
     case iris
     case telemetry
+    case connect
     case success
     case warning
     case alert
