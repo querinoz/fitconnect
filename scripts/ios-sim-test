@@ -36,27 +36,47 @@ xcodebuild \
   build
 
 echo "== iOS Simulator tests =="
+# Prefer an explicit simulator id (name+OS=latest is flaky when multiple runtimes exist).
+SIM_ID="$(
+  xcrun simctl list devices available -j 2>/dev/null \
+    | python3 -c '
+import json,sys
+data=json.load(sys.stdin)
+best=None
+for runtime, devices in data.get("devices", {}).items():
+    if "iOS" not in runtime: continue
+    for d in devices:
+        if d.get("isAvailable") is False: continue
+        name=d.get("name","")
+        if not name.startswith("iPhone"): continue
+        score=0
+        if "Pro" in name: score+=2
+        if "17" in name: score+=3
+        elif "16" in name: score+=2
+        elif "15" in name: score+=1
+        udid=d.get("udid")
+        if udid and (best is None or score>best[0]):
+            best=(score, udid, name, runtime)
+if not best:
+    sys.exit(1)
+print(best[1])
+' 2>/dev/null || true
+)"
+if [[ -z "${SIM_ID}" ]]; then
+  echo "FAIL: no available iPhone simulator"
+  exit 1
+fi
+echo "Using iPhone simulator id=${SIM_ID}"
 set +e
-STATUS=1
-for dest in \
-  "platform=iOS Simulator,name=iPhone 17 Pro" \
-  "platform=iOS Simulator,name=iPhone 16 Pro" \
-  "platform=iOS Simulator,name=iPhone 16" \
-  "platform=iOS Simulator,name=iPhone 15 Pro" \
-  "platform=iOS Simulator,name=iPhone 14 Pro"; do
-  xcodebuild \
-    -scheme FitConnect \
-    -destination "$dest" \
-    -configuration Debug \
-    CODE_SIGNING_ALLOWED=NO \
-    CODE_SIGNING_REQUIRED=NO \
-    CODE_SIGN_IDENTITY="" \
-    test
-  STATUS=$?
-  if [[ "$STATUS" -eq 0 ]]; then
-    break
-  fi
-done
+xcodebuild \
+  -scheme FitConnect \
+  -destination "platform=iOS Simulator,id=${SIM_ID}" \
+  -configuration Debug \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO \
+  CODE_SIGN_IDENTITY="" \
+  test
+STATUS=$?
 set -e
 if [[ "$STATUS" -ne 0 ]]; then
   echo "FAIL: iOS unit tests"
