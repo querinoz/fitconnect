@@ -231,7 +231,7 @@ struct FitConnectWidgets: WidgetBundle {
         TrainWidget()
         RecoveryWidget()
         ProgressWidget()
-        MoreFitConnectWidgets()
+        MoreFitConnectWidgets().body
     }
 }
 
