@@ -28,7 +28,7 @@ const NAV = [
 ];
 
 const INSIGHTS = [
-  { label: "Team HRV", value: "68 ms", delta: "+4 vs 7d" },
+  { label: "Team HRV", value: "NOT_CONNECTED", delta: "not a live measurement" },
   { label: "At-risk", value: "3", delta: "Needs check-in" },
   { label: "Sessions today", value: "12", delta: "2 live now" }
 ];
@@ -98,7 +98,11 @@ export function CoachCockpitPreview() {
               </div>
             </div>
             <div className="grid gap-3 md:grid-cols-2">
-              {["Sarah M. — readiness 82", "Tomás R. — HRV dip", "Inês K. — streak 14d"].map(
+              {[
+                "Sarah M. — readiness NOT_CONNECTED",
+                "Tomás R. — HRV NOT_CONNECTED",
+                "Inês K. — streak 14d"
+              ].map(
                 (row) => (
                   <div
                     key={row}

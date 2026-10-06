@@ -44,7 +44,7 @@ export const en: Dict = {
     avatarCoachAlt: "Verified coach",
     deviceMock: {
       readinessLabel: "Readiness",
-      metricsLine: "HRV 68 ms · Sleep 7h 42m · Moderate load",
+      metricsLine: "SAMPLE · HRV NOT_CONNECTED · sleep NOT_CONNECTED · not a live measurement",
       athleteName: "Inês Silva",
       activityName: "Morning Run",
       coachName: "Tomás Reyes"
@@ -82,11 +82,11 @@ export const en: Dict = {
   },
   heroExtras: {
     metricsReadiness: "Readiness",
-    metricsReadinessDelta: "+4 HRV",
+    metricsReadinessDelta: "not a live measurement",
     metricsCoachFit: "Coach fit",
     metricsCoachFitDelta: "verified",
     metricsLoad: "Load",
-    metricsLoadDelta: "live",
+    metricsLoadDelta: "not a live measurement",
     cardTitle: "FitConnect becomes your training operating system.",
     cardBody: "Coach marketplace, wearable intelligence and live feedback in one flow.",
     liveDemo: "Live demo",
@@ -1035,12 +1035,12 @@ export const en: Dict = {
       {
         prompt: "Suggest tomorrow's workout",
         answer:
-          "Tomorrow your readiness is forecast at 78 (green). Hit the planned 5×5 back-squat at 82.5 kg, then close with 3 sets of single-leg RDLs · 12 reps each side. Keep RPE ≤ 8 and stop the squats if bar speed drops more than 15%."
+          "Readiness is NOT_CONNECTED, so this is sample plan copy and not a live measurement. A planned session can still be 5×5 back squat, then 3 sets of single-leg RDLs, 12 reps each side. Keep RPE ≤ 8 and stop the squats if bar speed drops more than 15%."
       },
       {
         prompt: "Explain my readiness score",
         answer:
-          "Your readiness 82 today comes from three signals: HRV 68 ms (+4 vs 30-day baseline), sleep 7h 42m at 89% efficiency, and a moderate previous-day load (1,180 kJ). Translation: you can train hard, but cap session RPE at 8.5."
+          "Readiness, HRV, and sleep are NOT_CONNECTED until a wearable source returns them. This reply is sample copy and is not a live measurement."
       },
       {
         prompt: "Find me a coach for surfing in Ericeira",
@@ -1050,7 +1050,7 @@ export const en: Dict = {
       {
         prompt: "Why did Wednesday feel so heavy?",
         answer:
-          "Wednesday HRV dropped to 49 ms (−9 vs your 30-day baseline) on 6h 24m sleep. The threshold session you ran was correctly autoregulated down 12% by your coach. The dip is consistent with your mid-week Tuesday-Wednesday pattern — try a Z1 spin to break it next week."
+          "HRV and sleep for that day are NOT_CONNECTED, so this assistant will not invent a drop or a score. This reply is sample copy and is not a live measurement."
       }
     ]
   },
@@ -1621,13 +1621,13 @@ export const en: Dict = {
       sleep: "Sleep",
       hrv: "HRV",
       verdict: "Verdict",
-      sleepBase: "6h 24m",
-      sleepTarget: "7h 42m",
-      hrvBase: "58 ms",
-      hrvTarget: "68 ms",
-      verdictBase: "Easy day",
-      verdictTarget: "Train hard",
-      syncLine: "Auto-synced from Apple Watch · Garmin · Whoop"
+      sleepBase: "NOT_CONNECTED",
+      sleepTarget: "NOT_CONNECTED",
+      hrvBase: "NOT_CONNECTED",
+      hrvTarget: "NOT_CONNECTED",
+      verdictBase: "SAMPLE",
+      verdictTarget: "not a live measurement",
+      syncLine: "SAMPLE · not a live measurement · no wearable is connected"
     },
     match: {
       header: "Coach finder · 60 seconds",

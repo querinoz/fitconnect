@@ -42,7 +42,7 @@ export const pt = {
     avatarCoachAlt: "Coach verificado",
     deviceMock: {
       readinessLabel: "Prontidão",
-      metricsLine: "HRV 68 ms · Sono 7h 42m · Carga moderada",
+      metricsLine: "AMOSTRA · HRV NOT_CONNECTED · sono NOT_CONNECTED · não é uma medição ao vivo",
       athleteName: "Inês Silva",
       activityName: "Corrida matinal",
       coachName: "Tomás Reyes"
@@ -80,11 +80,11 @@ export const pt = {
   },
   heroExtras: {
     metricsReadiness: "Prontidão",
-    metricsReadinessDelta: "+4 HRV",
+    metricsReadinessDelta: "não é uma medição ao vivo",
     metricsCoachFit: "Encaixe coach",
     metricsCoachFitDelta: "verificado",
     metricsLoad: "Carga",
-    metricsLoadDelta: "ao vivo",
+    metricsLoadDelta: "não é uma medição ao vivo",
     cardTitle: "A FitConnect torna-se o teu sistema operativo de treino.",
     cardBody: "Marketplace de coaches, inteligência wearable e feedback ao vivo num só fluxo.",
     liveDemo: "Demo ao vivo",
@@ -1035,12 +1035,12 @@ export const pt = {
       {
         prompt: "Sugere o treino de amanhã",
         answer:
-          "Amanhã a tua prontidão prevista é 78 (verde). Faz o 5×5 de back-squat com 82,5 kg, depois fecha com 3 séries de RDL unilateral · 12 reps por lado. Mantém o RPE ≤ 8 e para os squats se a velocidade da barra cair mais de 15%."
+          "A prontidão está NOT_CONNECTED. Isto é um plano de amostra, não uma medição ao vivo. Uma sessão planeada pode continuar a ser 5×5 de agachamento e depois 3 séries de RDL unilateral, 12 reps por lado. Mantém o RPE ≤ 8 e para os agachamentos se a velocidade da barra cair mais de 15%."
       },
       {
         prompt: "Explica o meu score de prontidão",
         answer:
-          "A tua prontidão 82 hoje vem de três sinais: HRV 68 ms (+4 vs base de 30 dias), sono 7h 42m com 89% de eficiência e carga moderada do dia anterior (1180 kJ). Tradução: podes puxar, mas não passes de RPE 8,5."
+          "Prontidão, HRV e sono estão NOT_CONNECTED até uma fonte wearable os devolver. Esta resposta é uma amostra e não é uma medição ao vivo."
       },
       {
         prompt: "Encontra-me um coach de surf na Ericeira",
@@ -1050,7 +1050,7 @@ export const pt = {
       {
         prompt: "Porque é que quarta-feira pesou tanto?",
         answer:
-          "Na quarta o HRV caiu para 49 ms (−9 vs base 30 dias) com 6h 24m de sono. A sessão de threshold foi autorregulada para −12% pelo teu coach. A queda é coerente com o padrão típico ter-qua que tens — para a semana experimenta um spin Z1 para quebrar."
+          "O HRV e o sono desse dia estão NOT_CONNECTED. Este assistente não inventa uma queda nem um score. Esta resposta é uma amostra e não é uma medição ao vivo."
       }
     ]
   },

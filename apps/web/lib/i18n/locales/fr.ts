@@ -42,7 +42,7 @@ export const fr = {
     avatarCoachAlt: "Coach vérifié",
     deviceMock: {
       readinessLabel: "Préparation",
-      metricsLine: "HRV 68 ms · Sommeil 7h 42m · Charge modérée",
+      metricsLine: "EXEMPLE · HRV NOT_CONNECTED · sommeil NOT_CONNECTED · pas une mesure en direct",
       athleteName: "Inês Silva",
       activityName: "Course matinale",
       coachName: "Tomás Reyes"
@@ -80,11 +80,11 @@ export const fr = {
   },
   heroExtras: {
     metricsReadiness: "Préparation",
-    metricsReadinessDelta: "+4 HRV",
+    metricsReadinessDelta: "pas une mesure en direct",
     metricsCoachFit: "Match coach",
     metricsCoachFitDelta: "vérifié",
     metricsLoad: "Charge",
-    metricsLoadDelta: "en direct",
+    metricsLoadDelta: "pas une mesure en direct",
     cardTitle: "FitConnect devient votre système d'entraînement.",
     cardBody: "Marketplace de coaches, intelligence wearable et retour en direct dans un seul flux.",
     liveDemo: "Démo live",
@@ -931,12 +931,12 @@ export const fr = {
       {
         prompt: "Suggérer l'entraînement de demain",
         answer:
-          "Demain votre préparation est prévue à 78 (vert). Faites le 5×5 squat arrière prévu à 82,5 kg, puis terminez par 3 séries de soulevé roumain unilatéral · 12 reps par côté. Gardez RPE ≤ 8 et arrêtez les squats si la vitesse de barre chute de plus de 15 %."
+          "La préparation est NOT_CONNECTED. Ceci est un exemple de plan, pas une mesure en direct. Une séance prévue peut rester un 5×5 squat arrière, puis 3 séries de soulevé roumain unilatéral, 12 reps par côté. Gardez RPE ≤ 8 et arrêtez les squats si la vitesse de barre chute de plus de 15 %."
       },
       {
         prompt: "Expliquer mon score de préparation",
         answer:
-          "Votre préparation de 82 aujourd'hui vient de trois signaux : HRV 68 ms (+4 vs moyenne 30 jours), sommeil 7 h 42 à 89 % d'efficacité, et charge modérée la veille (1 180 kJ). En clair : vous pouvez vous entraîner fort, mais plafonnez le RPE de séance à 8,5."
+          "Préparation, HRV et sommeil sont NOT_CONNECTED tant qu'une source wearable ne les renvoie pas. Cette réponse est un exemple et n'est pas une mesure en direct."
       },
       {
         prompt: "Trouver un coach surf à Ericeira",
@@ -946,7 +946,7 @@ export const fr = {
       {
         prompt: "Pourquoi mercredi a été si lourd ?",
         answer:
-          "Mercredi le HRV est tombé à 49 ms (−9 vs votre moyenne 30 jours) avec 6 h 24 de sommeil. La séance au seuil a été correctement autorrégulée à −12 % par votre coach. La baisse correspond à votre schéma mardi-mercredi en milieu de semaine — essayez un footing Z1 la semaine prochaine."
+          "Le HRV et le sommeil de ce jour sont NOT_CONNECTED. Cet assistant n'invente ni une baisse ni un score. Cette réponse est un exemple et n'est pas une mesure en direct."
       }
     ]
   },

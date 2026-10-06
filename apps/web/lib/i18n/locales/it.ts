@@ -42,7 +42,7 @@ export const it = {
     avatarCoachAlt: "Coach verificato",
     deviceMock: {
       readinessLabel: "Prontezza",
-      metricsLine: "HRV 68 ms · Sonno 7h 42m · Carico moderato",
+      metricsLine: "ESEMPIO · HRV NOT_CONNECTED · sonno NOT_CONNECTED · non è una misura dal vivo",
       athleteName: "Inês Silva",
       activityName: "Corsa mattutina",
       coachName: "Tomás Reyes"
@@ -80,11 +80,11 @@ export const it = {
   },
   heroExtras: {
     metricsReadiness: "Prontezza",
-    metricsReadinessDelta: "+4 HRV",
+    metricsReadinessDelta: "non è una misura dal vivo",
     metricsCoachFit: "Match coach",
     metricsCoachFitDelta: "verificato",
     metricsLoad: "Carico",
-    metricsLoadDelta: "live",
+    metricsLoadDelta: "non è una misura dal vivo",
     cardTitle: "FitConnect diventa il tuo sistema operativo di allenamento.",
     cardBody:
       "Marketplace di coach, intelligenza wearable e feedback live in un unico flusso.",
@@ -932,12 +932,12 @@ export const it = {
       {
         prompt: "Suggerisci il workout di domani",
         answer:
-          "Domani la prontezza è prevista a 78 (verde). Esegui il 5×5 squat posteriore pianificato a 82,5 kg, poi chiudi con 3 serie di stacco rumeno monopodalico · 12 rep per lato. Mantieni RPE ≤ 8 e ferma gli squat se la velocità del bilanciere cala oltre il 15 %."
+          "La prontezza è NOT_CONNECTED. Questo è un piano di esempio, non una misura dal vivo. Una sessione pianificata può restare un 5×5 squat posteriore e poi 3 serie di stacco rumeno monopodalico, 12 rep per lato. Mantieni RPE ≤ 8 e ferma gli squat se la velocità del bilanciere cala oltre il 15 %."
       },
       {
         prompt: "Spiega il mio punteggio di prontezza",
         answer:
-          "La prontezza 82 di oggi deriva da tre segnali: HRV 68 ms (+4 vs media 30 giorni), sonno 7 h 42 min all'89 % di efficienza, carico moderato del giorno prima (1.180 kJ). In sintesi: puoi allenarti forte, ma limita l'RPE di sessione a 8,5."
+          "Prontezza, HRV e sonno sono NOT_CONNECTED finché una fonte wearable non li restituisce. Questa risposta è un esempio e non è una misura dal vivo."
       },
       {
         prompt: "Trovami un coach di surf a Ericeira",
@@ -947,7 +947,7 @@ export const it = {
       {
         prompt: "Perché mercoledì è stato così pesante?",
         answer:
-          "Mercoledì l'HRV è sceso a 49 ms (−9 vs la media a 30 giorni) con 6 h 24 min di sonno. La sessione a soglia è stata correttamente autoregolata al −12 % dal coach. Il calo combacia con il pattern martedì-mercoledì — prova un giro Z1 la prossima settimana."
+          "HRV e sonno di quel giorno sono NOT_CONNECTED. Questo assistente non inventa un calo né un punteggio. Questa risposta è un esempio e non è una misura dal vivo."
       }
     ]
   },
