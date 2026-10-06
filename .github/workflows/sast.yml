@@ -15,8 +15,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      # `pnpm dlx semgrep` exited 127 (run 37200439500): the runner has no pnpm,
+      # and the npm package is a stub with no bin. ci.yml already installs the
+      # real CLI with pip. Keep both rulesets and --error. Do not pass --quiet.
       - name: Semgrep
-        run: pnpm dlx semgrep --config p/typescript --config p/nodejs --error --quiet apps/web packages scripts prisma
+        run: |
+          python3 -m pip install --quiet semgrep
+          semgrep --version
+          semgrep --config p/typescript --config p/nodejs --error apps/web packages scripts prisma
 
       - name: Gitleaks
         uses: gitleaks/gitleaks-action@v2
