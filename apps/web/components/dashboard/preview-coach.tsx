@@ -4,8 +4,7 @@ import { BrowserFrame } from "./browser-frame";
 import { BentoCard } from "@/components/elite-os/bento-card";
 
 const roster = [
-  { name: "J. Smith", hrv: "85ms", status: "volt" as const },
-  { name: "M. Chen", hrv: "45ms", status: "alert" as const }
+  { name: "Roster", hrv: "NOT_CONNECTED", status: "volt" as "volt" | "alert" }
 ];
 
 /** Coach dashboard mini-preview — Stitch command center bento. */
@@ -29,20 +28,12 @@ export function PreviewCoach({ frameless = false }: { frameless?: boolean }) {
       </BentoCard>
 
       <BentoCard className="min-h-[180px] md:col-span-6" elevation="1" label="TEAM READINESS">
-        <div className="flex h-24 items-end gap-2">
-          {[60, 85, 40, 95, 75, 65].map((h, i) => (
-            <div
-              key={i}
-              className="flex-1 rounded-t border-t-2 border-eos-voltline bg-eos-voltline/20"
-              style={{ height: `${h}%` }}
-            />
-          ))}
-        </div>
+        <p className="text-sm text-eos-on-surface-muted">NOT_CONNECTED</p>
       </BentoCard>
 
       <BentoCard className="flex flex-col md:col-span-3" elevation="glass" label="AI INSIGHTS">
         <p className="flex-1 text-sm text-eos-on-surface-muted">
-          M. Chen showing sustained sympathetic dominance. Reduce volume 20%.
+          Health signals are NOT_CONNECTED until a source returns them.
         </p>
         <button type="button" className="mt-3 w-full rounded-lg bg-eos-voltline py-2 eos-label-caps text-[10px] text-[#070b14]">
           GENERATE PLAN

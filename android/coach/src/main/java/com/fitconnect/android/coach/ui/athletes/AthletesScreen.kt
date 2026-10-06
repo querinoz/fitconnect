@@ -99,9 +99,9 @@ fun AthletesScreen(onOpenAthlete: (String) -> Unit) {
                         subtitle = buildString {
                             append(athlete.status.name)
                             append(" · readiness ")
-                            append(athlete.readiness)
+                            append(athlete.readiness?.toString() ?: "NOT_CONNECTED")
                             append(" · recovery ")
-                            append(athlete.recovery)
+                            append(athlete.recovery?.toString() ?: "NOT_CONNECTED")
                             append(" · attendance ")
                             append(athlete.attendancePercent)
                             append("%")

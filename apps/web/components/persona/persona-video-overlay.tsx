@@ -36,7 +36,7 @@ export function PersonaVideoOverlay() {
         {/* GPS Badge */}
         <div className="flex items-center gap-1.5 rounded-full border border-[#3CD7FF]/40 bg-black/70 px-3 py-1 text-xs font-semibold text-[#3CD7FF] backdrop-blur-md">
           <Navigation className="h-3.5 w-3.5" />
-          <span>GPS FIXO</span>
+          <span>GPS NOT_CONNECTED</span>
         </div>
       </div>
 
@@ -53,7 +53,9 @@ export function PersonaVideoOverlay() {
             <Heart className="h-5 w-5 text-[#FF3A5C] animate-pulse" />
             <div>
               <span className="text-[10px] text-eos-on-surface-subtle uppercase block">BPM</span>
-              <span className="font-mono text-lg font-bold">{liveMetrics.heartRate ?? 154}</span>
+              <span className="font-mono text-lg font-bold" data-testid="persona-hr">
+                {liveMetrics.heartRate ?? "NOT_CONNECTED"}
+              </span>
             </div>
           </div>
 
@@ -61,7 +63,9 @@ export function PersonaVideoOverlay() {
             <Flame className="h-5 w-5 text-[#C8FF00]" />
             <div>
               <span className="text-[10px] text-eos-on-surface-subtle uppercase block">KCAL</span>
-              <span className="font-mono text-lg font-bold">{liveMetrics.calories ?? 487}</span>
+              <span className="font-mono text-lg font-bold" data-testid="persona-kcal">
+                {liveMetrics.calories ?? "NOT_CONNECTED"}
+              </span>
             </div>
           </div>
         </div>

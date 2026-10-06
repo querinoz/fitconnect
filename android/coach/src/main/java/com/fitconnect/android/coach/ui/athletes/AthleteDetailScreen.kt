@@ -50,11 +50,11 @@ fun AthleteDetailScreen(athleteId: String) {
             testTag = "coach_athlete_detail",
         ) {
             item {
-                EliteMetricCard(label = "HRV", value = "${detail.hrvMs} ms")
-                EliteMetricCard(label = "Sleep", value = "${detail.sleepQuality}")
-                EliteMetricCard(label = "Recovery", value = "${detail.roster.recovery}")
-                EliteMetricCard(label = "Load", value = "${detail.trainingLoad}")
-                EliteMetricCard(label = "Weight", value = "${detail.bodyWeightKg} kg")
+                EliteMetricCard(label = "HRV", value = detail.hrvMs?.let { "$it ms" } ?: "NOT_CONNECTED")
+                EliteMetricCard(label = "Sleep", value = detail.sleepQuality?.toString() ?: "NOT_CONNECTED")
+                EliteMetricCard(label = "Recovery", value = detail.roster.recovery?.toString() ?: "NOT_CONNECTED")
+                EliteMetricCard(label = "Load", value = detail.trainingLoad?.toString() ?: "NOT_CONNECTED")
+                EliteMetricCard(label = "Weight", value = detail.bodyWeightKg?.let { "$it kg" } ?: "NOT_CONNECTED")
             }
             item {
                 EliteChart(

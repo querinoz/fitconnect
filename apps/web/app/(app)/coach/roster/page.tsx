@@ -41,12 +41,10 @@ export default function CoachRosterPage() {
       roster.map((a) => ({
         name: a.name,
         readinessLabel:
-          a.recoveryStatus === "amber"
-            ? c.amberReadiness
-            : a.recoveryStatus === "red"
-              ? "Needs recovery"
-              : c.greenReadiness,
-        hrvMs: a.hrv
+          a.healthStatus === "AVAILABLE" && a.readiness != null
+            ? String(a.readiness)
+            : "NOT_CONNECTED",
+        ...(a.healthStatus === "AVAILABLE" && a.hrv != null ? { hrvMs: a.hrv } : {})
       })),
     [roster, c.amberReadiness, c.greenReadiness]
   );

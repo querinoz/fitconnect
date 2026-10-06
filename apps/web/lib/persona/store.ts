@@ -24,6 +24,8 @@ export interface PersonaState {
   messages: PersonaMessage[];
   sosState: SOSState;
   sosCountdownSec: number;
+  sosAvailability: "NOT_CONFIGURED" | "AVAILABLE" | "UNKNOWN";
+  emergencyNumber: string | null;
   trainingVideoState: TrainingVideoState;
   videoDurationSec: number;
   pendingConfirmation: {
@@ -64,9 +66,10 @@ const DEFAULT_MESSAGES: PersonaMessage[] = [
   {
     id: "welcome-1",
     role: "assistant",
-    content: "Fala, atleta! Sou o Leo, teu parceiro de treino e inteligência no FitConnect. Estou conectado aos teus sensores, histórico e Spots. Como posso te apoiar hoje?",
+    content:
+      "Fala, atleta! Sou o Leo. Sensores, saúde, Spots, clima e transportes estão NOT_CONNECTED até uma fonte real responder.",
     timestamp: new Date().toISOString(),
-    freshness: "LIVE"
+    freshness: "UNKNOWN"
   }
 ];
 
@@ -84,58 +87,16 @@ export const usePersonaStore = create<PersonaState>((set, get) => {
     isOnline: typeof navigator !== "undefined" ? navigator.onLine : true,
     messages: DEFAULT_MESSAGES,
     sosState: "IDLE",
-    sosCountdownSec: 5,
+    sosCountdownSec: 0,
+    sosAvailability: "NOT_CONFIGURED",
+    emergencyNumber: null,
     trainingVideoState: "IDLE",
     videoDurationSec: 0,
     pendingConfirmation: null,
-    memories: [
-      {
-        id: "mem-1",
-        userId: "user-current",
-        category: "preference",
-        content: "Prefere treinar pela manhã em intensidade Z3/Z4",
-        confidence: 0.95,
-        sensitivity: "NORMAL",
-        source: "user_explicit",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      },
-      {
-        id: "mem-2",
-        userId: "user-current",
-        category: "nutrition",
-        content: "Não consome laticínios no pós-treino imediato",
-        confidence: 0.9,
-        sensitivity: "NORMAL",
-        source: "user_explicit",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      }
-    ],
-    devices: [
-      {
-        id: "dev-wearos-01",
-        manufacturer: "Xiaomi",
-        model: "Watch 2 (Wear OS)",
-        platform: "Wear OS",
-        status: "AVAILABLE",
-        batteryLevel: 84,
-        lastSyncAt: new Date().toISOString()
-      },
-      {
-        id: "dev-ble-hr-01",
-        manufacturer: "Polar",
-        model: "H10 Chest Strap",
-        platform: "BLE",
-        status: "AVAILABLE",
-        lastSyncAt: new Date().toISOString()
-      }
-    ],
+    memories: [],
+    devices: [],
     liveMetrics: {
-      calories: 487,
-      heartRate: 154,
-      readiness: 82,
-      freshness: "LIVE"
+      freshness: "UNKNOWN"
     },
 
     setPersona: (persona) => {
@@ -148,10 +109,10 @@ export const usePersonaStore = create<PersonaState>((set, get) => {
             id: `welcome-${Date.now()}`,
             role: "assistant",
             content: isMaya
-              ? "Oi, atleta! Sou a Maya, tua parceira de treino e inteligência no FitConnect. Estou conectada aos teus sensores e rotas. O que vamos conquistar agora?"
-              : "Fala, atleta! Sou o Leo, teu parceiro de treino e inteligência no FitConnect. Como posso te apoiar hoje?",
+              ? "Oi, atleta! Sou a Maya. Sensores, saúde e rotas estão NOT_CONNECTED até uma fonte real responder."
+              : "Fala, atleta! Sou o Leo. Sensores, saúde e Spots estão NOT_CONNECTED até uma fonte real responder.",
             timestamp: new Date().toISOString(),
-            freshness: "LIVE"
+            freshness: "UNKNOWN"
           }
         ]
       });
@@ -181,6 +142,7 @@ export const usePersonaStore = create<PersonaState>((set, get) => {
       try {
         const response = await fetch("/api/persona/chat", {
           method: "POST",
+          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: text,
@@ -189,34 +151,57 @@ export const usePersonaStore = create<PersonaState>((set, get) => {
           })
         });
 
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("unauthenticated");
+        }
         if (!response.ok) {
           throw new Error("Chat request failed");
         }
 
         const data = await response.json();
+        const grounded = data.grounded === true;
         const assistantMsg: PersonaMessage = {
           id: `asst-${Date.now()}`,
           role: "assistant",
           content: data.message,
           timestamp: new Date().toISOString(),
-          freshness: data.metrics?.freshness || "LIVE"
+          freshness: grounded && data.metrics?.freshness ? data.metrics.freshness : "UNKNOWN"
         };
+
+        const emergencyNumber =
+          typeof data.safetyStatus?.emergencyNumber === "string"
+            ? data.safetyStatus.emergencyNumber
+            : null;
 
         set((state) => ({
           messages: [...state.messages, assistantMsg],
-          orbState: "speaking",
+          orbState: data.safetyStatus?.flagged ? "sos" : "speaking",
           pendingConfirmation: data.requiresActionConfirmation || null,
-          liveMetrics: data.metrics ? { ...state.liveMetrics, ...data.metrics } : state.liveMetrics
+          liveMetrics:
+            grounded && data.metrics
+              ? { freshness: data.metrics.freshness ?? "UNKNOWN", ...data.metrics }
+              : state.liveMetrics,
+          ...(data.safetyStatus?.flagged
+            ? {
+                isOpen: true,
+                activeTab: "sos" as const,
+                emergencyNumber,
+                sosAvailability: emergencyNumber ? ("AVAILABLE" as const) : ("NOT_CONFIGURED" as const),
+                sosState: emergencyNumber ? ("CONFIRMATION" as const) : ("IDLE" as const)
+              }
+            : {})
         }));
 
         setTimeout(() => {
           set({ orbState: "idle" });
         }, 2400);
-      } catch {
-        // Fallback local response
-        const fallbackText = isOnline
-          ? "Não foi possível conectar aos servidores de voz. Usando motor local de apoio ao atleta."
-          : "Estou no modo offline. Acesso disponível para dados do treino local e memória recente.";
+      } catch (error) {
+        const unauthenticated = error instanceof Error && error.message === "unauthenticated";
+        const fallbackText = unauthenticated
+          ? "Sessão não autenticada. Não consultei sensores nem dados de saúde."
+          : isOnline
+            ? "Não foi possível obter resposta. Nenhum dado de saúde foi inventado."
+            : "Estou no modo offline. Clima, transportes e saúde externa estão NOT_AVAILABLE.";
 
         const fallbackMsg: PersonaMessage = {
           id: `asst-${Date.now()}`,
@@ -233,31 +218,20 @@ export const usePersonaStore = create<PersonaState>((set, get) => {
       }
     },
 
-    triggerSOS: (source = "MANUAL_USER") => {
-      if (sosTimer) clearInterval(sosTimer);
+    triggerSOS: () => {
+      if (sosTimer) {
+        clearInterval(sosTimer);
+        sosTimer = undefined;
+      }
+      const number = get().emergencyNumber;
       set({
-        sosState: "COUNTDOWN",
-        sosCountdownSec: 5,
+        sosState: number ? "CONFIRMATION" : "IDLE",
+        sosCountdownSec: 0,
+        sosAvailability: number ? "AVAILABLE" : "NOT_CONFIGURED",
         orbState: "sos",
         isOpen: true,
         activeTab: "sos"
       });
-
-      // Haptic feedback if supported
-      if (typeof navigator !== "undefined" && "vibrate" in navigator) {
-        navigator.vibrate([200, 100, 200, 100, 400]);
-      }
-
-      sosTimer = setInterval(() => {
-        const current = get().sosCountdownSec;
-        if (current <= 1) {
-          clearInterval(sosTimer);
-          sosTimer = undefined;
-          set({ sosState: "CALLING" });
-        } else {
-          set({ sosCountdownSec: current - 1 });
-        }
-      }, 1000);
     },
 
     cancelSOS: () => {
@@ -304,7 +278,7 @@ export const usePersonaStore = create<PersonaState>((set, get) => {
     addMemory: (content, category = "preference") => {
       const newMem: PersonaMemory = {
         id: `mem-${Date.now()}`,
-        userId: "user-current",
+        userId: "local",
         category,
         content,
         confidence: 1.0,

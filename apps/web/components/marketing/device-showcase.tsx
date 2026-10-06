@@ -58,9 +58,7 @@ function HeroMockupLoop() {
           sportType="Run"
           distanceKm={8.4}
           durationSec={2847}
-          avgHr={152}
           elevationM={124}
-          readinessScore={82}
           coachName={dm.coachName}
           date={new Date()}
           className="w-full max-w-[260px] scale-90 sm:scale-100"

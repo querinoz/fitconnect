@@ -44,10 +44,19 @@ export function StitchPrimeRing({
   label,
   sublabel
 }: {
-  score: number;
+  score: number | null;
   label: string;
   sublabel: string;
 }) {
+  if (score == null || !Number.isFinite(score)) {
+    return (
+      <section className="relative flex flex-col items-center py-6" data-testid="readiness-status">
+        <span className="font-mono text-2xl font-bold text-white">NOT_CONNECTED</span>
+        <h2 className="mt-3 font-display text-xl font-bold text-white">{sublabel}</h2>
+        <p className="text-xs text-ink-400">{label}</p>
+      </section>
+    );
+  }
   const r = 46;
   const circumference = 2 * Math.PI * r;
   const offset = circumference * (1 - score / 100);
@@ -156,9 +165,10 @@ export function StitchHrvCard({
   delta
 }: {
   label: string;
-  value: number;
-  delta: string;
+  value: number | null;
+  delta: string | null;
 }) {
+  const missing = value == null || !Number.isFinite(value);
   return (
     <StitchBentoCard>
       <div className="flex h-full flex-col justify-between">
@@ -168,13 +178,17 @@ export function StitchHrvCard({
         </div>
         <div>
           <div className="flex items-baseline gap-1">
-            <span className="font-mono text-[2rem] font-bold text-white">{value}</span>
-            <span className="font-mono text-[10px] text-ink-400">ms</span>
+            <span className="font-mono text-[2rem] font-bold text-white">
+              {missing ? "NOT_CONNECTED" : value}
+            </span>
+            {missing ? null : <span className="font-mono text-[10px] text-ink-400">ms</span>}
           </div>
-          <div className="mt-2 inline-flex items-center rounded-full border border-[#c0f500]/20 bg-[#c0f500]/10 px-2 py-0.5">
-            <TrendingUp className="mr-1 h-3 w-3 text-[#c0f500]" aria-hidden />
-            <span className="font-mono text-[10px] text-[#c0f500]">{delta}</span>
-          </div>
+          {missing || !delta ? null : (
+            <div className="mt-2 inline-flex items-center rounded-full border border-[#c0f500]/20 bg-[#c0f500]/10 px-2 py-0.5">
+              <TrendingUp className="mr-1 h-3 w-3 text-[#c0f500]" aria-hidden />
+              <span className="font-mono text-[10px] text-[#c0f500]">{delta}</span>
+            </div>
+          )}
         </div>
       </div>
     </StitchBentoCard>
@@ -187,9 +201,17 @@ export function StitchStrainCard({
   max = 21
 }: {
   label: string;
-  value: number;
+  value: number | null;
   max?: number;
 }) {
+  if (value == null || !Number.isFinite(value)) {
+    return (
+      <StitchBentoCard>
+        <StitchLabelCaps>{label}</StitchLabelCaps>
+        <p className="mt-3 font-mono text-sm text-white">NOT_CONNECTED</p>
+      </StitchBentoCard>
+    );
+  }
   const pct = Math.min(100, Math.round((value / max) * 100));
   return (
     <StitchBentoCard>
@@ -221,17 +243,23 @@ export function StitchSleepCard({
   efficiency
 }: {
   label: string;
-  duration: string;
-  efficiency: number;
+  duration: string | null;
+  efficiency: number | null;
 }) {
+  const missingDuration = !duration;
+  const missingEfficiency = efficiency == null || !Number.isFinite(efficiency);
   return (
     <StitchBentoCard span={2}>
       <div className="flex items-center justify-between">
         <div className="flex flex-col">
           <StitchLabelCaps>{label}</StitchLabelCaps>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-mono text-[1.75rem] font-bold text-white">{duration}</span>
-            <span className="text-sm text-ink-400">{efficiency}% efficiency</span>
+            <span className="font-mono text-[1.75rem] font-bold text-white">
+              {missingDuration ? "NOT_CONNECTED" : duration}
+            </span>
+            <span className="text-sm text-ink-400">
+              {missingEfficiency ? "NOT_CONNECTED" : `${efficiency}% efficiency`}
+            </span>
           </div>
         </div>
         <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#c0f500]/30 bg-[#c0f500]/5">

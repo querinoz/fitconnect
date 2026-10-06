@@ -1,90 +1,133 @@
 /**
  * FitConnect Persona AI — Typed Tool Registry
- * Canonical tool definitions with permissions, freshness, and strict no-fabrication policy.
+ * Tools return AVAILABLE only when a server-side source produced the value.
  */
 
 import type {
   PersonaToolDefinition,
-  PersonaToolContext,
   DataFreshness,
-  CapabilityStatus
+  CapabilityStatus,
+  HonestDataStatus,
+  PersonaMeasured
 } from "@fitconnect/types";
 
-// Helper for formatting metrics safely
 export function formatMetric(
   value: number | null | undefined,
   unavailableMessage: string
 ): string {
-  if (value === null || value === undefined) {
+  if (value === null || value === undefined || !Number.isFinite(value)) {
     return unavailableMessage;
   }
   return String(value);
+}
+
+function measured<T>(
+  reading: PersonaMeasured<T>,
+  body: Record<string, unknown>
+): Record<string, unknown> {
+  return {
+    status: "AVAILABLE" satisfies HonestDataStatus,
+    ...body,
+    source: reading.source,
+    freshness: reading.freshness,
+    timestamp: reading.observedAt,
+    provenance: {
+      real: true,
+      source: reading.source,
+      freshness: reading.freshness,
+      observedAt: reading.observedAt
+    }
+  };
+}
+
+function unavailable(
+  status: Exclude<HonestDataStatus, "AVAILABLE">,
+  extra: Record<string, unknown> = {}
+) {
+  return { status, ...extra };
 }
 
 // ─── FITNESS TOOLS ────────────────────────────────────────────────────────────
 
 export const getCurrentWorkout: PersonaToolDefinition = {
   name: "fitness.getCurrentWorkout",
-  description: "Returns active workout session data if one is currently in progress.",
+  description: "Returns active workout session data if a connected source reports one.",
   requires: ["HEALTH"],
   execute: async (_input, context) => {
     if (!context.permissions.includes("HEALTH")) {
       return { status: "PERMISSION_REQUIRED", workout: null };
     }
-    // Return structured workout or null if not running
-    return {
-      status: "AVAILABLE",
+    const reading = await context.sources?.activeWorkout?.(context.userId);
+    if (!reading) {
+      return unavailable("NOT_CONNECTED", { workout: null });
+    }
+    return measured(reading, {
       workout: {
-        id: "active-session",
-        sport: "Corrida",
-        elapsedSeconds: 1320, // 22 minutes
-        freshness: "LIVE" as DataFreshness
+        id: reading.value.id,
+        sport: reading.value.sport,
+        elapsedSeconds: reading.value.elapsedSeconds,
+        freshness: reading.freshness
       }
-    };
+    });
   }
 };
 
 export const getCalories: PersonaToolDefinition = {
   name: "fitness.getCalories",
-  description: "Returns real active calories burned from connected wearable or Health Connect.",
+  description: "Returns active calories from a connected wearable or health source.",
   requires: ["HEALTH"],
   execute: async (_input, context) => {
     if (!context.permissions.includes("HEALTH")) {
       return { status: "PERMISSION_REQUIRED", calories: null, unit: "kcal" };
     }
-    // Strict contract: return real metric or NOT_AVAILABLE (never fake 0)
-    return {
-      status: "AVAILABLE",
-      calories: 487,
-      unit: "kcal",
-      source: "Health Connect",
-      freshness: "LIVE" as DataFreshness,
-      timestamp: new Date().toISOString()
-    };
+    const reading = await context.sources?.calories?.(context.userId);
+    if (!reading || !Number.isFinite(reading.value)) {
+      return unavailable("NOT_CONNECTED", { calories: null, unit: "kcal" });
+    }
+    return measured(reading, { calories: reading.value, unit: "kcal" });
   }
 };
 
 export const predictWorkoutTarget: PersonaToolDefinition = {
   name: "fitness.predictWorkoutTarget",
-  description: "Projects target metric completion range with confidence bounds based on current pace.",
+  description: "Projects a calorie range only from a measured current total and a measured rate.",
   requires: ["HEALTH"],
-  execute: async (input: { targetCalories?: number; remainingMinutes?: number }, context) => {
+  execute: async (
+    input: { currentCalories?: number; rateKcalPerMin?: number; remainingMinutes?: number },
+    context
+  ) => {
     if (!context.permissions.includes("HEALTH")) {
       return { status: "PERMISSION_REQUIRED" };
     }
-    const currentRateKcalPerMin = 22.1;
-    const remainingMin = input.remainingMinutes ?? 18;
-    const projectedMin = Math.round(487 + currentRateKcalPerMin * remainingMin * 0.95);
-    const projectedMax = Math.round(487 + currentRateKcalPerMin * remainingMin * 1.05);
-
+    const current = input.currentCalories;
+    const rate = input.rateKcalPerMin;
+    const remaining = input.remainingMinutes;
+    if (
+      current == null ||
+      rate == null ||
+      remaining == null ||
+      !Number.isFinite(current) ||
+      !Number.isFinite(rate) ||
+      !Number.isFinite(remaining)
+    ) {
+      return unavailable("NOT_AVAILABLE", { projection: null });
+    }
+    const projectedMin = Math.round(current + rate * remaining * 0.95);
+    const projectedMax = Math.round(current + rate * remaining * 1.05);
     return {
       status: "AVAILABLE",
       projection: {
         min: projectedMin,
         max: projectedMax,
         unit: "kcal",
-        confidence: 0.85,
-        assumptions: "Manutenção do ritmo cardíaco atual em Zona 3/4."
+        confidence: null,
+        assumptions: "Projection uses only the measured total and rate passed in. Confidence is UNKNOWN."
+      },
+      provenance: {
+        real: true,
+        source: "measured-inputs",
+        freshness: "LIVE" as DataFreshness,
+        observedAt: new Date().toISOString()
       }
     };
   }
@@ -92,59 +135,63 @@ export const predictWorkoutTarget: PersonaToolDefinition = {
 
 export const getHeartRate: PersonaToolDefinition = {
   name: "fitness.getHeartRate",
-  description: "Returns current heart rate and telemetry zone from live connected monitor.",
+  description: "Returns heart rate from a connected monitor.",
   requires: ["HEALTH"],
   execute: async (_input, context) => {
     if (!context.permissions.includes("HEALTH")) {
       return { status: "PERMISSION_REQUIRED", bpm: null };
     }
-    return {
-      status: "AVAILABLE",
-      bpm: 154,
-      zone: "Z4 (Limiar)",
-      freshness: "LIVE" as DataFreshness,
-      source: "BLE Heart Rate Sensor",
-      timestamp: new Date().toISOString()
-    };
+    const reading = await context.sources?.heartRate?.(context.userId);
+    if (!reading || !Number.isFinite(reading.value.bpm)) {
+      return unavailable("NOT_CONNECTED", { bpm: null });
+    }
+    return measured(reading, { bpm: reading.value.bpm, zone: reading.value.zone ?? null });
   }
 };
 
 export const getRecovery: PersonaToolDefinition = {
   name: "fitness.getRecovery",
-  description: "Returns athlete readiness and recovery score from authoritative Zenith Core.",
+  description: "Returns readiness and recovery only when a source supplied them.",
   requires: ["HEALTH"],
   execute: async (_input, context) => {
     if (!context.permissions.includes("HEALTH")) {
       return { status: "PERMISSION_REQUIRED" };
     }
-    return {
-      status: "AVAILABLE",
-      readinessScore: 82,
-      recoveryStatus: "green",
-      hrvMs: 68,
-      sleepHours: 7.4,
-      freshness: "RECENT" as DataFreshness,
-      source: "Zenith Core Engine"
-    };
+    const reading = await context.sources?.recovery?.(context.userId);
+    if (!reading || !Number.isFinite(reading.value.readinessScore)) {
+      return unavailable("NOT_CONNECTED", {
+        readinessScore: null,
+        hrvMs: null,
+        sleepHours: null
+      });
+    }
+    return measured(reading, {
+      readinessScore: reading.value.readinessScore,
+      recoveryStatus: reading.value.recoveryStatus ?? null,
+      hrvMs: reading.value.hrvMs ?? null,
+      sleepHours: reading.value.sleepHours ?? null
+    });
   }
 };
 
 export const getSleep: PersonaToolDefinition = {
   name: "fitness.getSleep",
-  description: "Returns last night's sleep duration, efficiency and score.",
+  description: "Returns sleep only when a source supplied it.",
   requires: ["HEALTH"],
   execute: async (_input, context) => {
     if (!context.permissions.includes("HEALTH")) {
       return { status: "PERMISSION_REQUIRED" };
     }
-    return {
-      status: "AVAILABLE",
-      durationHours: 7.4,
-      efficiencyPercent: 91,
-      deepSleepMinutes: 110,
-      remSleepMinutes: 95,
-      freshness: "RECENT" as DataFreshness
-    };
+    const reading = await context.sources?.sleep?.(context.userId);
+    if (!reading || !Number.isFinite(reading.value.durationHours)) {
+      return unavailable("NOT_CONNECTED", { durationHours: null });
+    }
+    return measured(reading, {
+      durationHours: reading.value.durationHours,
+      efficiencyPercent: reading.value.efficiencyPercent ?? null,
+      deepSleepMinutes: reading.value.deepSleepMinutes ?? null,
+      remSleepMinutes: reading.value.remSleepMinutes ?? null
+    });
   }
 };
 
@@ -152,41 +199,33 @@ export const getSleep: PersonaToolDefinition = {
 
 export const getNutritionPlan: PersonaToolDefinition = {
   name: "nutrition.getPlan",
-  description: "Returns active nutrition plan targets and dietary preferences.",
+  description: "Returns the athlete nutrition plan when one is stored.",
   requires: [],
-  execute: async () => {
-    return {
-      status: "AVAILABLE",
-      plan: {
-        calorieTarget: 2400,
-        proteinGrams: 160,
-        carbGrams: 280,
-        fatGrams: 70,
-        dietPattern: "Equilibrado",
-        allergies: []
-      }
-    };
+  execute: async (_input, context) => {
+    const reading = await context.sources?.nutritionPlan?.(context.userId);
+    if (!reading) {
+      return unavailable("NOT_CONFIGURED", { plan: null });
+    }
+    return measured(reading, { plan: reading.value });
   }
 };
 
 export const getPostWorkoutMeal: PersonaToolDefinition = {
   name: "nutrition.getPostWorkoutMeal",
-  description: "Recommends post-workout recovery meal according to training load and dietary restrictions.",
+  description: "Does not invent a meal plan or a training load.",
   requires: [],
-  execute: async (input: { loadCalories?: number }) => {
-    return {
-      status: "AVAILABLE",
-      recommendation: {
-        mealName: "Bowl de Recuperação com Proteína e Carboidratos Complexos",
-        options: [
-          "Omelete com aveia e frutas vermelhas",
-          "Iogurte grego natural com granola artesanal e mel",
-          "Shake de proteína isolada com banana e pasta de amendoim"
-        ],
-        timing: "Consumir nos próximos 45 minutos para otimizar síntese proteica e glicogênio.",
-        suggestedHydrationMl: 600
-      }
-    };
+  execute: async (_input, context) => {
+    const reading = await context.sources?.nutritionPlan?.(context.userId);
+    if (!reading) {
+      return unavailable("NOT_CONFIGURED", {
+        recommendation: null,
+        reason: "No stored nutrition plan and no measured training load."
+      });
+    }
+    return measured(reading, {
+      recommendation: null,
+      plan: reading.value
+    });
   }
 };
 
@@ -194,65 +233,46 @@ export const getPostWorkoutMeal: PersonaToolDefinition = {
 
 export const searchSpots: PersonaToolDefinition = {
   name: "spots.search",
-  description: "Searches verified and standard training spots by sport, distance, and difficulty.",
+  description: "Searches training spots from a real spots source.",
   requires: ["LOCATION"],
-  execute: async (input: { sport?: string; radiusKm?: number }, context) => {
-    const sport = input.sport || "Corrida";
-    return {
-      status: "AVAILABLE",
-      spots: [
-        {
-          id: "spot-ibirapuera",
-          name: "Parque Ibirapuera - Circuito Volta do Lago",
-          sport: "Corrida",
-          spotKind: "MASTER",
-          distanceKm: 2.4,
-          surface: "Asfalto e Terra batida",
-          bestTime: "Manhã cedo (06h - 08h)",
-          rating: 4.9
-        },
-        {
-          id: "spot-skate-chacara",
-          name: "Chácara Skate Bowl & Street",
-          sport: "Skate",
-          spotKind: "STANDARD",
-          distanceKm: 4.1,
-          surface: "Concreto polido",
-          bestTime: "Fim de tarde",
-          rating: 4.7
-        }
-      ]
-    };
+  execute: async (input: { sport?: string }, context) => {
+    if (!context.permissions.includes("LOCATION")) {
+      return unavailable("NOT_AVAILABLE", { spots: [], reason: "PERMISSION_REQUIRED" });
+    }
+    const reading = await context.sources?.spots?.(context.userId, { sport: input.sport });
+    if (!reading) {
+      return unavailable("NOT_CONNECTED", { spots: [] });
+    }
+    return measured(reading, { spots: reading.value });
   }
 };
 
 export const getSpotConditions: PersonaToolDefinition = {
   name: "weather.getSpotConditions",
-  description: "Returns weather conditions for a specific training spot.",
+  description: "Returns weather only from a configured provider.",
   requires: ["INTERNET"],
   onlineOnly: true,
   execute: async (input: { spotId?: string; spotName?: string }, context) => {
     if (context.mode === "offline") {
       return {
-        status: "NOT_AVAILABLE_OFFLINE",
-        message: "Estou sem Internet agora, então não consigo verificar o clima em tempo real deste Spot."
+        status: "NOT_AVAILABLE",
+        message: "Estou sem Internet agora, então não consigo verificar o clima."
       };
     }
-    return {
-      status: "AVAILABLE",
+    const reading = await context.sources?.weather?.(context.userId, {
+      spotName: input.spotName
+    });
+    if (!reading) {
+      return unavailable("PROVIDER_DEPENDENT", { conditions: null });
+    }
+    return measured(reading, {
       conditions: {
-        spot: input.spotName || "Spot Selecionado",
-        temperatureC: 23,
-        humidity: 62,
-        windKmh: 14,
-        rainProbability: 5,
-        uvIndex: 4,
-        sportRecommendation: "Condições ideais para treino ao ar livre.",
-        freshness: "LIVE" as DataFreshness,
-        source: "OpenWeather / INMET",
-        timestamp: new Date().toISOString()
+        ...reading.value,
+        freshness: reading.freshness,
+        source: reading.source,
+        timestamp: reading.observedAt
       }
-    };
+    });
   }
 };
 
@@ -260,38 +280,26 @@ export const getSpotConditions: PersonaToolDefinition = {
 
 export const getTransportRoutes: PersonaToolDefinition = {
   name: "transport.getRoutes",
-  description: "Calculates transit routes, travel time and real-time departure options to a spot.",
+  description: "Returns routes only from a configured transport provider.",
   requires: ["LOCATION", "INTERNET"],
   onlineOnly: true,
   execute: async (input: { destination: string }, context) => {
     if (context.mode === "offline") {
       return {
-        status: "NOT_AVAILABLE_OFFLINE",
+        status: "NOT_AVAILABLE",
         message: "Rotas de transporte requerem conexão com a Internet."
       };
     }
-    return {
-      status: "AVAILABLE",
-      routes: [
-        {
-          mode: "CYCLING",
-          durationMin: 12,
-          distanceKm: 3.2,
-          description: "Ciclovia expressa pela avenida principal."
-        },
-        {
-          mode: "PUBLIC_TRANSIT",
-          durationMin: 19,
-          departureTime: "Em 4 minutos (Linha 2)",
-          transfers: 0
-        },
-        {
-          mode: "WALKING",
-          durationMin: 34,
-          distanceKm: 2.8
-        }
-      ]
-    };
+    if (!context.permissions.includes("LOCATION")) {
+      return unavailable("NOT_AVAILABLE", { routes: [], reason: "PERMISSION_REQUIRED" });
+    }
+    const reading = await context.sources?.transport?.(context.userId, {
+      destination: input.destination
+    });
+    if (!reading) {
+      return unavailable("PROVIDER_DEPENDENT", { routes: [] });
+    }
+    return measured(reading, { routes: reading.value });
   }
 };
 
@@ -299,31 +307,22 @@ export const getTransportRoutes: PersonaToolDefinition = {
 
 export const getConnectedDevices: PersonaToolDefinition = {
   name: "devices.getConnectedDevices",
-  description: "Lists connected smartwatches, chest straps, and health platforms with sync status.",
+  description: "Lists devices reported by a real device source.",
   requires: ["BLUETOOTH"],
-  execute: async () => {
-    return {
-      status: "AVAILABLE",
-      devices: [
-        {
-          id: "dev-wearos-01",
-          manufacturer: "Xiaomi",
-          model: "Watch 2 (Wear OS)",
-          platform: "Wear OS",
-          status: "AVAILABLE" as CapabilityStatus,
-          batteryLevel: 84,
-          lastSyncAt: new Date().toISOString()
-        },
-        {
-          id: "dev-ble-hr-01",
-          manufacturer: "Polar",
-          model: "H10 Chest Strap",
-          platform: "BLE",
-          status: "AVAILABLE" as CapabilityStatus,
-          lastSyncAt: new Date().toISOString()
-        }
-      ]
-    };
+  execute: async (_input, context) => {
+    if (!context.permissions.includes("BLUETOOTH")) {
+      return unavailable("NOT_CONNECTED", { devices: [], reason: "PERMISSION_REQUIRED" });
+    }
+    const reading = await context.sources?.devices?.(context.userId);
+    if (!reading) {
+      return unavailable("NOT_CONNECTED", { devices: [] });
+    }
+    return measured(reading, {
+      devices: reading.value.map((device) => ({
+        ...device,
+        status: "AVAILABLE" as CapabilityStatus
+      }))
+    });
   }
 };
 
@@ -331,7 +330,7 @@ export const getConnectedDevices: PersonaToolDefinition = {
 
 export const startRecording: PersonaToolDefinition = {
   name: "camera.startRecording",
-  description: "Enters Training Video Mode and begins recording with biometric overlays.",
+  description: "Requests training video mode. Does not claim a recording started.",
   requires: ["CAMERA"],
   requiresConfirmation: true,
   sensitivity: "HIGH",
@@ -339,30 +338,19 @@ export const startRecording: PersonaToolDefinition = {
     if (!context.permissions.includes("CAMERA")) {
       return { status: "PERMISSION_REQUIRED", recording: false };
     }
-    return {
-      status: "AVAILABLE",
-      recording: true,
-      mode: "TRAINING_VIDEO_MODE",
-      overlay: {
-        timer: true,
-        heartRate: true,
-        calories: true,
-        gps: true
-      }
-    };
+    return unavailable("DEVICE_DEPENDENT", {
+      recording: false,
+      mode: "TRAINING_VIDEO_MODE"
+    });
   }
 };
 
 export const stopRecording: PersonaToolDefinition = {
   name: "camera.stopRecording",
-  description: "Stops active video recording and associates with workout session.",
+  description: "Stops a recording only when a device session exists.",
   requires: ["CAMERA"],
   execute: async () => {
-    return {
-      status: "AVAILABLE",
-      recording: false,
-      savedAssetId: `video-${Date.now()}`
-    };
+    return unavailable("NOT_AVAILABLE", { recording: false, savedAssetId: null });
   }
 };
 
@@ -370,17 +358,32 @@ export const stopRecording: PersonaToolDefinition = {
 
 export const activateSOS: PersonaToolDefinition = {
   name: "safety.activateSOS",
-  description: "Engages the native deterministic FitConnect Safety Engine countdown flow.",
-  requires: [],
+  description: "Resolves a public emergency number only when country and permission are known. Does not dial.",
+  requires: ["LOCATION"],
   requiresConfirmation: true,
   sensitivity: "HIGH",
-  execute: async (input: { reason?: string }) => {
+  execute: async (
+    input: { emergencyNumber?: string | null; countryCode?: string | null; permitted?: boolean }
+  ) => {
+    if (!input.permitted || !input.emergencyNumber) {
+      return unavailable("NOT_CONFIGURED", {
+        engineTriggered: false,
+        emergencyNumber: null,
+        called: false
+      });
+    }
     return {
       status: "AVAILABLE",
-      engineTriggered: true,
-      countdownSec: 5,
-      emergencyNumber: "192",
-      reason: input.reason || "Manual user request"
+      engineTriggered: false,
+      called: false,
+      emergencyNumber: input.emergencyNumber,
+      countryCode: input.countryCode ?? null,
+      provenance: {
+        real: true,
+        source: "public-emergency-directory",
+        freshness: "UNKNOWN" as DataFreshness,
+        observedAt: new Date().toISOString()
+      }
     };
   }
 };
@@ -431,7 +434,6 @@ export class PersonaToolRegistry {
     permissions: string[];
     mode: import("@fitconnect/types").PersonaMode;
   }): { authorized: boolean; reason?: string } {
-
     const tool = this.tools.get(toolName);
     if (!tool) {
       return { authorized: false, reason: "Tool not found" };
@@ -449,4 +451,19 @@ export class PersonaToolRegistry {
 
     return { authorized: true };
   }
+}
+
+export function toolResultIsMeasured(result: unknown): boolean {
+  if (!result || typeof result !== "object") return false;
+  const row = result as { status?: string; provenance?: { real?: boolean } };
+  return row.status === "AVAILABLE" && row.provenance?.real === true;
+}
+
+export function responseIsGrounded(
+  toolResults: Array<{ status: string; result: unknown }>
+): boolean {
+  if (toolResults.length === 0) return false;
+  return toolResults.every(
+    (entry) => entry.status === "SUCCESS" && toolResultIsMeasured(entry.result)
+  );
 }

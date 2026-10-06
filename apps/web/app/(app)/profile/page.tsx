@@ -24,7 +24,7 @@ export default function AthleteProfilePage() {
         name={user?.name ?? athlete?.name ?? "You"}
         subtitle={athlete ? athlete.sports.join(" · ") : "Athlete profile"}
         streakDays={(athlete?.streakWeeks ?? 0) * 7}
-        readinessScore={athlete?.readiness ?? 0}
+        readinessScore={athlete?.readiness ?? null}
         extra={
           <>
             <ActiveExperienceSwitcher />

@@ -1,14 +1,8 @@
-import { PrismaClient, RecoveryStatus, SessionMode, SessionStatus } from "@prisma/client";
+import { PrismaClient, SessionMode, SessionStatus } from "@prisma/client";
 import { TRAINERS } from "../apps/web/lib/data";
 import { initialDashboardState } from "../apps/web/lib/dashboard/seed";
 
 const prisma = new PrismaClient();
-
-function recovery(s: "green" | "amber" | "red"): RecoveryStatus {
-  if (s === "amber") return RecoveryStatus.AMBER;
-  if (s === "red") return RecoveryStatus.RED;
-  return RecoveryStatus.GREEN;
-}
 
 function sessionWhen(when: string): Date {
   const now = new Date();
@@ -67,31 +61,13 @@ async function main() {
         avatar: a.avatar,
         sports: a.sports,
         coachExternalId: a.coachId,
-        readiness: a.readiness,
-        hrv: a.hrv,
-        sleepHours: a.sleepHours,
-        sleepEfficiency: a.sleepEfficiency,
-        vo2max: a.vo2max,
-        recoveryStatus: recovery(a.recoveryStatus),
         goalTitle: a.goalTitle,
         goalProgress: a.goalProgress,
         streakWeeks: a.streakWeeks
       },
       update: {
-        readiness: a.readiness,
-        hrv: a.hrv,
-        recoveryStatus: recovery(a.recoveryStatus)
-      }
-    });
-
-    await prisma.readinessSnapshot.create({
-      data: {
-        athleteExternalId: a.id,
-        score: a.readiness,
-        hrvMs: a.hrv,
-        sleepHours: a.sleepHours,
-        sleepEfficiency: a.sleepEfficiency,
-        recoveryStatus: recovery(a.recoveryStatus)
+        name: a.name,
+        goalTitle: a.goalTitle
       }
     });
   }

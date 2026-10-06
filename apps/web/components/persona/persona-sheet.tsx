@@ -19,6 +19,8 @@ export function PersonaSheet() {
   const setActiveTab = usePersonaStore((s) => s.setActiveTab);
   const isOnline = usePersonaStore((s) => s.isOnline);
   const sosCountdownSec = usePersonaStore((s) => s.sosCountdownSec);
+  const emergencyNumber = usePersonaStore((s) => s.emergencyNumber);
+  const sosAvailability = usePersonaStore((s) => s.sosAvailability);
   const cancelSOS = usePersonaStore((s) => s.cancelSOS);
   const devices = usePersonaStore((s) => s.devices);
 
@@ -132,20 +134,26 @@ export function PersonaSheet() {
             {activeTab === "memory" && <PersonaMemoryCenter />}
 
             {activeTab === "devices" && (
-              <div className="h-full overflow-y-auto p-4 space-y-3">
+              <div className="h-full overflow-y-auto p-4 space-y-3" data-testid="persona-devices">
                 <span className="text-xs font-bold uppercase tracking-wider text-eos-on-surface-subtle block mb-1">
-                  Dispositivos & Sensores Conectados
+                  Dispositivos & Sensores
                 </span>
-                {devices.map((d) => (
-                  <PersonaDeviceCard
-                    key={d.id}
-                    manufacturer={d.manufacturer}
-                    model={d.model}
-                    platform={d.platform}
-                    batteryLevel={d.batteryLevel}
-                    status={d.status}
-                  />
-                ))}
+                {devices.length === 0 ? (
+                  <p className="text-sm text-eos-on-surface" data-testid="persona-devices-status">
+                    NOT_CONNECTED. Nenhum relógio ou sensor foi reportado por uma fonte real.
+                  </p>
+                ) : (
+                  devices.map((d) => (
+                    <PersonaDeviceCard
+                      key={d.id}
+                      manufacturer={d.manufacturer}
+                      model={d.model}
+                      platform={d.platform}
+                      batteryLevel={d.batteryLevel}
+                      status={d.status}
+                    />
+                  ))
+                )}
               </div>
             )}
 
@@ -153,10 +161,12 @@ export function PersonaSheet() {
               <div className="flex h-full items-center justify-center p-4">
                 <PersonaSOSCard
                   countdownSec={sosCountdownSec}
+                  emergencyNumber={emergencyNumber}
+                  availability={sosAvailability}
                   onCancel={cancelSOS}
                   onCallNow={() => {
-                    if (typeof window !== "undefined") {
-                      window.location.href = "tel:192";
+                    if (typeof window !== "undefined" && emergencyNumber) {
+                      window.location.href = `tel:${emergencyNumber}`;
                     }
                   }}
                 />

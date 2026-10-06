@@ -167,7 +167,7 @@ export function StravaBrandedCard({
           <Metric label="Time" value={fmtDuration(durationSec)} accent="neutral" />
           <Metric
             label="Avg HR"
-            value={avgHr != null ? String(Math.round(avgHr)) : "—"}
+            value={avgHr != null ? String(Math.round(avgHr)) : "NOT_CONNECTED"}
             unit={avgHr != null ? "bpm" : undefined}
             accent="crimson"
           />
@@ -179,7 +179,7 @@ export function StravaBrandedCard({
           />
           <Metric
             label="Readiness"
-            value={readinessScore != null ? String(readinessScore) : "—"}
+            value={readinessScore != null ? String(readinessScore) : "NOT_CONNECTED"}
             accent="volt"
           />
         </div>

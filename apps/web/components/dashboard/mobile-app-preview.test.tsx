@@ -23,7 +23,9 @@ describe("<MobileAppPreview />", () => {
     renderPreview();
 
     expect(screen.getByText("FITCONNECT")).toBeInTheDocument();
-    expect(screen.getByText("Peak Readiness")).toBeInTheDocument();
+    expect(screen.getAllByText("NOT_CONNECTED").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Peak Readiness")).not.toBeInTheDocument();
+    expect(screen.queryByText("82")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /metrics/i }));
     await waitFor(() =>

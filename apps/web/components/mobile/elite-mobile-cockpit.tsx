@@ -157,7 +157,7 @@ function HomePane({
         {copy.prime}
       </p>
       <p className="font-display text-6xl font-extrabold leading-none tabular-nums text-eos-voltline">
-        {live.readiness}
+        {live.readiness ?? "NOT_CONNECTED"}
       </p>
       <section>
         <h2 className="font-mono text-[10px] uppercase tracking-wider text-eos-on-surface-muted">
@@ -238,7 +238,7 @@ function ActivityPane({
       </p>
       {phase === "running" || phase === "paused" ? (
         <p className="font-mono text-sm tabular-nums text-eos-voltline">
-          {live.hrBpm} bpm · HRV {live.hrvMs} ms
+          HR NOT_CONNECTED · HRV NOT_CONNECTED
         </p>
       ) : null}
       <p className="text-sm text-eos-on-surface-muted">{copy.gps}</p>

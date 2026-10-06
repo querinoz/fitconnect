@@ -4,17 +4,19 @@ import { getAthleteReadiness } from "@/lib/db/repository";
 import { buildReadinessInput, SEED_ATHLETE_ID } from "../fixtures/domain";
 
 describe("readiness domain integration", () => {
-  it("should_compute_consistent_score_for_seed_athlete_profile", async () => {
+  it("does not invent a readiness snapshot for the seed athlete", async () => {
     const snapshot = await getAthleteReadiness(SEED_ATHLETE_ID);
-    expect(snapshot).not.toBeNull();
+    expect(snapshot).toBeNull();
+  });
 
+  it("should_compute_consistent_score_from_explicit_inputs", () => {
     const computed = computeReadiness(
       buildReadinessInput({
-        hrvMs: snapshot!.hrvMs,
-        baselineHrvMs: Math.max(58, snapshot!.hrvMs - 4),
-        sleepHours: Number.parseFloat(snapshot!.sleepHours) || 7.5,
-        sleepEfficiency: snapshot!.sleepEfficiency,
-        strainScore: snapshot!.recoveryStatus === "red" ? 72 : 28
+        hrvMs: 62,
+        baselineHrvMs: 58,
+        sleepHours: 7.5,
+        sleepEfficiency: 88,
+        strainScore: 28
       })
     );
 
@@ -23,7 +25,7 @@ describe("readiness domain integration", () => {
     expect(computed.score).toBeLessThanOrEqual(100);
   });
 
-  it("should_preserve_recovery_status_invariant_across_compute_and_snapshot", async () => {
+  it("should_preserve_recovery_status_invariant_for_a_critical_input", async () => {
     const snapshot = await getAthleteReadiness(SEED_ATHLETE_ID);
     const critical = computeReadiness(
       buildReadinessInput({
@@ -36,6 +38,8 @@ describe("readiness domain integration", () => {
     );
 
     expect(critical.recoveryStatus).toBe("red");
-    expect(snapshot?.athleteId).toBe(SEED_ATHLETE_ID);
+    expect(critical.score).toBeGreaterThanOrEqual(0);
+    expect(critical.score).toBeLessThanOrEqual(100);
+    expect(snapshot).toBeNull();
   });
 });

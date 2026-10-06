@@ -63,7 +63,10 @@ class HttpCoachRepository(
             is AppResult.Err -> return s
         }
         val upcoming = sessions.filter { it.lifecycle == SessionLifecycle.UPCOMING }
-        val attention = roster.filter { it.readiness < 60 || it.status == AthleteStatus.AT_RISK }
+        val attention = roster.filter { athlete ->
+            val readiness = athlete.readiness
+            (readiness != null && readiness < 60) || athlete.status == AthleteStatus.AT_RISK
+        }
         val pendingBookings = when (val b = bookings()) {
             is AppResult.Ok -> b.value.count {
                 it.status == com.fitconnect.android.coach.domain.BookingStatus.PENDING
@@ -128,8 +131,8 @@ class HttpCoachRepository(
                                 team = null,
                                 favorite = false,
                                 status = AthleteStatus.ACTIVE,
-                                readiness = o.optInt("readiness", 0),
-                                recovery = o.optInt("hrv", 0),
+                                readiness = o.optIntOrNull("readiness"),
+                                recovery = o.optIntOrNull("hrv"),
                                 attendancePercent = 0,
                                 medicalNotes = null,
                                 privateNotes = null,
@@ -162,21 +165,20 @@ class HttpCoachRepository(
                     team = null,
                     favorite = false,
                     status = AthleteStatus.ACTIVE,
-                    readiness = o.optInt("readiness", 0),
-                    recovery = o.optInt("hrv", 0),
+                    readiness = o.optIntOrNull("readiness"),
+                    recovery = o.optIntOrNull("hrv"),
                     attendancePercent = 0,
                     medicalNotes = null,
                     privateNotes = null,
                 )
                 val sessionIds = jsonStringList(o.optJSONArray("sessionIds"))
-                val sleepEff = o.optInt("sleepEfficiency", 0)
                 AppResult.Ok(
                     AthleteDetail(
                         roster = roster,
-                        hrvMs = o.optInt("hrv", 0),
-                        sleepQuality = sleepEff,
-                        trainingLoad = 0.0,
-                        bodyWeightKg = 0.0,
+                        hrvMs = o.optIntOrNull("hrv"),
+                        sleepQuality = o.optIntOrNull("sleepEfficiency"),
+                        trainingLoad = null,
+                        bodyWeightKg = null,
                         programs = emptyList(),
                         goals = listOfNotNull(o.optString("goalTitle").takeIf { it.isNotBlank() }),
                         achievements = emptyList(),
@@ -333,13 +335,16 @@ class HttpCoachRepository(
         val completed = sessions.count { it.lifecycle == SessionLifecycle.COMPLETED }
         val upcoming = sessions.count { it.lifecycle == SessionLifecycle.UPCOMING }
         val total = sessions.size.coerceAtLeast(1)
-        val avgReadiness = if (roster.isEmpty()) 0
-        else roster.map { it.readiness }.average().toInt()
-        val atRisk = roster.count { it.status == AthleteStatus.AT_RISK || it.readiness < 60 }
+        val readinessValues = roster.mapNotNull { it.readiness }
+        val avgReadiness = readinessValues.takeIf { it.isNotEmpty() }?.average()
+        val atRisk = roster.count { athlete ->
+            val readiness = athlete.readiness
+            athlete.status == AthleteStatus.AT_RISK || (readiness != null && readiness < 60)
+        }
         return AppResult.Ok(
             AnalyticsSnapshot(
-                athleteEvolution = roster.take(8).map {
-                    MetricPoint(it.displayName.take(8), it.readiness.toFloat())
+                athleteEvolution = roster.mapNotNull { athlete ->
+                    athlete.readiness?.let { MetricPoint(athlete.displayName.take(8), it.toFloat()) }
                 },
                 recoveryTrend = emptyList(),
                 attendancePercent = ((completed.toDouble() / total) * 100).toInt(),
@@ -347,16 +352,16 @@ class HttpCoachRepository(
                 retentionPercent = 0,
                 revenueCents = 0L,
                 conversionPercent = 0,
-                customMetrics = mapOf(
-                    "roster_size" to roster.size.toDouble(),
-                    "sessions_upcoming" to upcoming.toDouble(),
-                    "sessions_completed" to completed.toDouble(),
-                    "avg_readiness" to avgReadiness.toDouble(),
-                    "athletes_needing_attention" to atRisk.toDouble(),
-                    "retention_unavailable" to 1.0,
-                    "conversion_unavailable" to 1.0,
-                    "revenue_unavailable" to 1.0,
-                ),
+                customMetrics = buildMap {
+                    put("roster_size", roster.size.toDouble())
+                    put("sessions_upcoming", upcoming.toDouble())
+                    put("sessions_completed", completed.toDouble())
+                    if (avgReadiness != null) put("avg_readiness", avgReadiness)
+                    put("athletes_needing_attention", atRisk.toDouble())
+                    put("retention_unavailable", 1.0)
+                    put("conversion_unavailable", 1.0)
+                    put("revenue_unavailable", 1.0)
+                },
             ),
         )
     }
@@ -692,6 +697,9 @@ class HttpCoachRepository(
 
     private fun <T> notImplemented(surface: String): AppResult<T> =
         AppResult.Err(AppError.Unexpected("NOT_IMPLEMENTED:$surface"))
+
+    private fun JSONObject.optIntOrNull(key: String): Int? =
+        if (!has(key) || isNull(key)) null else optInt(key)
 
     private fun jsonStringList(arr: JSONArray?): List<String> {
         if (arr == null) return emptyList()

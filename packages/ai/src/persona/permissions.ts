@@ -59,13 +59,14 @@ export class PersonaPermissionService {
 
   defaultPermissions(): PermissionState[] {
     return [
-      { permission: "HEALTH", status: "GRANTED" }, // Granted if app connected to Health Connect
+      { permission: "HEALTH", status: "NOT_REQUESTED" },
       { permission: "LOCATION", status: "NOT_REQUESTED" },
       { permission: "CAMERA", status: "NOT_REQUESTED" },
-      { permission: "MICROPHONE", status: "GRANTED" },
+      { permission: "MICROPHONE", status: "NOT_REQUESTED" },
       { permission: "INTERNET", status: "GRANTED" },
-      { permission: "NOTIFICATIONS", status: "GRANTED" },
-      { permission: "BLUETOOTH", status: "GRANTED" }
+      { permission: "NOTIFICATIONS", status: "NOT_REQUESTED" },
+      { permission: "BLUETOOTH", status: "NOT_REQUESTED" },
+      { permission: "EMERGENCY_SERVICES", status: "NOT_REQUESTED" }
     ];
   }
 }
