@@ -32,6 +32,7 @@ targets:
     entitlements:
       path: FitConnect/FitConnect.entitlements
     info:
+      path: FitConnect/Info.plist
       properties:
         FITCONNECT_ENV: $(FITCONNECT_ENV)
         FITCONNECT_API_BASE_URL: $(FITCONNECT_API_BASE_URL)
