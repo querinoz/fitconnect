@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, master, feature/**, feat/**]
+    branches: [main, master, feature/**, feat/**, cursor/**]
   pull_request:
 
 concurrency:
