@@ -58,6 +58,7 @@
     "date-fns": "^4.1.0",
     "firebase": "^12.18.0",
     "gsap": "^3.12.5",
+    "isomorphic-dompurify": "2.26.0",
     "lenis": "^1.1.18",
     "livekit-client": "^2.19.0",
     "livekit-server-sdk": "^2.15.3",
