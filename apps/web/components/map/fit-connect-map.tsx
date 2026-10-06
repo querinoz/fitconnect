@@ -171,7 +171,7 @@ export function FitConnectMap({
 
       <div className="pointer-events-none absolute left-3 top-3 flex max-w-[calc(100%-5.5rem)] flex-col gap-2">
         <span className="pointer-events-auto w-fit rounded-full border border-eos-voltline/30 bg-[color-mix(in_srgb,var(--eos-floor)_78%,transparent)] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-eos-voltline">
-          {demoBadge} · {live.hrBpm} bpm
+          {demoBadge} · HR NOT_CONNECTED
         </span>
       </div>
 

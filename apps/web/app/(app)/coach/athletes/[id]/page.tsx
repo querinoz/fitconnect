@@ -139,12 +139,21 @@ function CoachAthleteBody({
       <BentoGrid cols={2}>
         <EliteStatTile
           label="Readiness"
-          value={String(athlete.readiness)}
+          value={athlete.healthStatus === "AVAILABLE" && athlete.readiness != null ? String(athlete.readiness) : "NOT_CONNECTED"}
           icon={Zap}
           tone={athlete.recoveryStatus === "green" ? "volt" : "performance"}
         />
-        <EliteStatTile label="HRV" value={`${athlete.hrv} ms`} icon={HeartPulse} tone="iris" />
-        <EliteStatTile label="Sleep" value={`${athlete.sleepHours}h`} icon={Moon} />
+        <EliteStatTile
+          label="HRV"
+          value={athlete.healthStatus === "AVAILABLE" && athlete.hrv != null ? `${athlete.hrv} ms` : "NOT_CONNECTED"}
+          icon={HeartPulse}
+          tone="iris"
+        />
+        <EliteStatTile
+          label="Sleep"
+          value={athlete.sleepHours ? `${athlete.sleepHours}h` : "NOT_CONNECTED"}
+          icon={Moon}
+        />
         <EliteStatTile
           label="Next"
           value={nextBlock.intensity}
@@ -153,14 +162,20 @@ function CoachAthleteBody({
         />
       </BentoGrid>
 
-      <ReadinessCard
-        percent={athlete.readiness}
-        hrv={athlete.hrv}
-        hrvDelta={0}
-        sleepHours={athlete.sleepHours}
-        coachName={coachDisplayName}
-        intent={`${intent} · ${nextBlock.title}`}
-      />
+      {athlete.healthStatus === "AVAILABLE" && athlete.readiness != null && athlete.hrv != null && athlete.sleepHours ? (
+        <ReadinessCard
+          percent={athlete.readiness}
+          hrv={athlete.hrv}
+          hrvDelta={0}
+          sleepHours={athlete.sleepHours}
+          coachName={coachDisplayName}
+          intent={`${intent} · ${nextBlock.title}`}
+        />
+      ) : (
+        <p className="text-sm text-ink-400" data-testid="athlete-health-status">
+          Readiness, HRV and sleep are NOT_CONNECTED.
+        </p>
+      )}
 
       <BentoCard elevation="1" label="Plan adjustments">
         <QuickDiffChips
@@ -171,26 +186,7 @@ function CoachAthleteBody({
       </BentoCard>
 
       <TelemetryShell label="Signal trend · Recovery, sleep and training load">
-        <div className="flex h-28 items-end gap-2">
-          {[
-            athlete.hrv - 9,
-            athlete.hrv - 3,
-            athlete.hrv + 2,
-            athlete.hrv - 1,
-            athlete.hrv + 4,
-            athlete.hrv - 5,
-            athlete.hrv
-          ].map((value, i) => (
-            <span
-              key={i}
-              className="flex-1 rounded-t-xl bg-gradient-to-t from-eos-iris/70 via-eos-voltline/70 to-eos-voltline"
-              style={{
-                height: `${Math.max(30, Math.min(95, value))}%`,
-                opacity: 0.48 + i * 0.07
-              }}
-            />
-          ))}
-        </div>
+        <p className="text-sm text-ink-400">NOT_CONNECTED. No measured HRV series.</p>
       </TelemetryShell>
 
       <AiInsightCard

@@ -5,7 +5,8 @@ import { AscendZenithScreen } from "./ascend-zenith-screen";
 
 vi.mock("@/lib/i18n-provider", () => ({
   useT: () => (group: string, key: string) =>
-    (en as unknown as Record<string, Record<string, string>>)[group]?.[key] ?? `${group}.${key}`
+    (en as unknown as Record<string, Record<string, string>>)[group]?.[key] ?? `${group}.${key}`,
+  useLocale: () => en
 }));
 
 vi.mock("next/link", () => ({
@@ -41,6 +42,7 @@ describe("<AscendZenithScreen />", () => {
       "/api/v1/devices/status": { status: 200, body: { devices: [{ providerId: "GARMIN", status: "NOT_CONNECTED" }] } }
     });
     render(<AscendZenithScreen />);
+    expect(screen.getByRole("heading", { name: /Athlete OS/i })).toBeInTheDocument();
     const glance = screen.getByTestId("ascend-glance");
     await waitFor(() => expect(within(glance).getByRole("img", { name: /readiness: missing/i })).toBeInTheDocument());
     expect(within(glance).getByRole("img", { name: /recovery: not connected/i })).toBeInTheDocument();

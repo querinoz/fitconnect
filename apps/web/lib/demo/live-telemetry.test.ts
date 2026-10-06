@@ -11,7 +11,7 @@ import {
 
 function ReadinessProbe() {
   const live = useLiveDemoTelemetry();
-  return createElement("span", null, live.readiness);
+  return createElement("span", null, live.status);
 }
 
 describe("live LOCAL_DEMO telemetry", () => {
@@ -32,18 +32,18 @@ describe("live LOCAL_DEMO telemetry", () => {
     expect(pos.lng).toBeLessThan(-9.11);
   });
 
-  it("emits bounded heart-rate and readiness", () => {
+  it("does not emit fabricated heart-rate or readiness", () => {
     const a = liveDemoMetrics(0);
     const b = liveDemoMetrics(1800);
-    expect(a.hrBpm).toBeGreaterThanOrEqual(120);
-    expect(a.hrBpm).toBeLessThanOrEqual(160);
-    expect(a.readiness).toBeGreaterThanOrEqual(80);
-    expect(a.readiness).toBeLessThanOrEqual(90);
-    expect(a.hrBpm).not.toBe(b.hrBpm);
+    expect(a.status).toBe("NOT_CONNECTED");
+    expect(a.hrBpm).toBeNull();
+    expect(a.hrvMs).toBeNull();
+    expect(a.readiness).toBeNull();
+    expect(b.hrBpm).toBeNull();
   });
 
-  it("SSR HTML matches the first client paint for readiness", () => {
-    const expected = String(liveDemoMetrics(LIVE_TELEMETRY_SSR_SEED).readiness);
+  it("SSR HTML matches the first client paint for the missing status", () => {
+    const expected = liveDemoMetrics(LIVE_TELEMETRY_SSR_SEED).status;
     const html = renderToString(createElement(ReadinessProbe));
     expect(html).toBe(`<span>${expected}</span>`);
   });

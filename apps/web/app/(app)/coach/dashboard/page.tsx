@@ -64,21 +64,19 @@ function CoachDashboardBody() {
 
     const state = useDashboardStore.getState();
     const xs = selectAthletesForCoach(state, coachId);
-    const snaps = xs.map((a) => ({
-      id: a.id,
-      name: a.name,
-      hrvSeries: [
-        a.hrv - 6,
-        a.hrv - 4,
-        a.hrv,
-        a.hrv - 2,
-        a.hrv + 1,
-        a.hrv - 8,
-        a.hrv - 12
-      ],
-      sleepSeries: [7.5, 7.2, 7.0, 6.8, 6.5, 5.6, 5.4],
-      missedSessions: a.recoveryStatus === "red" ? 3 : 0
-    }));
+    const snaps = xs.flatMap((a) => {
+      if (a.hrv == null || a.healthStatus !== "AVAILABLE") return [];
+      return [
+        {
+          id: a.id,
+          name: a.name,
+          hrvSeries: [a.hrv],
+          sleepSeries: [] as number[],
+          missedSessions: 0
+        }
+      ];
+    });
+    if (snaps.length === 0) return;
     evaluateRoster(snaps, coachId).forEach((alert) => {
       state.pushAIAlert(alert);
     });
@@ -112,12 +110,10 @@ function CoachDashboardBody() {
           roster={athletes.slice(0, 5).map((a) => ({
             name: a.name,
             readinessLabel:
-              a.recoveryStatus === "green"
-                ? "Optimal"
-                : a.recoveryStatus === "amber"
-                  ? "Building"
-                  : "Recovery",
-            hrvMs: a.hrv
+              a.healthStatus === "AVAILABLE" && a.readiness != null
+                ? String(a.readiness)
+                : "NOT_CONNECTED",
+            ...(a.healthStatus === "AVAILABLE" && a.hrv != null ? { hrvMs: a.hrv } : {})
           }))}
           onSendCheckIn={() => router.push("/coach/inbox")}
         />

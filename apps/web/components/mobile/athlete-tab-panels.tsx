@@ -64,7 +64,7 @@ export function CoachTabPanel({
   coachName: string;
   coachHeadline?: string;
   coachAvatar?: string;
-  hrvMs?: number;
+  hrvMs?: number | null;
   isCoach?: boolean;
   roster?: StitchRosterRow[];
 }) {
@@ -113,7 +113,7 @@ export function ProfileTabPanel({
   name,
   subtitle,
   streakDays = 0,
-  readinessScore = 0,
+  readinessScore = null,
   isCoach = false,
   showSettings = true,
   extra
@@ -121,7 +121,7 @@ export function ProfileTabPanel({
   name: string;
   subtitle?: string;
   streakDays?: number;
-  readinessScore?: number;
+  readinessScore?: number | null;
   isCoach?: boolean;
   showSettings?: boolean;
   extra?: React.ReactNode;

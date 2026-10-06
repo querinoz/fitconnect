@@ -13,9 +13,9 @@ export function HeroMetricsDeferred() {
   return (
     <>
       <div className="grid gap-3 sm:grid-cols-3 max-w-2xl lg:max-w-none">
-        <MetricTile label={x.metricsReadiness} value="82" delta={x.metricsReadinessDelta} tone="volt" />
+        <MetricTile label={x.metricsReadiness} value="NOT_CONNECTED" delta={x.metricsReadinessDelta} tone="volt" />
         <MetricTile label={x.metricsCoachFit} value="97%" delta={x.metricsCoachFitDelta} tone="brand" />
-        <MetricTile label={x.metricsLoad} value="68%" delta={x.metricsLoadDelta} tone="brand" />
+        <MetricTile label={x.metricsLoad} value="NOT_CONNECTED" delta={x.metricsLoadDelta} tone="brand" />
       </div>
       <PremiumCard tone="brand" className="flex flex-wrap items-center justify-between gap-3 p-4">
         <div>

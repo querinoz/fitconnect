@@ -50,7 +50,10 @@ export function RosterList({
                     <p className="font-semibold text-ink-50">{a.name}</p>
                     <p className="text-xs capitalize text-ink-400">{status} readiness</p>
                   </div>
-                  <MetricTile label="Score" value={String(a.readiness)} />
+                  <MetricTile
+                    label="Score"
+                    value={a.readiness == null ? "NOT_CONNECTED" : String(a.readiness)}
+                  />
                 </div>
               </PremiumCard>
             </Link>

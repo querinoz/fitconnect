@@ -11,46 +11,35 @@ import {
 import { useDashboardStore, selectAthletesForCoach } from "@/lib/dashboard-store";
 import { useShallow } from "zustand/react/shallow";
 
-const FALLBACK = [
-  {
-    name: "Marina Santos",
-    sport: "Yoga",
-    hrv: 56,
-    readiness: 82,
-    trend: "up" as const,
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face"
-  },
-  {
-    name: "Pedro Silva",
-    sport: "Cycling",
-    hrv: 48,
-    readiness: 63,
-    trend: "down" as const,
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face"
-  }
-];
-
 export function AthletesListPanel({ coachId }: { coachId: string }) {
   const athletes = useDashboardStore(
     useShallow((s) => selectAthletesForCoach(s, coachId).slice(0, 5))
   );
 
-  const rows = athletes.length
-    ? athletes.map((a) => ({
-        name: a.name,
-        sport: a.sports[0] ?? "Athlete",
-        hrv: a.hrv,
-        readiness: a.readiness,
-        trend:
-          a.recoveryStatus === "green"
-            ? ("up" as const)
-            : a.recoveryStatus === "red"
-              ? ("down" as const)
-              : ("stable" as const),
-        avatar: a.avatar
-      }))
-    : FALLBACK;
-  const avg = Math.round(rows.reduce((s, a) => s + a.readiness, 0) / rows.length);
+  const rows = athletes.map((a) => {
+    const measured = a.healthStatus === "AVAILABLE" && a.readiness != null && a.hrv != null;
+    return {
+      name: a.name,
+      sport: a.sports[0] ?? "Athlete",
+      hrvLabel: measured ? `${a.hrv} ms` : "NOT_CONNECTED",
+      readinessLabel: measured ? String(a.readiness) : "NOT_CONNECTED",
+      measured,
+      trend:
+        a.recoveryStatus === "green"
+          ? ("up" as const)
+          : a.recoveryStatus === "red"
+            ? ("down" as const)
+            : ("stable" as const),
+      avatar: a.avatar
+    };
+  });
+  const measuredScores = athletes
+    .filter((a) => a.healthStatus === "AVAILABLE" && a.readiness != null)
+    .map((a) => a.readiness as number);
+  const avg =
+    measuredScores.length > 0
+      ? String(Math.round(measuredScores.reduce((s, n) => s + n, 0) / measuredScores.length))
+      : "NOT_CONNECTED";
 
   return (
     <div className="rounded-2xl border border-ink-800 bg-ink-900/40 p-5">
@@ -64,19 +53,16 @@ export function AthletesListPanel({ coachId }: { coachId: string }) {
       </div>
 
       <div className="space-y-2">
+        {rows.length === 0 ? (
+          <p className="text-sm text-ink-400" data-testid="athletes-health-status">
+            NOT_CONNECTED. No roster health data.
+          </p>
+        ) : null}
         {rows.map((a) => {
-          const rColor =
-            a.readiness >= 75
-              ? "text-lime-400"
-              : a.readiness >= 50
-                ? "text-brand-400"
-                : "text-signal-500";
-          const rBg =
-            a.readiness >= 75
-              ? "bg-lime-500/10 border-lime-500/20"
-              : a.readiness >= 50
-                ? "bg-brand-400/10 border-brand-400/20"
-                : "bg-signal-500/10 border-signal-500/20";
+          const rColor = a.measured ? "text-lime-400" : "text-ink-400";
+          const rBg = a.measured
+            ? "bg-lime-500/10 border-lime-500/20"
+            : "bg-ink-800/40 border-ink-700";
           const TIcon =
             a.trend === "up" ? TrendingUp : a.trend === "down" ? TrendingDown : Minus;
           const tColor =
@@ -100,14 +86,14 @@ export function AthletesListPanel({ coachId }: { coachId: string }) {
               <div className="mr-1 text-right">
                 <div className="flex items-center justify-end gap-1">
                   <TIcon className={`h-3 w-3 ${tColor}`} />
-                  <span className="text-xs font-medium text-ink-300">{a.hrv} ms</span>
+                  <span className="text-xs font-medium text-ink-300">{a.hrvLabel}</span>
                 </div>
                 <p className="text-[10px] text-ink-500">HRV</p>
               </div>
               <div
                 className={`grid h-9 w-11 shrink-0 place-items-center rounded-lg border ${rBg}`}
               >
-                <span className={`text-xs font-bold ${rColor}`}>{a.readiness}</span>
+                <span className={`text-xs font-bold ${rColor}`}>{a.readinessLabel}</span>
               </div>
             </div>
           );

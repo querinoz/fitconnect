@@ -51,10 +51,10 @@ type TodayPlanBlock = {
 type AthleteOsDashboardProps = {
   name: string;
   sports: string[];
-  readiness: number;
-  hrv: number;
-  baselineHrv: number;
-  sleepHours: string;
+  readiness: number | null;
+  hrv: number | null;
+  baselineHrv: number | null;
+  sleepHours: string | null;
   sessions: SessionSummary[];
   sessionsLoading?: boolean;
   coachName: string;
@@ -251,7 +251,7 @@ export function AthleteOsDashboard({
             ) : null}
 
             <EliteBentoMotionItem className="space-y-eos-bento md:col-span-12 xl:col-span-8">
-              {metricsReady ? (
+              {metricsReady && readiness != null && hrv != null && baselineHrv != null && sleepHours ? (
                 <ReadinessCardWithExplain
                   readiness={readiness}
                   hrv={hrv}

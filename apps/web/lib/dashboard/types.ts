@@ -1,6 +1,17 @@
 import type { AICoPilotAlert, LiveTick, Reaction } from "@/lib/realtime/types";
 
-export type RecoveryStatus = "green" | "amber" | "red";
+export type RecoveryStatus = "green" | "amber" | "red" | "unknown";
+
+export type HealthDataStatus =
+  | "AVAILABLE"
+  | "MISSING"
+  | "UNAVAILABLE"
+  | "NOT_CONNECTED"
+  | "NOT_CONFIGURED"
+  | "NOT_AVAILABLE"
+  | "UNKNOWN"
+  | "PROVIDER_DEPENDENT"
+  | "DEVICE_DEPENDENT";
 
 export type PlanBlock = {
   id: string;
@@ -28,12 +39,13 @@ export type DashboardAthlete = {
   avatar: string;
   sports: string[];
   coachId: string;
-  readiness: number;
-  hrv: number;
-  sleepHours: string;
-  sleepEfficiency: number;
-  vo2max: number;
+  readiness: number | null;
+  hrv: number | null;
+  sleepHours: string | null;
+  sleepEfficiency: number | null;
+  vo2max: number | null;
   recoveryStatus: RecoveryStatus;
+  healthStatus: HealthDataStatus;
   goalTitle: string;
   goalProgress: number;
   streakWeeks: number;
@@ -70,7 +82,7 @@ export type CoachMetrics = {
 
 export type ChartPoint = { d: string; load?: number; rpe?: number; rev?: number };
 export type TrendPoint = { m: string; kpi?: number; hrv?: number; rate?: number };
-export type SleepPoint = { d: string; sleep: number; deep: number; hrv: number };
+export type SleepPoint = { d: string; sleep: number | null; deep: number | null; hrv: number | null };
 
 export type HabitItem = {
   id: string;

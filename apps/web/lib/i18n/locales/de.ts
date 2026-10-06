@@ -42,7 +42,7 @@ export const de = {
     avatarCoachAlt: "Verifizierter Coach",
     deviceMock: {
       readinessLabel: "Bereitschaft",
-      metricsLine: "HRV 68 ms · Schlaf 7h 42m · Moderate Belastung",
+      metricsLine: "MUSTER · HRV NOT_CONNECTED · Schlaf NOT_CONNECTED · keine Live-Messung",
       athleteName: "Inês Silva",
       activityName: "Morgenlauf",
       coachName: "Tomás Reyes"
@@ -80,11 +80,11 @@ export const de = {
   },
   heroExtras: {
     metricsReadiness: "Bereitschaft",
-    metricsReadinessDelta: "+4 HRV",
+    metricsReadinessDelta: "keine Live-Messung",
     metricsCoachFit: "Coach-Match",
     metricsCoachFitDelta: "verifiziert",
     metricsLoad: "Belastung",
-    metricsLoadDelta: "live",
+    metricsLoadDelta: "keine Live-Messung",
     cardTitle: "FitConnect wird dein Trainings-Betriebssystem.",
     cardBody:
       "Coach-Marketplace, Wearable-Intelligence und Live-Feedback in einem Flow.",
@@ -933,12 +933,12 @@ export const de = {
       {
         prompt: "Workout für morgen vorschlagen",
         answer:
-          "Morgen ist deine Bereitschaft auf 78 (grün) prognostiziert. Mach das geplante 5×5 Kniebeugen mit 82,5 kg, dann 3 Sätze einbeiniger rumänischer Kreuzheben · 12 Wdh. pro Seite. RPE ≤ 8, Kniebeugen stoppen, wenn die Balkengeschwindigkeit > 15 % fällt."
+          "Bereitschaft ist NOT_CONNECTED. Das ist Mustertext für einen Plan, keine Live-Messung. Eine geplante Einheit kann trotzdem 5×5 Kniebeugen und danach 3 Sätze einbeiniges rumänisches Kreuzheben sein, 12 Wdh. pro Seite. RPE ≤ 8, Kniebeugen stoppen, wenn die Balkengeschwindigkeit > 15 % fällt."
       },
       {
         prompt: "Meinen Bereitschafts-Score erklären",
         answer:
-          "Deine Bereitschaft 82 heute kommt aus drei Signalen: HRV 68 ms (+4 vs. 30-Tage-Baseline), Schlaf 7 h 42 min bei 89 % Effizienz, moderate Belastung am Vortag (1.180 kJ). Kurz: du kannst hart trainieren, Session-RPE aber bei 8,5 deckeln."
+          "Bereitschaft, HRV und Schlaf sind NOT_CONNECTED, bis eine Wearable-Quelle sie liefert. Diese Antwort ist Mustertext und keine Live-Messung."
       },
       {
         prompt: "Surf-Coach in Ericeira finden",
@@ -948,7 +948,7 @@ export const de = {
       {
         prompt: "Warum fühlte sich Mittwoch so schwer an?",
         answer:
-          "Mittwoch fiel HRV auf 49 ms (−9 vs. deine 30-Tage-Baseline) bei 6 h 24 min Schlaf. Die Schwellen-Session wurde korrekt um 12 % von deinem Coach autoreguliert. Der Dip passt zu deinem Dienstag-Mittwoch-Muster — nächste Woche vielleicht eine Z1-Runde."
+          "HRV und Schlaf für diesen Tag sind NOT_CONNECTED. Dieser Assistent erfindet keinen Abfall und keinen Score. Diese Antwort ist Mustertext und keine Live-Messung."
       }
     ]
   },

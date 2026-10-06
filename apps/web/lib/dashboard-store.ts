@@ -175,17 +175,16 @@ export const useDashboardStore = create<DashboardStore>()((set, get) => ({
     set((s) => ({
       athletes: s.athletes.map((a) => {
         if (a.id !== athleteId) return a;
-        const sleepHours = Number.parseFloat(a.sleepHours);
+        const sleepHours = a.sleepHours == null ? Number.NaN : Number.parseFloat(a.sleepHours);
         const input = {
           hrvMs,
-          baselineHrvMs: a.hrv,
+          baselineHrvMs: a.hrv ?? Number.NaN,
           sleepHours,
-          sleepEfficiency: a.sleepEfficiency,
-          strainScore:
-            a.recoveryStatus === "red" ? 72 : a.recoveryStatus === "amber" ? 48 : 28
+          sleepEfficiency: a.sleepEfficiency ?? Number.NaN,
+          strainScore: Number.NaN
         };
         if (!hasCompleteReadinessInputs(input)) {
-          return { ...a, hrv: hrvMs };
+          return { ...a, hrv: hrvMs, healthStatus: "MISSING" as const };
         }
         const readiness = computeReadiness(input);
         return {

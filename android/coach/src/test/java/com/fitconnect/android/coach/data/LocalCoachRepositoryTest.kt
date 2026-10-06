@@ -48,16 +48,23 @@ class LocalCoachRepositoryTest {
     private val repo = LocalCoachRepository(connectivity, offline, geo.booking, geo.availability)
 
     @Test
-    fun overviewLoadsAttentionAthletes() = runBlocking {
-        val overview = repo.overview()
-        assertTrue(overview is AppResult.Ok)
-        assertTrue((overview as AppResult.Ok).value.athletesNeedingAttention.isNotEmpty())
+    fun overviewDoesNotInventRecovery() = runBlocking {
+        val overview = (repo.overview() as AppResult.Ok).value
+        assertTrue(overview.recoveryAlerts.isEmpty())
+        assertTrue(overview.athletesNeedingAttention.isEmpty())
+        val roster = (repo.roster() as AppResult.Ok).value
+        assertTrue(roster.all { it.readiness == null && it.recovery == null })
+        val detail = (repo.athleteDetail(roster.first().id) as AppResult.Ok).value
+        assertTrue(detail.hrvMs == null)
+        assertTrue(detail.performanceTimeline.isEmpty())
     }
 
     @Test
-    fun rosterFiltersAtRisk() = runBlocking {
+    fun rosterDoesNotMarkAtRiskWithoutMeasurement() = runBlocking {
+        val all = (repo.roster() as AppResult.Ok).value
+        assertTrue(all.none { it.status == AthleteStatus.AT_RISK })
         val atRisk = (repo.roster(status = AthleteStatus.AT_RISK) as AppResult.Ok).value
-        assertTrue(atRisk.all { it.status == AthleteStatus.AT_RISK })
+        assertTrue(atRisk.isEmpty())
     }
 
     @Test

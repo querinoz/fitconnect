@@ -37,10 +37,14 @@ data class ReadinessTelemetry(
  */
 @Composable
 fun EliteReadinessNeumorphicCard(
-    telemetry: ReadinessTelemetry,
+    telemetry: ReadinessTelemetry? = null,
     modifier: Modifier = Modifier,
     athleteLabel: String? = null,
 ) {
+    if (telemetry == null) {
+        SampleReadinessCard(modifier = modifier, athleteLabel = athleteLabel)
+        return
+    }
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -242,15 +246,56 @@ private fun TelemetryRow(
     }
 }
 
+@Composable
+private fun SampleReadinessCard(
+    modifier: Modifier = Modifier,
+    athleteLabel: String? = null,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(EosNeumorphicColors.Floor)
+            .padding(EliteSpace.Lg)
+            .semantics {
+                contentDescription =
+                    "SAMPLE. NOT_CONNECTED. This layout is not a live measurement."
+            },
+        verticalArrangement = Arrangement.spacedBy(EliteSpace.Md),
+    ) {
+        Text(
+            text = "// SAMPLE · NOT A LIVE MEASUREMENT",
+            color = EosNeumorphicColors.TextMuted,
+            fontSize = 10.sp,
+            fontFamily = FontFamily.Monospace,
+        )
+        if (athleteLabel != null) {
+            Text(
+                text = athleteLabel,
+                color = EosNeumorphicColors.TextMuted,
+                fontSize = 10.sp,
+                fontFamily = FontFamily.Monospace,
+            )
+        }
+        Text(
+            text = "READINESS NOT_CONNECTED",
+            color = EosNeumorphicColors.TextPrimary,
+            fontSize = 14.sp,
+            fontFamily = FontFamily.Monospace,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            text = "HRV NOT_CONNECTED · LOAD NOT_CONNECTED · SLEEP NOT_CONNECTED",
+            color = EosNeumorphicColors.TextMuted,
+            fontSize = 12.sp,
+            fontFamily = FontFamily.Monospace,
+        )
+    }
+}
+
 @Preview(showBackground = true, backgroundColor = 0xFF070B14)
 @Composable
 private fun EliteReadinessNeumorphicCardPreview() {
     EliteReadinessNeumorphicCard(
-        telemetry = ReadinessTelemetry(
-            readinessPercent = 85,
-            hrvMs = 68,
-            load = 0.82f,
-        ),
-        athleteLabel = "INÊS MARTINS",
+        athleteLabel = "SAMPLE · NOT A LIVE MEASUREMENT",
     )
 }

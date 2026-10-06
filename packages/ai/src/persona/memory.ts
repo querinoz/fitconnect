@@ -27,13 +27,12 @@ export class PersonaMemoryService {
     const existing = this.preferenceStore.get(userId);
     if (existing) return existing;
     return {
-      preferredLanguage: "pt-BR",
-      favoriteSports: ["Corrida", "Funcional"],
-      trainingGoals: ["Condicionamento", "Hipertrofia"],
+      favoriteSports: [],
+      trainingGoals: [],
       nutritionPreferences: [],
       dietaryRestrictions: [],
       favoriteSpots: [],
-      preferredTrainingTimes: ["Manhã"],
+      preferredTrainingTimes: [],
       communicationStyle: "friendly"
     };
   }

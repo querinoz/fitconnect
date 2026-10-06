@@ -42,7 +42,7 @@ export const es = {
     avatarCoachAlt: "Coach verificado",
     deviceMock: {
       readinessLabel: "Preparación",
-      metricsLine: "HRV 68 ms · Sueño 7h 42m · Carga moderada",
+      metricsLine: "MUESTRA · HRV NOT_CONNECTED · sueño NOT_CONNECTED · no es una medición en vivo",
       athleteName: "Inês Silva",
       activityName: "Carrera matutina",
       coachName: "Tomás Reyes"
@@ -80,11 +80,11 @@ export const es = {
   },
   heroExtras: {
     metricsReadiness: "Preparación",
-    metricsReadinessDelta: "+4 HRV",
+    metricsReadinessDelta: "no es una medición en vivo",
     metricsCoachFit: "Encaje coach",
     metricsCoachFitDelta: "verificado",
     metricsLoad: "Carga",
-    metricsLoadDelta: "en vivo",
+    metricsLoadDelta: "no es una medición en vivo",
     cardTitle: "FitConnect se convierte en tu sistema operativo de entrenamiento.",
     cardBody: "Marketplace de coaches, inteligencia wearable y feedback en vivo en un solo flujo.",
     liveDemo: "Demo en vivo",
@@ -931,12 +931,12 @@ export const es = {
       {
         prompt: "Sugiere el entrenamiento de mañana",
         answer:
-          "Mañana tu preparación se prevé en 78 (verde). Haz el 5×5 de sentadilla trasera planificado a 82,5 kg, luego cierra con 3 series de peso muerto rumano a una pierna · 12 reps por lado. Mantén RPE ≤ 8 y para las sentadillas si la velocidad de la barra cae más del 15 %."
+          "La preparación está NOT_CONNECTED. Esto es un plan de muestra, no una medición en vivo. Una sesión prevista puede seguir siendo 5×5 de sentadilla trasera y luego 3 series de peso muerto rumano a una pierna, 12 reps por lado. Mantén RPE ≤ 8 y para las sentadillas si la velocidad de la barra cae más del 15 %."
       },
       {
         prompt: "Explica mi puntuación de preparación",
         answer:
-          "Tu preparación de hoy, 82, viene de tres señales: HRV 68 ms (+4 vs media 30 días), sueño 7 h 42 min al 89 % de eficiencia y carga moderada del día anterior (1.180 kJ). Traducción: puedes entrenar fuerte, pero limita el RPE de sesión a 8,5."
+          "Preparación, HRV y sueño están NOT_CONNECTED hasta que una fuente wearable los devuelva. Esta respuesta es una muestra y no es una medición en vivo."
       },
       {
         prompt: "Encuéntrame un coach de surf en Ericeira",
@@ -946,7 +946,7 @@ export const es = {
       {
         prompt: "¿Por qué el miércoles se sintió tan pesado?",
         answer:
-          "El miércoles el HRV bajó a 49 ms (−9 vs tu media de 30 días) con 6 h 24 min de sueño. La sesión de umbral que hiciste se autoreguló correctamente un 12 % menos por tu coach. La caída encaja con tu patrón martes-miércoles de mitad de semana — prueba un rodaje Z1 la próxima semana para romperlo."
+          "El HRV y el sueño de ese día están NOT_CONNECTED. Este asistente no inventa una caída ni una puntuación. Esta respuesta es una muestra y no es una medición en vivo."
       }
     ]
   },

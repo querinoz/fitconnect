@@ -117,7 +117,9 @@ jobs:
     # No `needs`: this job runs `pnpm test:coverage`, which re-runs the suite itself and
     # consumes nothing from test-unit. Chaining it only meant a unit failure ALSO destroyed
     # the coverage evidence. release-gate still requires both to succeed.
-    timeout-minutes: 5
+    # 5 minutes cancelled the job during the suite (111433138735). Thresholds stay in
+    # apps/web/vitest.config.ts.
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v5

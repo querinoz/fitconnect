@@ -31,7 +31,7 @@ export async function GET(request: Request) {
       where: { externalId: auth.athleteId },
       select: { readiness: true }
     });
-    if (athlete) {
+    if (athlete && athlete.readiness !== 0) {
       return NextResponse.json({
         score: athlete.readiness,
         source: "profile",

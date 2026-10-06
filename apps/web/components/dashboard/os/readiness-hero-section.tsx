@@ -20,10 +20,10 @@ type TodayPlanBlock = {
 type ReadinessHeroSectionProps = {
   name: string;
   greeting: string;
-  readiness: number;
-  hrv: number;
-  baselineHrv: number;
-  sleepHours: string;
+  readiness: number | null;
+  hrv: number | null;
+  baselineHrv: number | null;
+  sleepHours: string | null;
   sports: string[];
   coachName: string;
   streakWeeks?: number;
@@ -52,13 +52,16 @@ export function ReadinessHeroSection({
   const os = dashboard.os;
   const copy = dashboard.readiness_ring;
   const firstName = name.split(" ")[0] ?? name;
-  const hrvDiff = hrv - baselineHrv;
+  const hrvDiff =
+    hrv != null && baselineHrv != null ? hrv - baselineHrv : null;
   const band =
-    readiness >= 75
-      ? dashboard.readinessGreen
-      : readiness >= 50
-        ? os.trainSmart
-        : dashboard.sleepRecovery;
+    !metricsReady || readiness == null
+      ? "NOT_CONNECTED"
+      : readiness >= 75
+        ? dashboard.readinessGreen
+        : readiness >= 50
+          ? os.trainSmart
+          : dashboard.sleepRecovery;
 
   return (
     <BentoCard
@@ -86,7 +89,7 @@ export function ReadinessHeroSection({
             {formatMsg(os.titleSuffix, { name: firstName })}
           </h1>
           <p className="mt-2 max-w-sm text-sm text-ink-400">
-            {metricsReady
+            {metricsReady && hrvDiff != null
               ? formatMsg(hrvDiff >= 0 ? os.hrvTrendUp : os.hrvTrendDown, {
                   delta: Math.abs(hrvDiff)
                 })
@@ -101,7 +104,7 @@ export function ReadinessHeroSection({
               className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,var(--eos-voltline),var(--eos-performance),var(--eos-voltline))] opacity-25 motion-safe:animate-spin [animation-duration:12s]"
             />
             <ReadinessRing
-              percent={readiness}
+              percent={readiness ?? 0}
               label={copy.title}
               size={168}
               hero
@@ -144,14 +147,20 @@ export function ReadinessHeroSection({
             <MetricTile
               icon={TrendingUp}
               label={dashboard.hrvLabel}
-              value={metricsReady ? `${hrv} ms` : "—"}
-              delta={metricsReady ? (hrvDiff >= 0 ? `+${hrvDiff}` : `${hrvDiff}`) : undefined}
-              positive={hrvDiff >= 0}
+              value={metricsReady && hrv != null ? `${hrv} ms` : "NOT_CONNECTED"}
+              delta={
+                metricsReady && hrvDiff != null
+                  ? hrvDiff >= 0
+                    ? `+${hrvDiff}`
+                    : `${hrvDiff}`
+                  : undefined
+              }
+              positive={(hrvDiff ?? 0) >= 0}
             />
             <MetricTile
               icon={Moon}
               label={dashboard.sleepRecovery}
-              value={metricsReady ? sleepHours : "—"}
+              value={metricsReady && sleepHours ? sleepHours : "NOT_CONNECTED"}
             />
             <MetricTile
               icon={Zap}

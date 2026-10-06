@@ -2,9 +2,7 @@ import type { ReadinessSnapshot, SessionSummary, ThreadMessage } from "@fitconne
 import { initialDashboardState, DEMO_ATHLETE_ID } from "@/lib/dashboard/seed";
 import { getPrisma } from "./client";
 
-function mapRecovery(
-  s: "green" | "amber" | "red"
-): ReadinessSnapshot["recoveryStatus"] {
+function mapRecovery(s: "green" | "amber" | "red"): ReadinessSnapshot["recoveryStatus"] {
   return s;
 }
 
@@ -18,6 +16,8 @@ export async function getAthleteReadiness(
         where: { externalId: athleteId }
       });
       if (!row) return null;
+      const unsetDefaults = row.readiness === 0 && row.hrv === 0 && !row.sleepHours;
+      if (unsetDefaults) return null;
       return {
         athleteId: row.externalId,
         score: row.readiness,
@@ -38,7 +38,17 @@ export async function getAthleteReadiness(
   }
 
   const athlete = initialDashboardState.athletes.find((a) => a.id === athleteId);
-  if (!athlete) return null;
+  if (
+    !athlete ||
+    athlete.healthStatus !== "AVAILABLE" ||
+    athlete.readiness == null ||
+    athlete.hrv == null ||
+    athlete.sleepHours == null ||
+    athlete.sleepEfficiency == null ||
+    athlete.recoveryStatus === "unknown"
+  ) {
+    return null;
+  }
   return {
     athleteId: athlete.id,
     score: athlete.readiness,

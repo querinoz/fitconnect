@@ -36,7 +36,6 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumBottomNavigation
 import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.neumorphic.EosPremiumWell
 import com.fitconnect.android.designui.neumorphic.EliteReadinessNeumorphicCard
-import com.fitconnect.android.designui.neumorphic.ReadinessTelemetry
 import com.fitconnect.android.designui.components.EliteNavItem
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
@@ -137,13 +136,13 @@ fun DesignSystemCatalog(
                     HexStatus(text = "COMMAND")
                     HoneycombDivider()
                     Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
-                        HexMetric(value = "68", label = "HRV")
-                        HexProgress(progress = 59, label = "WEEK")
-                        HexBadge(text = "LIVE")
+                        HexMetric(value = "NOT_CONNECTED", label = "HRV")
+                        HexProgress(progress = 0, label = "WEEK")
+                        HexBadge(text = "SAMPLE")
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
-                        HexMetric(value = "82", label = "Readiness")
-                        HexProgress(progress = 68, label = "Weekly load")
+                        HexMetric(value = "NOT_CONNECTED", label = "Readiness")
+                        HexProgress(progress = 0, label = "Weekly load")
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         HexStatus(text = "Prime")
@@ -295,19 +294,19 @@ fun DesignSystemCatalog(
         }
         item {
             Section("Neumorphic") {
+                Text(
+                    "SAMPLE LAYOUT · not a live measurement",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 EliteReadinessNeumorphicCard(
-                    telemetry = ReadinessTelemetry(
-                        readinessPercent = 85,
-                        hrvMs = 68,
-                        load = 0.82f,
-                    ),
-                    athleteLabel = "INÊS MARTINS",
+                    athleteLabel = "SAMPLE · NOT A LIVE MEASUREMENT",
                 )
             }
         }
         item {
             Section("Cards") {
-                EliteMetricCard(label = "Readiness", value = "82")
+                EliteMetricCard(label = "Readiness", value = "NOT_CONNECTED")
                 ElitePersonCard(title = "Person shell", subtitle = "Athlete/Coach reuse this card")
                 EliteCard { Text("Solid card body", style = MaterialTheme.typography.bodyMedium) }
             }

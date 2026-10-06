@@ -16,9 +16,17 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+      # setup-node v5 enables the package-manager cache when package.json declares
+      # pnpm. Without pnpm on PATH that step failed (job 111433138358). This job
+      # only runs node scripts and does not `pnpm install`, so saving that cache
+      # also fails: the store path does not exist (job 112321780054).
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 9.15.9
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          package-manager-cache: false
       - run: node scripts/check-swift-duplicate-decls.mjs
       - run: node scripts/check-ios-parity.mjs
       - run: node scripts/ios-device-check.mjs

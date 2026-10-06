@@ -8,7 +8,6 @@ import { IphoneFrame } from "./iphone-frame";
 import { GalaxyWatchFrame } from "./galaxy-watch-frame";
 import { LaptopFrame } from "./laptop-frame";
 import { MobileAppPreview } from "@/components/dashboard/mobile-app-preview";
-import { ReadinessRing } from "@/components/ui-glass/readiness-ring";
 import { StravaBrandedCard } from "@/components/sharing/strava-branded-card";
 
 type DeviceId = "iphone" | "watch" | "laptop";
@@ -43,7 +42,15 @@ function HeroMockupLoop() {
           slide === 0 ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
         )}
       >
-        <ReadinessRing percent={82} label={dm.readinessLabel} size={140} />
+        <div
+          className="grid h-[140px] w-[140px] place-items-center rounded-full border border-dashed border-ink-700 px-3 text-center"
+          data-testid="hero-readiness-sample"
+        >
+          <p className="text-[10px] font-bold uppercase leading-tight tracking-wide text-ink-200">
+            NOT_CONNECTED
+          </p>
+          <p className="mt-1 text-[9px] uppercase tracking-widest text-ink-500">{dm.readinessLabel}</p>
+        </div>
         <p className="mt-4 text-center text-xs text-ink-400">{dm.metricsLine}</p>
       </div>
       <div
@@ -58,9 +65,7 @@ function HeroMockupLoop() {
           sportType="Run"
           distanceKm={8.4}
           durationSec={2847}
-          avgHr={152}
           elevationM={124}
-          readinessScore={82}
           coachName={dm.coachName}
           date={new Date()}
           className="w-full max-w-[260px] scale-90 sm:scale-100"
@@ -89,7 +94,9 @@ function DeviceContent({ device, heroLoop }: { device: DeviceId; heroLoop?: bool
           <div className="h-full w-full origin-center scale-[0.68]">
             {heroLoop ? (
               <div className="flex h-full items-center justify-center p-2">
-                <ReadinessRing percent={82} label="Ready" size={80} />
+                <p className="px-2 text-center text-[9px] font-bold uppercase leading-tight tracking-wide text-ink-200">
+                  NOT_CONNECTED
+                </p>
               </div>
             ) : (
               <MobileAppPreview />

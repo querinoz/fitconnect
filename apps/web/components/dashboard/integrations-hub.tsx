@@ -249,7 +249,7 @@ export function IntegrationsHub({ athleteId }: { athleteId: string }) {
                 durationSec={data.strava.activities[0].movingTimeSec}
                 avgHr={data.strava.activities[0].avgHr}
                 elevationM={180}
-                readinessScore={88}
+                readinessScore={undefined}
                 date={data.strava.activities[0].startDate}
               />
             </div>

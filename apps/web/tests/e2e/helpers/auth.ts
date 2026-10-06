@@ -68,12 +68,18 @@ export async function openDemoAthleteAndCoach(browser: Browser) {
 
 export async function signUpAthlete(page: Page, email: string) {
   await page.goto("/signup", { waitUntil: "load" });
-  await page.getByRole("button", { name: "Continue" }).click();
+  const cont = page.getByRole("button", { name: "Continue" });
+  // Goals is step 0. Continue stays disabled until a goal is chosen.
+  await expect(cont).toBeDisabled();
   await page.getByRole("button", { name: "Performance" }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.waitForTimeout(1300);
-  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(cont).toBeEnabled();
+  await cont.click();
+  await expect(page.getByRole("heading", { name: "Experience level" })).toBeVisible();
+  await cont.click();
+  await expect(page.getByRole("heading", { name: "Building your AI profile" })).toBeVisible();
+  await expect(cont).toBeEnabled({ timeout: 5_000 });
+  await cont.click();
+  await expect(page.locator("#name")).toBeVisible();
   await page.locator("#name").fill("E2E Athlete");
   await page.locator("#email").fill(email);
   await page.locator("#password").fill("password123");

@@ -32,22 +32,11 @@ import {
 import { useLocale } from "@/lib/i18n-provider";
 import { expandMessageBody, messageSubject } from "@/lib/inbox/expand-message";
 
-export const STITCH_LOAD_BARS = [54, 28, 78, 36, 88, 42, 68];
-
-/** SSR-safe load display — matches Stitch mock (e.g. 6.4k), no locale drift. */
-export function stitchLoadLabel(readinessScore: number): string {
-  return `${(readinessScore * 78 / 1000).toFixed(1)}k`;
-}
-
 function stitchPrimeLabel(score: number): string {
   if (score >= 80) return "Primed";
   if (score >= 65) return "Ready";
   if (score >= 50) return "Moderate";
   return "Recover";
-}
-
-function stitchDayStrain(readinessScore: number): number {
-  return Math.round((100 - readinessScore) * 0.12 + 8);
 }
 
 export function StitchScreenMotion({ children }: { children: React.ReactNode }) {
@@ -66,14 +55,12 @@ export function StitchSectionHeader({
 
 export function StitchLoadBars({ live }: { live: boolean }) {
   return (
-    <div className="flex h-24 items-end gap-1.5">
-      {STITCH_LOAD_BARS.map((h, i) => (
-        <span
-          key={i}
-          className="flex-1 rounded-md bg-gradient-to-t from-volt-500 to-volt-400 transition-all duration-300"
-          style={{ height: `${live ? h + 6 : h}%`, opacity: 0.55 + i * 0.05 }}
-        />
-      ))}
+    <div
+      className="flex h-24 items-center justify-center rounded-xl border border-dashed border-ink-800"
+      data-testid="stitch-load-bars"
+      data-live={live ? "true" : "false"}
+    >
+      <p className="text-[11px] font-semibold uppercase tracking-widest text-ink-400">NOT_CONNECTED</p>
     </div>
   );
 }
@@ -150,13 +137,13 @@ function StitchMessageCard({
 
 export type StitchTodayScreenProps = {
   isCoach?: boolean;
-  readinessScore: number;
-  hrvMs: number;
-  baselineHrvMs?: number;
+  readinessScore: number | null;
+  hrvMs: number | null;
+  baselineHrvMs?: number | null;
   amberAlerts?: number;
   streakDays: number;
-  sleepHours: string;
-  sleepEfficiency?: number;
+  sleepHours: string | null;
+  sleepEfficiency?: number | null;
   loadLabel?: string;
   sessionLive: boolean;
   planApproved: boolean;
@@ -169,11 +156,11 @@ export function StitchTodayScreen({
   isCoach = false,
   readinessScore,
   hrvMs,
-  baselineHrvMs = 64,
+  baselineHrvMs = null,
   amberAlerts = 0,
   streakDays: _streakDays,
   sleepHours,
-  sleepEfficiency = 88,
+  sleepEfficiency = null,
   loadLabel: _loadLabel,
   sessionLive,
   planApproved,
@@ -184,22 +171,29 @@ export function StitchTodayScreen({
   void _streakDays;
   void _loadLabel;
   const t = useLocale().mobileApp.today;
-  const hrvDelta = hrvMs - baselineHrvMs;
-  const hrvSub = `${hrvDelta >= 0 ? "+" : ""}${hrvDelta}ms base`;
-  const primeLabel = stitchPrimeLabel(readinessScore);
+  const hrvDelta =
+    hrvMs != null && baselineHrvMs != null && Number.isFinite(hrvMs) && Number.isFinite(baselineHrvMs)
+      ? hrvMs - baselineHrvMs
+      : null;
+  const hrvSub = hrvDelta == null ? null : `${hrvDelta >= 0 ? "+" : ""}${hrvDelta}ms base`;
+  const primeLabel = readinessScore == null ? "NOT_CONNECTED" : stitchPrimeLabel(readinessScore);
   const peakTitle =
-    readinessScore >= 75
-      ? "Peak Readiness"
-      : readinessScore >= 50
-        ? "Train Smart"
-        : "Recovery Focus";
+    readinessScore == null
+      ? "NOT_CONNECTED"
+      : readinessScore >= 75
+        ? "Peak Readiness"
+        : readinessScore >= 50
+          ? "Train Smart"
+          : "Recovery Focus";
   const peakCopy =
     aiHint ??
-    (isCoach
-      ? t.coachAiFlag
-      : readinessScore >= 75
-        ? "Optimal state for high-strain training today."
-        : t.basedOnSignals);
+    (readinessScore == null
+      ? "Readiness, HRV and sleep are NOT_CONNECTED until a source returns them."
+      : isCoach
+        ? t.coachAiFlag
+        : readinessScore >= 75
+          ? "Optimal state for high-strain training today."
+          : t.basedOnSignals);
 
   return (
     <StitchScreenMotion>
@@ -209,10 +203,10 @@ export function StitchTodayScreen({
 
         <div className="grid grid-cols-2 gap-1">
           <StitchHrvCard label={t.hrv} value={isCoach ? amberAlerts || hrvMs : hrvMs} delta={hrvSub} />
-          <StitchStrainCard label="Day Strain" value={stitchDayStrain(readinessScore)} />
+          <StitchStrainCard label="Day Strain" value={null} />
           <StitchSleepCard
             label={t.sleep}
-            duration={sleepHours.replace("h", "h ").replace("m", "m")}
+            duration={sleepHours ? sleepHours.replace("h", "h ").replace("m", "m") : null}
             efficiency={sleepEfficiency}
           />
         </div>
@@ -391,7 +385,7 @@ export function StitchSessionsScreen({
 export type StitchRosterRow = {
   name: string;
   readinessLabel: string;
-  hrvMs?: number;
+  hrvMs?: number | null;
 };
 
 export type StitchCoachScreenProps = {
@@ -399,7 +393,7 @@ export type StitchCoachScreenProps = {
   coachName?: string;
   coachHeadline?: string;
   coachAvatar?: string;
-  hrvMs?: number;
+  hrvMs?: number | null;
   roster?: StitchRosterRow[];
   messageSent?: boolean;
   onSendCheckIn?: () => void;
@@ -419,14 +413,16 @@ export function StitchCoachScreen({
 }: StitchCoachScreenProps) {
   const c = useLocale().mobileApp.coach;
   const title = isCoach ? c.rosterTitle : c.coachTitle;
-  const demoRoster: StitchRosterRow[] = isCoach
-    ? [
-        { name: "Ines M.", readinessLabel: c.greenReadiness, hrvMs: 68 },
-        { name: "Joao R.", readinessLabel: c.amberReadiness, hrvMs: 49 },
-        { name: "Sara K.", readinessLabel: c.greenReadiness, hrvMs: 72 }
-      ]
-    : [{ name: coachName, readinessLabel: coachHeadline ?? c.greenReadiness, hrvMs }];
-  const rows: StitchRosterRow[] = roster ?? (preview ? demoRoster : []);
+  const rows: StitchRosterRow[] =
+    roster ??
+    (preview
+      ? [
+          {
+            name: isCoach ? "Roster" : coachName,
+            readinessLabel: coachHeadline ?? "NOT_CONNECTED"
+          }
+        ]
+      : []);
 
   return (
     <StitchScreenMotion>
@@ -559,7 +555,7 @@ export type StitchProfileScreenProps = {
   name: string;
   subtitle?: string;
   streakDays: number;
-  readinessScore: number;
+  readinessScore: number | null;
   isCoach?: boolean;
   showSettings?: boolean;
   preview?: boolean;
@@ -575,13 +571,10 @@ export function StitchProfileScreen({
   preview = false
 }: StitchProfileScreenProps) {
   const p = useLocale().mobileApp.profile;
-  const scoreValue = isCoach
-    ? preview
-      ? "4.96"
-      : p.scoreUnavailable
-    : readinessScore > 0
+  const scoreValue =
+    readinessScore != null && Number.isFinite(readinessScore)
       ? String(readinessScore)
-      : p.scoreUnavailable;
+      : "NOT_CONNECTED";
 
   return (
     <StitchScreenMotion>

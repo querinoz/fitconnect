@@ -49,6 +49,13 @@ export function PersonaChat() {
   return (
     <div className="flex h-full flex-col justify-between">
       {/* Messages Scroll Area */}
+      <div
+        className="border-b border-white/10 px-4 py-2 text-[11px] font-mono text-eos-on-surface-subtle"
+        data-testid="persona-live-metrics"
+      >
+        kcal {liveMetrics.calories ?? "NOT_CONNECTED"} · bpm {liveMetrics.heartRate ?? "NOT_CONNECTED"} · readiness{" "}
+        {liveMetrics.readiness ?? "NOT_CONNECTED"} · {liveMetrics.freshness}
+      </div>
       <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4">
         {messages.map((m) => {
           const isUser = m.role === "user";
@@ -111,7 +118,7 @@ export function PersonaChat() {
         {orbState === "thinking" && (
           <div className="flex items-center gap-2 text-xs text-eos-on-surface-subtle bg-white/5 py-2 px-3 rounded-xl w-fit">
             <span className="h-2 w-2 rounded-full bg-[#C8FF00] animate-ping" />
-            <span>Consultando sensores e inteligência FitConnect...</span>
+            <span>A pedir uma resposta. Sensores continuam NOT_CONNECTED se não houver fonte.</span>
           </div>
         )}
 

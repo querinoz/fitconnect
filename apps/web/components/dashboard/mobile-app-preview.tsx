@@ -73,10 +73,10 @@ export function MobileAppPreview({
             {screen === "today" && (
               <StitchTodayScreen
                 isCoach={isCoach}
-                readinessScore={isCoach ? 84 : 82}
-                hrvMs={isCoach ? 3 : 68}
+                readinessScore={null}
+                hrvMs={null}
                 streakDays={streak}
-                sleepHours="7h42"
+                sleepHours={null}
                 sessionLive={sessionLive}
                 planApproved={planApproved}
                 onStartSession={() => {
@@ -111,7 +111,7 @@ export function MobileAppPreview({
                 name={isCoach ? m.profile.coachName : m.profile.athleteName}
                 subtitle={isCoach ? m.profile.coachRole : m.profile.athleteRole}
                 streakDays={streak}
-                readinessScore={isCoach ? 84 : 82}
+                readinessScore={null}
                 isCoach={isCoach}
               />
             )}

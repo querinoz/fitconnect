@@ -53,12 +53,9 @@ export async function seedMinimal(prisma: TestPrisma): Promise<void> {
           name: "Inês M.",
           avatar: "https://i.pravatar.cc/200?img=32",
           sports: ["Strength", "Running"],
-          coachExternalId: "t-002",
-          readiness: 82,
-          hrv: 68,
-          sleepHours: "7.4",
-          sleepEfficiency: 89,
-          recoveryStatus: "GREEN"
+          coachExternalId: "t-002"
+          // Health columns stay at schema defaults (readiness 0, hrv 0, empty sleep).
+          // A row for migration tests must not invent a readiness snapshot.
         }
       }
     }

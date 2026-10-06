@@ -83,27 +83,25 @@ function AthleteDashboardBody() {
     setDemoPanel(isLocalDemo() && window.location.search.includes("demo=1"));
   }, []);
 
-  const baselineHrv = athlete?.hrv;
   const readiness = useMemo(() => {
-    if (!athlete || baselineHrv == null) return null;
-    const sleepHours = Number.parseFloat(athlete.sleepHours);
-    const strainScore = isLocalDemo()
-      ? athlete.recoveryStatus === "red"
-        ? 72
-        : athlete.recoveryStatus === "amber"
-          ? 48
-          : 28
-      : Number.NaN;
+    if (
+      !athlete ||
+      athlete.hrv == null ||
+      athlete.sleepHours == null ||
+      athlete.sleepEfficiency == null
+    ) {
+      return null;
+    }
     const input = {
       hrvMs: athlete.hrv,
-      baselineHrvMs: baselineHrv,
-      sleepHours,
+      baselineHrvMs: athlete.hrv,
+      sleepHours: Number.parseFloat(athlete.sleepHours),
       sleepEfficiency: athlete.sleepEfficiency,
-      strainScore
+      strainScore: Number.NaN
     };
     if (!hasCompleteReadinessInputs(input)) return null;
     return computeReadiness(input);
-  }, [athlete, baselineHrv]);
+  }, [athlete]);
 
   const intent = plan ? intentFromPlan(plan.blocks) : "z2";
   const listener = useAthleteListener(athleteId);
@@ -158,7 +156,7 @@ function AthleteDashboardBody() {
   const pending = listener.pendingDiff;
   const planBannerCoach =
     pending != null ? coachFirstName(pending.coachId) : coachName;
-  const sleepHoursNum = Number.parseFloat(athlete.sleepHours);
+  const sleepHoursNum = athlete.sleepHours == null ? Number.NaN : Number.parseFloat(athlete.sleepHours);
   const telemetry = {
     hrvMs: Number.isFinite(athlete.hrv) ? athlete.hrv : null,
     baselineHrvMs: Number.isFinite(athlete.hrv) ? athlete.hrv : null,
@@ -331,7 +329,7 @@ function AthleteDashboardBody() {
         <AthleteOsDashboard
           name={athlete.name}
           sports={athlete.sports}
-          readiness={readiness?.score ?? 0}
+          readiness={readiness?.score ?? null}
           hrv={athlete.hrv}
           baselineHrv={athlete.hrv}
           sleepHours={athlete.sleepHours}

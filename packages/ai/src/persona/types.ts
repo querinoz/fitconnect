@@ -84,6 +84,8 @@ export interface PersonaResponse {
     flagged: boolean;
     triggeredSos: boolean;
     reason?: string;
+    emergencyNumber?: string | null;
+    status?: string;
   };
 }
 

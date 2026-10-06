@@ -6,7 +6,7 @@ import { ArrowRight, Award, Brain, Sparkles, Watch } from "lucide-react";
 import { ZenithRing } from "@/components/elite-os/zenith-ring";
 import { ZenithSectionHeader } from "@/components/elite-os/zenith-section";
 import type { MetricAvailability } from "@/components/elite-os/zenith-metric";
-import { useT } from "@/lib/i18n-provider";
+import { useLocale, useT } from "@/lib/i18n-provider";
 import { dailyIntake, type IntakeLogEntry } from "@/lib/nutrition/daily-intake";
 import { useTodayTraining } from "@/lib/train/use-today-training";
 import { cn } from "@/lib/utils";
@@ -107,6 +107,7 @@ function MacroRow({ label, logged, target, tone }: { label: string; logged: numb
  */
 export function AscendZenithScreen() {
   const t = useT();
+  const { mobileApp } = useLocale();
   const readiness = useJson<ReadinessPayload>("/api/v1/readiness");
   const today = useTodayTraining();
   const sport = today.status === "AVAILABLE" ? today.data.today.sportId : null;
@@ -140,10 +141,10 @@ export function AscendZenithScreen() {
       <header className="flex min-h-12 items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-[1.375rem] font-bold uppercase leading-tight tracking-[0.04em] text-white">
-            {t("zenith", "ascendTitle")}
+            {mobileApp.header.athleteEyebrow}
           </h1>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
-            {t("zenith", "ascendSubtitle")}
+            {t("zenith", "ascendTitle")} · {t("zenith", "ascendSubtitle")}
           </p>
         </div>
         <Link

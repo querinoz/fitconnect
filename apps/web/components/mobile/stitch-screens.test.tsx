@@ -57,4 +57,22 @@ describe("StitchTodayScreen", () => {
     expect(screen.getByRole("button", { name: /start session/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /ai coach/i })).toBeInTheDocument();
   });
+
+  it("shows NOT_CONNECTED instead of a derived strain when metrics are missing", () => {
+    render(
+      <StitchTodayScreen
+        readinessScore={null}
+        hrvMs={null}
+        streakDays={0}
+        sleepHours={null}
+        sessionLive={false}
+        planApproved={false}
+        onStartSession={vi.fn()}
+      />
+    );
+
+    expect(screen.getAllByText("NOT_CONNECTED").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Peak Readiness")).not.toBeInTheDocument();
+    expect(screen.queryByText("82")).not.toBeInTheDocument();
+  });
 });

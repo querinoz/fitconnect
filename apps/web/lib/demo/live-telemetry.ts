@@ -23,13 +23,13 @@ export function liveAthletePosition(nowMs: number) {
   };
 }
 
-export function liveDemoMetrics(nowMs: number) {
-  const wave = Math.sin(nowMs / 1800);
+export function liveDemoMetrics(_nowMs: number) {
   return {
-    hrvMs: Math.round(68 + wave * 5),
-    hrBpm: Math.round(138 + wave * 9),
-    load: Number((0.82 + wave * 0.05).toFixed(2)),
-    readiness: Math.round(85 + wave * 2)
+    status: "NOT_CONNECTED" as const,
+    hrvMs: null as number | null,
+    hrBpm: null as number | null,
+    load: null as number | null,
+    readiness: null as number | null
   };
 }
 

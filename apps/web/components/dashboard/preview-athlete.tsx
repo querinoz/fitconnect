@@ -21,11 +21,11 @@ export function PreviewAthlete({ frameless = false }: { frameless?: boolean }) {
               className="fill-none stroke-eos-voltline"
               strokeWidth="3"
               strokeLinecap="round"
-              strokeDasharray="88, 100"
+              strokeDasharray="0, 100"
               d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
           </svg>
-          <span className="absolute font-display text-4xl font-bold text-eos-on-surface">88%</span>
+          <span className="absolute font-display text-lg font-bold text-eos-on-surface">NOT_CONNECTED</span>
         </div>
       </BentoCard>
 
@@ -33,10 +33,10 @@ export function PreviewAthlete({ frameless = false }: { frameless?: boolean }) {
         <div>
           <LabelCaps className="text-eos-voltline">AI_COACH_DIRECTIVE</LabelCaps>
           <p className="mt-3 text-sm text-eos-on-surface-muted">
-            Shift today to <span className="font-semibold text-eos-voltline">Anaerobic Capacity</span>.
+            Readiness is NOT_CONNECTED. No training directive is derived from it.
           </p>
         </div>
-        <p className="eos-data-metric text-eos-voltline">Target Load 14.5–16.0</p>
+        <p className="eos-data-metric text-eos-voltline">Load NOT_CONNECTED</p>
       </BentoCard>
 
       <BentoCard className="md:col-span-6" elevation="1" label="STRAIN_METRICS">

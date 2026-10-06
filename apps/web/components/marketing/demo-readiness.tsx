@@ -57,9 +57,9 @@ export function DemoReadiness({ className }: { className?: string }) {
               </linearGradient>
             </defs>
           </svg>
-          <div className="absolute inset-0 grid place-items-center">
-            <span className="font-display text-3xl font-bold tabular-nums gradient-text">
-              82
+          <div className="absolute inset-0 grid place-items-center px-3 text-center">
+            <span className="font-display text-[10px] font-bold uppercase leading-tight tracking-wide text-ink-200">
+              NOT_CONNECTED
             </span>
           </div>
         </div>

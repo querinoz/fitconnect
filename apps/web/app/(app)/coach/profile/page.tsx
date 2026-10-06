@@ -47,7 +47,7 @@ export default function CoachProfilePlaceholderPage() {
           name={user?.name ?? "Coach"}
           subtitle="Verified specialist"
           streakDays={0}
-          readinessScore={0}
+          readinessScore={null}
           extra={
             <>
               <ActiveExperienceSwitcher />

@@ -10,7 +10,7 @@ export function PersonaMetricCard({
   value,
   unit,
   source,
-  freshness = "LIVE",
+  freshness = "UNKNOWN",
   type = "calories"
 }: {
   title: string;
@@ -287,34 +287,48 @@ export function PersonaActionConfirmation({
 
 export function PersonaSOSCard({
   countdownSec,
-  emergencyNumber = "192",
+  emergencyNumber = null,
+  availability = "NOT_CONFIGURED",
   onCancel,
   onCallNow
 }: {
   countdownSec: number;
-  emergencyNumber?: string;
+  emergencyNumber?: string | null;
+  availability?: "NOT_CONFIGURED" | "AVAILABLE" | "UNKNOWN";
   onCancel: () => void;
   onCallNow: () => void;
 }) {
+  const configured = Boolean(emergencyNumber) && availability === "AVAILABLE";
   return (
-    <div className="rounded-3xl border-2 border-[#FF3A5C] bg-[#070B14] p-6 shadow-2xl text-center">
+    <div
+      className="rounded-3xl border-2 border-[#FF3A5C] bg-[#070B14] p-6 shadow-2xl text-center"
+      data-testid="persona-sos-card"
+    >
       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FF3A5C]/20 text-[#FF3A5C] animate-pulse">
         <ShieldAlert className="h-9 w-9" />
       </div>
 
       <h3 className="mt-4 text-xl font-black uppercase tracking-wide text-white">
-        Possível Emergência Detectada
+        Emergência
       </h3>
-      <p className="mt-1 text-xs text-[#FF3A5C] font-semibold">
-        Conectando com o serviço de emergência ({emergencyNumber})
+      <p className="mt-1 text-xs text-[#FF3A5C] font-semibold" data-testid="persona-sos-status">
+        {configured
+          ? `Número configurado: ${emergencyNumber}. Nenhuma ligação automática.`
+          : "NOT_CONFIGURED. País ou permissão desconhecidos. Nenhuma ligação foi feita."}
       </p>
 
-      {/* Large Countdown */}
-      <div className="my-6">
-        <span className="text-6xl font-black font-mono text-[#FF3A5C] drop-shadow-[0_0_20px_rgba(255,58,92,0.8)]">
-          00:0{countdownSec}
-        </span>
-      </div>
+      {configured ? (
+        <div className="my-6">
+          <span className="text-6xl font-black font-mono text-[#FF3A5C]">
+            {emergencyNumber}
+          </span>
+          <span className="sr-only">{countdownSec}</span>
+        </div>
+      ) : (
+        <p className="my-6 text-sm text-eos-on-surface">
+          Sem número de emergência para mostrar.
+        </p>
+      )}
 
       <div className="space-y-3">
         <button
@@ -328,9 +342,10 @@ export function PersonaSOSCard({
         <button
           type="button"
           onClick={onCallNow}
-          className="w-full rounded-2xl bg-[#FF3A5C] py-3.5 text-base font-black text-white shadow-[0_0_25px_rgba(255,58,92,0.5)] transition hover:bg-[#ff5270] active:scale-98"
+          disabled={!configured}
+          className="w-full rounded-2xl bg-[#FF3A5C] py-3.5 text-base font-black text-white shadow-[0_0_25px_rgba(255,58,92,0.5)] transition hover:bg-[#ff5270] active:scale-98 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          LIGAR AGORA ({emergencyNumber})
+          {configured ? `LIGAR NO MEU TELEFONE (${emergencyNumber})` : "LIGAÇÃO NOT_CONFIGURED"}
         </button>
       </div>
     </div>

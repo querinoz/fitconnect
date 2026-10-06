@@ -84,26 +84,26 @@ class LocalCoachRepository(
         RosterAthlete(
             id = "a1", displayName = "Inês Costa", tags = listOf("endurance", "vip"),
             groups = listOf("Morning"), team = "Squad A", favorite = true,
-            status = AthleteStatus.ACTIVE, readiness = 82, recovery = 78,
-            attendancePercent = 94, medicalNotes = "No flags", privateNotes = "Responds well to Z2 volume",
+            status = AthleteStatus.ACTIVE, readiness = null, recovery = null,
+            attendancePercent = 94, medicalNotes = null, privateNotes = "Responds well to Z2 volume",
         ),
         RosterAthlete(
             id = "a2", displayName = "Sam Okonkwo", tags = listOf("strength"),
             groups = listOf("Evening"), team = "Squad A", favorite = false,
-            status = AthleteStatus.AT_RISK, readiness = 54, recovery = 48,
-            attendancePercent = 71, medicalNotes = "Knee niggle — monitor", privateNotes = "Needs load cut",
+            status = AthleteStatus.ACTIVE, readiness = null, recovery = null,
+            attendancePercent = 71, medicalNotes = null, privateNotes = null,
         ),
         RosterAthlete(
             id = "a3", displayName = "Riley Chen", tags = listOf("triathlon", "vip"),
             groups = listOf("Morning"), team = "Squad B", favorite = true,
-            status = AthleteStatus.ACTIVE, readiness = 76, recovery = 80,
+            status = AthleteStatus.ACTIVE, readiness = null, recovery = null,
             attendancePercent = 88, medicalNotes = null, privateNotes = "Brick sessions preferred Tue",
         ),
         RosterAthlete(
             id = "a4", displayName = "Marina Santos", tags = listOf("new", "multisport"),
             groups = listOf("Onboarding"), team = null, favorite = false,
-            status = AthleteStatus.NEW, readiness = 70, recovery = 72,
-            attendancePercent = 100, medicalNotes = "Clearance on file", privateNotes = null,
+            status = AthleteStatus.NEW, readiness = null, recovery = null,
+            attendancePercent = 100, medicalNotes = null, privateNotes = null,
         ),
     )
 
@@ -181,14 +181,17 @@ class LocalCoachRepository(
 
     override suspend fun overview(): AppResult<CoachOverview> {
         val upcoming = sessions.filter { it.lifecycle == SessionLifecycle.UPCOMING }
-        val attention = roster.filter { it.status == AthleteStatus.AT_RISK || it.recovery < 55 }
+        val attention = roster.filter { athlete ->
+            val recovery = athlete.recovery
+            athlete.status == AthleteStatus.AT_RISK || (recovery != null && recovery < 55)
+        }
         val snap = CoachOverview(
             greeting = "Good evening, Coach Tomás",
-            aiSummary = "Two athletes need load protection. Three sessions remain today. Revenue pacing ahead of last week.",
+            aiSummary = "Readiness and recovery are NOT_CONNECTED. No health numbers are stored in this local roster.",
             agenda = calendarSeed().take(3),
             upcomingSessions = upcoming,
             athletesNeedingAttention = attention,
-            recoveryAlerts = listOf("Sam Okonkwo · recovery 48 — cut intensity", "ACWR spike · Squad A"),
+            recoveryAlerts = emptyList(),
             unreadMessages = inbox.count { it.unread },
             pendingBookings = booking.list(BookingLifecycle.PENDING).size,
             revenueSummaryCents = 184_500,
@@ -233,19 +236,17 @@ class LocalCoachRepository(
         return AppResult.Ok(
             AthleteDetail(
                 roster = base,
-                hrvMs = if (id == "a2") 38 else 64,
-                sleepQuality = if (id == "a2") 52 else 86,
-                trainingLoad = if (id == "a2") 1.45 else 1.08,
-                bodyWeightKg = 71.2,
+                hrvMs = null,
+                sleepQuality = null,
+                trainingLoad = null,
+                bodyWeightKg = null,
                 programs = listOf("VO2 Build · 8 weeks"),
                 goals = listOf("Sub-40 10K", "Consistency"),
                 achievements = listOf("7-day streak", "First threshold block"),
                 coachNotes = listOf(base.privateNotes ?: "No private notes"),
                 files = listOf(CoachFileRef("f4", "medical-clearance.pdf", "application/pdf", 420_000, "DOCUMENT")),
-                devices = listOf("Garmin", "Health Connect"),
-                performanceTimeline = listOf(
-                    MetricPoint("W1", 70f), MetricPoint("W2", 74f), MetricPoint("W3", 78f), MetricPoint("W4", base.readiness.toFloat()),
-                ),
+                devices = emptyList(),
+                performanceTimeline = emptyList(),
                 sessionHistoryIds = sessions.filter { id in it.athleteIds }.map { it.id },
             ),
         )
@@ -361,21 +362,21 @@ class LocalCoachRepository(
 
     override suspend fun notifications(): AppResult<List<NotificationItem>> = AppResult.Ok(
         listOf(
-            NotificationItem("n1", "Recovery alert", "Sam Okonkwo recovery 48", "fitconnect://app/coach/athletes/a2"),
+            NotificationItem("n1", "Health", "Readiness NOT_CONNECTED", "fitconnect://app/coach/athletes/a2"),
             NotificationItem("n2", "Booking pending", "Marina Santos consult", "fitconnect://app/coach/bookings"),
         ),
     )
 
     override suspend fun analytics(): AppResult<AnalyticsSnapshot> = AppResult.Ok(
         AnalyticsSnapshot(
-            athleteEvolution = listOf(MetricPoint("W1", 68f), MetricPoint("W2", 72f), MetricPoint("W3", 75f), MetricPoint("W4", 78f)),
-            recoveryTrend = listOf(MetricPoint("Mon", 70f), MetricPoint("Tue", 66f), MetricPoint("Wed", 74f), MetricPoint("Thu", 71f)),
+            athleteEvolution = emptyList(),
+            recoveryTrend = emptyList(),
             attendancePercent = 91,
             programCompletionPercent = 78,
             retentionPercent = 86,
             revenueCents = 742_000,
             conversionPercent = 34,
-            customMetrics = mapOf("avg_hrv" to 58.0, "at_risk_count" to 1.0),
+            customMetrics = emptyMap(),
         ),
     )
 

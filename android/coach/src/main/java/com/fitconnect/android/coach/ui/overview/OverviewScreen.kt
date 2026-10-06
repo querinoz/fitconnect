@@ -206,7 +206,10 @@ fun OverviewScreen(
             items(home.athletesNeedingAttention, key = { it.id }) { athlete ->
                 EliteCard(onClick = { onOpenAthlete(athlete.id) }) {
                     Text(athlete.displayName, style = MaterialTheme.typography.titleMedium)
-                    Text("Recovery ${athlete.recovery} · ${athlete.status}", color = MaterialTheme.colorScheme.error)
+                    Text(
+                        "Recovery ${athlete.recovery?.toString() ?: "NOT_CONNECTED"} · ${athlete.status}",
+                        color = MaterialTheme.colorScheme.error,
+                    )
                     HexStatus("AT RISK")
                 }
             }
