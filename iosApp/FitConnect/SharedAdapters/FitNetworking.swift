@@ -81,7 +81,7 @@ struct FitAPIClient {
 }
 
 enum FitFeatureFlag {
-    static var localDemo: Bool { AppSessionStore.localDemoAllowed }
+    static var localDemo: Bool { FitRuntime.localDemoAllowed() }
     static var healthKitLive: Bool { true }
     static var combatDevMock: Bool {
         ProcessInfo.processInfo.environment["COMBAT_ALLOW_DEV_MOCK"] == "true"
