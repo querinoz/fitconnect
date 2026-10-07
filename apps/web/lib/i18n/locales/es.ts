@@ -10,6 +10,7 @@ export const es = {
     coachDashboard: "Panel del entrenador",
     forCoaches: "Para coaches",
     signIn: "Iniciar sesión",
+    openApp: "Abrir la app",
     matchMe: "Encuéntrame en 60 s",
     menu: "Menú",
     homeAria: "FitConnect — inicio"

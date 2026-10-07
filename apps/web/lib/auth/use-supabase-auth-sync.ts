@@ -6,8 +6,9 @@ import { authBackend } from "@/lib/auth/auth-backend";
 import { signOutSession } from "@/lib/auth/supabase-browser-auth";
 import { clearDemoSessionCookie } from "@/lib/auth/demo-session";
 import { applyIdentityToAuthUser, bootstrapProfile } from "@/lib/identity/client";
+import { refreshServerSession } from "@/lib/auth/refresh-server-session";
 import { initFirebaseClient } from "@/lib/firebase/client";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { getAuth, onIdTokenChanged, type Auth } from "firebase/auth";
 
 /**
  * Keeps Zustand auth aligned with Firebase Auth when demo mode is off.
@@ -18,16 +19,36 @@ export function useSupabaseAuthSync() {
     if (authBackend() !== "firebase") return;
     let cancelled = false;
     let unsubscribe: (() => void) | undefined;
+    let auth: Auth | undefined;
+    let lastUid: string | null = null;
+    let lastForegroundAt = 0;
+
+    const refreshForeground = () => {
+      const user = auth?.currentUser;
+      if (!user || cancelled) return;
+      if (document.visibilityState === "hidden") return;
+      const now = Date.now();
+      if (now - lastForegroundAt < 2_000) return;
+      lastForegroundAt = now;
+      void refreshServerSession(user, { force: true });
+    };
+
+    window.addEventListener("focus", refreshForeground);
+    document.addEventListener("visibilitychange", refreshForeground);
 
     void initFirebaseClient().then((app) => {
       if (!app || cancelled) return;
-      const auth = getAuth(app);
-      unsubscribe = onAuthStateChanged(auth, (user) => {
+      auth = getAuth(app);
+      unsubscribe = onIdTokenChanged(auth, (user) => {
         if (cancelled) return;
         if (!user) {
+          lastUid = null;
           useAuthStore.getState().logout();
           return;
         }
+        void refreshServerSession(user, { force: false });
+        if (lastUid === user.uid) return;
+        lastUid = user.uid;
         const mapped = {
           id: user.uid,
           username: (user.email ?? user.uid).split("@")[0] || user.uid.slice(0, 8),
@@ -50,6 +71,8 @@ export function useSupabaseAuthSync() {
     return () => {
       cancelled = true;
       unsubscribe?.();
+      window.removeEventListener("focus", refreshForeground);
+      document.removeEventListener("visibilitychange", refreshForeground);
     };
   }, []);
 }

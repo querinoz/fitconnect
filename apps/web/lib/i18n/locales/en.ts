@@ -12,6 +12,7 @@ export const en: Dict = {
     coachDashboard: "Coach dashboard",
     forCoaches: "For coaches",
     signIn: "Sign in",
+    openApp: "Open app",
     matchMe: "Match me in 60s",
     menu: "Menu",
     homeAria: "FitConnect — home"
