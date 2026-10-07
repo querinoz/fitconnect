@@ -4,6 +4,7 @@ import withSerwistInit from "@serwist/next";
 import { inheritRepoRootEnv } from "./lib/env/inherit-parent-env.mjs";
 import { assertFirebasePublicConfigForProductionBuild } from "./lib/env/firebase-production-build.mjs";
 import { isPWADisabled, pwaInitOptions } from "./lib/pwa/config.mjs";
+import { buildContentSecurityPolicy } from "./lib/security/content-security-policy.mjs";
 
 inheritRepoRootEnv(path.dirname(fileURLToPath(import.meta.url)));
 assertFirebasePublicConfigForProductionBuild(process.env);
@@ -75,8 +76,7 @@ const nextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' https://www.google.com https://www.gstatic.com https://www.recaptcha.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+            value: buildContentSecurityPolicy(process.env)
           }
         ]
       }
