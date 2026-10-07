@@ -43,6 +43,13 @@ const nextConfig = {
     async headers() {
     return [
       {
+        source: "/vendor/maplibre/:path*",
+        headers: [
+          { key: "Content-Type", value: "text/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" }
+        ]
+      },
+      {
         source: "/firebase-messaging-sw.js",
         headers: [
           { key: "Content-Type", value: "application/javascript; charset=utf-8" },
