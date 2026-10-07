@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { dict } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n-provider";
 import { SPOT_SPORT_OPTIONS } from "@/lib/spots/spot-sports";
 import { SPOT_VISIBILITIES, type SpotVisibility } from "@/lib/spots/create-spot";
 
@@ -15,6 +17,7 @@ export function AddSpotForm({
   onCancel: () => void;
   onCreated: (message: string) => void;
 }) {
+  const { lang, t } = useLanguage();
   const [sportKey, setSportKey] = useState(SPOT_SPORT_OPTIONS[0]?.id ?? "SURF");
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -25,7 +28,7 @@ export function AddSpotForm({
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (lat == null || lng == null) {
-      setStatus("Tap the map to choose a location.");
+      setStatus(t("spot", "tapMap"));
       return;
     }
     setPending(true);
@@ -47,16 +50,12 @@ export function AddSpotForm({
       });
       const body = (await response.json()) as { error?: string; spot?: { moderationState?: string | null } };
       if (!response.ok) {
-        setStatus(body.error === "master_requires_verification" ? "That spot needs review before it can be verified." : "Could not save this spot.");
+        setStatus(body.error === "master_requires_verification" ? t("spot", "masterNeedsReview") : t("spot", "saveFailed"));
         return;
       }
-      onCreated(
-        visibility === "public"
-          ? "Saved. It stays off the public map until moderation."
-          : "Saved. Only you can see this spot."
-      );
+      onCreated(visibility === "public" ? t("spot", "savedPublic") : t("spot", "savedPrivate"));
     } catch {
-      setStatus("Could not save this spot.");
+      setStatus(t("spot", "saveFailed"));
     } finally {
       setPending(false);
     }
@@ -65,14 +64,14 @@ export function AddSpotForm({
   return (
     <form className="space-y-3" data-testid="add-spot-form" onSubmit={(event) => void submit(event)}>
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-white">Add a spot</h2>
+        <h2 className="text-base font-semibold text-white">{t("spot", "addSpotTitle")}</h2>
         <button type="button" className="text-xs text-white/60" onClick={onCancel}>
-          Close
+          {t("spot", "close")}
         </button>
       </div>
-      <p className="text-xs text-white/55">Tap the map to place the pin. Public spots are reviewed before anyone else can see them.</p>
+      <p className="text-xs text-white/55">{t("spot", "addHint")}</p>
       <label className="block space-y-1 text-xs text-white/70">
-        Sport
+        {t("spot", "sport")}
         <select
           value={sportKey}
           onChange={(event) => setSportKey(event.target.value)}
@@ -81,13 +80,13 @@ export function AddSpotForm({
         >
           {SPOT_SPORT_OPTIONS.map((sport) => (
             <option key={sport.id} value={sport.id}>
-              {sport.label}
+              {(dict[lang].spotSport as Record<string, string>)[sport.id] ?? sport.id}
             </option>
           ))}
         </select>
       </label>
       <label className="block space-y-1 text-xs text-white/70">
-        Name
+        {t("spot", "name")}
         <input
           required
           value={name}
@@ -98,7 +97,7 @@ export function AddSpotForm({
         />
       </label>
       <label className="block space-y-1 text-xs text-white/70">
-        Description
+        {t("spot", "description")}
         <textarea
           value={description}
           onChange={(event) => setDescription(event.target.value)}
@@ -108,10 +107,10 @@ export function AddSpotForm({
         />
       </label>
       <fieldset className="space-y-1">
-        <legend className="text-xs text-white/70">Visibility</legend>
+        <legend className="text-xs text-white/70">{t("spot", "visibility")}</legend>
         <div className="flex flex-wrap gap-2">
           {SPOT_VISIBILITIES.map((value) => (
-            <label key={value} className="zenith-chip capitalize">
+            <label key={value} className="zenith-chip">
               <input
                 type="radio"
                 name="visibility"
@@ -120,13 +119,15 @@ export function AddSpotForm({
                 onChange={() => setVisibility(value)}
                 className="mr-1.5"
               />
-              {value}
+              {t("spot", value)}
             </label>
           ))}
         </div>
       </fieldset>
       <p className="text-xs text-white/55" data-testid="add-spot-location">
-        {lat == null || lng == null ? "Location: tap the map" : `Location: ${lat.toFixed(5)}, ${lng.toFixed(5)}`}
+        {lat == null || lng == null
+          ? t("spot", "locationTap")
+          : `${t("spot", "location")}: ${lat.toFixed(5)}, ${lng.toFixed(5)}`}
       </p>
       {status ? (
         <p className="text-xs text-eos-recovery" role="status">
@@ -134,7 +135,7 @@ export function AddSpotForm({
         </p>
       ) : null}
       <button type="submit" className="zenith-btn-primary min-h-11 px-4 text-sm" disabled={pending} data-testid="add-spot-submit">
-        {pending ? "Saving…" : "Submit for review"}
+        {pending ? t("spot", "saving") : t("spot", "submitForReview")}
       </button>
     </form>
   );

@@ -1,3 +1,5 @@
+import { frSpot, frSpotSport } from "./spot";
+
 export const fr = {
   nav: {
     findCoach: "Trouver un coach",
@@ -1598,5 +1600,7 @@ export const fr = {
     coachPaymentPending: "Votre paiement Coach est en attente. Mettez à jour votre moyen de paiement pour garder Coach actif.",
     priceAtCheckout: "Prix affiché lors du paiement",
     backToProfile: "Retour au profil"
-  }
+  },
+  spot: frSpot,
+  spotSport: frSpotSport
 };

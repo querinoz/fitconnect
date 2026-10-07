@@ -1,3 +1,5 @@
+import { deSpot, deSpotSport } from "./spot";
+
 export const de = {
   nav: {
     findCoach: "Coach finden",
@@ -1600,5 +1602,7 @@ export const de = {
     coachPaymentPending: "Deine Coach-Zahlung ist ausstehend. Aktualisiere die Zahlungsmethode, um Coach aktiv zu halten.",
     priceAtCheckout: "Preis wird bei der Zahlung angezeigt",
     backToProfile: "Zurück zum Profil"
-  }
+  },
+  spot: deSpot,
+  spotSport: deSpotSport
 };

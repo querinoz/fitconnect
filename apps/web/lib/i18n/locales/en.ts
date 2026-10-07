@@ -1,4 +1,5 @@
 import type { Dict } from "../types";
+import { enSpot, enSpotSport } from "./spot";
 
 export const en: Dict = {
   nav: {
@@ -1903,5 +1904,7 @@ export const en: Dict = {
     coachPaymentPending: "Your Coach payment is pending. Update your payment method to keep Coach active.",
     priceAtCheckout: "Price shown at checkout",
     backToProfile: "Back to profile"
-  }
+  },
+  spot: enSpot,
+  spotSport: enSpotSport
 };

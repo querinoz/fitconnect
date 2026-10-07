@@ -359,7 +359,15 @@ export function SportsIntelligenceMap({
         name: featured.name,
         breakType: featured.breakType,
         bottom: featured.bottom,
-        conditions
+        conditions,
+        labels: {
+          waves: t("spot", "waves"),
+          period: t("spot", "period"),
+          wind: t("spot", "wind"),
+          temperature: t("spot", "temperature"),
+          precipitation: t("spot", "precipitation"),
+          indoor: t("spot", "indoor")
+        }
       })
     : null;
   const statusNotice =
@@ -625,7 +633,7 @@ export function SportsIntelligenceMap({
               </button>
             </li>
           ))}
-          {spots.length === 0 ? <li className="pt-4 text-sm text-white/55">No spots to list.</li> : null}
+          {spots.length === 0 ? <li className="pt-4 text-sm text-white/55">{t("spot", "noSpots")}</li> : null}
         </ul>
       ) : null}
 
@@ -649,13 +657,13 @@ export function SportsIntelligenceMap({
         className="absolute bottom-[calc(var(--map-sheet-h,13rem)+0.75rem)] left-4 z-10 min-h-12 rounded-full bg-eos-voltline px-4 text-sm font-semibold text-eos-floor"
         data-testid="add-spot-open"
       >
-        Add spot
+        {t("spot", "addSpot")}
       </button>
 
       {/* Bottom sheet: selected spot, else the first spot in view, else an honest state */}
       <div ref={sheetRef} className="absolute inset-x-0 bottom-0 z-10">
       <ZenithSheet
-        aria-label={addOpen ? "Add a spot" : featured ? featured.name : "Spots"}
+        aria-label={addOpen ? t("spot", "addSpotTitle") : featured ? featured.name : t("spot", "spots")}
         data-testid="spot-detail"
         data-state={addOpen ? "ADD" : featured ? "SPOT" : source === "loading" ? "LOADING" : source === "unavailable" ? "UNAVAILABLE" : "EMPTY"}
       >
@@ -677,7 +685,7 @@ export function SportsIntelligenceMap({
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                aria-label="Close spot detail"
+                aria-label={t("spot", "closeDetail")}
                 className="absolute -right-1 -top-1 z-10 flex size-10 items-center justify-center rounded-full text-white/50 hover:text-white"
               >
                 <X className="h-4 w-4" aria-hidden />
@@ -836,7 +844,7 @@ export function SportsIntelligenceMap({
                   ))}
                 </div>
                 {sportsInGroup.length > 0 ? (
-                  <div className="flex flex-wrap gap-2 pt-1" role="group" aria-label="Sport">
+                  <div className="flex flex-wrap gap-2 pt-1" role="group" aria-label={t("spot", "sport")}>
                     {sportsInGroup.map((sp) => (
                       <button
                         key={sp.id}
