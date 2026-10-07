@@ -26,6 +26,8 @@ import { ZenithSheet } from "@/components/elite-os/zenith-sheet";
 import { ensureMapLibreWorker } from "@/lib/maps/maplibre-setup";
 import { applyQuickChip, isQuickChipActive, QUICK_CHIPS, type QuickChipId } from "./map-filters";
 import { ZenithSpotCard } from "./zenith-spot-card";
+import { AddSpotForm } from "./add-spot-form";
+import { formatSpotLine, type ConditionView } from "@/lib/spots/condition-rules";
 
 ensureMapLibreWorker();
 
@@ -101,6 +103,10 @@ export function SportsIntelligenceMap({
   const [filtersOpen, setFiltersOpen] = useState(false);
   const t = useT();
   const [routeStatus, setRouteStatus] = useState<string | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
+  const [draftPin, setDraftPin] = useState<{ lat: number; lng: number } | null>(null);
+  const [addNotice, setAddNotice] = useState<string | null>(null);
+  const [conditions, setConditions] = useState<ConditionView | null>(null);
   const [routeLine, setRouteLine] = useState<{
     type: "FeatureCollection";
     features: Array<{ type: "Feature"; properties: Record<string, never>; geometry: { type: "LineString"; coordinates: number[][] } }>;
@@ -134,7 +140,7 @@ export function SportsIntelligenceMap({
       if (sport) params.set("sport", sport);
       if (kind !== "ALL") params.set("kind", kind);
       if (skill !== "ALL") params.set("skill", skill);
-      params.set("limit", "100");
+      params.set("limit", "1000");
 
       fetch(`/api/v1/spots?${params}`, { signal: ac.signal, credentials: "include" })
         .then(async (res) => {
@@ -307,6 +313,50 @@ export function SportsIntelligenceMap({
   );
 
   const featured = selected ?? spots[0] ?? null;
+
+  useEffect(() => {
+    if (!featured || addOpen) {
+      setConditions(null);
+      return;
+    }
+    const ac = new AbortController();
+    const params = new URLSearchParams({
+      id: featured.id,
+      lat: String(featured.approxLat),
+      lng: String(featured.approxLng),
+      sport: featured.sportKey
+    });
+    fetch(`/api/v1/spots/conditions?${params}`, { signal: ac.signal, credentials: "include" })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<{ conditions: ConditionView }>;
+      })
+      .then((body) => setConditions(body.conditions))
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setConditions({
+          status: "UNAVAILABLE",
+          label: "UNAVAILABLE",
+          waveHeightM: null,
+          wavePeriodS: null,
+          windSpeedKmh: null,
+          windCardinal: null,
+          observedAt: new Date().toISOString(),
+          source: "open-meteo"
+        });
+      });
+    return () => ac.abort();
+  }, [featured, addOpen]);
+
+  const conditionLine = featured && conditions
+    ? formatSpotLine({
+        sportKey: featured.sportKey,
+        name: featured.name,
+        breakType: featured.breakType,
+        bottom: featured.bottom,
+        conditions
+      })
+    : null;
   const statusNotice =
     source === "unavailable"
       ? { tone: "alert" as const, text: "Spot data UNAVAILABLE — database not connected." }
@@ -353,6 +403,10 @@ export function SportsIntelligenceMap({
             scheduleFetchFromMap();
           }}
           onMoveEnd={scheduleFetchFromMap}
+          onClick={(event) => {
+            if (!addOpen) return;
+            setDraftPin({ lat: event.lngLat.lat, lng: event.lngLat.lng });
+          }}
         >
           <Source
             id="spots-cluster"
@@ -422,6 +476,11 @@ export function SportsIntelligenceMap({
               </button>
             </Marker>
           ))}
+          {draftPin ? (
+            <Marker latitude={draftPin.lat} longitude={draftPin.lng} anchor="center">
+              <span className="block size-4 rounded-full border-2 border-eos-floor bg-eos-voltline" aria-label="New spot pin" />
+            </Marker>
+          ) : null}
           {userPos ? (
             <Marker latitude={userPos.lat} longitude={userPos.lng} anchor="center">
               <span
@@ -571,14 +630,39 @@ export function SportsIntelligenceMap({
         <LocateFixed className={cn("h-5 w-5", locState === "LOCATION_LOADING" && "animate-pulse")} aria-hidden />
       </button>
 
+      <button
+        type="button"
+        onClick={() => {
+          setAddOpen(true);
+          setAddNotice(null);
+          setSelected(null);
+        }}
+        className="absolute bottom-[calc(var(--map-sheet-h,13rem)+0.75rem)] left-4 z-10 min-h-12 rounded-full bg-eos-voltline px-4 text-sm font-semibold text-eos-floor"
+        data-testid="add-spot-open"
+      >
+        Add spot
+      </button>
+
       {/* Bottom sheet: selected spot, else the first spot in view, else an honest state */}
       <div ref={sheetRef} className="absolute inset-x-0 bottom-0 z-10">
       <ZenithSheet
-        aria-label={featured ? featured.name : "Spots"}
+        aria-label={addOpen ? "Add a spot" : featured ? featured.name : "Spots"}
         data-testid="spot-detail"
-        data-state={featured ? "SPOT" : source === "loading" ? "LOADING" : source === "unavailable" ? "UNAVAILABLE" : "EMPTY"}
+        data-state={addOpen ? "ADD" : featured ? "SPOT" : source === "loading" ? "LOADING" : source === "unavailable" ? "UNAVAILABLE" : "EMPTY"}
       >
-        {featured ? (
+        {addOpen ? (
+          <AddSpotForm
+            lat={draftPin?.lat ?? null}
+            lng={draftPin?.lng ?? null}
+            onCancel={() => setAddOpen(false)}
+            onCreated={(message) => {
+              setAddNotice(message);
+              setAddOpen(false);
+              setDraftPin(null);
+              scheduleFetchFromMap();
+            }}
+          />
+        ) : featured ? (
           <div className="relative">
             {selected ? (
               <button
@@ -590,8 +674,14 @@ export function SportsIntelligenceMap({
                 <X className="h-4 w-4" aria-hidden />
               </button>
             ) : null}
+            {addNotice ? (
+              <p className="mb-2 text-xs text-white/70" role="status">
+                {addNotice}
+              </p>
+            ) : null}
             <ZenithSpotCard
               spot={featured}
+              conditionLine={conditionLine}
               onNavigate={() => {
                 if (!selected) setSelected(featured);
                 if (!userPos) {
@@ -623,9 +713,11 @@ export function SportsIntelligenceMap({
                   : "No public spots in this area yet"}
             </p>
             <p className="text-xs text-white/50">
-              {source === "unavailable"
-                ? "The spot database is not connected. The map still works."
-                : "Pan the map or search a city to discover training spots."}
+              {addNotice
+                ? addNotice
+                : source === "unavailable"
+                  ? "The spot database is not connected. The map still works."
+                  : "Pan the map or search a city to discover training spots."}
             </p>
           </div>
         )}
