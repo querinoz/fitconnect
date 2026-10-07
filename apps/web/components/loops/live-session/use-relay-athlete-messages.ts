@@ -12,16 +12,26 @@ import { applyMessage } from "@/lib/realtime/handlers";
 export function useRelayAthleteRealtime(athleteId: string) {
   const ch = useChannel(`athlete:${athleteId}`);
   const consumed = useRef(0);
+  const skipInitial = useRef(true);
 
   useEffect(() => {
-    consumed.current = ch.messages.length;
-  }, [athleteId, ch.messages.length]);
+    skipInitial.current = true;
+    consumed.current = 0;
+  }, [athleteId]);
 
   useEffect(() => {
+    // Skip whatever is already buffered when this athlete view mounts.
+    // New ticks after that still apply. Re-running this on every length
+    // used to mark the newest tick as already consumed.
+    if (skipInitial.current) {
+      consumed.current = ch.messages.length;
+      skipInitial.current = false;
+      return;
+    }
     while (consumed.current < ch.messages.length) {
       const m = ch.messages[consumed.current];
       consumed.current += 1;
-      if (isRealtimeMessage(m)) applyMessage(m);
+      if (m && isRealtimeMessage(m)) applyMessage(m);
     }
-  }, [ch.messages]);
+  }, [athleteId, ch.messages]);
 }

@@ -84,6 +84,12 @@ function SmoothScroll({ children }: { children: ReactNode }) {
 function MaybeIntroSplash() {
   const pathname = usePathname();
   if (isLandingPath(pathname) || pathname === "/ios") return null;
+  // The layout bootstrap already inserted the splash before paint. A second
+  // React copy waits on the client bundle and can finish (or never start)
+  // on a different clock than the node already on screen.
+  if (typeof document !== "undefined" && document.documentElement.dataset.fcIntro === "on") {
+    return null;
+  }
   return <AppIntroSplash />;
 }
 

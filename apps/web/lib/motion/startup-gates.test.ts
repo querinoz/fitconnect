@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   INTRO_MS,
   INTRO_STORAGE_KEY,
+  introBootstrapScript,
   isInstalledPwa,
   markIntroSeen,
   shouldPlayIntroSplash,
@@ -58,6 +59,19 @@ describe("startup gates", () => {
     markIntroSeen();
     expect(localStorage.getItem(INTRO_STORAGE_KEY)).toBe("1");
     expect(shouldPlayIntroSplash("/dashboard")).toBe(false);
+  });
+
+  it("plays the intro when a pending token was wiped or left unfinished", () => {
+    localStorage.setItem(INTRO_STORAGE_KEY, "pending:1:abc");
+    expect(shouldPlayIntroSplash("/signin")).toBe(true);
+  });
+
+  it("boots the sign-in splash before the client bundle", () => {
+    const source = introBootstrapScript();
+    expect(source).toContain('path!=="/signin"');
+    expect(source).toContain(INTRO_STORAGE_KEY);
+    expect(source).toContain(String(INTRO_MS));
+    expect(source).toContain("fc-intro-splash");
   });
 
   it("skips the intro on the landing, ios, reduced motion and an installed PWA", () => {

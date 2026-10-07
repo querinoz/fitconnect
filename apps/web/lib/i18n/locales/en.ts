@@ -791,7 +791,7 @@ export const en: Dict = {
       athleteRole: "Athlete · {tier}",
       upgradeTitle: "Upgrade to Athlete",
       upgradeBody: "HRV tracking, AI insights, full dashboard.",
-      upgradeCta: "Start — €12/mo",
+      upgradeCta: "Upgrade — €12/mo",
       quickActions: "Quick actions",
       findSpecialist: "Find a specialist",
       browsePrograms: "Browse programs",

@@ -100,7 +100,7 @@ function CoachDashboardBody() {
       </BentoCard>
     ) : null;
 
-  if (stitchMobile) {
+  if (stitchMobile && !isLocalDemo()) {
     return (
       <div className="space-y-4">
         {demoSection}

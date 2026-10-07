@@ -21,12 +21,12 @@ export function resolveDashboardCoachId(user: { coachId?: string; id?: string } 
 }
 
 /**
- * Which dashboard surface to render. The legacy desktop OS dashboard reads the seeded demo store,
- * so it is only allowed in LOCAL_DEMO; real athletes always get the intelligence hub on real
- * endpoints (Ascend), on every viewport. An active live session keeps its own surface.
+ * Which dashboard surface to render. The seeded OS is LOCAL_DEMO only, on every viewport,
+ * because the demo live-session, booking and morning-handshake loops live there.
+ * Real athletes always get the intelligence hub (Ascend). An active live session outside
+ * the demo keeps its own surface.
  */
 export function dashboardSurface({
-  compact,
   sessionActive,
   localDemo
 }: {
@@ -34,7 +34,7 @@ export function dashboardSurface({
   sessionActive: boolean;
   localDemo: boolean;
 }): "intelligence-hub" | "live-session" | "demo-os" {
-  if (sessionActive) return compact || !localDemo ? "live-session" : "demo-os";
-  if (compact || !localDemo) return "intelligence-hub";
-  return "demo-os";
+  if (localDemo) return "demo-os";
+  if (sessionActive) return "live-session";
+  return "intelligence-hub";
 }

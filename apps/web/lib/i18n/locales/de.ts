@@ -690,7 +690,7 @@ export const de = {
       athleteRole: "Athlet · {tier}",
       upgradeTitle: "Upgrade auf Athlete",
       upgradeBody: "HRV, KI-Insights, volles Dashboard.",
-      upgradeCta: "Start — €12/Mo",
+      upgradeCta: "Upgrade — €12/Mo",
       quickActions: "Schnellaktionen",
       findSpecialist: "Spezialist finden",
       browsePrograms: "Programme durchsuchen",
