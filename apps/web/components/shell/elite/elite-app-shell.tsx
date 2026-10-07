@@ -14,7 +14,8 @@ import {
 import { EliteFloatingNav } from "./elite-floating-nav";
 import { EliteMobileDock } from "./elite-mobile-dock";
 import { EliteRouteTransition } from "./elite-route-transition";
-import { EliteSideRail } from "./elite-side-rail";
+import { AuthenticatedSideRail } from "./authenticated-side-rail";
+import { MobileMaisSheet } from "./mobile-mais-sheet";
 import { ShellMain, ShellWorkspace } from "./elite-shell-layout";
 import { StitchMobileChrome } from "@/components/mobile/stitch-mobile-chrome";
 import { getEffectiveMotionDataset } from "@/lib/motion/should-reduce-motion";
@@ -67,7 +68,7 @@ export function EliteAppShell({
 
   return (
     <div className="eos-app-shell relative flex min-h-dvh w-full max-w-full overflow-x-clip bg-eos-floor text-eos-on-surface pb-[calc(6.75rem+env(safe-area-inset-bottom))] lg:bg-eos-floor lg:pb-0">
-      <EliteSideRail items={items} roleHome={roleHome} />
+      <AuthenticatedSideRail role={role} roleHome={roleHome} />
 
       <div className="eos-app-shell__workspace relative flex min-w-0 flex-1 flex-col lg:min-h-dvh">
         {routeOwnsScreenHeader(pathname) ? null : (
@@ -104,6 +105,7 @@ export function EliteAppShell({
           trainHref={role === "athlete" ? "/train" : undefined}
           trainLabel={mobileApp.nav.train}
         />
+        <MobileMaisSheet role={role} />
 
         {/* Multimodal Persona AI Companion (Leo / Maya) */}
         <PersonaFloatingButton />
