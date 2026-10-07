@@ -10,6 +10,7 @@ export const it = {
     coachDashboard: "Dashboard coach",
     forCoaches: "Per i coach",
     signIn: "Accedi",
+    openApp: "Apri l'app",
     matchMe: "Abbinami in 60 s",
     menu: "Menu",
     homeAria: "FitConnect — home"
