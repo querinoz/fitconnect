@@ -8,6 +8,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { postgresSslOption } from "./lib/pg-ssl.mjs";
+import { assertMigrationApplyAllowed } from "./lib/pg-apply-guard.mjs";
+import {
+  fileRecordedInMcpTracker,
+  loadAppliedMcpNames
+} from "./lib/supabase-migration-tracker.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const migrationsDir = path.join(root, "supabase", "migrations");
@@ -60,6 +65,15 @@ async function main() {
     .filter((f) => f.endsWith(".sql"))
     .sort();
 
+  const applyGate = assertMigrationApplyAllowed(url, process.env);
+  if (!applyGate.ok) {
+    console.error(applyGate.reason);
+    console.error(
+      "pnpm db:supabase:migrate must not be used against production. Migrations 017–040 were applied through the Supabase MCP tracker (supabase_migrations.schema_migrations). public.schema_migrations only has 001–032. See docs/deploy-vercel.md."
+    );
+    process.exit(2);
+  }
+
   const client = new pg.Client({ connectionString: url, ssl: postgresSslOption(url) });
   await client.connect();
 
@@ -70,6 +84,8 @@ async function main() {
     );
   `);
 
+  const mcpNames = await loadAppliedMcpNames(client);
+
   for (const file of files) {
     const { rows } = await client.query(
       "select 1 from public.schema_migrations where filename = $1",
@@ -77,6 +93,14 @@ async function main() {
     );
     if (rows.length) {
       console.log("skip", file);
+      continue;
+    }
+    if (fileRecordedInMcpTracker(file, mcpNames)) {
+      console.log("skip", file, "(supabase_migrations.schema_migrations)");
+      await client.query(
+        "insert into public.schema_migrations (filename) values ($1) on conflict (filename) do nothing",
+        [file]
+      );
       continue;
     }
 

@@ -2,9 +2,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import withSerwistInit from "@serwist/next";
 import { inheritRepoRootEnv } from "./lib/env/inherit-parent-env.mjs";
+import { assertFirebasePublicConfigForProductionBuild } from "./lib/env/firebase-production-build.mjs";
 import { isPWADisabled, pwaInitOptions } from "./lib/pwa/config.mjs";
 
 inheritRepoRootEnv(path.dirname(fileURLToPath(import.meta.url)));
+assertFirebasePublicConfigForProductionBuild(process.env);
 
 const withSerwist = withSerwistInit({
   swSrc: pwaInitOptions.swSrc,

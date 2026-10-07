@@ -79,6 +79,10 @@ jobs:
       - name: Typecheck before production deploy
         run: pnpm --filter @fitconnect/web typecheck
 
+      # Production must not use this step. 017–040 are already in the Supabase MCP
+      # tracker; public.schema_migrations stops at 032. The script refuses remote
+      # URLs unless FITCONNECT_APPLY_PRODUCTION=1, which this workflow must not set.
+      # See docs/deploy-vercel.md (Production database migrations).
       - name: Apply Supabase migrations
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
