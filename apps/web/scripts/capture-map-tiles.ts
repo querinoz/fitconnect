@@ -41,6 +41,7 @@ const shots: Array<{ id: string; route: string; file: string; canvas: string }> 
 
 fs.mkdirSync(outDir, { recursive: true });
 
+async function main() {
 const browser = await chromium.launch();
 const context = await browser.newContext({
   viewport: { width: 1440, height: 900 },
@@ -114,3 +115,9 @@ await browser.close();
 const sidecar = path.join(outDir, `${buildKind}-rows.json`);
 fs.writeFileSync(sidecar, JSON.stringify(rows, null, 2));
 console.log(`wrote ${sidecar}`);
+}
+
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exit(1);
+});
