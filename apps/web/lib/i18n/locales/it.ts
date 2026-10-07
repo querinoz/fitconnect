@@ -1,3 +1,5 @@
+import { itSpot, itSpotSport, itSpotSurface } from "./spot";
+
 export const it = {
   nav: {
     findCoach: "Trova un coach",
@@ -1599,5 +1601,8 @@ export const it = {
     coachPaymentPending: "Il pagamento Coach è in sospeso. Aggiorna il metodo di pagamento per mantenere Coach attivo.",
     priceAtCheckout: "Prezzo mostrato al pagamento",
     backToProfile: "Torna al profilo"
-  }
+  },
+  spot: itSpot,
+  spotSport: itSpotSport,
+  spotSurface: itSpotSurface
 };

@@ -1,15 +1,16 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/api/require-auth";
+import { parseCreateSpot } from "@/lib/spots/create-spot";
 import {
   createTrainingSpot,
   getSpotDetail,
+  listOwnSpots,
   queryPublicSpots,
 } from "@/lib/spots/repository";
 import {
   parseCertification,
   parseSkillLevel,
   parseSpotKind,
-  assertValidLatLng,
 } from "@/lib/spots/types";
 
 export async function GET(request: Request) {
@@ -64,9 +65,17 @@ export async function GET(request: Request) {
     limit,
   });
 
+  const seen = new Set(result.spots.map((spot) => spot.id));
+  const own = await listOwnSpots(auth.user.id, sport);
+  const spots = [...result.spots];
+  for (const spot of own) {
+    if (!seen.has(spot.id)) spots.push(spot);
+  }
+
   return NextResponse.json({
     ...result,
-    note: "Public spots never expose exact coordinates. Secret spots never appear.",
+    spots,
+    note: "Public spots never expose exact coordinates. Secret spots never appear on the shared map. Pending submissions stay off the public list.",
   });
 }
 
@@ -81,47 +90,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }
   const b = body as Record<string, unknown>;
-  if (b.confirm !== true) {
-    return NextResponse.json({ error: "confirmation_required" }, { status: 400 });
-  }
-
-  // Reject client attempts to self-grant MASTER.
-  if (
-    b.certificationStatus === "MASTER" ||
-    b.spotKind === "MASTER" ||
-    b.moderationState === "VERIFIED"
-  ) {
+  const parsed = parseCreateSpot(b);
+  if (!parsed.ok) {
     return NextResponse.json(
-      { error: "master_requires_verification", note: "MASTER cannot be self-asserted." },
-      { status: 403 }
+      {
+        error: parsed.error,
+        note:
+          parsed.error === "master_requires_verification"
+            ? "MASTER cannot be self-asserted."
+            : undefined,
+      },
+      { status: parsed.status }
     );
   }
 
-  const name = typeof b.name === "string" ? b.name.trim() : "";
-  const sportKey = typeof b.sportKey === "string" ? b.sportKey : typeof b.sport === "string" ? b.sport : "";
-  const approxLat = typeof b.approxLat === "number" ? b.approxLat : NaN;
-  const approxLng = typeof b.approxLng === "number" ? b.approxLng : NaN;
-  if (!name || !sportKey || !assertValidLatLng(approxLat, approxLng)) {
-    return NextResponse.json({ error: "invalid_spot" }, { status: 400 });
-  }
-
-  const spot = await createTrainingSpot({
-    name,
-    sportKey,
-    description: typeof b.description === "string" ? b.description : "",
-    approxLat,
-    approxLng,
-    exactLat: typeof b.exactLat === "number" ? b.exactLat : null,
-    exactLng: typeof b.exactLng === "number" ? b.exactLng : null,
-    isSecret: Boolean(b.isSecret) || b.visibility === "secret",
-    difficulty: typeof b.difficulty === "string" ? b.difficulty : undefined,
-    skillLevel:
-      typeof b.skillLevel === "string" &&
-      ["BEGINNER", "AMATEUR", "ADVANCED", "PROFESSIONAL"].includes(b.skillLevel)
-        ? (b.skillLevel as "BEGINNER" | "AMATEUR" | "ADVANCED" | "PROFESSIONAL")
-        : null,
-    creatorId: auth.user.id,
-  });
+  const spot = await createTrainingSpot(parsed, auth.user.id);
 
   if (!spot) {
     return NextResponse.json({ error: "create_failed", source: "unavailable" }, { status: 503 });
