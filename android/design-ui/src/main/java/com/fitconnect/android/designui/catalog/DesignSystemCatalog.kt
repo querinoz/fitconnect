@@ -220,15 +220,25 @@ fun DesignSystemCatalog(
         }
         item {
             Section("Cockpit") {
-                ElitePrimeInstrument(score = 88, subtitle = "Peak Readiness", pulsing = pulsing)
+                Text(
+                    "ILLUSTRATIVE RING · not a live readiness reading",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ElitePrimeInstrument(
+                    score = 88,
+                    title = "Layout sample",
+                    subtitle = "ILLUSTRATIVE · not a live readiness reading",
+                    pulsing = pulsing,
+                )
                 com.fitconnect.android.designui.components.EliteWordmarkHeader(initials = "FC")
                 EliteInstrumentRing(
-                    progress = 0.78f,
+                    progress = 0f,
                     diameter = EliteRingInline,
-                    contentDescription = "Recovery 78 percent, status prime",
+                    contentDescription = "Illustrative ring. Not a live recovery reading",
                     pulsing = pulsing
                 ) {
-                    androidx.compose.material3.Text("78", style = MaterialTheme.typography.headlineMedium)
+                    androidx.compose.material3.Text("—", style = MaterialTheme.typography.headlineMedium)
                 }
                 EliteButton("Primary loading", onClick = {}, loading = true)
                 EliteButton("Primary success", onClick = {}, status = com.fitconnect.android.designui.components.EliteButtonStatus.Success)
@@ -273,12 +283,17 @@ fun DesignSystemCatalog(
                     EosPremiumCard {
                         Text("EosPremiumCard — anchored metrics/lists", style = MaterialTheme.typography.bodyMedium)
                     }
+                    Text(
+                        "ILLUSTRATIVE BARS · not HRV and not a live measurement",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     EosPremiumWell {
                         EliteWeeklyLoadChart(
                             bars = listOf(
-                                EliteWeeklyLoadBar("M", 42f),
-                                EliteWeeklyLoadBar("T", 68f, isToday = true),
-                                EliteWeeklyLoadBar("W", 35f),
+                                EliteWeeklyLoadBar("M", 40f),
+                                EliteWeeklyLoadBar("T", 55f, isToday = true),
+                                EliteWeeklyLoadBar("W", 30f),
                             ),
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -330,17 +345,16 @@ fun DesignSystemCatalog(
         }
         item {
             Section("Chart API") {
+                Text(
+                    "ILLUSTRATIVE · not a live readiness or HRV reading",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 EliteChart(
                     model = EliteChartModel(
                         kind = EliteChartKind.READINESS,
-                        points = listOf(
-                            EliteChartPoint(0f, 40f),
-                            EliteChartPoint(1f, 55f),
-                            EliteChartPoint(2f, 48f),
-                            EliteChartPoint(3f, 70f),
-                            EliteChartPoint(4f, 82f),
-                        ),
-                        contentDescription = "Sample readiness series",
+                        points = emptyList(),
+                        contentDescription = "Illustrative chart shell. Not a live readiness reading.",
                     ),
                 )
             }
