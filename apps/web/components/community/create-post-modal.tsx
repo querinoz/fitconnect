@@ -31,7 +31,7 @@ export function CreatePostModal({ open, onOpenChange, onPublish }: CreatePostMod
       id: `c-local-${Date.now()}`,
       author: {
         name: "You",
-        avatar: "https://i.pravatar.cc/200?img=8",
+        avatar: "",
         sport: "Running"
       },
       kind,
