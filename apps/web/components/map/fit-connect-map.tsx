@@ -11,6 +11,9 @@ import {
   useLiveDemoTelemetry
 } from "@/lib/demo/live-telemetry";
 import { useLocale } from "@/lib/i18n-provider";
+import { ensureMapLibreWorker } from "@/lib/maps/maplibre-setup";
+
+ensureMapLibreWorker();
 
 export type FitConnectMapMode = "landing" | "athlete" | "coach" | "community";
 
