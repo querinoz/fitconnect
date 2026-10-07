@@ -109,6 +109,14 @@ describe("authenticated menu covers the route tree", () => {
     );
     expect(coach).not.toContain("/nutrition");
     expect(coach).not.toContain("/dashboard");
+    expect(coach.filter((href) => href === "/admin" || href.startsWith("/admin/"))).toEqual([]);
+    expect(
+      athlete.filter((href) => href.startsWith("/coach/") || href === "/admin" || href.startsWith("/admin/"))
+    ).toEqual([]);
+    const athleteGroups = getAuthenticatedNavGroups("en", "athlete").map((group) => group.id);
+    expect(athleteGroups).not.toContain("coach");
+    expect(athleteGroups).not.toContain("admin");
+    expect(getAuthenticatedNavGroups("en", "coach").map((group) => group.id)).not.toContain("admin");
 
     expect(athleteIaHrefs("pt", "admin")).toEqual(expect.arrayContaining(["/admin/payments", "/dashboard"]));
     expect(
