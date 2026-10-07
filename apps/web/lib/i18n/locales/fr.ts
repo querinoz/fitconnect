@@ -941,7 +941,7 @@ export const fr = {
       {
         prompt: "Trouver un coach surf à Ericeira",
         answer:
-          "Meilleur match à proximité : Hana Okafor — surfeuse pro, ISA Niveau 2, 4,99 étoiles sur 96 avis. Spécialiste pop-up jusqu'à la première vague verte et prep compétition. 70 €/h, réservation 7 jours à l'avance. Envoyer une intro Fit.Me ?"
+          "Les matchs de coach surf à Ericeira sont UNAVAILABLE. Un annuaire de coaches en direct est NOT_CONNECTED, donc cette réponse n'a pas de nom de coach, de note ni de tarif."
       },
       {
         prompt: "Pourquoi mercredi a été si lourd ?",
