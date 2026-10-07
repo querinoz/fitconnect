@@ -23,8 +23,11 @@ import { useT } from "@/lib/i18n-provider";
 import { getSport, listSportGroups, type SportId } from "@/lib/sport-intelligence/sport-registry";
 import type { SpotKind, SpotSummary, SkillLevel } from "@/lib/spots/types";
 import { ZenithSheet } from "@/components/elite-os/zenith-sheet";
+import { ensureMapLibreWorker } from "@/lib/maps/maplibre-setup";
 import { applyQuickChip, isQuickChipActive, QUICK_CHIPS, type QuickChipId } from "./map-filters";
 import { ZenithSpotCard } from "./zenith-spot-card";
+
+ensureMapLibreWorker();
 
 /** Canva first row: All sports + discipline icons. Full SPORT → GROUP → SPORT selector lives in Filters. */
 const QUICK_SPORTS: ReadonlyArray<{ id: SportId; icon: LucideIcon }> = [
