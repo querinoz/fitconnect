@@ -9,6 +9,8 @@ import {
   listCommunityPostsFromSupabase
 } from "@/lib/community/supabase-repository";
 import type { CommunityPost } from "@/lib/data";
+import { assertCommunityPostProviderAllowed } from "@/lib/community/community-social-policy";
+import { publicCommunityAuthorName, publicCommunityAvatar } from "@/lib/community/public-author";
 import { persistenceReady, isMemoryPersistence } from "@/lib/persistence/config";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 
@@ -40,20 +42,34 @@ export async function POST(request: Request) {
     text?: string;
     kind?: CommunityPost["kind"];
     author?: CommunityPost["author"];
+    provider?: string;
+    providerId?: string;
   } | null;
 
   if (!body?.text?.trim()) {
     return NextResponse.json({ error: "text required" }, { status: 400 });
   }
 
-  const authorName = body.author?.name ?? (auth.demo ? "You" : auth.user.email ?? "Athlete");
-  const authorAvatar = body.author?.avatar ?? "https://i.pravatar.cc/200?img=8";
+  const requestedProvider = body.provider ?? body.providerId;
+  if (requestedProvider && !assertCommunityPostProviderAllowed(requestedProvider)) {
+    return NextResponse.json({ error: "strava_never_social" }, { status: 400 });
+  }
+
+  const authorName = publicCommunityAuthorName({
+    requestedName: body.author?.name,
+    demo: auth.demo
+  });
+  const authorAvatar = publicCommunityAvatar(body.author?.avatar);
   const sport = body.author?.sport ?? "Running";
 
   if (isMemoryPersistence()) {
     const post = createCommunityPost({
       id: `c-user-${Date.now()}`,
-      author: body.author ?? { name: authorName, avatar: authorAvatar, sport: sport as CommunityPost["author"]["sport"] },
+      author: {
+        name: authorName,
+        avatar: authorAvatar,
+        sport: sport as CommunityPost["author"]["sport"]
+      },
       kind: body.kind ?? "Check-in",
       text: body.text.trim()
     });

@@ -51,6 +51,7 @@ export type Dict = {
     coachDashboard: string;
     forCoaches: string;
     signIn: string;
+    openApp: string;
     matchMe: string;
     menu: string;
     homeAria: string;

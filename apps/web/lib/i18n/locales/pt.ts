@@ -10,6 +10,7 @@ export const pt = {
     coachDashboard: "Painel do treinador",
     forCoaches: "Para coaches",
     signIn: "Entrar",
+    openApp: "Abrir app",
     matchMe: "Encontrar em 60s",
     menu: "Menu",
     homeAria: "FitConnect — início"
@@ -1045,7 +1046,7 @@ export const pt = {
       {
         prompt: "Encontra-me um coach de surf na Ericeira",
         answer:
-          "Melhor encaixe na zona: Hana Okafor — surfista profissional, ISA Nível 2, 4,99 estrelas em 96 avaliações. Especialista em pop-up até à primeira onda verde e prep para competição. 70 €/h, marcação a 7 dias. Queres que envie uma intro Fit.Me?"
+          "Os matches de coach de surf na Ericeira estão UNAVAILABLE. Um diretório de coaches ao vivo está NOT_CONNECTED, por isso esta resposta não tem nome de coach, classificação nem preço."
       },
       {
         prompt: "Porque é que quarta-feira pesou tanto?",

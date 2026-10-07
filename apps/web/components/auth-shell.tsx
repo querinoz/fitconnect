@@ -19,7 +19,11 @@ import {
   safeInternalNextPath,
   validateCredentials
 } from "@/lib/auth";
-import { setDemoSessionCookie } from "@/lib/auth/demo-session";
+import {
+  continueSignedInSession,
+  resumeFirebaseServerSession,
+  signedInRedirectTarget
+} from "@/lib/auth/continue-signed-in";
 import {
   navigateAfterLogin,
   persistClientAuthSession
@@ -126,6 +130,28 @@ export function AuthShell({
     setIdentifier("tomas@fitconnect.local");
     setPassword("Coach");
   }, [coachDemoShortcut, mode, isDemoMode]);
+
+  useEffect(() => {
+    if (mode !== "signin") return;
+    let cancelled = false;
+    void (async () => {
+      if (sessionStorage.getItem("fc-signin-session-refresh") === "1") return;
+      const ok = await resumeFirebaseServerSession();
+      if (!ok || cancelled) return;
+      sessionStorage.setItem("fc-signin-session-refresh", "1");
+      const role = useAuthStore.getState().user?.role ?? "athlete";
+      window.location.assign(
+        signedInRedirectTarget({
+          role,
+          redirectOverride,
+          nextPath: nextFromQuery
+        })
+      );
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, nextFromQuery, redirectOverride]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -354,8 +380,7 @@ export function AuthShell({
                       type="button"
                       size="sm"
                       onClick={() => {
-                        setDemoSessionCookie(user.id);
-                        window.location.assign(resolveRedirect(user.role));
+                        void continueSignedInSession(user.id, resolveRedirect(user.role));
                       }}
                     >
                       {t("auth", "continueToDashboard")}

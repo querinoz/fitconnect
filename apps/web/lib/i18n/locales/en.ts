@@ -12,6 +12,7 @@ export const en: Dict = {
     coachDashboard: "Coach dashboard",
     forCoaches: "For coaches",
     signIn: "Sign in",
+    openApp: "Open app",
     matchMe: "Match me in 60s",
     menu: "Menu",
     homeAria: "FitConnect — home"
@@ -1045,7 +1046,7 @@ export const en: Dict = {
       {
         prompt: "Find me a coach for surfing in Ericeira",
         answer:
-          "Best fit nearby: Hana Okafor — pro surfer, ISA Level 2, 4.99 stars across 96 reviews. Specialises in pop-up to first green wave plus competition prep. €70/h, books 7 days out. Want me to send a Fit.Me intro?"
+          "Coach matches for surfing in Ericeira are UNAVAILABLE. A live coach directory is NOT_CONNECTED, so this reply has no coach name, rating, or price."
       },
       {
         prompt: "Why did Wednesday feel so heavy?",

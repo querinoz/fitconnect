@@ -18,6 +18,7 @@ import { initFirebaseClient } from "@/lib/firebase/client";
 import type { UserRole } from "@/lib/auth";
 import type { AuthUser } from "@/lib/auth";
 import { FIREBASE_ID_COOKIE } from "@/lib/auth/session-cookie";
+import { refreshServerSession } from "@/lib/auth/refresh-server-session";
 import { authBackend, type AuthBackend } from "./auth-backend";
 
 export { authBackend, type AuthBackend };
@@ -81,12 +82,7 @@ function mapAuthError(error: unknown): { message: string; code?: GoogleAuthFailu
 }
 
 async function persistServerSession(user: User): Promise<void> {
-  const token = await user.getIdToken(true);
-  await fetch("/api/v1/identity/session", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ idToken: token })
-  });
+  await refreshServerSession(user, { force: true });
 }
 
 export async function signInWithPassword(

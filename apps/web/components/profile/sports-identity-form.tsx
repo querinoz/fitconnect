@@ -78,7 +78,7 @@ export function SportsIdentityForm({ userId }: Props) {
   }
 
   return (
-    <BentoCard label="SPORTS IDENTITY" className="space-y-4" data-testid="sports-identity-form">
+    <BentoCard id="sport-identity" label="SPORTS IDENTITY" className="space-y-4" data-testid="sports-identity-form">
       <p className="text-sm text-eos-on-surface-muted">
         Primary sport drives TRAIN, nutrition context, and dashboard. Goals are never assumed.
       </p>
