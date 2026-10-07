@@ -35,6 +35,7 @@ export function FitConnectMap({
   sportFilter?: string | null;
 }) {
   const mapStyle = getMapStyleUrl();
+  const basemapOnly = mode === "community";
   const live = useLiveDemoTelemetry();
   const demoBadge = useLocale().landingEditorial.heroElite.demoBadge;
   const copy = useLocale().landingV2.map;
@@ -118,6 +119,7 @@ export function FitConnectMap({
         onLoad={(event) => event.target.resize()}
       >
         <NavigationControl position="top-right" showCompass={false} />
+        {basemapOnly ? null : (
         <Source id="heatmap" type="geojson" data={heatmapGeoJson}>
           <Layer
             id="heatmap-layer"
@@ -141,8 +143,11 @@ export function FitConnectMap({
             }}
           />
         </Source>
+        )}
 
-        {points.slice(0, 12).map((p) => (
+        {basemapOnly
+          ? null
+          : points.slice(0, 12).map((p) => (
           <Marker key={p.id} latitude={p.lat} longitude={p.lng} anchor="bottom">
             <div
               className="max-w-[9rem] truncate rounded-full border border-white/15 bg-[color-mix(in_srgb,var(--eos-floor)_82%,transparent)] px-2 py-1 font-mono text-[10px] font-semibold text-eos-on-surface shadow-lg"
@@ -153,6 +158,7 @@ export function FitConnectMap({
           </Marker>
         ))}
 
+        {basemapOnly ? null : (
         <Marker latitude={live.lat} longitude={live.lng} anchor="center">
           <div
             data-testid="live-demo-athlete"
@@ -162,6 +168,7 @@ export function FitConnectMap({
             <span className="relative h-2.5 w-2.5 rounded-full bg-eos-voltline" />
           </div>
         </Marker>
+        )}
 
         {userPos ? (
           <Marker latitude={userPos.lat} longitude={userPos.lng} anchor="bottom">
@@ -172,15 +179,19 @@ export function FitConnectMap({
         ) : null}
       </Map>
 
+      {basemapOnly ? null : (
       <div className="pointer-events-none absolute left-3 top-3 flex max-w-[calc(100%-5.5rem)] flex-col gap-2">
         <span className="pointer-events-auto w-fit rounded-full border border-eos-voltline/30 bg-[color-mix(in_srgb,var(--eos-floor)_78%,transparent)] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-eos-voltline">
           {demoBadge} · HR NOT_CONNECTED
         </span>
       </div>
+      )}
 
       <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
         <div className="flex min-w-0 flex-wrap gap-2">
-          {SPORT_FILTERS.map((sport) => (
+          {basemapOnly
+            ? null
+            : SPORT_FILTERS.map((sport) => (
             <button
               key={sport}
               type="button"

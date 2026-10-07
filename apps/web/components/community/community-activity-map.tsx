@@ -21,10 +21,14 @@ export function CommunityActivityMap() {
   }, []);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-ink-800 bg-ink-950/60">
+    <div
+      className="relative overflow-hidden rounded-2xl border border-ink-800 bg-ink-950/60"
+      data-testid="community-activity-map"
+      data-state="TILES"
+    >
       <FitConnectMap mode="community" height={320} />
       <p className="relative border-t border-ink-800 px-4 py-2 text-[10px] uppercase tracking-widest text-ink-500">
-        OpenFreeMap · community hotspots
+        OpenFreeMap · live positions NOT_CONNECTED
       </p>
     </div>
   );
