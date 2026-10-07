@@ -45,13 +45,15 @@ export function ZenithSpotCard({
   onNavigate,
   navigateDisabled,
   compact = false,
-  className
+  className,
+  conditionLine
 }: {
   spot: SpotSummary;
   onNavigate?: () => void;
   navigateDisabled?: boolean;
   compact?: boolean;
   className?: string;
+  conditionLine?: string | null;
 }) {
   const distance = formatDistance(spot.distanceM);
   const skill = skillLabel(spot.skillLevel);
@@ -78,6 +80,11 @@ export function ZenithSpotCard({
             <KindBadge spot={spot} />
           </div>
           <p className="truncate text-xs capitalize text-white/55">{meta}</p>
+          {conditionLine ? (
+            <p className="text-xs leading-snug text-white/80" data-testid="spot-condition-line">
+              {conditionLine}
+            </p>
+          ) : null}
           {compact ? null : (
             <div className="flex items-center gap-2 text-xs text-white/60">
               {rating ? (

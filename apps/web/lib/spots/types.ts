@@ -34,6 +34,22 @@ export type SpotSummary = {
   permissionRequired: boolean;
   accessWarning: string | null;
   verifiedAt: string | null;
+  breakType: string | null;
+  bottom: string | null;
+  bestSwell: string | null;
+  bestWind: string | null;
+  hazards: string | null;
+  sourceUrl: string | null;
+  sourceLicence: string | null;
+  retrievedAt: string | null;
+  verificationStatus: string | null;
+  moderationState: string | null;
+  idealWaveMinM: number | null;
+  idealWaveMaxM: number | null;
+  bestSwellDeg: number | null;
+  bestWindDeg: number | null;
+  hazardWaveM: number | null;
+  hazardWindKmh: number | null;
 };
 
 export type SpotDetail = SpotSummary & {
@@ -124,6 +140,22 @@ export function toPublicSummary(row: {
   permission_required?: boolean | null;
   access_warning?: string | null;
   verified_at?: string | Date | null;
+  break_type?: string | null;
+  bottom?: string | null;
+  best_swell?: string | null;
+  best_wind?: string | null;
+  hazards?: string | null;
+  source_url?: string | null;
+  source_licence?: string | null;
+  retrieved_at?: string | Date | null;
+  verification_status?: string | null;
+  moderation_state?: string | null;
+  ideal_wave_min_m?: number | null;
+  ideal_wave_max_m?: number | null;
+  best_swell_deg?: number | null;
+  best_wind_deg?: number | null;
+  hazard_wave_m?: number | null;
+  hazard_wind_kmh?: number | null;
 }): SpotSummary {
   return {
     id: row.id,
@@ -151,5 +183,26 @@ export function toPublicSummary(row: {
         : typeof row.verified_at === "string"
           ? row.verified_at
           : row.verified_at.toISOString(),
+    breakType: row.break_type ?? null,
+    bottom: row.bottom ?? null,
+    bestSwell: row.best_swell ?? null,
+    bestWind: row.best_wind ?? null,
+    hazards: row.hazards ?? null,
+    sourceUrl: row.source_url ?? null,
+    sourceLicence: row.source_licence ?? null,
+    retrievedAt:
+      row.retrieved_at == null
+        ? null
+        : typeof row.retrieved_at === "string"
+          ? row.retrieved_at
+          : row.retrieved_at.toISOString(),
+    verificationStatus: row.verification_status ?? null,
+    moderationState: row.moderation_state ?? null,
+    idealWaveMinM: row.ideal_wave_min_m ?? null,
+    idealWaveMaxM: row.ideal_wave_max_m ?? null,
+    bestSwellDeg: row.best_swell_deg ?? null,
+    bestWindDeg: row.best_wind_deg ?? null,
+    hazardWaveM: row.hazard_wave_m ?? null,
+    hazardWindKmh: row.hazard_wind_kmh ?? null,
   };
 }
