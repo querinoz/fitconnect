@@ -2,7 +2,14 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { planAmountCents, planDisplayName, planRecurringInterval, resolveStripePriceId } from "./plans";
+import {
+  PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR,
+  PLAN_PRICES_EUR,
+  planAmountCents,
+  planDisplayName,
+  planRecurringInterval,
+  resolveStripePriceId
+} from "./plans";
 
 const PRICE_ENV_KEYS = [
   "STRIPE_PRICE_ATHLETE_MONTHLY",
@@ -17,18 +24,32 @@ const plans = ["athlete", "team", "coach"] as const;
 const periods = ["monthly", "annual"] as const;
 
 describe("stripe plans", () => {
-  it("maps athlete monthly to 1200 cents", () => {
+  it("keeps monthly plan prices unchanged", () => {
+    expect(PLAN_PRICES_EUR.athlete.monthly).toBe(12);
+    expect(PLAN_PRICES_EUR.team.monthly).toBe(29);
+    expect(PLAN_PRICES_EUR.coach.monthly).toBe(29);
     expect(planAmountCents("athlete", "monthly")).toBe(1200);
+    expect(planAmountCents("team", "monthly")).toBe(2900);
+    expect(planAmountCents("coach", "monthly")).toBe(2900);
   });
 
-  it("maps athlete annual to 900 cents per year", () => {
-    expect(planAmountCents("athlete", "annual")).toBe(900);
+  it("bills annual as 12 × the monthly equivalent, once per year", () => {
+    expect(PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR).toEqual({ athlete: 9, team: 24, coach: 24 });
+    for (const plan of plans) {
+      const equivalent = PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR[plan];
+      const yearly = equivalent * 12;
+      expect(PLAN_PRICES_EUR[plan].annual, plan).toBe(yearly);
+      expect(planAmountCents(plan, "annual"), plan).toBe(yearly * 100);
+      expect(planAmountCents(plan, "annual"), plan).not.toBe(PLAN_PRICES_EUR[plan].monthly * 12 * 100);
+    }
+    expect(planAmountCents("athlete", "annual")).toBe(10800);
+    expect(planAmountCents("team", "annual")).toBe(28800);
+    expect(planAmountCents("coach", "annual")).toBe(28800);
+    expect(planAmountCents("athlete", "annual")).not.toBe(900);
+    expect(planAmountCents("team", "annual")).not.toBe(2400);
+    expect(planAmountCents("coach", "annual")).not.toBe(2400);
     expect(planRecurringInterval("annual")).toBe("year");
     expect(planRecurringInterval("monthly")).toBe("month");
-  });
-
-  it("maps team annual to 2400 cents", () => {
-    expect(planAmountCents("team", "annual")).toBe(2400);
   });
 
   it("returns display names", () => {
@@ -71,7 +92,14 @@ describe("stripe plans", () => {
     }
     expect(inject).toContain("if (!value || isPlaceholderValue(key, value)) continue");
     expect(checkout).toContain("resolveStripePriceId");
-    expect(checkout).toContain("OWNER_DECISION_PENDING");
+    expect(checkout).toContain("Paid checkout is not live");
+    expect(checkout).not.toContain("OWNER_DECISION_PENDING");
+    const subscribe = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), "../../app/api/stripe/subscribe/route.ts"),
+      "utf8"
+    );
+    expect(subscribe).toContain("Paid checkout is not live");
+    expect(subscribe).not.toContain("OWNER_DECISION_PENDING");
     const saved = PRICE_ENV_KEYS.map((key) => [key, process.env[key]] as const);
     for (const key of PRICE_ENV_KEYS) delete process.env[key];
     try {

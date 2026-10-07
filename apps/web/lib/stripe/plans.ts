@@ -2,17 +2,27 @@ export type SubscriptionPlan = "athlete" | "team" | "coach";
 
 export type BillingPeriod = "monthly" | "annual";
 
+/**
+ * Shown on annual plans as the monthly equivalent.
+ * The yearly charge is 12 × this figure, not 12 × the monthly plan price.
+ */
+export const PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR: Record<SubscriptionPlan, number> = {
+  athlete: 9,
+  team: 24,
+  coach: 24
+};
+
 export const PLAN_PRICES_EUR: Record<SubscriptionPlan, Record<BillingPeriod, number>> = {
-  athlete: { monthly: 12, annual: 9 },
-  team: { monthly: 29, annual: 24 },
-  coach: { monthly: 29, annual: 24 }
+  athlete: { monthly: 12, annual: PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR.athlete * 12 },
+  team: { monthly: 29, annual: PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR.team * 12 },
+  coach: { monthly: 29, annual: PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR.coach * 12 }
 };
 
 export function planAmountCents(plan: SubscriptionPlan, period: BillingPeriod): number {
   return PLAN_PRICES_EUR[plan][period] * 100;
 }
 
-/** Stripe recurring interval for `planAmountCents`. Annual amounts are per year, not per month. */
+/** Stripe recurring interval for `planAmountCents`. Annual `unit_amount` is the yearly total. */
 export function planRecurringInterval(period: BillingPeriod): "month" | "year" {
   return period === "annual" ? "year" : "month";
 }

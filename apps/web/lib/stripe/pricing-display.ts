@@ -1,4 +1,5 @@
 import {
+  PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR,
   PLAN_PRICES_EUR,
   planRecurringInterval,
   type BillingPeriod,
@@ -15,7 +16,10 @@ function fill(template: string, vars: Record<string, string | number>): string {
 export type PlatformPriceTemplates = {
   /** Must include `{amount}`. No hardcoded currency digits. */
   monthly: string;
-  /** Must include `{amount}`. No hardcoded currency digits. */
+  /**
+   * Must include `{equivalent}` (monthly equivalent) and `{amount}` (yearly charge).
+   * No hardcoded currency digits.
+   */
   annual: string;
 };
 
@@ -26,16 +30,22 @@ export type PricingHeroCopy = PlatformPriceTemplates & {
 
 /**
  * Marketing prices come from `PLAN_PRICES_EUR` (checkout `unit_amount` when no
- * Stripe price id is configured). Annual amounts use `planRecurringInterval`
- * (`year`), the same interval `createLiveSubscription` bills.
+ * Stripe price id is configured). Annual copy also shows
+ * `PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR`. The yearly charge is 12 × that
+ * equivalent, billed on `planRecurringInterval` (`year`).
  */
 export function planPriceLabel(
   plan: SubscriptionPlan,
   period: BillingPeriod,
   templates: PlatformPriceTemplates
 ): string {
-  const template = period === "annual" ? templates.annual : templates.monthly;
-  return fill(template, { amount: PLAN_PRICES_EUR[plan][period] });
+  if (period === "annual") {
+    return fill(templates.annual, {
+      equivalent: PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR[plan],
+      amount: PLAN_PRICES_EUR[plan].annual
+    });
+  }
+  return fill(templates.monthly, { amount: PLAN_PRICES_EUR[plan].monthly });
 }
 
 export function athletePlatformSurfaces(

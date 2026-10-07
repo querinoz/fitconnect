@@ -149,11 +149,14 @@ export default function PricingPage() {
                   <h3 className="font-display text-xl font-bold">{plan.name}</h3>
                   <p className="mt-1 text-sm text-ink-400 min-h-[44px]">{plan.desc}</p>
                   {priceLabel ? (
-                    <div className="mt-5 flex items-baseline gap-1">
-                      <span className="text-4xl font-bold font-display gradient-text">
-                        {priceLabel}
-                      </span>
-                    </div>
+                    <p
+                      className={cn(
+                        "mt-5 font-bold font-display gradient-text leading-snug text-balance",
+                        period === "annual" ? "text-lg sm:text-xl" : "text-4xl"
+                      )}
+                    >
+                      {priceLabel}
+                    </p>
                   ) : null}
                   <ul className="mt-5 space-y-2.5 flex-1">
                     {plan.features.map((f) => (

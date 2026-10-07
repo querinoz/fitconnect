@@ -1209,7 +1209,7 @@ export const de = {
     subtitle:
       "{price} für die Plattform. Den Tarif deines Coaches legt er selbst fest. Keine versteckten Sitzungsgebühren. Keine 12-Monats-Verträge. Pause, wann immer du sie brauchst.",
     platformPriceMonthly: "{amount} €/Monat",
-    platformPriceAnnual: "{amount} €/Jahr",
+    platformPriceAnnual: "{equivalent} €/Monat, jährlich abgerechnet ({amount} €/Jahr)",
     monthly: "Monatlich",
     annual: "Jährlich",
     saveBadge: "Jährlich",

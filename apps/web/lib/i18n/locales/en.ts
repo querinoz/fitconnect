@@ -1311,7 +1311,7 @@ export const en: Dict = {
     subtitle:
       "{price} for the platform. Your coach's rate is whatever they set. No hidden session fees. No 12-month contracts. Pause whenever your life needs it.",
     platformPriceMonthly: "€{amount}/mo",
-    platformPriceAnnual: "€{amount}/year",
+    platformPriceAnnual: "€{equivalent}/mo, billed annually (€{amount}/year)",
     monthly: "Monthly",
     annual: "Annual",
     saveBadge: "Annual",

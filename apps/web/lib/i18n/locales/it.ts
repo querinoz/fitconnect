@@ -1208,7 +1208,7 @@ export const it = {
     subtitle:
       "{price} per la piattaforma. La tariffa del coach è quella che imposta lui. Nessun costo nascosto sulle sessioni. Nessun contratto di 12 mesi. Metti in pausa quando ti serve.",
     platformPriceMonthly: "{amount} €/mese",
-    platformPriceAnnual: "{amount} €/anno",
+    platformPriceAnnual: "{equivalent} €/mese, fatturato annualmente ({amount} €/anno)",
     monthly: "Mensile",
     annual: "Annuale",
     saveBadge: "Jährlich",

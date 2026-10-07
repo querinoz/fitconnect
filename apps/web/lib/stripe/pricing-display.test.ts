@@ -8,8 +8,14 @@ import { es } from "../i18n/locales/es";
 import { fr } from "../i18n/locales/fr";
 import { it as itLocale } from "../i18n/locales/it";
 import { pt } from "../i18n/locales/pt";
-import { athletePlatformSurfaces } from "./pricing-display";
-import { PLAN_PRICES_EUR, type BillingPeriod } from "./plans";
+import { athletePlatformSurfaces, planPriceLabel } from "./pricing-display";
+import {
+  PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR,
+  PLAN_PRICES_EUR,
+  planAmountCents,
+  type BillingPeriod,
+  type SubscriptionPlan
+} from "./plans";
 
 const locales = { de, en, es, fr, it: itLocale, pt };
 const periods: BillingPeriod[] = ["monthly", "annual"];
@@ -33,6 +39,7 @@ describe("pricing hero and athlete card", () => {
       expect(copy.subtitle).not.toMatch(/€\s*\d|\d+\s*€/);
       expect(copy.platformPriceMonthly).toContain("{amount}");
       expect(copy.platformPriceAnnual).toContain("{amount}");
+      expect(copy.platformPriceAnnual).toContain("{equivalent}");
       expect(copy.platformPriceMonthly).not.toMatch(/\d/);
       expect(copy.platformPriceAnnual).not.toMatch(/\d/);
 
@@ -43,19 +50,74 @@ describe("pricing hero and athlete card", () => {
           annual: copy.platformPriceAnnual
         });
         const sourced = PLAN_PRICES_EUR.athlete[period];
+        const expectedAmounts =
+          period === "annual"
+            ? [PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR.athlete, sourced]
+            : [sourced];
         expect(surfaces.amountEur).toBe(sourced);
         expect(surfaces.hero).toContain(surfaces.athletePrice);
-        expect(currencyAmounts(surfaces.hero)).toEqual([sourced]);
+        expect(currencyAmounts(surfaces.hero)).toEqual(expectedAmounts);
         expect(currencyAmounts(surfaces.athletePrice)).toEqual(currencyAmounts(surfaces.hero));
         expect(surfaces.interval).toBe(period === "annual" ? "year" : "month");
         const template =
           period === "annual" ? copy.platformPriceAnnual : copy.platformPriceMonthly;
-        expect(surfaces.athletePrice).toBe(template.replaceAll("{amount}", String(sourced)));
+        const filled =
+          period === "annual"
+            ? template
+                .replaceAll("{equivalent}", String(PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR.athlete))
+                .replaceAll("{amount}", String(sourced))
+            : template.replaceAll("{amount}", String(sourced));
+        expect(surfaces.athletePrice).toBe(filled);
       }
     }
   );
 
-  it("fails if the annual hero still says per month", () => {
+  it("annual copy in all six locales shows the monthly equivalent and the yearly total", () => {
+    const athleteAnnual: Record<string, string> = {
+      en: "€9/mo, billed annually (€108/year)",
+      pt: "€9/mês, faturado anualmente (€108/ano)",
+      es: "9 €/mes, facturado anualmente (108 €/año)",
+      fr: "9 €/mois, facturé annuellement (108 €/an)",
+      de: "9 €/Monat, jährlich abgerechnet (108 €/Jahr)",
+      it: "9 €/mese, fatturato annualmente (108 €/anno)"
+    };
+    const teamAnnual: Record<string, string> = {
+      en: "€24/mo, billed annually (€288/year)",
+      pt: "€24/mês, faturado anualmente (€288/ano)",
+      es: "24 €/mes, facturado anualmente (288 €/año)",
+      fr: "24 €/mois, facturé annuellement (288 €/an)",
+      de: "24 €/Monat, jährlich abgerechnet (288 €/Jahr)",
+      it: "24 €/mese, fatturato annualmente (288 €/anno)"
+    };
+    const paidPlans: SubscriptionPlan[] = ["athlete", "team", "coach"];
+
+    for (const [code, dict] of Object.entries(locales)) {
+      const copy = dict.pricingPage;
+      const templates = {
+        monthly: copy.platformPriceMonthly,
+        annual: copy.platformPriceAnnual
+      };
+      const surfaces = athletePlatformSurfaces("annual", {
+        subtitle: copy.subtitle,
+        ...templates
+      });
+      expect(surfaces.athletePrice, code).toBe(athleteAnnual[code]);
+      expect(surfaces.hero, code).toContain(athleteAnnual[code]);
+      expect(surfaces.hero, code).not.toMatch(/€\s*9\s*\/\s*(year|ano|año|an\b|Jahr|anno)/);
+      expect(planPriceLabel("team", "annual", templates), code).toBe(teamAnnual[code]);
+      expect(planPriceLabel("coach", "annual", templates), code).toBe(teamAnnual[code]);
+      expect(surfaces.athletePrice, code).not.toMatch(/€\s*9\s*\/\s*year|€9\/ano|9 €\/Jahr|9 €\/anno|9 €\/año|9 €\/an\b/);
+      expect(teamAnnual[code], code).not.toMatch(/€24\/year|€24\/ano|24 €\/Jahr|24 €\/anno|24 €\/año|24 €\/an\b/);
+
+      for (const plan of paidPlans) {
+        const equivalent = PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR[plan];
+        expect(planAmountCents(plan, "annual"), `${code} ${plan}`).toBe(equivalent * 12 * 100);
+        expect(PLAN_PRICES_EUR[plan].monthly, plan).toBe(plan === "athlete" ? 12 : 29);
+      }
+    }
+  });
+
+  it("fails if the annual label is only a per-month rate or the monthly-equivalent per year", () => {
     for (const [code, dict] of Object.entries(locales)) {
       const copy = dict.pricingPage;
       const surfaces = athletePlatformSurfaces("annual", {
@@ -63,13 +125,20 @@ describe("pricing hero and athlete card", () => {
         monthly: copy.platformPriceMonthly,
         annual: copy.platformPriceAnnual
       });
-      const annualAmount = String(PLAN_PRICES_EUR.athlete.annual);
-      const monthLabeled = copy.platformPriceMonthly.replaceAll("{amount}", annualAmount);
+      const yearly = String(PLAN_PRICES_EUR.athlete.annual);
+      const equivalent = String(PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR.athlete);
+      const monthLabeledWithYearly = copy.platformPriceMonthly.replaceAll("{amount}", yearly);
+      const monthLabeledWithEquivalent = copy.platformPriceMonthly.replaceAll("{amount}", equivalent);
       expect(surfaces.interval, code).toBe("year");
       expect(surfaces.hero, code).toContain(surfaces.athletePrice);
-      expect(surfaces.hero, code).not.toContain(monthLabeled);
-      expect(surfaces.athletePrice, code).not.toContain(copy.perMonth);
-      expect(surfaces.hero, code).not.toMatch(/\/mês|\/mo\b/);
+      expect(surfaces.hero, code).not.toContain(monthLabeledWithYearly);
+      expect(surfaces.athletePrice, code).not.toBe(monthLabeledWithEquivalent);
+      expect(currencyAmounts(surfaces.athletePrice), code).toEqual([
+        PLAN_ANNUAL_MONTHLY_EQUIVALENT_EUR.athlete,
+        PLAN_PRICES_EUR.athlete.annual
+      ]);
+      expect(surfaces.athletePrice, code).toContain(yearly);
+      expect(PLAN_PRICES_EUR.athlete.annual).toBe(108);
     }
   });
 

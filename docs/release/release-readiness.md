@@ -1,6 +1,6 @@
 # Release Readiness — Full Spectrum Mission
 
-Annual pricing is `OWNER_DECISION_PENDING`. See [ANNUAL_PRICING_OWNER_DECISION.md](./ANNUAL_PRICING_OWNER_DECISION.md). Do not turn annual billing on until Eduardo decides.
+Annual pricing is `DECIDED` (Eduardo, 2026-10-07 12:18 PT): Athlete €108/year (€9/month equivalent), Team and Coach €288/year (€24/month equivalent). See [ANNUAL_PRICING_OWNER_DECISION.md](./ANNUAL_PRICING_OWNER_DECISION.md). Paid checkout stays not live while `STRIPE_PRICE_*` env price IDs are unset.
 
 **RELEASE STATUS: BLOCKED**
 

@@ -145,10 +145,9 @@ export async function createLiveSubscription(
   const successPath = input.successPath?.startsWith("/") ? input.successPath : "/dashboard";
   const cancelPath = input.cancelPath?.startsWith("/") ? input.cancelPath : "/pricing";
   const period = input.period ?? "monthly";
-  // OWNER_DECISION_PENDING (Eduardo). Annual plans must not go live unannounced.
-  // resolveStripePriceId is null while STRIPE_PRICE_* is unset, so no Stripe Price
-  // is attached. Setting STRIPE_PRICE_* would turn catalog billing on. Wait for
-  // Eduardo. Do not add a price. Do not change plan amounts.
+  // Paid checkout is not live while STRIPE_PRICE_* is unset, blank, or a placeholder.
+  // resolveStripePriceId returns null, so no Stripe Price is attached.
+  // Do not create a Stripe Price here. Annual unit_amount is the yearly total.
   const priceId = resolveStripePriceId(plan, period);
   const amountCents = planAmountCents(plan, period);
 

@@ -1207,7 +1207,7 @@ export const fr = {
     subtitle:
       "{price} pour la plateforme. Le tarif de votre coach est celui qu'il fixe. Pas de frais cachés. Pas de contrat de 12 mois. Mettez en pause quand vous en avez besoin.",
     platformPriceMonthly: "{amount} €/mois",
-    platformPriceAnnual: "{amount} €/an",
+    platformPriceAnnual: "{equivalent} €/mois, facturé annuellement ({amount} €/an)",
     monthly: "Mensuel",
     annual: "Annuel",
     saveBadge: "Annuel",
