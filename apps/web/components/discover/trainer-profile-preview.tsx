@@ -59,7 +59,7 @@ export function TrainerProfilePreview({ trainer, compact = false }: TrainerProfi
         </span>
         <span className="inline-flex items-center gap-1 font-semibold text-amber-400">
           <Star className="h-3.5 w-3.5 fill-current" />
-          {trainer.rating.toFixed(1)} ({trainer.reviews})
+          Rating and reviews · NOT_VERIFIED
         </span>
         <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${availabilityTone[availability]}`}>
           <span className="h-1.5 w-1.5 rounded-full bg-current" />
@@ -112,7 +112,7 @@ export function TrainerProfilePreview({ trainer, compact = false }: TrainerProfi
             <Calendar className="h-4 w-4" /> Book session
           </Button>
           <Button className="w-full" variant="outline" size="lg">
-            <Video className="h-4 w-4" /> Free 15-min intro
+            <Video className="h-4 w-4" /> Intro call · NOT_VERIFIED
           </Button>
           <Button className="w-full" variant="ghost" size="sm">
             <MessageSquare className="h-4 w-4" /> Message

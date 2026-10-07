@@ -6,7 +6,7 @@ import { Cta } from "@/components/cta";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PROGRAMS, SPORTS, TRAINERS, type Sport } from "@/lib/data";
 import { Calendar, Search, ShieldCheck, Users, Award } from "lucide-react";
-import { formatPrice, formatCompact } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/lib/i18n-provider";
 import {
@@ -62,9 +62,9 @@ export default function ProgramsPage() {
             action={<RealtimeBadge>Programs live</RealtimeBadge>}
           />
           <div className="mt-8 grid gap-3 sm:grid-cols-3 max-w-3xl">
-            <MetricTile label="Programs" value={String(PROGRAMS.length)} delta="verified coaches" tone="brand" />
+            <MetricTile label="Programs" value={String(PROGRAMS.length)} delta="in this catalog" tone="brand" />
             <MetricTile label="Sports" value={String(SPORTS.length)} delta="specialist paths" tone="volt" />
-            <MetricTile label="Avg rating" value="4.94" delta="athlete reviews" />
+            <MetricTile label="Avg rating" value="NOT_VERIFIED" delta="DATA REQUIRED" />
           </div>
         </div>
       </section>
@@ -109,7 +109,7 @@ export default function ProgramsPage() {
                 {formatPrice(featured.price)}
               </span>
               <span className="text-sm text-ink-400">
-                · {formatCompact(featured.joined)} {pp.athletesJoined}
+                · NOT_VERIFIED {pp.athletesJoined}
               </span>
             </div>
             <div className="mt-6 flex gap-3">
@@ -224,7 +224,7 @@ export default function ProgramsPage() {
                         <Calendar className="h-3 w-3" /> {p.weeks} wks
                       </span>
                       <span className="flex items-center gap-1">
-                        <Users className="h-3 w-3" /> {formatCompact(p.joined)}
+                        <Users className="h-3 w-3" /> NOT_VERIFIED
                       </span>
                       <span className="font-semibold text-ink-50 tabular-nums">
                         {formatPrice(p.price)}

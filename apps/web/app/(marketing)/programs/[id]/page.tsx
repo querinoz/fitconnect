@@ -17,7 +17,7 @@ import {
   RealtimeBadge,
   SectionHeader
 } from "@/components/ui-glass/premium-system";
-import { ArrowLeft, Award, Check, ShieldCheck, Star } from "lucide-react";
+import { ArrowLeft, Award, Check, ShieldCheck } from "lucide-react";
 import { useParams } from "next/navigation";
 
 export default function ProgramDetailPage() {
@@ -202,10 +202,7 @@ export default function ProgramDetailPage() {
         <h2 className="text-sm uppercase tracking-[0.18em] text-ink-400 mb-4">Athlete results</h2>
         <PremiumCard className="p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
-            ))}
-            <span className="text-sm text-ink-300">4.9 · {program.joined} athletes</span>
+            <span className="text-sm text-ink-300">Rating and athlete count · NOT_VERIFIED</span>
           </div>
           <p className="text-sm font-semibold text-volt-400">
             &ldquo;{programReviewMetrics(program)}&rdquo;
@@ -213,7 +210,7 @@ export default function ProgramDetailPage() {
         </PremiumCard>
         <p className="mt-4 flex items-center gap-2 text-xs text-ink-500">
           <ShieldCheck className="h-4 w-4 text-brand-400" aria-hidden />
-          14-day money-back guarantee if the program isn&apos;t the right fit.
+          Refund window · NOT_VERIFIED.
         </p>
       </section>
     </main>

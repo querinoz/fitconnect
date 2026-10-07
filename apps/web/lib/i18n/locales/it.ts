@@ -32,11 +32,11 @@ export const it = {
     secondary: "Come valutiamo i coach",
     signupCta: "Inizia gratis",
     coachCta: "Diventa coach",
-    reviewsLine: "27.840 recensioni verificate",
-    rejectedTitle: "62 % rifiutati",
+    reviewsLine: "NOT_VERIFIED recensioni verificate",
+    rejectedTitle: "NOT_VERIFIED rifiutati",
     rejectedBody: "Solo i migliori specialisti entrano",
     reassurance:
-      "Intro gratuito di 15 min con ogni coach · €12/mese quando sei pronto",
+      "Intro · NOT_VERIFIED · €12/mese quando sei pronto",
     demoCta: "Apri demo live",
     fullScreenDemo: "Demo a schermo intero",
     avatarAthleteAlt: "Atleta verificata",
@@ -72,9 +72,9 @@ export const it = {
       menuCommunity: "mappa community",
       menuPricing: "prezzi",
       menuMethodology: "metodologia",
-      statAthletes: "+12k atleti",
-      statCoaches: "+500 coach",
-      statActivities: "+2M attività",
+      statAthletes: "NOT_VERIFIED atleti",
+      statCoaches: "NOT_VERIFIED coach",
+      statActivities: "NOT_VERIFIED attività",
       ctaPrimary: "INITIALIZE SESSION",
       ctaSecondary: "EXPLORE TELEMETRY"
     }
@@ -125,13 +125,13 @@ export const it = {
   landingEditorial: {
     gate: { initializing: "INITIALIZING FITCONNECT" },
     hero: {
-      badge: "FREE 15-MIN INTRO · €12/MO",
+      badge: "€12/MO PLATFORM",
       scroll: "↓ SCROLL",
-      statAthletes: "+12k",
+      statAthletes: "NOT_VERIFIED",
       statAthletesLabel: "ATHLETES",
-      statCoaches: "+500",
+      statCoaches: "NOT_VERIFIED",
       statCoachesLabel: "COACHES",
-      statRating: "4.94★",
+      statRating: "NOT_VERIFIED",
       statRatingLabel: "VALUTAZIONE"
     },
     heroElite: {
@@ -145,11 +145,11 @@ export const it = {
         "FitConnect collega coach specialisti verificati a readiness in tempo reale, telemetria wearable e feedback di sessione — ogni decisione di allenamento ha un segnale.",
       ctaPrimary: "Trova coach",
       ctaSecondary: "Guarda l'OS",
-      statCoaches: "318",
+      statCoaches: "NOT_VERIFIED",
       statCoachesLabel: "coach verificati · LOCAL DEMO",
-      statRating: "4,94",
+      statRating: "NOT_VERIFIED",
       statRatingLabel: "valutazione atleti",
-      statRejected: "62%",
+      statRejected: "NOT_VERIFIED",
       statRejectedLabel: "candidati rifiutati",
       liveSession: "Sessione live",
       liveSessionTitle: "Ricalibrazione soglia",
@@ -181,7 +181,7 @@ export const it = {
         attribution: "Inês C. · FitConnect Athlete"
       },
       coach: {
-        text: "I grew revenue 340% in year one. The platform handles payments — I handle athletes.",
+        text: "Revenue growth · NOT_VERIFIED. The platform handles payments — I handle athletes.",
         attribution: "Tomás M. · Verified Coach"
       }
     },
@@ -190,12 +190,12 @@ export const it = {
         label: "PREDICTIVE BIOMETRICS",
         title: "Your body speaks. We translate.",
         body: "HRV, sleep, stress and training load analysis to calculate your daily Readiness Score. AI recommends intensity, timing and ideal session type.",
-        metric: "94",
+        metric: "NOT_VERIFIED",
         metricLabel: "Average score of our top athletes"
       },
       block2: {
         label: "SCIENTIFIC CURATION",
-        title: "62% of applicants are rejected.",
+        title: "NOT_VERIFIED of applicants are rejected.",
         body: "Every coach passes credential verification, technical assessment and a trial period. Only the best reach the platform.",
         metric: "318",
         metricLabel: "Active verified coaches"
@@ -207,11 +207,11 @@ export const it = {
       }
     },
     trust: {
-      rating: "4.94★",
+      rating: "NOT_VERIFIED",
       ratingLabel: "RATING",
-      reviews: "27k+",
+      reviews: "NOT_VERIFIED",
       reviewsLabel: "REVIEWS",
-      rejected: "62%",
+      rejected: "NOT_VERIFIED",
       rejectedLabel: "REJECTED",
       retention: "18 mo",
       retentionLabel: "AVG RETENTION",
@@ -228,7 +228,7 @@ export const it = {
       subheadline: "Free intro. No commitment.",
       primary: "Find a coach →",
       secondary: "See live demo",
-      footer: "4.94★ · 27k reviews · Cancel anytime"
+      footer: "Reviews · NOT_VERIFIED · Cancel anytime"
     },
     navPill: {
       demo: "Demo",
@@ -396,8 +396,8 @@ export const it = {
     voltline: "Voltline"
   },
   trustStrip: {
-    reviews: "4,94 ★ · 27k+ verifizierte Bewertungen",
-    rejected: "62 % der Bewerbungen abgelehnt",
+    reviews: "NOT_VERIFIED · NOT_VERIFIED verifizierte Bewertungen",
+    rejected: "NOT_VERIFIED der Bewerbungen abgelehnt",
     coaches: "Coach verificati nel marketplace"
   },
   featuredCoaches: {
@@ -405,7 +405,7 @@ export const it = {
     title: "Trainiere mit",
     titleAccent: "Elite-Spezialisten",
     subtitle:
-      "Certifications vérifiées, avis réels, intro gratuite de 15 min avec chaque coach.",
+      "Certifications vérifiées, avis réels, intro · NOT_VERIFIED.",
     bookIntro: "Kostenloses Intro buchen",
     perHour: "/Stunde",
     sessions: "séances",
@@ -480,7 +480,7 @@ export const it = {
     items: [
       {
         title: "Specialisti verificati",
-        body: "Ogni trainer viene intervistato e validiamo le certificazioni presso l'ente emittente. Tasso di accettazione del 38 %."
+        body: "Ogni trainer viene intervistato e validiamo le certificazioni presso l'ente emittente. Tasso di accettazione del NOT_VERIFIED."
       },
       {
         title: "Sala video HD integrata",
@@ -492,7 +492,7 @@ export const it = {
       },
       {
         title: "Pagamenti Stripe Connect",
-        body: "I coach trattengono l'85 % — il più alto del settore. Pacchetti, abbonamenti e rimborsi gestiti per te."
+        body: "I coach trattengono l'85 %. Pacchetti, abbonamenti e rimborsi gestiti per te."
       },
       {
         title: "Coaching attento al recupero",
@@ -515,7 +515,7 @@ export const it = {
         body: "Programmi firmati da coach di riferimento. I conteggi di completamento restano non pubblicati finché non ci sono dati di produzione."
       },
       {
-        title: "Chiamata intro gratuita di 15 min",
+        title: "Intro · NOT_VERIFIED",
         body: "Prova ogni coach senza rischi. Cambia quando vuoi. Il tuo profilo atleta ti segue."
       },
       {
@@ -551,19 +551,19 @@ export const it = {
       free: [
         "Navigazione illimitata",
         "Salva 10 preferiti",
-        "Leggi oltre 27.000 recensioni",
+        "Leggi oltre NOT_VERIFIED recensioni",
         "Quiz per trovare un coach"
       ],
       athlete: [
         "Prenotazioni illimitate",
-        "Intro gratuita di 15 min con ogni coach",
+        "Intro · NOT_VERIFIED",
         "Dashboard atleta completa (HRV, sonno, IA)",
         "Accesso alla libreria programmi",
-        "Supporto prioritario · risposta < 2 h"
+        "Supporto prioritario · risposta NOT_VERIFIED"
       ],
       coach: [
-        "Fino a 50 clienti attivi",
-        "Costruttore piani + libreria di 600+ esercizi",
+        "Clienti attivi · limite NOT_VERIFIED",
+        "Costruttore piani + libreria di esercizi",
         "Pagamenti Stripe Connect",
         "Strumenti marketing + inserzioni in evidenza",
         "Dashboard trainer + analytics"
@@ -586,11 +586,11 @@ export const it = {
       },
       {
         q: "Come funzionano i pagamenti?",
-        a: "Tutte le prenotazioni passano da Stripe Connect. I fondi vanno al trainer 24 ore dopo la sessione, con regole di rimborso complete se annulli entro i termini. I coach trattengono l'85 % di ogni prenotazione — il netto più alto di qualsiasi marketplace."
+        a: "Tutte le prenotazioni passano da Stripe Connect. I tempi di pagamento sono NOT_VERIFIED, con regole di rimborso complete se annulli entro i termini. I coach trattengono l'85 % di ogni prenotazione."
       },
       {
         q: "E se non sono soddisfatto del mio trainer?",
-        a: "Ogni coach offre una chiamata intro gratuita di 15 minuti e puoi cambiare trainer in qualsiasi momento. Gli abbonamenti si possono mettere in pausa — senza domande — e il nostro team Coach Match ti aiuterà a trovarne un altro entro 48 ore."
+        a: "Ogni coach offre una chiamata intro · NOT_VERIFIED e puoi cambiare trainer in qualsiasi momento. Gli abbonamenti si possono mettere in pausa — senza domande — Il tempo di re-pair è NOT_VERIFIED."
       },
       {
         q: "Supportate atleti multi-sport?",
@@ -606,21 +606,21 @@ export const it = {
       },
       {
         q: "Esiste un'opzione gratuita?",
-        a: "Sì — il piano gratuito ti permette di navigare, salvare 10 preferiti e leggere oltre 27.000 recensioni verificate. Paghi solo quando prenoti una sessione o ti unisci a un programma."
+        a: "Sì — il piano gratuito ti permette di navigare, salvare 10 preferiti e leggere oltre NOT_VERIFIED recensioni verificate. Paghi solo quando prenoti una sessione o ti unisci a un programma."
       }
     ]
   },
   cta: {
-    pill: "Coorte primaverile aperta — 312 posti rimasti",
+    pill: "Dimensione coorte · NOT_VERIFIED",
     title1: "Il tuo",
     titleAccent: "anno più forte",
     title2: "inizia domani alle 8.",
     subtitle:
-      "Unisciti a 184.512 atleti che hanno finalmente trovato un coach che conosce davvero il loro sport. Gratis per iniziare. Gratis per provare ogni coach. 12 €/mese quando sei pronto.",
+      "Unisciti a NOT_VERIFIED atleti che hanno finalmente trovato un coach che conosce davvero il loro sport. Gratis per iniziare. Gratis per provare ogni coach. 12 €/mese quando sei pronto.",
     primary: "Abbinami in 60 secondi",
     secondary: "Pubblica i tuoi servizi di coaching",
     reassurance:
-      "Nessuna carta di credito · Intro gratuita di 15 min con ogni coach · Annulla quando vuoi"
+      "Nessuna carta di credito · Intro · NOT_VERIFIED · Annulla quando vuoi"
   },
   footer: {
     tagline:
@@ -782,7 +782,7 @@ export const it = {
   coachDashboard: {
     eyebrow: "Coach OS",
     welcome: "Bentornata, Marina.",
-    streak: "41 atleti attivi · €4.280 MTD · 94% retention 90 gg.",
+    streak: "Rosa, ricavi e retention · NOT_VERIFIED.",
     schedule: "Calendario",
     viewRoster: "Vedi roster",
     aiAlert: "Allerta readiness roster",
@@ -866,7 +866,7 @@ export const it = {
     signInSubtitle:
       "Accedi per riprendere il piano, scrivere al coach e controllare la prontezza di oggi.",
     signUpSubtitle:
-      "60 secondi per un coach vero. Naviga gratis, intro gratuita di 15 min su ogni prenotazione.",
+      "60 secondi per un coach vero. Naviga gratis, intro · NOT_VERIFIED.",
     continueWith: "Continua con",
     or: "oppure usa l'e-mail",
     emailLabel: "E-mail",
@@ -896,7 +896,7 @@ export const it = {
     ],
     demoBullets: [
       "Accessi demo (LOCAL_DEMO): Athlete / Athlete · Coach / Coach (atleta con piano Coach demo) · Admin / Admin",
-      "Intro gratuita di 15 min con ogni coach",
+      "Intro · NOT_VERIFIED",
       "Segnali di prontezza HRV + sonno dal primo giorno"
     ]
   },
@@ -916,7 +916,7 @@ export const it = {
     introLines: [
       "Ciao {name}, sono Inês — atleta {sport} livello intermedio a Lisbona.",
       "Cerco un blocco sostenibile di 8–12 settimane verso un obiettivo chiaro questo trimestre e il tuo approccio calza.",
-      "Libera per un'intro di 15 min questa settimana — mattine o dopo lavoro. Dimmi cosa ti va bene."
+      "Libera per un'intro · NOT_VERIFIED questa settimana — mattine o dopo lavoro. Dimmi cosa ti va bene."
     ]
   },
   ai: {
@@ -1036,14 +1036,14 @@ export const it = {
         detail: "Tempo medio di match: 47 secondi"
       },
       {
-        title: "Prenota un'intro gratuita di 15 min",
+        title: "Prenota un'intro · NOT_VERIFIED",
         body: "Incontra il coach top in chiamata live prima di pagare. Cambia quando vuoi — il profilo atleta ti segue. Mai più onboarding da zero.",
-        detail: "94 % riprenota lo stesso coach"
+        detail: "NOT_VERIFIED riprenota lo stesso coach"
       },
       {
         title: "Allena, traccia, evolvi",
         body: "Piani settimanali. Sessioni video live. Log di allenamento. Recupero con HRV. Guarda la dashboard illuminarsi di PR — e il coach adattarsi in tempo reale.",
-        detail: "73 % raggiunge l'obiettivo a 90 giorni"
+        detail: "NOT_VERIFIED raggiunge l'obiettivo a 90 giorni"
       }
     ]
   },
@@ -1057,13 +1057,13 @@ export const it = {
       {
         title: "Specialisti verificati, non generalisti",
         body: "Ogni coach viene intervistato; ogni certificato è verificato presso l'ente emittente.",
-        metric: "62%",
+        metric: "NOT_VERIFIED",
         metricLabel: "di candidature rifiutate"
       },
       {
         title: "I coach rispondono più in fretta del capo",
         body: "Tempo mediano di risposta al primo messaggio sulla piattaforma — misurato ogni settimana.",
-        metric: "<2h",
+        metric: "NOT_VERIFIED",
         metricLabel: "tempo medio risposta coach"
       },
       {
@@ -1080,13 +1080,13 @@ export const it = {
       },
       {
         title: "Intro gratuita, ogni coach",
-        body: "Parla 15 minuti con una persona reale prima che si muova un solo euro.",
-        metric: "94%",
+        body: "Un'intro cronometrata prima del pagamento è NOT_VERIFIED.",
+        metric: "NOT_VERIFIED",
         metricLabel: "riprenotano lo stesso coach"
       },
       {
         title: "85 % netto per i coach",
-        body: "Il payout più alto su qualsiasi marketplace di coaching specializzato. Depositi diretti Stripe Connect.",
+        body: "Confronto payout · NOT_VERIFIED. Depositi diretti Stripe Connect.",
         metric: "85%",
         metricLabel: "quota netta coach"
       }
@@ -1114,7 +1114,7 @@ export const it = {
       }
     ],
     ctaTitle: "Pronto per il vero?",
-    ctaBody: "Specialisti verificati nel marketplace. Intro gratuita di 15 min con ogni coach elencato.",
+    ctaBody: "Specialisti verificati nel marketplace. Intro · NOT_VERIFIED.",
     ctaButton: "Trova il tuo specialista"
   },
   comparison: {
@@ -1180,7 +1180,7 @@ export const it = {
   },
   programsPage: {
     eyebrow: "Programmbibliothek",
-    titleLine1: "84 Signatur-Programme.",
+    titleLine1: "Signatur-Programme.",
     titleAccent: "Geschrieben von den Coaches, die sie leiten.",
     subtitle:
       "Testés, fondés sur les preuves, avec RPE. Chaque programme inclut des check-ins hebdomadaires et des mises à jour à vie.",
@@ -1209,7 +1209,7 @@ export const it = {
       "12 €/Monat pour la plateforme. Le tarif de votre coach est celui qu'il fixe. Pas de frais cachés. Pas de contrat de 12 mois. Mettez en pause quand vous en avez besoin.",
     monthly: "Monatlich",
     annual: "Jährlich",
-    saveBadge: "25 % sparen",
+    saveBadge: "Jährlich",
     perMonth: "/Monat",
     billedAnnually: "jährlich abgerechnet",
     sessionRatesTitle: "Preise de séance typiques par sport",
@@ -1224,11 +1224,11 @@ export const it = {
     plans: {
       free: {
         name: "Kostenlos",
-        desc: "Découvrez les coaches, lisez 27 000+ avis, enregistrez des favoris.",
+        desc: "Découvrez les coaches, lisez NOT_VERIFIED avis, enregistrez des favoris.",
         cta: "Kostenlos starten",
         features: [
           "Navigation illimitée",
-          "10 favoris",
+          "favoris",
           "Quiz coach",
           "Tous les avis",
           "Support par e-mail"
@@ -1240,10 +1240,10 @@ export const it = {
         cta: "Commencer Athlet",
         features: [
           "Réservations illimitées",
-          "Intro gratuite de 15 min avec chaque coach",
+          "Intro · NOT_VERIFIED",
           "Tableau complet (HRV, sommeil, entraînement IA)",
           "Programmbibliothek + mises à jour",
-          "Support prioritaire · < 2 h",
+          "Support prioritaire · NOT_VERIFIED",
           "Réservations conscientes de la récupération",
           "Community et clubs"
         ]
@@ -1253,7 +1253,7 @@ export const it = {
         desc: "Pour les familles, clubs et partenaires d'entraînement.",
         cta: "Commencer Team",
         features: [
-          "Jusqu'à 5 profils athlète",
+          "Profils athlète · limite NOT_VERIFIED",
           "Calendrier partagé",
           "Réduction sur les séances de groupe (-15 %)",
           "Facturation familiale",
@@ -1265,8 +1265,8 @@ export const it = {
         desc: "Gérez votre activité dans une app. Behalte 85 %.",
         cta: "Als Coach bewerben",
         features: [
-          "Jusqu'à 50 clients actifs",
-          "Créateur de plans + 600 exercices",
+          "Clients actifs · limite NOT_VERIFIED",
+          "Créateur de plans + bibliothèque d'exercices",
           "Paiements Stripe Connect",
           "Marketing et annonces en vedette",
           "Analytiques et rétention",
@@ -1277,7 +1277,7 @@ export const it = {
     },
     reassurance: [
       {
-        title: "Intro gratuite de 15 min",
+        title: "Intro · NOT_VERIFIED",
         body: "Avec chaque coach. Votre profil athlète vous suit si vous changez."
       },
       {
@@ -1286,7 +1286,7 @@ export const it = {
       },
       {
         title: "Revenu net honnête",
-        body: "Les coaches gardent 85 % — le revenu net le plus élevé du marché."
+        body: "Les coaches gardent 85 %."
       }
     ],
     faqs: [
@@ -1296,11 +1296,11 @@ export const it = {
       },
       {
         q: "Prenez-vous une commission sur les coaches ?",
-        a: "Oui — 15 %. Les coaches gardent 85 %, le revenu net le plus élevé du marché."
+        a: "Oui — 15 %. Les coaches gardent 85 %."
       },
       {
         q: "Que se passe-t-il si mon coach annule ?",
-        a: "Remboursement intégral + 25 % de crédit. Nouveau match sous 48 h."
+        a: "Remboursement intégral + NOT_VERIFIED de crédit. Nouveau match · délai NOT_VERIFIED."
       },
       {
         q: "Puis-je annuler à tout moment ?",
@@ -1313,13 +1313,13 @@ export const it = {
     title: "Coache deinen Sport.",
     titleAccent: "Behalte 85 %.",
     subtitle:
-      "Marketplace pour athlètes vérifiés et conscients de la récupération. Médiane de 3 420 €/Monat en 90 jours.",
+      "Marketplace pour athlètes vérifiés et conscients de la récupération. Médiane de NOT_VERIFIED/Monat en 90 jours.",
     applyCta: "Jetzt bewerben",
     seeEarnings: "Coach-Einnahmen ansehen",
     perks: [
       {
         title: "Gardez 85 % de chaque réservation",
-        body: "Revenu net leader — nous publions le P&L."
+        body: "Frais de plateforme 15 %. Les coaches gardent 85 % des réservations payées. P&L publié · NOT_VERIFIED."
       },
       {
         title: "Vidéo HD et planning gratuits",
@@ -1330,12 +1330,12 @@ export const it = {
         body: "Fonds sur votre compte 24 h après la séance."
       },
       {
-        title: "Mis en avant pour 184 512 athlètes",
+        title: "Mise en avant · audience NOT_VERIFIED",
         body: "Marketing inclus. Vedettes méritées."
       },
       {
         title: "Plans et bibliothèque d'exercices",
-        body: "600+ exercices, blocs personnalisés."
+        body: "exercices, blocs personnalisés."
       },
       {
         title: "Badge coach vérifié",
@@ -1363,9 +1363,9 @@ export const it = {
     ],
     earningsSource:
       "Quelle: cohorte active Q1 2026, revenus bruts (vérifiés Stripe).",
-    floatingMedian: "3 420 € / mois",
+    floatingMedian: "NOT_VERIFIED / mois",
     floatingMedianSub: "Médiane au mois 4",
-    floatingAthletes: "+12 nouveaux athlètes",
+    floatingAthletes: "NOT_VERIFIED",
     floatingAthletesSub: "Cette semaine · auto-match",
     voices: [
       {
@@ -1471,9 +1471,9 @@ export const it = {
     {
       title: "Echte Verifizierung",
       subtitle: "Certifications validées",
-      body: "Chaque certificat est vérifié. Entretien de 30 min. 38 % de candidats refusés.",
+      body: "Chaque certificat est vérifié. Entretien de 30 min. NOT_VERIFIED de candidats refusés.",
       metricLabel: "Taux de refus",
-      metricValue: "62 %",
+      metricValue: "NOT_VERIFIED",
       citation: "Onboarding 2026, Trust & Safety"
     },
     {
@@ -1481,13 +1481,13 @@ export const it = {
       subtitle: "Le tableau athlète dit la vérité",
       body: "Allure, puissance, HRV, RPE, sommeil — au même endroit.",
       metricLabel: "Objectifs atteints à temps",
-      metricValue: "73 %",
+      metricValue: "NOT_VERIFIED",
       citation: "Cohorte 2026 S1"
     },
     {
       title: "Kostenloses Intro, immer",
       subtitle: "Ne payez jamais avant d'avoir parlé à un humain",
-      body: "Appel de 15 min sur chaque profil avant le premier euro.",
+      body: "Intro sur chaque profil · NOT_VERIFIED avant le premier euro.",
       metricLabel: "Changement sous 30 jours",
       metricValue: "<5 %",
       citation: "Analyse de churn 2026"
@@ -1497,7 +1497,7 @@ export const it = {
       subtitle: "Vinyasa lundi, BJJ mercredi, intervalles samedi",
       body: "Nous vous modélisons comme un athlète sur plusieurs disciplines. La récupération compte tout.",
       metricLabel: "Utilisateurs multi-sport",
-      metricValue: "61 %",
+      metricValue: "NOT_VERIFIED",
       citation: "Analyse utilisateurs 2026"
     }
   ],
@@ -1509,7 +1509,7 @@ export const it = {
     ogDescription:
       "Scopri, prenota e allenati con i migliori coach sportivi al mondo.",
     twitterDescription:
-      "Coach d'élite per ogni sport. IA Readiness, sync Strava e intro gratuita di 15 min."
+      "Coach d'élite per ogni sport. IA Readiness, sync Strava e intro · NOT_VERIFIED."
   },
   zenith: {
     viewAll: "Vedi tutto",

@@ -40,7 +40,7 @@ export function DemoCoachFlip({ className }: { className?: string }) {
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="h-3 w-3 fill-current" />
                   ))}
-                  <span className="ml-1 text-ink-200 font-semibold">4.97</span>
+                  <span className="ml-1 text-ink-200 font-semibold">NOT_VERIFIED</span>
                   <span className="ml-1 text-ink-500">{w.reviews}</span>
                 </div>
               </div>

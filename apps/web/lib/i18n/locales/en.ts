@@ -34,11 +34,11 @@ export const en: Dict = {
     secondary: "How we vet coaches",
     signupCta: "Start free",
     coachCta: "Become a coach",
-    reviewsLine: "27,840 verified reviews",
-    rejectedTitle: "62% rejected",
+    reviewsLine: "NOT_VERIFIED verified reviews",
+    rejectedTitle: "NOT_VERIFIED rejected",
     rejectedBody: "Only the top specialists make it on",
     reassurance:
-      "Free 15-min intro with every coach · €12/mo platform when you're ready",
+      "Intro call · NOT_VERIFIED · €12/mo platform when you're ready",
     demoCta: "See live demo",
     fullScreenDemo: "Full-screen demo",
     avatarAthleteAlt: "Verified athlete",
@@ -74,9 +74,9 @@ export const en: Dict = {
       menuCommunity: "community map",
       menuPricing: "pricing",
       menuMethodology: "methodology",
-      statAthletes: "+12k athletes",
-      statCoaches: "+500 coaches",
-      statActivities: "+2M activities",
+      statAthletes: "NOT_VERIFIED athletes",
+      statCoaches: "NOT_VERIFIED coaches",
+      statActivities: "NOT_VERIFIED activities",
       ctaPrimary: "INITIALIZE SESSION",
       ctaSecondary: "EXPLORE TELEMETRY"
     }
@@ -183,13 +183,13 @@ export const en: Dict = {
       roster: "Squad readiness · LOCAL_DEMO"
     },
     hero: {
-      badge: "FREE 15-MIN INTRO · €12/MO",
+      badge: "€12/MO PLATFORM",
       scroll: "↓ SCROLL",
-      statAthletes: "+12k",
+      statAthletes: "NOT_VERIFIED",
       statAthletesLabel: "ATHLETES",
-      statCoaches: "+500",
+      statCoaches: "NOT_VERIFIED",
       statCoachesLabel: "COACHES",
-      statRating: "4.94★",
+      statRating: "NOT_VERIFIED",
       statRatingLabel: "RATING"
     },
     heroElite: {
@@ -208,11 +208,11 @@ export const en: Dict = {
         "FitConnect is the operating system for athletes and coaches: readiness, training load, booking, and session intelligence on one Elite Surface.",
       ctaPrimary: "Enter Elite OS",
       ctaSecondary: "Explore system",
-      statCoaches: "318",
+      statCoaches: "NOT_VERIFIED",
       statCoachesLabel: "verified coaches · LOCAL DEMO",
-      statRating: "4.94",
+      statRating: "NOT_VERIFIED",
       statRatingLabel: "athlete rating",
-      statRejected: "62%",
+      statRejected: "NOT_VERIFIED",
       statRejectedLabel: "coach applicants rejected",
       liveSession: "Session preview",
       liveSessionTitle: "Threshold recalibration",
@@ -244,7 +244,7 @@ export const en: Dict = {
         attribution: "Inês C. · FitConnect Athlete"
       },
       coach: {
-        text: "I grew revenue 340% in year one. The platform handles payments — I handle athletes.",
+        text: "Revenue growth · NOT_VERIFIED. The platform handles payments — I handle athletes.",
         attribution: "Tomás M. · Verified Coach"
       }
     },
@@ -253,12 +253,12 @@ export const en: Dict = {
         label: "PREDICTIVE BIOMETRICS",
         title: "Your body speaks. We translate.",
         body: "HRV, sleep, stress and training load analysis to calculate your daily Readiness Score. AI recommends intensity, timing and ideal session type.",
-        metric: "94",
+        metric: "NOT_VERIFIED",
         metricLabel: "Average score of our top athletes"
       },
       block2: {
         label: "SCIENTIFIC CURATION",
-        title: "62% of applicants are rejected.",
+        title: "NOT_VERIFIED of applicants are rejected.",
         body: "Every coach passes credential verification, technical assessment and a trial period. Only the best reach the platform.",
         metric: "318",
         metricLabel: "Active verified coaches"
@@ -270,11 +270,11 @@ export const en: Dict = {
       }
     },
     trust: {
-      rating: "4.94★",
+      rating: "NOT_VERIFIED",
       ratingLabel: "RATING",
-      reviews: "27k+",
+      reviews: "NOT_VERIFIED",
       reviewsLabel: "REVIEWS",
-      rejected: "62%",
+      rejected: "NOT_VERIFIED",
       rejectedLabel: "REJECTED",
       retention: "18 mo",
       retentionLabel: "AVG RETENTION",
@@ -500,15 +500,15 @@ export const en: Dict = {
     voltline: "Voltline"
   },
   trustStrip: {
-    reviews: "4.94 ★ · 27k+ verified reviews",
-    rejected: "62% of applicants rejected",
+    reviews: "NOT_VERIFIED · NOT_VERIFIED verified reviews",
+    rejected: "NOT_VERIFIED of applicants rejected",
     coaches: "Verified coaches in the live marketplace"
   },
   featuredCoaches: {
     eyebrow: "Featured coaches",
     title: "Train with",
     titleAccent: "elite specialists",
-    subtitle: "Verified credentials, real reviews, free 15-min intro with every coach.",
+    subtitle: "Verified credentials, real reviews, intro call · NOT_VERIFIED.",
     bookIntro: "Book free intro",
     perHour: "/hour",
     sessions: "sessions",
@@ -570,7 +570,7 @@ export const en: Dict = {
   sports: {
     eyebrow: "10 sports. 0 generalists.",
     title: "A specialist for every discipline",
-    note: "Hover a tile · live counts updated 5 minutes ago"
+    note: "Counts · NOT_VERIFIED"
   },
   features: {
     eyebrow: "The complete stack",
@@ -582,7 +582,7 @@ export const en: Dict = {
     items: [
       {
         title: "Verified specialists",
-        body: "Every trainer is interviewed and certifications are validated against the issuing body. 38% acceptance rate."
+        body: "Every trainer is interviewed and certifications are validated against the issuing body. Acceptance rate · NOT_VERIFIED."
       },
       {
         title: "Built-in HD video room",
@@ -594,7 +594,7 @@ export const en: Dict = {
       },
       {
         title: "Stripe Connect payouts",
-        body: "Coaches keep 85% — highest in the industry. Packs, subscriptions, refunds handled for you."
+        body: "Coaches keep 85%. Packs, subscriptions, refunds handled for you."
       },
       {
         title: "Recovery-aware coaching",
@@ -617,7 +617,7 @@ export const en: Dict = {
         body: "Branded programs by signature coaches. Completion counts stay unpublished until production data is live."
       },
       {
-        title: "Free 15-min intro call",
+        title: "Intro call · NOT_VERIFIED",
         body: "Try every coach risk-free. Switch any time. Your athlete profile travels with you."
       },
       {
@@ -635,7 +635,7 @@ export const en: Dict = {
     title1: "Honest, low-floor pricing.",
     titleAccent: "No surprise fees",
     subtitle:
-      "€12/mo is a sixteenth of what Future or Caliber charge — because you only pay your coach when you book a session.",
+      "€12/mo is the platform fee in billing code. Competitor price ratios are NOT_VERIFIED. You pay your coach when you book a session.",
     perMonth: "/month",
     mostPopular: "Most popular",
     start: "Start",
@@ -652,21 +652,21 @@ export const en: Dict = {
     features: {
       free: [
         "Unlimited browsing",
-        "Save 10 favourites",
-        "Read 27,000+ reviews",
+        "Save favourites",
+        "Read NOT_VERIFIED reviews",
         "Coach finder quiz"
       ],
       athlete: [
         "Unlimited bookings",
-        "Free 15-min intro with every coach",
+        "Intro call · NOT_VERIFIED",
         "Strava auto-sync + Readiness AI",
         "Full athlete dashboard (HRV, sleep, load)",
         "Coach chat + programs library",
-        "Priority support · response < 2h"
+        "Priority support · response NOT_VERIFIED"
       ],
       coach: [
-        "Up to 50 active clients",
-        "Plan builder + 600+ exercise library",
+        "Active clients · cap NOT_VERIFIED",
+        "Plan builder + exercise library",
         "Stripe Connect payouts",
         "Marketing tools + featured listings",
         "Trainer dashboard + analytics"
@@ -681,7 +681,7 @@ export const en: Dict = {
     items: [
       {
         q: "How are trainers verified?",
-        a: "Every trainer uploads certifications which we validate against the issuing body. We also require government ID, a 30-minute interview with a senior coach on the FitConnect team, and a background check before activation. Only 4 in 10 applicants make it through."
+        a: "Every trainer uploads certifications which we validate against the issuing body. We also require government ID, a 30-minute interview with a senior coach on the FitConnect team, and a background check before activation. Applicant pass rate · NOT_VERIFIED."
       },
       {
         q: "Can I take sessions remotely?",
@@ -689,11 +689,11 @@ export const en: Dict = {
       },
       {
         q: "How do payments work?",
-        a: "All bookings are processed through Stripe Connect. Funds are released to the trainer 24 hours after the session, with full refund rules if you cancel within the policy. Coaches keep 85% of every booking — the highest take-home on any marketplace."
+        a: "All bookings are processed through Stripe Connect. Payout timing is NOT_VERIFIED, with full refund rules if you cancel within the policy. Coaches keep 85% of every booking."
       },
       {
         q: "What if I'm not happy with my trainer?",
-        a: "Every coach offers a free 15-minute intro call, and you can switch trainers at any time. Subscriptions can be paused — no questions asked — and our Coach Match team will help re-pair you within 48 hours."
+        a: "A free intro with every coach is NOT_VERIFIED. You can switch trainers at any time. Subscriptions can be paused — no questions asked — and our Coach Match team will help re-pair you · re-pair time NOT_VERIFIED."
       },
       {
         q: "Do you support multi-sport athletes?",
@@ -709,21 +709,21 @@ export const en: Dict = {
       },
       {
         q: "Is there a free option?",
-        a: "Yes — the free plan lets you browse, save 10 favourites, and read 27,000+ verified reviews. You only pay when you book a session or join a program."
+        a: "Yes — the free plan lets you browse, save favourites, and read reviews. Review totals are NOT_VERIFIED. You only pay when you book a session or join a program."
       }
     ]
   },
   cta: {
-    pill: "Spring cohort open — 312 spots left",
+    pill: "Cohort size · NOT_VERIFIED",
     title1: "Your",
     titleAccent: "strongest year",
     title2: "starts at 8am tomorrow.",
     subtitle:
-      "Join 184,512 athletes who finally found a coach who actually knows their sport. Free to start. Free to try every coach. €12/mo when you're ready.",
+      "Free to start. Free to try every coach. €12/mo when you're ready.",
     primary: "Match me in 60 seconds",
     secondary: "List your coaching services",
     reassurance:
-      "No credit card · Free 15-min intro with every coach · Cancel any time"
+      "No credit card · Intro call · NOT_VERIFIED · Cancel any time"
   },
   footer: {
     tagline:
@@ -885,7 +885,7 @@ export const en: Dict = {
   coachDashboard: {
     eyebrow: "Coach OS",
     welcome: "Welcome back, Tomás.",
-    streak: "41 active athletes · €4,280 MTD · 94% 90-day retention.",
+    streak: "Roster, revenue, and retention · NOT_VERIFIED.",
     schedule: "Calendar",
     viewRoster: "View roster",
     aiAlert: "Roster readiness alert",
@@ -969,7 +969,7 @@ export const en: Dict = {
     signInSubtitle:
       "Sign in to pick up your plan, message your coach, and check today's readiness.",
     signUpSubtitle:
-      "60 seconds to a real coach. Free to browse, free 15-min intro on every booking.",
+      "60 seconds to a real coach. Free to browse, intro call · NOT_VERIFIED.",
     continueWith: "Continue with",
     or: "or use email",
     emailLabel: "Email",
@@ -1019,7 +1019,7 @@ export const en: Dict = {
     introLines: [
       "Hi {name}, I'm Inês — intermediate {sport} athlete based in Lisbon.",
       "I'm looking for a sustainable 8–12 week block toward one clear goal this quarter and your approach fits.",
-      "Free for a 15-min intro this week — mornings or post-work. Let me know what works."
+      "Intro timing is NOT_VERIFIED. Let me know what works."
     ]
   },
   ai: {
@@ -1107,7 +1107,7 @@ export const en: Dict = {
       "Try a higher price ceiling, a different sport, or remove the modality constraint.",
     handPairTitle: "Looking for someone specific?",
     handPairBody:
-      "Our Coach Match team will hand-pair you with up to three specialists in 24 hours. Free, no obligation.",
+      "Our Coach Match team will hand-pair you with up to three specialists · timing NOT_VERIFIED. Free, no obligation.",
     handPairCta: "Request a hand-pair",
     upToPrice: "Up to €{price}/h",
     yearsPlus: "{years}+ years"
@@ -1117,7 +1117,7 @@ export const en: Dict = {
     title: "Real specialists.",
     titleAccent: "Real results.",
     subtitle:
-      "Hand-picked from the live coach marketplace. Experience and retention are published per profile — never as a fake roster total.",
+      "Editorial coach previews. Roster totals, experience, and retention are NOT_VERIFIED.",
     seeAll: "See all coaches"
   },
   testimonials: {
@@ -1125,7 +1125,7 @@ export const en: Dict = {
     title: "Real coaches. Real measurable",
     titleAccent: "progress",
     subtitle:
-      "Each of these athletes opted in to share their data. The metric on every card is the actual change they tracked during their FitConnect program."
+      "Result metrics on these cards are NOT_VERIFIED."
   },
   how: {
     eyebrow: "How it works",
@@ -1136,17 +1136,17 @@ export const en: Dict = {
       {
         title: "Tell us about your goals",
         body: "60-second profile. Sport, level, schedule, preferred modality. We surface your top 3 matches from coaches who are actually listed.",
-        detail: "Avg. match time: 47 seconds"
+        detail: "Match time · NOT_VERIFIED"
       },
       {
-        title: "Book a free 15-min intro",
+        title: "Book a intro call · NOT_VERIFIED",
         body: "Meet your top coach on a live call before paying a cent. Switch any time — your athlete profile travels with you. No re-onboarding ever.",
-        detail: "94% book the same coach again"
+        detail: "Repeat booking rate · NOT_VERIFIED"
       },
       {
         title: "Train, track, evolve",
         body: "Weekly plans. Live video sessions. Workout logs. HRV-aware recovery. Watch your dashboard light up with PRs — and your coach adjust in real time.",
-        detail: "73% hit their 90-day goal"
+        detail: "Goal completion · NOT_VERIFIED"
       }
     ]
   },
@@ -1155,19 +1155,19 @@ export const en: Dict = {
     title: "Six things every athlete asks",
     titleAccent: "before the first session",
     subtitle:
-      "We answer them with numbers, not adjectives. The metrics below come straight from the marketplace dashboard updated weekly.",
+      "Marketplace metrics below are NOT_VERIFIED until there is a measured source.",
     points: [
       {
         title: "Verified specialists, not generalists",
         body: "Every coach is interviewed; every certificate is checked against the issuing body.",
-        metric: "62%",
+        metric: "NOT_VERIFIED",
         metricLabel: "of applicants rejected"
       },
       {
-        title: "Coaches reply faster than your boss",
-        body: "Median first-message response time across the platform — measured every week.",
-        metric: "<2h",
-        metricLabel: "avg coach reply time"
+        title: "Coach reply time",
+        body: "Median reply time · NOT_VERIFIED.",
+        metric: "NOT_VERIFIED",
+        metricLabel: "reply time · NOT_VERIFIED"
       },
       {
         title: "Built around four real specialties",
@@ -1182,14 +1182,14 @@ export const en: Dict = {
         metricLabel: "athlete-controlled scopes"
       },
       {
-        title: "Free intro call, every coach",
-        body: "Talk to a real human for 15 minutes before a single euro changes hands.",
-        metric: "94%",
+        title: "Intro call",
+        body: "A timed free intro before payment is NOT_VERIFIED.",
+        metric: "NOT_VERIFIED",
         metricLabel: "athletes book the same coach again"
       },
       {
         title: "85% take-home for coaches",
-        body: "Highest payout on any specialised-coaching marketplace. Stripe Connect direct deposits.",
+        body: "Marketplace payout ranking · NOT_VERIFIED. Stripe Connect direct deposits.",
         metric: "85%",
         metricLabel: "coach take-home rate"
       }
@@ -1217,7 +1217,7 @@ export const en: Dict = {
       }
     ],
     ctaTitle: "Ready for the real thing?",
-    ctaBody: "Verified specialists in the marketplace. Free 15-min intro with every listed coach.",
+    ctaBody: "Verified specialists in the marketplace. Intro call · NOT_VERIFIED.",
     ctaButton: "Find your specialist"
   },
   comparison: {
@@ -1283,7 +1283,7 @@ export const en: Dict = {
   },
   programsPage: {
     eyebrow: "Programs library",
-    titleLine1: "84 signature programs.",
+    titleLine1: "Signature programs.",
     titleAccent: "Written by the coaches who run them.",
     subtitle:
       "Battle-tested, evidence-based, RPE-autoregulated. Every program ships with weekly check-ins from the coach and lifetime access to updates.",
@@ -1312,7 +1312,7 @@ export const en: Dict = {
       "€12/mo for the platform. Your coach's rate is whatever they set. No hidden session fees. No 12-month contracts. Pause whenever your life needs it.",
     monthly: "Monthly",
     annual: "Annual",
-    saveBadge: "Save 25%",
+    saveBadge: "Annual",
     perMonth: "/mo",
     billedAnnually: "billed annually",
     sessionRatesTitle: "Typical session rates by sport",
@@ -1327,11 +1327,11 @@ export const en: Dict = {
     plans: {
       free: {
         name: "Free",
-        desc: "Discover trainers, read 27,000+ reviews, save favourites.",
+        desc: "Discover trainers, read NOT_VERIFIED reviews, save favourites.",
         cta: "Start free",
         features: [
           "Unlimited browsing",
-          "Save 10 favourites",
+          "Save favourites",
           "Coach finder quiz",
           "Read every review on the platform",
           "Email support"
@@ -1343,10 +1343,10 @@ export const en: Dict = {
         cta: "Start Athlete",
         features: [
           "Unlimited bookings",
-          "Free 15-min intro with every coach",
+          "Intro call · NOT_VERIFIED",
           "Full athlete dashboard (HRV, sleep, AI workout)",
           "Programs library + lifetime updates",
-          "Priority support · < 2h response",
+          "Priority support · NOT_VERIFIED response",
           "Recovery-aware booking",
           "Community & clubs access"
         ]
@@ -1356,9 +1356,9 @@ export const en: Dict = {
         desc: "Built for households, run clubs, training partners.",
         cta: "Start Team",
         features: [
-          "Up to 5 athlete profiles",
+          "Athlete profiles · cap NOT_VERIFIED",
           "Shared training calendar",
-          "Group sessions discount (-15%)",
+          "Group session discount · NOT_VERIFIED",
           "Family-friendly billing",
           "Everything in Athlete"
         ]
@@ -1368,8 +1368,8 @@ export const en: Dict = {
         desc: "Run your coaching business from one app. Keep 85%.",
         cta: "Apply as coach",
         features: [
-          "Up to 50 active clients",
-          "Plan builder + 600+ exercise library",
+          "Active clients · cap NOT_VERIFIED",
+          "Plan builder + exercise library",
           "Stripe Connect payouts",
           "Marketing tools + featured listings",
           "Trainer analytics + retention dashboard",
@@ -1380,8 +1380,8 @@ export const en: Dict = {
     },
     reassurance: [
       {
-        title: "Free 15-min intro",
-        body: "Every coach. Every time. Switch coaches whenever you want — your athlete profile travels with you."
+        title: "Intro call · NOT_VERIFIED",
+        body: "Whether every coach offers an intro is NOT_VERIFIED. Switching coaches keeps your athlete profile."
       },
       {
         title: "No 12-month contracts",
@@ -1389,21 +1389,21 @@ export const en: Dict = {
       },
       {
         title: "Honest take-home",
-        body: "Coaches keep 85% of every booking — the highest take-home on any marketplace. We post our P&L."
+        body: "Coaches keep 85% of every booking. A published P&L is NOT_VERIFIED."
       }
     ],
     faqs: [
       {
         q: "Why is the platform fee so low compared to Future or Caliber?",
-        a: "Future and Caliber bundle a coach into their flat monthly price ($199-$200). FitConnect charges a small platform fee (€12/mo) and lets you choose any coach at their hourly rate. You only pay for the sessions you actually book — typical athletes pay 30-60% less than Future for equivalent coaching hours."
+        a: "Future and Caliber bundle a coach into their flat monthly price (NOT_VERIFIED). FitConnect charges a small platform fee (€12/mo) and lets you choose any coach at their hourly rate. You only pay for the sessions you actually book — A savings percentage versus other products is NOT_VERIFIED."
       },
       {
         q: "Do you take a cut from coaches?",
-        a: "Yes — a 15% platform fee. Coaches keep 85% of every booking, which is the highest take-home on any marketplace (ClassPass pays studios 30-50%; Mindbody pays nothing because it's SaaS). We publish a quarterly P&L on the methodology page."
+        a: "Yes — a 15% platform fee. Coaches keep 85% of every booking. A published P&L is NOT_VERIFIED."
       },
       {
         q: "What happens if my coach cancels?",
-        a: "Full refund + 25% credit on your next booking. Our Coach Match team will re-pair you within 48 hours. Repeat offenders are removed from the platform."
+        a: "Cancellation credit and re-pair time are NOT_VERIFIED. Repeat offenders are removed from the platform."
       },
       {
         q: "Can I cancel any time?",
@@ -1416,13 +1416,13 @@ export const en: Dict = {
     title: "Coach your sport.",
     titleAccent: "Keep 85% of it.",
     subtitle:
-      "FitConnect is the marketplace built around the athletes you'd actually want — verified, committed, recovery-aware. The median FitConnect coach earns €3,420/month within 90 days.",
+      "FitConnect is the marketplace built around the athletes you'd actually want — verified, committed, recovery-aware. Median coach earnings · NOT_VERIFIED.",
     applyCta: "Apply now",
     seeEarnings: "See coach earnings",
     perks: [
       {
         title: "Keep 85% of every booking",
-        body: "Industry-leading take-home — we publish our P&L."
+        body: "Platform fee is 15%. Coaches keep 85% of paid bookings. A published P&L is NOT_VERIFIED."
       },
       {
         title: "Free HD video & scheduling",
@@ -1430,15 +1430,15 @@ export const en: Dict = {
       },
       {
         title: "Stripe Connect payouts",
-        body: "Funds in your account 24h after every session."
+        body: "Payout timing · NOT_VERIFIED."
       },
       {
-        title: "Featured to 184,512 athletes",
+        title: "Featured placement · audience NOT_VERIFIED",
         body: "Marketing built in. Featured slots earned, not bought."
       },
       {
         title: "Plan builder & exercise library",
-        body: "600+ exercises, custom blocks, drag-and-drop."
+        body: "exercises, custom blocks, drag-and-drop."
       },
       {
         title: "Verified-coach badge",
@@ -1461,14 +1461,14 @@ export const en: Dict = {
     },
     earningsBullets: [
       "No platform fees on free intro calls",
-      "Optional 9% commission rebate for coaches teaching ≥ 60h/mo",
+      "Commission rebate · NOT_VERIFIED",
       "Featured slots earned on retention metrics, not paid"
     ],
     earningsSource:
-      "Source: active FitConnect coach cohort, Q1 2026. Self-reported gross monthly earnings (verified against Stripe).",
-    floatingMedian: "€3,420 / mo",
+      "DATA REQUIRED",
+    floatingMedian: "NOT_VERIFIED",
     floatingMedianSub: "Median coach by month 4",
-    floatingAthletes: "+12 new athletes",
+    floatingAthletes: "NOT_VERIFIED",
     floatingAthletesSub: "This week · auto-matched",
     voices: [
       {
@@ -1554,7 +1554,7 @@ export const en: Dict = {
       accepted: "Coaches accepted",
       acceptanceRate: "Acceptance rate"
     },
-    auditNote: "All figures audited by an external compliance team, Q1 2026"
+    auditNote: "Audit of these figures · DATA REQUIRED"
   },
   methodologyPillars: [
     {
@@ -1562,7 +1562,7 @@ export const en: Dict = {
       subtitle: "Coaches that live and breathe one sport",
       body: "Generic plans plateau at week eight. Our coaches each commit to one or two disciplines, which means programming that knows the difference between a Vinyasa flow and a Bikram class, an Olympic squat and a powerlifting squat, an outdoor lead and a sport project.",
       metricLabel: "Avg coach experience",
-      metricValue: "10.4 yrs",
+      metricValue: "NOT_VERIFIED",
       citation: "FitConnect coach marketplace. Roster totals stay unpublished until production data is live."
     },
     {
@@ -1570,40 +1570,40 @@ export const en: Dict = {
       subtitle: "HRV + sleep guide every session",
       body: "Your dashboard reads heart-rate variability, resting heart rate and sleep stages from Apple Watch, Garmin or Whoop. A green / amber / red Readiness signal travels straight to your coach, so a hard day on a low-HRV morning becomes a recovery day on yours.",
       metricLabel: "Injury rate vs. control",
-      metricValue: "−41%",
-      citation: "Internal cohort study, 1,840 athletes, 2025-26"
+      metricValue: "NOT_VERIFIED",
+      citation: "DATA REQUIRED"
     },
     {
       title: "Real verification, not vibes",
       subtitle: "Certifications validated, not self-reported",
-      body: "Every certificate is checked against the issuing body. Every coach interviews with a senior FitConnect coach for 30 minutes. A government ID is on file. 38% of applicants get rejected. The badge means something.",
+      body: "Every certificate is checked against the issuing body. Every coach interviews with a senior FitConnect coach for 30 minutes. A government ID is on file. Applicant rejection rate · NOT_VERIFIED. The badge means something.",
       metricLabel: "Application rejection rate",
-      metricValue: "62%",
-      citation: "2026 onboarding funnel, FitConnect Trust & Safety"
+      metricValue: "NOT_VERIFIED",
+      citation: "DATA REQUIRED"
     },
     {
       title: "Progression you can see",
       subtitle: "The athlete dashboard tells the truth",
       body: "Pace, power, HRV, RPE, sleep, body composition, mood — one place. Charts auto-redraw when a coach updates your plan, so you can see whether the plan is producing the result it promised.",
       metricLabel: "Goals hit on time",
-      metricValue: "73%",
-      citation: "FitConnect cohort 2026 H1, athletes with 90-day goals"
+      metricValue: "NOT_VERIFIED",
+      citation: "DATA REQUIRED"
     },
     {
       title: "Free intro, always",
       subtitle: "Never pay before you've talked to a human",
-      body: "Every profile includes a free 15-minute intro call. You meet the human you'd be working with, walk through your goals, and feel the chemistry — before a single euro changes hands.",
+      body: "A free intro on every profile is NOT_VERIFIED. You meet the human you'd be working with, walk through your goals, and feel the chemistry — before a single euro changes hands.",
       metricLabel: "Athletes who switch in 30 days",
-      metricValue: "<5%",
-      citation: "2026 churn analysis"
+      metricValue: "NOT_VERIFIED",
+      citation: "DATA REQUIRED"
     },
     {
       title: "Multi-sport, one identity",
       subtitle: "Train Vinyasa Monday, BJJ Wednesday, intervals Saturday",
       body: "Most platforms force athletes into one box. FitConnect models you as one athlete training many disciplines. The recovery score takes everything into account — including the rest day you don't take.",
       metricLabel: "Multi-sport users",
-      metricValue: "61%",
-      citation: "2026 active user analysis"
+      metricValue: "NOT_VERIFIED",
+      citation: "DATA REQUIRED"
     }
   ],
   meta: {
@@ -1639,7 +1639,7 @@ export const en: Dict = {
       coachName: "Tomás Aguiar",
       coachMeta: "S&C · Lisbon · €55 / h",
       coachBio:
-        "Programs around your readiness. Free 15-min intro available tomorrow at 07:30.",
+        "Programs around your readiness. Intro call availability is NOT_VERIFIED.",
       tagStrength: "Strength match",
       tagAm: "AM availability",
       moreMatches: "Plus 2 more matches in your inbox.",
@@ -1661,10 +1661,10 @@ export const en: Dict = {
       flipHint: "Flip every 3.6s",
       coachName: "Tomás Aguiar",
       coachMeta: "Strength & conditioning · Lisbon",
-      reviews: "· 184 reviews",
+      reviews: "· reviews NOT_VERIFIED",
       quote:
         "I program around your readiness. If your sleep is broken, I'll change the session before 7am.",
-      chipAthletes: "312 athletes",
+      chipAthletes: "athletes NOT_VERIFIED",
       chipYears: "11 years",
       chipRate: "€55 / h",
       backTitle: "Certifications & programs",
@@ -1673,7 +1673,7 @@ export const en: Dict = {
       cert2Title: "FMS Level 2",
       cert2Body: "Movement screen · 2021",
       programTitle: "Signature program",
-      programBody: "Strong by Spring · 12 weeks · 614 joined",
+      programBody: "Strong by Spring · 12 weeks · joined NOT_VERIFIED",
       sessionTitle: "Sample session",
       sessionBody: "42-min lower body block · screen share + cues"
     }
@@ -1715,7 +1715,7 @@ export const en: Dict = {
       "Deadlift LOCAL_DEMO: estimated 1RM 140 → 152 kg in 16 weeks. Weekly volume 9.6 t at peak. Frequency 1.4 sessions/week.",
     oneRmLegend: "Estimated 1RM",
     distHeading: "Distribution (4 weeks)",
-    distSummary: "Strength 46%, cardio 38%, mobility 16%. Push vs pull 1.4:1 (imbalance flagged).",
+    distSummary: "Strength 46%, cardio NOT_VERIFIED, mobility 16%. Push vs pull 1.4:1 (imbalance flagged).",
     strength: "Strength",
     cardio: "Cardio",
     mobility: "Mobility",

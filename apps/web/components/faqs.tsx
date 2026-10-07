@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const FAQS_PT: { q: string; a: string }[] = [
   {
     q: "Como são verificados os coaches?",
-    a: "Cada coach carrega as suas certificações, que validamos junto da entidade emissora. Pedimos também documento de identidade, uma entrevista de 30 minutos com um coach sénior da equipa FitConnect e uma verificação de antecedentes antes da ativação. Apenas 4 em cada 10 candidatos passam."
+    a: "Cada coach carrega as suas certificações, que validamos junto da entidade emissora. Pedimos também documento de identidade, uma entrevista de 30 minutos com um coach sénior da equipa FitConnect e uma verificação de antecedentes antes da ativação. Taxa de aprovação · NOT_VERIFIED."
   },
   {
     q: "Posso ter sessões à distância?",
@@ -17,11 +17,11 @@ const FAQS_PT: { q: string; a: string }[] = [
   },
   {
     q: "Como funcionam os pagamentos?",
-    a: "Todas as reservas são processadas via Stripe Connect. Os fundos são entregues ao coach 24 horas após a sessão, com regras de reembolso completas se cancelares dentro da política. Os coaches ficam com 85% de cada reserva — o valor mais alto de qualquer marketplace."
+    a: "Todas as reservas são processadas via Stripe Connect. O prazo de pagamento é NOT_VERIFIED, com regras de reembolso completas se cancelares dentro da política. Os coaches ficam com 85% de cada reserva."
   },
   {
     q: "E se não estiver satisfeito com o meu coach?",
-    a: "Cada coach oferece uma intro grátis de 15 minutos e podes trocar de coach a qualquer momento. As subscrições podem ser pausadas — sem perguntas — e a nossa equipa Coach Match volta a emparelhar-te em 48 horas."
+    a: "Cada coach oferece uma intro · NOT_VERIFIED e podes trocar de coach a qualquer momento. As subscrições podem ser pausadas — sem perguntas — O tempo de re-pareamento é NOT_VERIFIED."
   },
   {
     q: "Suportam atletas multi-desporto?",
@@ -37,7 +37,7 @@ const FAQS_PT: { q: string; a: string }[] = [
   },
   {
     q: "Há uma opção gratuita?",
-    a: "Sim — o plano gratuito permite navegar, guardar 10 favoritos e ler avaliações verificadas publicadas no marketplace. Só pagas quando reservas uma sessão ou entras num programa."
+    a: "Sim — o plano gratuito permite navegar, guardar favoritos e ler avaliações verificadas publicadas no marketplace. Só pagas quando reservas uma sessão ou entras num programa."
   }
 ];
 

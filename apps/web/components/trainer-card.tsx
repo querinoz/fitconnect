@@ -8,7 +8,6 @@ import {
   Clock,
   MapPin,
   Sparkles,
-  Star,
   Users,
   Video,
   Zap
@@ -118,9 +117,8 @@ export function TrainerCard({ t: trainer, layout = "default" }: TrainerCardProps
               <MapPin className="h-3.5 w-3.5 shrink-0 text-connect-500" />
               {trainer.city}, {trainer.country}
             </span>
-            <span className="flex shrink-0 items-center gap-1 font-semibold text-amber-400">
-              <Star className="h-3.5 w-3.5 fill-current" />
-              {trainer.rating.toFixed(2)}
+            <span className="flex shrink-0 items-center gap-1 font-semibold text-ink-400">
+              Rating · NOT_VERIFIED
             </span>
           </div>
 
@@ -130,7 +128,7 @@ export function TrainerCard({ t: trainer, layout = "default" }: TrainerCardProps
 
           <div className="flex items-center justify-between border-t border-eos-outline pt-2 text-xs text-ink-400">
             <span className="flex items-center gap-1">
-              <Clock className="h-3 w-3" /> {trainer.responseTime}
+              <Clock className="h-3 w-3" /> Response time · NOT_VERIFIED
             </span>
             <span className="flex items-center gap-1">
               {trainer.modality === "online" ? (

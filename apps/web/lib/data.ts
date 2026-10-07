@@ -313,7 +313,7 @@ export const PROGRAMS: Program[] = [
     description:
       "A 12-week block periodisation plan that progressively loads the squat, bench and deadlift while protecting recovery. Built around weekly RPE check-ins and form-review videos.",
     outcomes: [
-      "Average +28 kg added to total in beta cohort",
+      "Strength change · NOT_VERIFIED",
       "Weekly form-review video feedback",
       "Custom warm-up & deload weeks built in"
     ],
@@ -335,7 +335,7 @@ export const PROGRAMS: Program[] = [
     description:
       "Polarised, heart-rate zoned plan with calibrated long runs, weekly threshold and a race-week taper. Pairs with Garmin, Polar and Apple Watch.",
     outcomes: [
-      "67% of athletes finish under 3:00 on goal race",
+      "Finish rate · NOT_VERIFIED",
       "Real long-run pace calibration",
       "Strength & mobility sessions included"
     ],
@@ -356,8 +356,8 @@ export const PROGRAMS: Program[] = [
     description:
       "Evidence-based hangboard plan calibrated to your max hang. Includes max strength, repeaters, density and shoulder pre-hab.",
     outcomes: [
-      "Avg +4 kg max-hang in 8 weeks",
-      "0% injury rate across 1200+ users",
+      "Max-hang change · NOT_VERIFIED",
+      "Injury rate · NOT_VERIFIED",
       "Tendon-recovery aware autoregulation"
     ],
     price: 99,
@@ -378,7 +378,7 @@ export const PROGRAMS: Program[] = [
     description:
       "Mix of land sessions (paddle stamina, pop-up reps) and in-water blocks at Ericeira. Includes ocean safety, wave selection and equipment guidance.",
     outcomes: [
-      "92% catch their first green wave by week 3",
+      "Outcome rate · NOT_VERIFIED",
       "Sport-specific strength + breath work",
       "In-water video debrief after every session"
     ],
@@ -416,11 +416,11 @@ export const PROGRAMS: Program[] = [
     sessionsPerWeek: 4,
     cover:
       "https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1200&auto=format&fit=crop",
-    tagline: "+15-25 W FTP in eight clean weeks",
+    tagline: "FTP change · NOT_VERIFIED",
     description:
       "Power-based plan with two threshold sessions, one VO₂max block and one long Z2 ride per week. Auto-syncs with Zwift and TrainerRoad.",
     outcomes: [
-      "Average +18 W FTP across 600+ athletes",
+      "FTP change · NOT_VERIFIED",
       "Polarised intensity distribution",
       "Auto-rebuilds on missed sessions"
     ],
@@ -441,7 +441,7 @@ export const PROGRAMS: Program[] = [
     description:
       "Three short pool sessions a week focused on catch, body position and breath cadence. Includes weekly video stroke review.",
     outcomes: [
-      "Average 12% drop in 100m pace",
+      "Pace change · NOT_VERIFIED",
       "Weekly video stroke review",
       "Open-water taper option"
     ],
@@ -479,7 +479,7 @@ export const REVIEWS = [
     author: "Inês P.",
     rating: 5,
     text:
-      "Six months with Tomás and I added 35 kg to my total. Couldn't recommend him more.",
+      "Six months with Tomás and The load change is NOT_VERIFIED. Couldn't recommend him more.",
     date: "2026-03-12"
   },
   {
@@ -506,7 +506,7 @@ export const REVIEWS = [
     author: "Aoife C.",
     rating: 5,
     text:
-      "Took 11 minutes off my marathon under Diego. He just gets when to push and when to hold.",
+      "The time change is NOT_VERIFIED under Diego. He just gets when to push and when to hold.",
     date: "2026-01-21"
   },
   {
@@ -515,7 +515,7 @@ export const REVIEWS = [
     author: "Stefan B.",
     rating: 5,
     text:
-      "Sent my project 7c+ after eight weeks on Lior's finger protocol. No tweaks.",
+      "The grade change is NOT_VERIFIED after eight weeks on Lior's finger protocol. No tweaks.",
     date: "2026-03-30"
   },
   {
@@ -524,7 +524,7 @@ export const REVIEWS = [
     author: "Pedro M.",
     rating: 5,
     text:
-      "+22 W FTP in 8 weeks. Mateo doesn't waste a single session.",
+      "The FTP change is NOT_VERIFIED. Mateo doesn't waste a single session.",
     date: "2026-04-09"
   }
 ];
@@ -532,7 +532,7 @@ export const REVIEWS = [
 export const FAQS = [
   {
     q: "How are trainers verified?",
-    a: "Every trainer uploads certifications which we validate against the issuing body. We also require government ID, a 30-minute interview with a senior coach on the FitConnect team, and a background check before activation. Only 4 in 10 applicants make it through."
+    a: "Every trainer uploads certifications which we validate against the issuing body. We also require government ID, a 30-minute interview with a senior coach on the FitConnect team, and a background check before activation. Applicant pass rate · NOT_VERIFIED."
   },
   {
     q: "Can I take sessions remotely?",
@@ -540,11 +540,11 @@ export const FAQS = [
   },
   {
     q: "How do payments work?",
-    a: "All bookings are processed through Stripe Connect. Funds are released to the trainer 24 hours after the session, with full refund rules if you cancel within the policy. Coaches keep 85% of every booking — the highest take-home on any marketplace."
+    a: "All bookings are processed through Stripe Connect. Payout timing is NOT_VERIFIED, with full refund rules if you cancel within the policy. Coaches keep 85% of every booking."
   },
   {
     q: "What if I'm not happy with my trainer?",
-    a: "Every coach offers a free 15-minute intro call, and you can switch trainers at any time. Subscriptions can be paused — no questions asked — and our Coach Match team will help re-pair you within 48 hours."
+    a: "A free intro with every coach is NOT_VERIFIED. You can switch trainers at any time. Subscriptions can be paused — no questions asked — and our Coach Match team will help re-pair you · re-pair time NOT_VERIFIED."
   },
   {
     q: "Do you support multi-sport athletes?",
@@ -560,7 +560,7 @@ export const FAQS = [
   },
   {
     q: "Is there a free option?",
-    a: "Yes — the free plan lets you browse, save 10 favourites, and read 27,000+ verified reviews. You only pay when you book a session or join a program."
+    a: "Yes — the free plan lets you browse, save favourites, and read reviews. Review totals are NOT_VERIFIED. You only pay when you book a session or join a program."
   }
 ];
 
@@ -587,8 +587,8 @@ export const TESTIMONIALS: Testimonial[] = [
     location: "Lisbon, PT",
     avatar: "https://i.pravatar.cc/200?img=45",
     quote:
-      "I'd plateaued for two years before Tomás. Six months in, my total went up 35 kg and my back finally feels bulletproof. I open the app every morning.",
-    metric: { label: "Total added", value: "+35 kg" },
+      "I'd plateaued for two years before Tomás. Six months in, the load change is NOT_VERIFIED and my back finally feels bulletproof. I open the app every morning.",
+    metric: { label: "Total added", value: "NOT_VERIFIED" },
     rating: 5,
     coachName: "Tomás Reyes",
     actionPhoto:
@@ -602,7 +602,7 @@ export const TESTIMONIALS: Testimonial[] = [
     avatar: "https://i.pravatar.cc/200?img=33",
     quote:
       "Diego rewrote my entire approach to easy days. The dashboard told me I was always in zone 3, never in zone 2. Once I fixed that, the speed came on its own.",
-    metric: { label: "Marathon PB", value: "−11 min" },
+    metric: { label: "Marathon PB", value: "NOT_VERIFIED" },
     rating: 5,
     coachName: "Diego Almeida",
     actionPhoto:
@@ -615,8 +615,8 @@ export const TESTIMONIALS: Testimonial[] = [
     location: "Innsbruck, AT",
     avatar: "https://i.pravatar.cc/200?img=15",
     quote:
-      "Lior gave me a plan that I could actually keep. I sent my project 7c+ after eight weeks on the finger protocol — and unlike past plans, my fingers feel better, not worse.",
-    metric: { label: "Project grade", value: "7c+" },
+      "Lior gave me a plan that I could actually keep. The grade change is NOT_VERIFIED — and unlike past plans, my fingers feel better, not worse.",
+    metric: { label: "Project grade", value: "NOT_VERIFIED" },
     rating: 5,
     coachName: "Lior Ben-Ari"
   },
@@ -627,8 +627,8 @@ export const TESTIMONIALS: Testimonial[] = [
     location: "Porto, PT",
     avatar: "https://i.pravatar.cc/200?img=11",
     quote:
-      "I had given up. Marina's foundations program is the first thing in years I've kept for more than three weeks. Sleep score is up 18%, mood is unrecognisable.",
-    metric: { label: "Sleep score", value: "+18%" },
+      "I had given up. Marina's foundations program is the first thing in years I've kept for more than three weeks. The sleep-score change is NOT_VERIFIED, mood is unrecognisable.",
+    metric: { label: "Sleep score", value: "NOT_VERIFIED" },
     rating: 5,
     coachName: "Marina Costa"
   },
@@ -640,7 +640,7 @@ export const TESTIMONIALS: Testimonial[] = [
     avatar: "https://i.pravatar.cc/200?img=22",
     quote:
       "Three sessions with Hana and I caught my first overhead at Ribeira d'Ilhas. She reads the ocean like a book — no other coach explained wave selection like that.",
-    metric: { label: "First green wave", value: "Week 1" },
+    metric: { label: "First green wave", value: "NOT_VERIFIED" },
     rating: 5,
     coachName: "Hana Okafor",
     actionPhoto:
@@ -654,7 +654,7 @@ export const TESTIMONIALS: Testimonial[] = [
     avatar: "https://i.pravatar.cc/200?img=68",
     quote:
       "Mateo is the only coach who actually reads my power files. I'm not on a generic plan anymore — every Tuesday is exactly the session I need.",
-    metric: { label: "FTP gain", value: "+22 W" },
+    metric: { label: "FTP gain", value: "NOT_VERIFIED" },
     rating: 5,
     coachName: "Mateo Rinaldi"
   }
@@ -837,7 +837,7 @@ export const METHODOLOGY: MethodologyPillar[] = [
     subtitle: "Coaches that live and breathe one sport",
     body:
       "Generic plans plateau at week eight. Our coaches each commit to one or two disciplines, which means programming that knows the difference between a Vinyasa flow and a Bikram class, an Olympic squat and a powerlifting squat, an outdoor lead and a sport project.",
-    metric: { label: "Avg coach experience", value: "10.4 yrs" },
+    metric: { label: "Avg coach experience", value: "NOT_VERIFIED" },
     citation: "FitConnect coach marketplace. Roster totals stay unpublished until production data is live."
   },
   {
@@ -847,8 +847,8 @@ export const METHODOLOGY: MethodologyPillar[] = [
     subtitle: "HRV + sleep guide every session",
     body:
       "Your dashboard reads heart-rate variability, resting heart rate and sleep stages from Apple Watch, Garmin or Whoop. A green / amber / red Readiness signal travels straight to your coach, so a hard day on a low-HRV morning becomes a recovery day on yours.",
-    metric: { label: "Injury rate vs. control", value: "−41%" },
-    citation: "Internal cohort study, 1,840 athletes, 2025-26"
+    metric: { label: "Injury rate vs. control", value: "NOT_VERIFIED" },
+    citation: "DATA REQUIRED"
   },
   {
     id: "m-3",
@@ -856,9 +856,9 @@ export const METHODOLOGY: MethodologyPillar[] = [
     title: "Real verification, not vibes",
     subtitle: "Certifications validated, not self-reported",
     body:
-      "Every certificate is checked against the issuing body. Every coach interviews with a senior FitConnect coach for 30 minutes. A government ID is on file. 38% of applicants get rejected. The badge means something.",
-    metric: { label: "Application rejection rate", value: "62%" },
-    citation: "2026 onboarding funnel, FitConnect Trust & Safety"
+      "Every certificate is checked against the issuing body. Every coach interviews with a senior FitConnect coach for 30 minutes. A government ID is on file. Applicant rejection rate · NOT_VERIFIED. The badge means something.",
+    metric: { label: "Application rejection rate", value: "NOT_VERIFIED" },
+    citation: "DATA REQUIRED"
   },
   {
     id: "m-4",
@@ -867,8 +867,8 @@ export const METHODOLOGY: MethodologyPillar[] = [
     subtitle: "The athlete dashboard tells the truth",
     body:
       "Pace, power, HRV, RPE, sleep, body composition, mood — one place. Charts auto-redraw when a coach updates your plan, so you can see whether the plan is producing the result it promised.",
-    metric: { label: "Goals hit on time", value: "73%" },
-    citation: "FitConnect cohort 2026 H1, athletes with 90-day goals"
+    metric: { label: "Goals hit on time", value: "NOT_VERIFIED" },
+    citation: "DATA REQUIRED"
   },
   {
     id: "m-5",
@@ -876,9 +876,9 @@ export const METHODOLOGY: MethodologyPillar[] = [
     title: "Free intro, always",
     subtitle: "Never pay before you've talked to a human",
     body:
-      "Every profile includes a free 15-minute intro call. You meet the human you'd be working with, walk through your goals, and feel the chemistry — before a single euro changes hands.",
-    metric: { label: "Athletes who switch in 30 days", value: "<5%" },
-    citation: "2026 churn analysis"
+      "A free intro on every profile is NOT_VERIFIED. You meet the human you'd be working with, walk through your goals, and feel the chemistry — before a single euro changes hands.",
+    metric: { label: "Athletes who switch in 30 days", value: "NOT_VERIFIED" },
+    citation: "DATA REQUIRED"
   },
   {
     id: "m-6",
@@ -887,8 +887,8 @@ export const METHODOLOGY: MethodologyPillar[] = [
     subtitle: "Train Vinyasa Monday, BJJ Wednesday, intervals Saturday",
     body:
       "Most platforms force athletes into one box. FitConnect models you as one athlete training many disciplines. The recovery score takes everything into account — including the rest day you don't take.",
-    metric: { label: "Multi-sport users", value: "61%" },
-    citation: "2026 active user analysis"
+    metric: { label: "Multi-sport users", value: "NOT_VERIFIED" },
+    citation: "DATA REQUIRED"
   }
 ];
 
@@ -919,8 +919,8 @@ export const COMPARISON: ComparisonRow[] = [
     classpass: "Studio classes only"
   },
   {
-    feature: "Free 15-min intro call before paying",
-    fitconnect: true,
+    feature: "Intro call before paying",
+    fitconnect: "NOT_VERIFIED",
     future: false,
     caliber: false,
     trainerize: false,
@@ -948,7 +948,7 @@ export const COMPARISON: ComparisonRow[] = [
     future: "Hidden",
     caliber: "Hidden",
     trainerize: "Coach pays SaaS",
-    classpass: "30–50%"
+    classpass: "NOT_VERIFIED"
   },
   {
     feature: "Certifications verified against issuing body",

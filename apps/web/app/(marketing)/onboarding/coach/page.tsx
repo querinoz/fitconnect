@@ -270,7 +270,7 @@ export default function CoachOnboardingPage() {
       totalSteps={5}
       stepLabels={["Profile", "Certs", "Pricing", "Stripe", "Review"]}
       title="Under review"
-      subtitle="Our team verifies coaches within 48h. You can explore the coach dashboard now."
+      subtitle="Coach verification time is NOT_VERIFIED. You can explore the coach dashboard now."
       showBack={false}
       onNext={finish}
       nextLabel={busy ? "Loading…" : "Enter coach dashboard"}

@@ -119,7 +119,7 @@ const pricingFaqs = [
   },
   {
     q: "Do you take a cut from coaches?",
-    a: "Yes — a 15% platform fee on paid bookings. Coaches keep 85%. That split is the billing policy in code. A claim that it is the highest take-home on any marketplace, and a published P&L, are NOT_VERIFIED."
+    a: "Yes — a 15% platform fee on paid bookings. Coaches keep 85%. That split is the billing policy in code. A ranking against other marketplaces, and a published P&L, are NOT_VERIFIED."
   },
   {
     q: "What happens if my coach cancels?",

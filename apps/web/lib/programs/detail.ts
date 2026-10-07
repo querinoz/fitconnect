@@ -55,11 +55,6 @@ export function getSampleWorkout(program: Program): SampleWorkout {
   };
 }
 
-export function programReviewMetrics(program: Program) {
-  const samples: Record<string, string> = {
-    "p-iron-arc": "Added +28 kg total",
-    "p-sub-3-marathon": "PB 2:58:41",
-    "p-surf-foundation": "First green wave in 6 weeks"
-  };
-  return samples[program.id] ?? `Completed ${program.weeks}-week block`;
+export function programReviewMetrics(_program: Program) {
+  return "NOT_VERIFIED";
 }

@@ -29,8 +29,8 @@ const NAV = [
 
 const INSIGHTS = [
   { label: "Team HRV", value: "NOT_CONNECTED", delta: "not a live measurement" },
-  { label: "At-risk", value: "3", delta: "Needs check-in" },
-  { label: "Sessions today", value: "12", delta: "2 live now" }
+  { label: "At-risk", value: "NOT_VERIFIED", delta: "DATA REQUIRED" },
+  { label: "Sessions today", value: "NOT_VERIFIED", delta: "DATA REQUIRED" }
 ];
 
 export function CoachCockpitPreview() {
@@ -79,9 +79,9 @@ export function CoachCockpitPreview() {
               <span className="text-xs text-ink-500">Apr 18 · Live</span>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              <MetricTile label="Active athletes" value="47" tone="brand" icon={Users} />
-              <MetricTile label="Retention" value="91%" tone="volt" icon={Activity} />
-              <MetricTile label="Revenue MTD" value="€4.2k" icon={BarChart3} />
+              <MetricTile label="Active athletes" value="NOT_VERIFIED" tone="brand" icon={Users} />
+              <MetricTile label="Retention" value="NOT_VERIFIED" tone="volt" icon={Activity} />
+              <MetricTile label="Revenue MTD" value="NOT_VERIFIED" icon={BarChart3} />
             </div>
             <div className="fc-radius-card flex-1 border border-glass-border bg-ink-950/40 p-4">
               <p className="text-[10px] font-bold uppercase tracking-widest text-ink-500">
@@ -101,7 +101,7 @@ export function CoachCockpitPreview() {
               {[
                 "Sarah M. — readiness NOT_CONNECTED",
                 "Tomás R. — HRV NOT_CONNECTED",
-                "Inês K. — streak 14d"
+                "Inês K. — streak NOT_VERIFIED"
               ].map(
                 (row) => (
                   <div
@@ -132,12 +132,12 @@ export function CoachCockpitPreview() {
                 <p className="text-xs font-bold uppercase tracking-widest">AI recovery alert</p>
               </div>
               <p className="mt-2 text-sm text-ink-300">
-                3 athletes show strain spikes — suggest deload or mobility session.
+                Strain alerts are NOT_VERIFIED.
               </p>
             </div>
             <div className="mt-auto space-y-2">
               <p className="flex items-center gap-2 text-xs text-ink-500">
-                <Bell className="h-3.5 w-3.5" /> 2 unread notifications
+                <Bell className="h-3.5 w-3.5" /> Notifications · NOT_VERIFIED
               </p>
             </div>
           </PremiumCard>

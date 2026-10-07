@@ -24,7 +24,7 @@ import {
   Zap
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { formatPrice, formatCompact } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 import { BentoCard } from "@/components/elite-os/bento-card";
 import { RealtimeBadge } from "@/components/ui-glass/premium-system";
 
@@ -127,10 +127,10 @@ export default async function TrainerPage({
                     <MapPin className="h-3.5 w-3.5 text-brand-400" /> {t.city}, {t.country}
                   </span>
                   <span className="flex items-center gap-1 text-amber-400 font-semibold">
-                    <Star className="h-3.5 w-3.5 fill-current" /> {t.rating} ({t.reviews})
+                    Rating and reviews · NOT_VERIFIED
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5" /> {t.responseTime}
+                    <Clock className="h-3.5 w-3.5" /> Response time · NOT_VERIFIED
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Languages className="h-3.5 w-3.5" /> {t.languages.join(" · ")}
@@ -141,10 +141,10 @@ export default async function TrainerPage({
 
             {/* Coach stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <StatTile icon={Users} label="Athletes coached" value={formatCompact(t.athletesCoached)} />
-              <StatTile icon={Repeat} label="Retention" value={`${t.retentionRate}%`} />
-              <StatTile icon={Trophy} label="Years coaching" value={`${t.years}+`} />
-              <StatTile icon={Zap} label="Avg session intensity" value="RPE 7.2" />
+              <StatTile icon={Users} label="Athletes coached" value="NOT_VERIFIED" />
+              <StatTile icon={Repeat} label="Retention" value="NOT_VERIFIED" />
+              <StatTile icon={Trophy} label="Years coaching" value="NOT_VERIFIED" />
+              <StatTile icon={Zap} label="Avg session intensity" value="NOT_VERIFIED" />
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -233,7 +233,7 @@ export default async function TrainerPage({
                     </div>
                     <div className="p-4 flex items-center justify-between text-xs">
                       <span className="text-ink-400">
-                        {formatCompact(p.joined)} joined
+                        NOT_VERIFIED joined
                       </span>
                       <span className="font-semibold text-ink-100">
                         {formatPrice(p.price)}
@@ -323,7 +323,7 @@ export default async function TrainerPage({
               <div className="flex items-baseline justify-between flex-wrap gap-2">
                 <h2 className="font-display text-2xl font-semibold">Athlete reviews</h2>
                 <p className="text-xs text-ink-500">
-                  {t.reviews} verified reviews · avg {t.rating}/5
+                  Reviews · NOT_VERIFIED
                 </p>
               </div>
               <div className="mt-6 space-y-4">
@@ -368,7 +368,7 @@ export default async function TrainerPage({
                   <Calendar className="h-4 w-4" /> Book a session
                 </Button>
                 <Button className="w-full" size="lg" variant="outline">
-                  <Video className="h-4 w-4" /> Free 15-min intro call
+                  <Video className="h-4 w-4" /> Intro call · NOT_VERIFIED
                 </Button>
                 <Button className="w-full" size="lg" variant="ghost">
                   <MessageSquare className="h-4 w-4" /> Message {t.name.split(" ")[0]}
