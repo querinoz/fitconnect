@@ -51,6 +51,9 @@ export function SessionsPanel({
             </EliteButton>
           ) : null}
           <Button asChild variant="ghost" size="sm" className="h-7 gap-1 text-xs text-ink-500 hover:text-ink-300">
+            <Link href="/discover">Find a coach</Link>
+          </Button>
+          <Button asChild variant="ghost" size="sm" className="h-7 gap-1 text-xs text-ink-500 hover:text-ink-300">
             <Link href="/sessions">
               View calendar <ChevronRight className="h-3 w-3" />
             </Link>

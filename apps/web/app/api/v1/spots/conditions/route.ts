@@ -14,6 +14,8 @@ export async function GET(request: Request) {
   let lat = num(url.searchParams.get("lat"));
   let lng = num(url.searchParams.get("lng"));
   let ideals: SpotIdeals = EMPTY_IDEALS;
+  let sportKey = url.searchParams.get("sport") ?? "";
+  let facilities: Record<string, unknown> | null = null;
 
   if (id) {
     const spot = await getSpotDetail(id, auth.user.id);
@@ -22,6 +24,8 @@ export async function GET(request: Request) {
     }
     lat = spot.approxLat;
     lng = spot.approxLng;
+    sportKey = spot.sportKey;
+    facilities = spot.facilities;
     ideals = {
       idealWaveMinM: spot.idealWaveMinM,
       idealWaveMaxM: spot.idealWaveMaxM,
@@ -36,11 +40,11 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "invalid_coordinates" }, { status: 400 });
   }
 
-  const conditions = await loadSpotConditions({ lat, lng, ideals });
+  const conditions = await loadSpotConditions({ lat, lng, ideals, sportKey, facilities });
   return NextResponse.json({
     conditions,
-    source: "open-meteo",
-    note: "Wave and wind come from Open-Meteo. A quality label needs sourced ideals on the spot. Stale or missing forecasts are UNAVAILABLE."
+    source: conditions.source,
+    note: "Marine fields are only fetched for water sports. Outdoor land spots use temperature, precipitation, and wind. Indoor gyms and pools stay Indoor. A quality label needs sourced ideals. Stale or missing forecasts are UNAVAILABLE."
   });
 }
 

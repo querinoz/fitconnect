@@ -123,9 +123,8 @@ function AthleteDashboardBody() {
     return () => clearTimeout(id);
   }, [nudges.messages]);
 
-  // Mobile = Canva ASCEND · INTELLIGENCE on real endpoints. It does not depend on the local demo
-  // store, so real (non-demo) athletes get the intelligence hub too. A live demo session keeps its
-  // own live surface below.
+  // Real athletes get Canva ASCEND on every viewport. LOCAL_DEMO keeps the seeded OS so the
+  // live session, booking and morning-handshake loops stay reachable on mobile too.
   const surface = dashboardSurface({
     compact: showStitchToday,
     sessionActive: session.isActive,
@@ -233,7 +232,7 @@ function AthleteDashboardBody() {
         />
       )}
 
-      {!showStitchToday && !session.isActive && nextBlock && plan ? (
+      {(!showStitchToday || isLocalDemo()) && !session.isActive && nextBlock && plan ? (
         <SessionCard
           title={nextBlock.title}
           durationMin={45}
@@ -370,17 +369,15 @@ function AthleteDashboardBody() {
         />
       )}
 
-      {readiness ? (
-        <RecoveryBookingModal
-          readinessScore={readiness.score}
-          coachName={coachName}
-          coachId={athlete.coachId}
-          athleteId={athleteId}
-          athleteName={athlete.name}
-          open={bookingOpen}
-          onClose={() => setBookingOpen(false)}
-        />
-      ) : null}
+      <RecoveryBookingModal
+        readinessScore={readiness?.score ?? null}
+        coachName={coachName}
+        coachId={athlete.coachId}
+        athleteId={athleteId}
+        athleteName={athlete.name}
+        open={bookingOpen}
+        onClose={() => setBookingOpen(false)}
+      />
 
       <RpeFeedbackModal
         open={rpeOpen}

@@ -197,7 +197,7 @@ export function CoachOsDashboard({
           {demoSection}
 
           <EliteBentoMotion className="grid grid-cols-1 gap-eos-bento xl:grid-cols-12">
-            <EliteBentoMotionItem className="space-y-eos-bento xl:col-span-3">
+            <EliteBentoMotionItem className="relative z-20 space-y-eos-bento xl:col-span-3">
               <AthletesListPanel coachId={coachId} />
               <div className="hidden xl:block">
                 <CoachRosterMap athleteCount={34} />

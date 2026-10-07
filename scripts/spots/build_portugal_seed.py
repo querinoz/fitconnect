@@ -57,6 +57,10 @@ OSM_SPORT = {
     "golf": "GOLF",
     "running": "RUNNING",
     "cycling": "CYCLING",
+    "hiking": "HIKING",
+    "mtb": "MOUNTAIN_BIKING",
+    "mountain_biking": "MOUNTAIN_BIKING",
+    "trail_running": "TRAIL_RUNNING",
     "bodyboarding": None,
 }
 
@@ -174,6 +178,14 @@ def base_row(el: dict, sport: str, lat: float, lng: float) -> dict:
         facilities["osm_sport"] = tags["sport"]
     if tags.get("climbing"):
         facilities["osm_climbing"] = tags["climbing"]
+    if tags.get("indoor"):
+        facilities["osm_indoor"] = tags["indoor"]
+    if tags.get("location"):
+        facilities["osm_location"] = tags["location"]
+    if tags.get("covered"):
+        facilities["osm_covered"] = tags["covered"]
+    if tags.get("route"):
+        facilities["osm_route"] = tags["route"]
     return {
         "slug": f"osm-{el['type']}-{el['id']}-{sport.lower()}",
         "name": tags.get("name").strip(),
@@ -249,6 +261,15 @@ def sports_for(el: dict) -> list[str]:
         found.append("GENERAL_FITNESS")
     if tags.get("piste:type") and "SKIING" not in found and tags.get("sport") == "skiing":
         found.append("SKIING")
+    route = tags.get("route")
+    if route == "hiking" and "HIKING" not in found:
+        found.append("HIKING")
+    if route == "mtb" and "MOUNTAIN_BIKING" not in found:
+        found.append("MOUNTAIN_BIKING")
+    if route == "running" and "trail_running" in tokens(tags.get("sport")) and "TRAIL_RUNNING" not in found:
+        found.append("TRAIL_RUNNING")
+    elif route == "running" and "RUNNING" not in found and "TRAIL_RUNNING" not in found:
+        found.append("RUNNING")
     return found
 
 

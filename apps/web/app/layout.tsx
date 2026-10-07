@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { ModalSlot } from "@/components/shell/modal-slot";
 import { DEFAULT_LANG } from "@/lib/i18n";
+import { introBootstrapScript } from "@/lib/motion/startup-gates";
 import { buildMetadata } from "@/lib/seo/site-metadata";
 
 const sans = Plus_Jakarta_Sans({
@@ -101,6 +102,7 @@ export default function RootLayout({
             __html: `(function(){try{var langs=['en','pt','es','fr','de','it'];var l=localStorage.getItem('fitconnect.lang');if(l&&langs.indexOf(l)>=0){document.documentElement.lang=l;}var m=localStorage.getItem('fitconnect:motion');var os=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(m==='reduced'){document.documentElement.dataset.motion='reduced';}else if(m==='full'){document.documentElement.dataset.motion='full';}else if(os){document.documentElement.dataset.motion='reduced';}document.documentElement.dataset.colorMode='dark';}catch(e){}})();`
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: introBootstrapScript() }} />
         {/* The skip link lives in the app language shell (components/app-language-shell.tsx); the landing has its own. */}
         <Providers initialLang={DEFAULT_LANG}>
           {children}

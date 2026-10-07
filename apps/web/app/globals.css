@@ -682,7 +682,12 @@ html.eos-app-shell-active .eos-shell-main {
   overflow: hidden;
   background: #000;
   pointer-events: none;
-  animation: fc-intro-fadeout 0.65s ease 2.55s forwards;
+}
+
+/* pointer-events is not inherited. The flash and logo sit on top of the page
+   and would swallow taps for the whole intro unless they opt out too. */
+.fc-intro-splash * {
+  pointer-events: none;
 }
 
 .fc-intro-splash-vignette {

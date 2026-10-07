@@ -1,3 +1,5 @@
+import { deSpot, deSpotSport, deSpotSurface } from "./spot";
+
 export const de = {
   nav: {
     findCoach: "Coach finden",
@@ -690,7 +692,7 @@ export const de = {
       athleteRole: "Athlet · {tier}",
       upgradeTitle: "Upgrade auf Athlete",
       upgradeBody: "HRV, KI-Insights, volles Dashboard.",
-      upgradeCta: "Start — €12/Mo",
+      upgradeCta: "Upgrade — €12/Mo",
       quickActions: "Schnellaktionen",
       findSpecialist: "Spezialist finden",
       browsePrograms: "Programme durchsuchen",
@@ -1600,5 +1602,8 @@ export const de = {
     coachPaymentPending: "Deine Coach-Zahlung ist ausstehend. Aktualisiere die Zahlungsmethode, um Coach aktiv zu halten.",
     priceAtCheckout: "Preis wird bei der Zahlung angezeigt",
     backToProfile: "Zurück zum Profil"
-  }
+  },
+  spot: deSpot,
+  spotSport: deSpotSport,
+  spotSurface: deSpotSurface
 };

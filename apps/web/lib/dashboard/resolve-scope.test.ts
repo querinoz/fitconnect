@@ -38,13 +38,15 @@ describe("dashboardSurface — demo store never reaches real athletes", () => {
     expect(dashboardSurface({ compact: true, sessionActive: false, localDemo: false })).toBe("intelligence-hub");
   });
 
-  it("the seeded OS dashboard is LOCAL_DEMO desktop only", () => {
+  it("the seeded OS dashboard is LOCAL_DEMO on every viewport, including a live session", () => {
     expect(dashboardSurface({ compact: false, sessionActive: false, localDemo: true })).toBe("demo-os");
-    expect(dashboardSurface({ compact: true, sessionActive: false, localDemo: true })).toBe("intelligence-hub");
+    expect(dashboardSurface({ compact: true, sessionActive: false, localDemo: true })).toBe("demo-os");
+    expect(dashboardSurface({ compact: false, sessionActive: true, localDemo: true })).toBe("demo-os");
+    expect(dashboardSurface({ compact: true, sessionActive: true, localDemo: true })).toBe("demo-os");
   });
 
   it("an active live session keeps its live surface outside the demo", () => {
     expect(dashboardSurface({ compact: false, sessionActive: true, localDemo: false })).toBe("live-session");
-    expect(dashboardSurface({ compact: true, sessionActive: true, localDemo: true })).toBe("live-session");
+    expect(dashboardSurface({ compact: true, sessionActive: true, localDemo: false })).toBe("live-session");
   });
 });

@@ -39,9 +39,60 @@ export type ForecastSample = {
   swellDirDeg: number | null;
   windSpeedKmh: number | null;
   windDirDeg: number | null;
+  temperatureC: number | null;
+  precipitationMm: number | null;
   /** ISO time from the provider. Null when that source did not answer. */
   observedAt: string | null;
 };
+
+/**
+ * Marine numbers only for water sports that already exist on the spot list.
+ * SWIMMING stays off this list: open water is SWIM_OPEN. A pool is not a break.
+ */
+export const MARINE_SPORTS = [
+  "SURF",
+  "KITESURF",
+  "WINDSURF",
+  "SAIL",
+  "ROWING",
+  "ROW",
+  "SWIM_OPEN",
+  "PADDLE"
+] as const;
+
+export type ConditionCategory = "marine" | "outdoor" | "indoor";
+
+function facilityTag(facilities: Record<string, unknown> | null | undefined, key: string): string {
+  const value = facilities?.[key];
+  return typeof value === "string" ? value.trim().toLowerCase() : "";
+}
+
+/** Indoor only when an OSM tag says so. A gym name alone is not enough. */
+export function isIndoorPlace(facilities: Record<string, unknown> | null | undefined): boolean {
+  const indoor = facilityTag(facilities, "osm_indoor");
+  const location = facilityTag(facilities, "osm_location");
+  const covered = facilityTag(facilities, "osm_covered");
+  const leisure = facilityTag(facilities, "osm_leisure");
+  if (indoor === "yes" || indoor === "room") return true;
+  if (location === "indoor") return true;
+  if (
+    covered === "yes" &&
+    (leisure === "swimming_pool" || leisure === "fitness_centre" || leisure === "sports_centre")
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export function conditionCategory(
+  sportKey: string,
+  facilities?: Record<string, unknown> | null
+): ConditionCategory {
+  const sport = sportKey.trim().toUpperCase();
+  if ((MARINE_SPORTS as readonly string[]).includes(sport)) return "marine";
+  if (isIndoorPlace(facilities)) return "indoor";
+  return "outdoor";
+}
 
 export const EMPTY_IDEALS: SpotIdeals = {
   idealWaveMinM: null,
@@ -92,9 +143,16 @@ function directionPart(actual: number, ideal: number): Part {
   return "POOR";
 }
 
-export function labelConditions(ideals: SpotIdeals, forecast: ForecastSample, now: Date): QualityLabel {
+export function labelConditions(
+  ideals: SpotIdeals,
+  forecast: ForecastSample,
+  now: Date,
+  category: ConditionCategory = "marine"
+): QualityLabel {
+  if (category === "indoor") return "UNAVAILABLE";
   if (!forecastIsFresh(forecast.observedAt, now)) return "UNAVAILABLE";
   if (
+    category === "marine" &&
     ideals.hazardWaveM != null &&
     forecast.waveHeightM != null &&
     forecast.waveHeightM >= ideals.hazardWaveM
@@ -110,10 +168,15 @@ export function labelConditions(ideals: SpotIdeals, forecast: ForecastSample, no
   }
 
   const parts: Part[] = [];
-  if (ideals.idealWaveMinM != null && ideals.idealWaveMaxM != null && forecast.waveHeightM != null) {
+  if (
+    category === "marine" &&
+    ideals.idealWaveMinM != null &&
+    ideals.idealWaveMaxM != null &&
+    forecast.waveHeightM != null
+  ) {
     parts.push(heightPart(forecast.waveHeightM, ideals.idealWaveMinM, ideals.idealWaveMaxM));
   }
-  if (ideals.bestSwellDeg != null && forecast.swellDirDeg != null) {
+  if (category === "marine" && ideals.bestSwellDeg != null && forecast.swellDirDeg != null) {
     parts.push(directionPart(forecast.swellDirDeg, ideals.bestSwellDeg));
   }
   if (ideals.bestWindDeg != null && forecast.windDirDeg != null) {
@@ -131,40 +194,135 @@ export function oneDecimal(value: number): string {
 
 export type ConditionView = {
   status: "READY" | "UNAVAILABLE";
+  category: ConditionCategory;
   label: QualityLabel;
   waveHeightM: number | null;
   wavePeriodS: number | null;
   windSpeedKmh: number | null;
   windCardinal: string | null;
+  temperatureC: number | null;
+  precipitationMm: number | null;
+  indoor: boolean;
   observedAt: string | null;
-  source: "open-meteo";
+  source: "open-meteo" | "none";
 };
+
+export type SpotLineLabels = {
+  waves: string;
+  period: string;
+  wind: string;
+  temperature: string;
+  precipitation: string;
+  indoor: string;
+  quality: Record<QualityLabel, string>;
+  surfaces: Record<string, string>;
+};
+
+export const ENGLISH_LINE_LABELS: SpotLineLabels = {
+  waves: "Waves",
+  period: "Period",
+  wind: "Wind",
+  temperature: "Temperature",
+  precipitation: "Precipitation",
+  indoor: "Indoor",
+  quality: {
+    GOOD: "Good",
+    FAIR: "Fair",
+    POOR: "Poor",
+    DANGEROUS: "Dangerous",
+    UNAVAILABLE: "Unavailable"
+  },
+  surfaces: {
+    tartan: "tartan",
+    sand: "sand",
+    concrete: "concrete",
+    artificial_turf: "artificial turf",
+    grass: "grass",
+    paved: "paved",
+    ground: "ground",
+    dirt: "dirt",
+    asphalt: "asphalt",
+    compacted: "compacted",
+    water: "water",
+    "concrete:plates": "concrete plates",
+    unpaved: "unpaved",
+    gravel: "gravel"
+  }
+};
+
+/** Clock time for the forecast, in the viewer's locale and timezone. Never the raw ISO string. */
+export function formatObservedClock(iso: string, locale: string, timeZone: string): string | null {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  const formatted = new Intl.DateTimeFormat(locale, {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone
+  }).format(date);
+  return formatted.replace(/\u202f/g, " ").trim();
+}
+
+function lineLabels(override?: Partial<SpotLineLabels> & { quality?: Partial<Record<QualityLabel, string>> }): SpotLineLabels {
+  return {
+    ...ENGLISH_LINE_LABELS,
+    ...override,
+    quality: { ...ENGLISH_LINE_LABELS.quality, ...override?.quality },
+    surfaces: { ...ENGLISH_LINE_LABELS.surfaces, ...override?.surfaces }
+  };
+}
+
+function surfaceWord(raw: string | null | undefined, surfaces: Record<string, string>): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  return surfaces[trimmed.toLowerCase()] ?? trimmed;
+}
+
+function emptyView(category: ConditionCategory, observedAt: string | null, indoor: boolean): ConditionView {
+  return {
+    status: "UNAVAILABLE",
+    category,
+    label: "UNAVAILABLE",
+    waveHeightM: null,
+    wavePeriodS: null,
+    windSpeedKmh: null,
+    windCardinal: null,
+    temperatureC: null,
+    precipitationMm: null,
+    indoor,
+    observedAt,
+    source: category === "indoor" ? "none" : "open-meteo"
+  };
+}
 
 export function presentConditions(
   ideals: SpotIdeals,
   forecast: ForecastSample | null,
-  now: Date
+  now: Date,
+  category: ConditionCategory = "marine"
 ): ConditionView {
-  if (!forecast || !forecastIsFresh(forecast.observedAt, now)) {
+  if (category === "indoor") {
     return {
-      status: "UNAVAILABLE",
-      label: "UNAVAILABLE",
-      waveHeightM: null,
-      wavePeriodS: null,
-      windSpeedKmh: null,
-      windCardinal: null,
-      observedAt: forecast?.observedAt ?? now.toISOString(),
-      source: "open-meteo"
+      ...emptyView("indoor", null, true),
+      status: "READY"
     };
   }
-  const label = labelConditions(ideals, forecast, now);
+  if (!forecast || !forecastIsFresh(forecast.observedAt, now)) {
+    return emptyView(category, forecast?.observedAt ?? now.toISOString(), false);
+  }
+  const label = labelConditions(ideals, forecast, now, category);
+  const marine = category === "marine";
   return {
     status: "READY",
+    category,
     label,
-    waveHeightM: forecast.waveHeightM,
-    wavePeriodS: forecast.wavePeriodS,
+    waveHeightM: marine ? forecast.waveHeightM : null,
+    wavePeriodS: marine ? forecast.wavePeriodS : null,
     windSpeedKmh: forecast.windSpeedKmh,
     windCardinal: windCardinal(forecast.windDirDeg),
+    temperatureC: marine ? null : forecast.temperatureC,
+    precipitationMm: marine ? null : forecast.precipitationMm,
+    indoor: false,
     observedAt: forecast.observedAt,
     source: "open-meteo"
   };
@@ -172,28 +330,43 @@ export function presentConditions(
 
 export function formatSpotLine(input: {
   sportKey: string;
+  sportName?: string | null;
   name: string;
   breakType?: string | null;
   bottom?: string | null;
   conditions: ConditionView;
+  labels?: Partial<SpotLineLabels> & { quality?: Partial<Record<QualityLabel, string>> };
+  /** Already formatted in the viewer's locale and timezone. */
+  observedClock?: string | null;
 }): string {
-  const parts = [input.sportKey.trim().toUpperCase(), input.name.trim()];
+  const labels = lineLabels(input.labels);
+  const sport = (input.sportName ?? input.sportKey).trim();
+  const parts = [sport, input.name.trim()];
   const conditions = input.conditions;
-  if (conditions.status === "READY") {
-    if (conditions.waveHeightM != null) parts.push(`Waves ${oneDecimal(conditions.waveHeightM)} m`);
-    if (conditions.wavePeriodS != null) parts.push(`Period ${oneDecimal(conditions.wavePeriodS)} s`);
+  if (conditions.category === "indoor" || conditions.indoor) {
+    parts.push(labels.indoor);
+  } else if (conditions.status === "READY" && conditions.category === "marine") {
+    if (conditions.waveHeightM != null) parts.push(`${labels.waves} ${oneDecimal(conditions.waveHeightM)} m`);
+    if (conditions.wavePeriodS != null) parts.push(`${labels.period} ${oneDecimal(conditions.wavePeriodS)} s`);
     if (conditions.windCardinal && conditions.windSpeedKmh != null) {
-      parts.push(`Wind ${conditions.windCardinal} ${oneDecimal(conditions.windSpeedKmh)} km/h`);
+      parts.push(`${labels.wind} ${conditions.windCardinal} ${oneDecimal(conditions.windSpeedKmh)} km/h`);
+    }
+  } else if (conditions.status === "READY" && conditions.category === "outdoor") {
+    if (conditions.temperatureC != null) parts.push(`${labels.temperature} ${oneDecimal(conditions.temperatureC)} °C`);
+    if (conditions.precipitationMm != null) parts.push(`${labels.precipitation} ${oneDecimal(conditions.precipitationMm)} mm`);
+    if (conditions.windCardinal && conditions.windSpeedKmh != null) {
+      parts.push(`${labels.wind} ${conditions.windCardinal} ${oneDecimal(conditions.windSpeedKmh)} km/h`);
     }
   }
-  const place = [input.breakType, input.bottom].filter((part): part is string => Boolean(part && part.trim()));
+  const bottom = surfaceWord(input.bottom, labels.surfaces);
+  const place = [input.breakType?.trim(), bottom].filter((part): part is string => Boolean(part));
   if (place.length) parts.push(place.join(", "));
-  parts.push(conditions.label);
+  parts.push(labels.quality[conditions.label] ?? conditions.label);
   if (
-    conditions.observedAt &&
+    input.observedClock &&
     (conditions.status === "UNAVAILABLE" || conditions.label === "UNAVAILABLE")
   ) {
-    parts.push(conditions.observedAt);
+    parts.push(input.observedClock);
   }
   return parts.join(" · ");
 }

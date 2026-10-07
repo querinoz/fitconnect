@@ -20,6 +20,16 @@ export const DEMO_COACH: AuthUser = {
   coachId: "t-002"
 };
 
+async function preferEnglish(page: Page) {
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("fitconnect.lang", "en");
+    } catch {
+      /* private mode */
+    }
+  });
+}
+
 async function waitForAuthForm(page: Page) {
   const submit = page.locator('form button[type="submit"]');
   await expect(submit).toBeEnabled({ timeout: 30_000 });
@@ -30,6 +40,7 @@ export async function signInDemo(
   identifier: string,
   password: string
 ) {
+  await preferEnglish(page);
   await page.goto("/signin", { waitUntil: "load" });
   await waitForAuthForm(page);
   await page.locator("#identifier").fill(identifier);
@@ -46,6 +57,8 @@ export async function openDemoAthleteAndCoach(browser: Browser) {
   const athlete = await context.newPage();
   const coach = await context.newPage();
 
+  await preferEnglish(athlete);
+  await preferEnglish(coach);
   await athlete.addInitScript((user) => {
     window.__FC_DEMO_USER__ = user;
   }, DEMO_ATHLETE);

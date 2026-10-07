@@ -1,4 +1,5 @@
 import type { Dict } from "../types";
+import { enSpot, enSpotSport, enSpotSurface } from "./spot";
 
 export const en: Dict = {
   nav: {
@@ -791,7 +792,7 @@ export const en: Dict = {
       athleteRole: "Athlete · {tier}",
       upgradeTitle: "Upgrade to Athlete",
       upgradeBody: "HRV tracking, AI insights, full dashboard.",
-      upgradeCta: "Start — €12/mo",
+      upgradeCta: "Upgrade — €12/mo",
       quickActions: "Quick actions",
       findSpecialist: "Find a specialist",
       browsePrograms: "Browse programs",
@@ -1903,5 +1904,8 @@ export const en: Dict = {
     coachPaymentPending: "Your Coach payment is pending. Update your payment method to keep Coach active.",
     priceAtCheckout: "Price shown at checkout",
     backToProfile: "Back to profile"
-  }
+  },
+  spot: enSpot,
+  spotSport: enSpotSport,
+  spotSurface: enSpotSurface
 };

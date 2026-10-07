@@ -1,4 +1,6 @@
 
+import type { SpotCopy, SpotSportCopy, SpotSurfaceCopy } from "./locales/spot";
+
 export type Lang = "en" | "pt" | "es" | "fr" | "de" | "it";
 
 export const LANGS: {
@@ -1385,6 +1387,9 @@ export type Dict = {
     priceAtCheckout: string;
     backToProfile: string;
   };
+  spot: SpotCopy;
+  spotSport: SpotSportCopy;
+  spotSurface: SpotSurfaceCopy;
 };
 
 export type PartialDict = Partial<{

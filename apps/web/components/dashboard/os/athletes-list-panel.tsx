@@ -19,6 +19,7 @@ export function AthletesListPanel({ coachId }: { coachId: string }) {
   const rows = athletes.map((a) => {
     const measured = a.healthStatus === "AVAILABLE" && a.readiness != null && a.hrv != null;
     return {
+      id: a.id,
       name: a.name,
       sport: a.sports[0] ?? "Athlete",
       hrvLabel: measured ? `${a.hrv} ms` : "NOT_CONNECTED",
@@ -75,26 +76,35 @@ export function AthletesListPanel({ coachId }: { coachId: string }) {
           return (
             <div
               key={a.name}
-              className="group flex cursor-pointer items-center gap-3 rounded-xl border border-ink-800/60 bg-ink-950/30 px-3 py-2.5 transition-all hover:border-ink-700 hover:bg-ink-950/60"
+              className="group relative z-20 flex flex-col gap-2 rounded-xl border border-ink-800/60 bg-ink-950/30 px-3 py-2.5 transition-all hover:border-ink-700 hover:bg-ink-950/60"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={a.avatar} alt="" className="h-9 w-9 shrink-0 rounded-xl object-cover" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-ink-200">{a.name}</p>
-                <p className="text-[10px] text-ink-500">{a.sport}</p>
-              </div>
-              <div className="mr-1 text-right">
-                <div className="flex items-center justify-end gap-1">
-                  <TIcon className={`h-3 w-3 ${tColor}`} />
-                  <span className="text-xs font-medium text-ink-300">{a.hrvLabel}</span>
+              <div className="flex min-w-0 items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={a.avatar} alt="" className="h-9 w-9 shrink-0 rounded-xl object-cover" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-ink-200">{a.name}</p>
+                  <p className="text-[10px] text-ink-500">{a.sport}</p>
                 </div>
-                <p className="text-[10px] text-ink-500">HRV</p>
+                <div className="mr-1 text-right">
+                  <div className="flex items-center justify-end gap-1">
+                    <TIcon className={`h-3 w-3 ${tColor}`} />
+                    <span className="text-xs font-medium text-ink-300">{a.hrvLabel}</span>
+                  </div>
+                  <p className="text-[10px] text-ink-500">HRV</p>
+                </div>
+                <div
+                  className={`grid h-9 w-11 shrink-0 place-items-center rounded-lg border ${rBg}`}
+                >
+                  <span className={`text-xs font-bold ${rColor}`}>{a.readinessLabel}</span>
+                </div>
               </div>
-              <div
-                className={`grid h-9 w-11 shrink-0 place-items-center rounded-lg border ${rBg}`}
+              <a
+                href={`/coach/athletes/${a.id}`}
+                role="button"
+                className="relative z-20 flex h-11 w-full items-center justify-center rounded-lg border border-ink-700 px-2 text-xs font-semibold text-ink-200 hover:border-ink-500"
               >
-                <span className={`text-xs font-bold ${rColor}`}>{a.readinessLabel}</span>
-              </div>
+                Open {a.name}
+              </a>
             </div>
           );
         })}

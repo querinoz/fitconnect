@@ -6,10 +6,11 @@ import { Calendar, HeartPulse, Sparkles } from "lucide-react";
 import { BentoCard } from "@/components/elite-os/bento-card";
 import { EliteButton } from "@/components/elite-os/elite-button";
 import { toastSuccess } from "@/lib/toast/store";
+import { resolveTransport } from "@/lib/platform/realtime/resolve-transport";
 import { cn } from "@/lib/utils";
 
 type RecoveryBookingModalProps = {
-  readinessScore: number;
+  readinessScore: number | null;
   coachName: string;
   coachId?: string;
   athleteId?: string;
@@ -36,8 +37,14 @@ export function RecoveryBookingModal({
 
   if (!open) return null;
 
-  const band =
-    readinessScore < 40 ? "low" : readinessScore <= 70 ? "mid" : "high";
+  const known = readinessScore != null && Number.isFinite(readinessScore);
+  const band = !known
+    ? "unknown"
+    : readinessScore < 40
+      ? "low"
+      : readinessScore <= 70
+        ? "mid"
+        : "high";
 
   function resetAndClose() {
     setStep("prompt");
@@ -86,6 +93,17 @@ export function RecoveryBookingModal({
       return;
     }
     toastSuccess("Session booked", `${coachName} has been notified.`);
+    const channel = `coach:${coachId}:bookings`;
+    resolveTransport(channel).publish(channel, {
+      kind: "session-booking",
+      id: `booking-${Date.now()}`,
+      at: new Date().toISOString(),
+      athleteId: athleteId ?? "athlete",
+      athleteName: athleteName ?? "Athlete",
+      coachId,
+      coachName,
+      mode: choice === "recovery" ? "recovery" : "standard"
+    });
     setStep("success");
     onBooked?.(choice);
   }
@@ -124,9 +142,12 @@ export function RecoveryBookingModal({
                   {band === "low" && "Low readiness day"}
                   {band === "mid" && "Book a session"}
                   {band === "high" && "You're primed"}
+                  {band === "unknown" && "Book a session"}
                 </h2>
                 <p className="text-sm text-ink-400 mt-1">
-                  Readiness {readinessScore}% · coach {coachName}
+                  {known
+                    ? `Readiness ${readinessScore}% · coach ${coachName}`
+                    : `Readiness not connected · coach ${coachName}`}
                 </p>
               </div>
             </div>
@@ -140,6 +161,11 @@ export function RecoveryBookingModal({
             {band === "high" && (
               <p className="text-sm text-ink-300">
                 When HRV and sleep are present, this is a good day for your hardest session.
+              </p>
+            )}
+            {band === "unknown" && (
+              <p className="text-sm text-ink-300">
+                Readiness is not connected, so this does not invent a score. You can still request a session.
               </p>
             )}
 
