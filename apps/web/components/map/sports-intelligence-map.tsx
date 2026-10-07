@@ -27,7 +27,7 @@ import { ensureMapLibreWorker } from "@/lib/maps/maplibre-setup";
 import { applyQuickChip, isQuickChipActive, QUICK_CHIPS, type QuickChipId } from "./map-filters";
 import { ZenithSpotCard } from "./zenith-spot-card";
 import { AddSpotForm } from "./add-spot-form";
-import { formatSpotLine, type ConditionView } from "@/lib/spots/condition-rules";
+import { conditionCategory, formatSpotLine, type ConditionView } from "@/lib/spots/condition-rules";
 
 ensureMapLibreWorker();
 
@@ -337,11 +337,15 @@ export function SportsIntelligenceMap({
         if (err instanceof DOMException && err.name === "AbortError") return;
         setConditions({
           status: "UNAVAILABLE",
+          category: conditionCategory(featured.sportKey),
           label: "UNAVAILABLE",
           waveHeightM: null,
           wavePeriodS: null,
           windSpeedKmh: null,
           windCardinal: null,
+          temperatureC: null,
+          precipitationMm: null,
+          indoor: false,
           observedAt: new Date().toISOString(),
           source: "open-meteo"
         });

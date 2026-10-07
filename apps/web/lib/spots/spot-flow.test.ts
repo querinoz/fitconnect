@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CANONICAL_SPORTS } from "@fitconnect/types";
 import {
+  conditionCategory,
   formatSpotLine,
   labelConditions,
   presentConditions,
@@ -26,7 +27,18 @@ const FRESH: ForecastSample = {
   swellDirDeg: 270,
   windSpeedKmh: 15,
   windDirDeg: 90,
+  temperatureC: null,
+  precipitationMm: null,
   observedAt: "2026-10-07T11:00:00Z"
+};
+
+const EMPTY: SpotIdeals = {
+  idealWaveMinM: null,
+  idealWaveMaxM: null,
+  bestSwellDeg: null,
+  bestWindDeg: null,
+  hazardWaveM: null,
+  hazardWindKmh: null
 };
 
 const IDEALS: SpotIdeals = {
@@ -202,6 +214,67 @@ describe("condition labelling", () => {
     });
     expect(down).toContain("UNAVAILABLE");
     expect(down).not.toContain("Waves");
+  });
+
+  it("shows marine fields only for water sports, and stays UNAVAILABLE without ideals", () => {
+    const marine = presentConditions(EMPTY, { ...FRESH, waveHeightM: 0.4, wavePeriodS: 7, windSpeedKmh: 9.5, windDirDeg: 315 }, NOW, "marine");
+    const line = formatSpotLine({ sportKey: "SURF", name: "Praia do CDS", bottom: "sand", conditions: marine });
+    expect(conditionCategory("SURF")).toBe("marine");
+    expect(conditionCategory("KITESURF")).toBe("marine");
+    expect(conditionCategory("WINDSURF")).toBe("marine");
+    expect(conditionCategory("SAIL")).toBe("marine");
+    expect(conditionCategory("ROWING")).toBe("marine");
+    expect(conditionCategory("SWIM_OPEN")).toBe("marine");
+    expect(conditionCategory("PADDLE")).toBe("marine");
+    expect(line).toContain("Waves 0.4 m");
+    expect(line).toContain("Period 7 s");
+    expect(line).toContain("Wind NW 9.5 km/h");
+    expect(line).toContain("UNAVAILABLE");
+    expect(line).not.toContain("Temperature");
+    expect(marine.label).toBe("UNAVAILABLE");
+  });
+
+  it("shows temperature, precipitation, and wind for outdoor land sports, never waves", () => {
+    expect(conditionCategory("BASKETBALL")).toBe("outdoor");
+    expect(conditionCategory("RUNNING")).toBe("outdoor");
+    expect(conditionCategory("CLIMBING")).toBe("outdoor");
+    const outdoor = presentConditions(
+      EMPTY,
+      { ...FRESH, temperatureC: 18, precipitationMm: 0, windSpeedKmh: 9.5, windDirDeg: 315, waveHeightM: 0.4, wavePeriodS: 7 },
+      NOW,
+      "outdoor"
+    );
+    const line = formatSpotLine({ sportKey: "BASKETBALL", name: "Associação de Basquetebol de Lisboa", conditions: outdoor });
+    expect(line).toContain("Temperature 18 °C");
+    expect(line).toContain("Precipitation 0 mm");
+    expect(line).toContain("Wind NW 9.5 km/h");
+    expect(line).toContain("UNAVAILABLE");
+    expect(line).not.toContain("Waves");
+    expect(line).not.toContain("Period");
+    expect(outdoor.waveHeightM).toBeNull();
+    expect(outdoor.label).toBe("UNAVAILABLE");
+  });
+
+  it("shows Indoor for a sourced indoor gym or pool and no marine or weather numbers", () => {
+    const gym = { osm_leisure: "fitness_centre", osm_indoor: "yes" };
+    const pool = { osm_leisure: "swimming_pool", osm_location: "indoor" };
+    const coveredPool = { osm_leisure: "swimming_pool", osm_covered: "yes" };
+    expect(conditionCategory("BOXING", gym)).toBe("indoor");
+    expect(conditionCategory("SWIM_POOL", pool)).toBe("indoor");
+    expect(conditionCategory("SWIM_POOL", coveredPool)).toBe("indoor");
+    expect(conditionCategory("SWIM_POOL")).toBe("outdoor");
+    expect(conditionCategory("SURF", gym)).toBe("marine");
+    const indoor = presentConditions(EMPTY, { ...FRESH, temperatureC: 22, waveHeightM: 1 }, NOW, "indoor");
+    const line = formatSpotLine({ sportKey: "BOXING", name: "Gym", conditions: indoor });
+    expect(line).toContain("Indoor");
+    expect(line).toContain("UNAVAILABLE");
+    expect(line).not.toContain("Waves");
+    expect(line).not.toContain("Period");
+    expect(line).not.toContain("Temperature");
+    expect(line).not.toContain("Wind");
+    expect(indoor.waveHeightM).toBeNull();
+    expect(indoor.temperatureC).toBeNull();
+    expect(indoor.label).toBe("UNAVAILABLE");
   });
 });
 
