@@ -18,6 +18,8 @@ export async function POST(request: Request) {
   const plan = body.plan ?? "athlete";
   const period = body.period ?? "monthly";
 
+  // OWNER_DECISION_PENDING (Eduardo). Setting STRIPE_PRICE_* would turn catalog
+  // billing on. That waits for Eduardo. Do not add a price here.
   if (isStripeLive()) {
     try {
       const sub = await createLiveSubscription(request, {

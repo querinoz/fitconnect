@@ -1239,7 +1239,7 @@ export const de = {
       },
       athlete: {
         name: "Athlet",
-        desc: "Tout pour des progrès sérieux. Payez les séances en plus.",
+        desc: "Alles, was du für ernsthaften Fortschritt brauchst. Die Sitzungen zahlst du extra.",
         cta: "Commencer Athlet",
         features: [
           "Réservations illimitées",

@@ -55,6 +55,24 @@ describe("pricing hero and athlete card", () => {
     }
   );
 
+  it("fails if the annual hero still says per month", () => {
+    for (const [code, dict] of Object.entries(locales)) {
+      const copy = dict.pricingPage;
+      const surfaces = athletePlatformSurfaces("annual", {
+        subtitle: copy.subtitle,
+        monthly: copy.platformPriceMonthly,
+        annual: copy.platformPriceAnnual
+      });
+      const annualAmount = String(PLAN_PRICES_EUR.athlete.annual);
+      const monthLabeled = copy.platformPriceMonthly.replaceAll("{amount}", annualAmount);
+      expect(surfaces.interval, code).toBe("year");
+      expect(surfaces.hero, code).toContain(surfaces.athletePrice);
+      expect(surfaces.hero, code).not.toContain(monthLabeled);
+      expect(surfaces.athletePrice, code).not.toContain(copy.perMonth);
+      expect(surfaces.hero, code).not.toMatch(/\/mês|\/mo\b/);
+    }
+  });
+
   it("fails when the hero currency amount is not the athlete card amount", () => {
     const surfaces = athletePlatformSurfaces("annual", {
       subtitle: "€12/mo for the platform. {price}",
@@ -86,5 +104,19 @@ describe("pricing hero and athlete card", () => {
     expect(page).not.toMatch(/€\s*\d|\d+\s*€/);
     expect(page).not.toMatch(/annual:\s*9\b|monthly:\s*12\b/);
     expect(page).not.toMatch(/price\s*\*\s*12/);
+  });
+
+  it("de and it athlete cards no longer use the French description", () => {
+    const french = "Tout pour des progrès sérieux. Payez les séances en plus.";
+    const leftover = /Tout pour|progrès|Payez les séances/;
+    expect(fr.pricingPage.plans.athlete.desc).toBe(french);
+    expect(de.pricingPage.plans.athlete.desc).not.toBe(french);
+    expect(itLocale.pricingPage.plans.athlete.desc).not.toBe(french);
+    expect(de.pricingPage.plans.athlete.desc).not.toMatch(leftover);
+    expect(itLocale.pricingPage.plans.athlete.desc).not.toMatch(leftover);
+    expect(de.pricingPage.plans.athlete.desc).toMatch(/Fortschritt/);
+    expect(itLocale.pricingPage.plans.athlete.desc).toMatch(/progresso/);
+    expect(de.pricingPage.plans.athlete.desc).not.toMatch(/\d/);
+    expect(itLocale.pricingPage.plans.athlete.desc).not.toMatch(/\d/);
   });
 });

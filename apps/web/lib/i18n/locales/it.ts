@@ -1238,7 +1238,7 @@ export const it = {
       },
       athlete: {
         name: "Athlet",
-        desc: "Tout pour des progrès sérieux. Payez les séances en plus.",
+        desc: "Tutto ciò che ti serve per un progresso serio. Le sessioni si pagano a parte.",
         cta: "Commencer Athlet",
         features: [
           "Réservations illimitées",
