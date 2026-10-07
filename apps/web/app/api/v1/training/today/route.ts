@@ -6,9 +6,24 @@ import { readSportsIdentity } from "@/lib/sport-intelligence/identity-repository
 import { listTrainingCompletions } from "@/lib/sport-intelligence/completion-repository";
 import { listSports } from "@/lib/sport-intelligence/sport-registry";
 import { readinessFromApi } from "@/lib/train/readiness";
+import { GET as readReadiness } from "@/app/api/v1/readiness/route";
 import { readNutritionProfile } from "@/lib/nutrition/nutrition-repository";
 import { planDailyTargets } from "@/lib/nutrition/planning-engine";
 import { getSport } from "@/lib/sport-intelligence/sport-registry";
+
+/** Same readiness handler, called in process so today does not HTTP-fetch itself. */
+async function loadTodayReadiness(request: Request) {
+  try {
+    const res = await readReadiness(
+      new Request(new URL("/api/v1/readiness", request.url), { headers: request.headers })
+    );
+    if (!res.ok) return readinessFromApi({ score: null, source: "unauthorized" });
+    const body = (await res.json()) as { score?: number | null; source?: string };
+    return readinessFromApi(body);
+  } catch {
+    return readinessFromApi({ score: null, source: "offline" });
+  }
+}
 
 export async function GET(request: Request) {
   const auth = await requireAuth(request);
@@ -31,22 +46,14 @@ export async function GET(request: Request) {
     });
   }
 
-  let readiness = readinessFromApi({ score: null, source: "unauthorized" });
-  try {
-    const res = await fetch(new URL("/api/v1/readiness", request.url), {
-      headers: request.headers
-    });
-    if (res.ok) {
-      const body = (await res.json()) as { score?: number | null; source?: string };
-      readiness = readinessFromApi(body);
-    } else {
-      readiness = readinessFromApi({ score: null, source: "unauthorized" });
-    }
-  } catch {
-    readiness = readinessFromApi({ score: null, source: "offline" });
-  }
+  const [readiness, identityResult, history, nutrition] = await Promise.all([
+    loadTodayReadiness(request),
+    readSportsIdentity(auth.user.id),
+    listTrainingCompletions(auth.user.id, 10),
+    readNutritionProfile(auth.user.id)
+  ]);
 
-  const { profile, backend } = await readSportsIdentity(auth.user.id);
+  const { profile, backend } = identityResult;
   const identity = profile.primarySport ? profile : emptySportsIdentity(auth.user.id);
   // Prefer query sport for explicit user choice (no silent assumption)
   const sportParam = url.searchParams.get("sport");
@@ -60,7 +67,6 @@ export async function GET(request: Request) {
     identity.availableEquipment = profile.availableEquipment;
   }
 
-  const history = await listTrainingCompletions(auth.user.id, 10);
   const recentPlanIds = history.sessions
     .map((s) => (typeof s.payload.legacyPlanId === "string" ? s.payload.legacyPlanId : null))
     .filter((x): x is string => Boolean(x));
@@ -72,7 +78,6 @@ export async function GET(request: Request) {
     timeAvailableMin: identity.sessionDurationMin ?? undefined
   });
 
-  const nutrition = await readNutritionProfile(auth.user.id);
   const sport = getSport(card.sportId);
   const dayKind =
     card.trainingLoadLabel === "HIGH" ? "hard" : card.trainingLoadLabel === "LOW" ? "easy" : "moderate";

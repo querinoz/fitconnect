@@ -2,28 +2,22 @@
 
 import { useEffect, useState } from "react";
 import { BrandLogo } from "./brand-logo";
-import { shouldReduceMotion } from "@/lib/motion/should-reduce-motion";
 import { cn } from "@/lib/utils";
-import { isLandingPath } from "@/lib/landing/landing-path";
+import { INTRO_MS, markIntroSeen, shouldPlayIntroSplash } from "@/lib/motion/startup-gates";
 
-const INTRO_KEY = "fc-intro-seen";
-const INTRO_MS = 3200;
-
-/** Cinematic app open intro — once per browser session; skipped on landing (has HeroGate). */
+/** Cinematic app open intro. First browser visit only; PWA and returning browsers skip it. */
 export function AppIntroSplash() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && (isLandingPath(window.location.pathname) || window.location.pathname === "/ios")) return;
-    if (shouldReduceMotion()) return;
-    try {
-      if (sessionStorage.getItem(INTRO_KEY)) return;
-      sessionStorage.setItem(INTRO_KEY, "1");
-    } catch {
-      /* private mode — still show once */
-    }
+    if (!shouldPlayIntroSplash(window.location.pathname)) return;
     setVisible(true);
-    const timer = window.setTimeout(() => setVisible(false), INTRO_MS);
+    // Mark only after the intro finishes. Marking at the start makes React Strict
+    // Mode's remounted effect treat this same visit as a returning browser.
+    const timer = window.setTimeout(() => {
+      markIntroSeen();
+      setVisible(false);
+    }, INTRO_MS);
     return () => window.clearTimeout(timer);
   }, []);
 
