@@ -1,4 +1,4 @@
-import { frSpot, frSpotSport } from "./spot";
+import { frSpot, frSpotSport, frSpotSurface } from "./spot";
 
 export const fr = {
   nav: {
@@ -1602,5 +1602,6 @@ export const fr = {
     backToProfile: "Retour au profil"
   },
   spot: frSpot,
-  spotSport: frSpotSport
+  spotSport: frSpotSport,
+  spotSurface: frSpotSurface
 };

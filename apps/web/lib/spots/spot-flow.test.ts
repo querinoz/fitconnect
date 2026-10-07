@@ -2,13 +2,16 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CANONICAL_SPORTS } from "@fitconnect/types";
+import { ptSpot, ptSpotSport, ptSpotSurface } from "@/lib/i18n/locales/spot";
 import {
   conditionCategory,
+  formatObservedClock,
   formatSpotLine,
   labelConditions,
   presentConditions,
   windCardinal,
   type ForecastSample,
+  type QualityLabel,
   type SpotIdeals
 } from "./condition-rules";
 import {
@@ -190,10 +193,15 @@ describe("condition labelling", () => {
     expect(stale.waveHeightM).toBeNull();
     expect(windCardinal(180)).toBe("S");
     expect(windCardinal(315)).toBe("NW");
+    const clock = formatObservedClock("2026-10-07T11:00:00Z", "pt-PT", "Europe/Lisbon");
+    expect(clock).toBe("12:00");
+    expect(formatObservedClock("2026-10-07T11:30:00Z", "pt-PT", "Europe/Lisbon")).toBe("12:30");
     const line = formatSpotLine({
       sportKey: "SURF",
+      sportName: "Surf",
       name: "Praia do CDS",
       bottom: "sand",
+      observedClock: clock,
       conditions: presentConditions({
         idealWaveMinM: null,
         idealWaveMaxM: null,
@@ -204,21 +212,30 @@ describe("condition labelling", () => {
       }, { ...FRESH, waveHeightM: 0.62, wavePeriodS: 7.3, windSpeedKmh: 8.1, windDirDeg: 315 }, NOW)
     });
     expect(line).toBe(
-      "SURF · Praia do CDS · Waves 0.6 m · Period 7.3 s · Wind NW 8.1 km/h · sand · UNAVAILABLE · 2026-10-07T11:00:00Z"
+      "Surf · Praia do CDS · Waves 0.6 m · Period 7.3 s · Wind NW 8.1 km/h · sand · Unavailable · 12:00"
     );
+    expect(line).not.toMatch(/UNAVAILABLE|\d{4}-\d{2}-\d{2}T/);
     const down = formatSpotLine({
       sportKey: "SURF",
       name: "Praia do CDS",
       bottom: "sand",
       conditions: stale
     });
-    expect(down).toContain("UNAVAILABLE");
+    expect(down).toContain("Unavailable");
+    expect(down).not.toContain("UNAVAILABLE");
     expect(down).not.toContain("Waves");
+    expect(down).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
   });
 
   it("shows marine fields only for water sports, and stays UNAVAILABLE without ideals", () => {
     const marine = presentConditions(EMPTY, { ...FRESH, waveHeightM: 0.4, wavePeriodS: 7, windSpeedKmh: 9.5, windDirDeg: 315 }, NOW, "marine");
-    const line = formatSpotLine({ sportKey: "SURF", name: "Praia do CDS", bottom: "sand", conditions: marine });
+    const line = formatSpotLine({
+      sportKey: "SURF",
+      sportName: "Surf",
+      name: "Praia do CDS",
+      bottom: "sand",
+      conditions: marine
+    });
     expect(conditionCategory("SURF")).toBe("marine");
     expect(conditionCategory("KITESURF")).toBe("marine");
     expect(conditionCategory("WINDSURF")).toBe("marine");
@@ -229,7 +246,9 @@ describe("condition labelling", () => {
     expect(line).toContain("Waves 0.4 m");
     expect(line).toContain("Period 7 s");
     expect(line).toContain("Wind NW 9.5 km/h");
-    expect(line).toContain("UNAVAILABLE");
+    expect(line).toContain("Unavailable");
+    expect(line).not.toContain("UNAVAILABLE");
+    expect(line).not.toContain("SURF");
     expect(line).not.toContain("Temperature");
     expect(marine.label).toBe("UNAVAILABLE");
   });
@@ -244,11 +263,18 @@ describe("condition labelling", () => {
       NOW,
       "outdoor"
     );
-    const line = formatSpotLine({ sportKey: "BASKETBALL", name: "Associação de Basquetebol de Lisboa", conditions: outdoor });
+    const line = formatSpotLine({
+      sportKey: "BASKETBALL",
+      sportName: "Basketball",
+      name: "Associação de Basquetebol de Lisboa",
+      conditions: outdoor
+    });
     expect(line).toContain("Temperature 18 °C");
     expect(line).toContain("Precipitation 0 mm");
     expect(line).toContain("Wind NW 9.5 km/h");
-    expect(line).toContain("UNAVAILABLE");
+    expect(line).toContain("Unavailable");
+    expect(line).not.toContain("BASKETBALL");
+    expect(line).not.toContain("UNAVAILABLE");
     expect(line).not.toContain("Waves");
     expect(line).not.toContain("Period");
     expect(outdoor.waveHeightM).toBeNull();
@@ -265,9 +291,10 @@ describe("condition labelling", () => {
     expect(conditionCategory("SWIM_POOL")).toBe("outdoor");
     expect(conditionCategory("SURF", gym)).toBe("marine");
     const indoor = presentConditions(EMPTY, { ...FRESH, temperatureC: 22, waveHeightM: 1 }, NOW, "indoor");
-    const line = formatSpotLine({ sportKey: "BOXING", name: "Gym", conditions: indoor });
+    const line = formatSpotLine({ sportKey: "BOXING", sportName: "Boxing", name: "Gym", conditions: indoor });
     expect(line).toContain("Indoor");
-    expect(line).toContain("UNAVAILABLE");
+    expect(line).toContain("Unavailable");
+    expect(line).not.toContain("UNAVAILABLE");
     expect(line).not.toContain("Waves");
     expect(line).not.toContain("Period");
     expect(line).not.toContain("Temperature");
@@ -275,6 +302,65 @@ describe("condition labelling", () => {
     expect(indoor.waveHeightM).toBeNull();
     expect(indoor.temperatureC).toBeNull();
     expect(indoor.label).toBe("UNAVAILABLE");
+  });
+
+  it("localizes the sport name, surface, quality word, and clock", () => {
+    const quality = {
+      GOOD: ptSpot.qualityGood,
+      FAIR: ptSpot.qualityFair,
+      POOR: ptSpot.qualityPoor,
+      DANGEROUS: ptSpot.qualityDangerous,
+      UNAVAILABLE: ptSpot.qualityUnavailable
+    } satisfies Record<QualityLabel, string>;
+    const marine = presentConditions(EMPTY, { ...FRESH, waveHeightM: 0.62, wavePeriodS: 7.3, windSpeedKmh: 9.1, windDirDeg: 315 }, NOW, "marine");
+    const line = formatSpotLine({
+      sportKey: "SURF",
+      sportName: ptSpotSport.SURF,
+      name: "Praia do CDS",
+      bottom: "sand",
+      observedClock: formatObservedClock("2026-10-07T11:30:00Z", "pt-PT", "Europe/Lisbon"),
+      conditions: marine,
+      labels: {
+        waves: ptSpot.waves,
+        period: ptSpot.period,
+        wind: ptSpot.wind,
+        temperature: ptSpot.temperature,
+        precipitation: ptSpot.precipitation,
+        indoor: ptSpot.indoor,
+        quality,
+        surfaces: ptSpotSurface
+      }
+    });
+    expect(line).toBe(
+      "Surf · Praia do CDS · Ondas 0.6 m · Período 7.3 s · Vento NW 9.1 km/h · areia · Indisponível · 12:30"
+    );
+    expect(line).not.toMatch(/\bSURF\b|\bUNAVAILABLE\b|\bsand\b|\d{4}-\d{2}-\d{2}T/);
+    const land = presentConditions(
+      EMPTY,
+      { ...FRESH, temperatureC: 22.6, precipitationMm: 0, windSpeedKmh: 10.5, windDirDeg: 315, waveHeightM: 0.4 },
+      NOW,
+      "outdoor"
+    );
+    const landLine = formatSpotLine({
+      sportKey: "BASKETBALL",
+      sportName: ptSpotSport.BASKETBALL,
+      name: "Associação de Basquetebol de Lisboa",
+      observedClock: "12:30",
+      conditions: land,
+      labels: {
+        waves: ptSpot.waves,
+        period: ptSpot.period,
+        wind: ptSpot.wind,
+        temperature: ptSpot.temperature,
+        precipitation: ptSpot.precipitation,
+        indoor: ptSpot.indoor,
+        quality,
+        surfaces: ptSpotSurface
+      }
+    });
+    expect(landLine.startsWith("Basquetebol ·")).toBe(true);
+    expect(landLine).toContain("Indisponível");
+    expect(landLine).not.toMatch(/Ondas|BASKETBALL|UNAVAILABLE/);
   });
 });
 

@@ -1,5 +1,5 @@
 import type { Dict } from "../types";
-import { enSpot, enSpotSport } from "./spot";
+import { enSpot, enSpotSport, enSpotSurface } from "./spot";
 
 export const en: Dict = {
   nav: {
@@ -1906,5 +1906,6 @@ export const en: Dict = {
     backToProfile: "Back to profile"
   },
   spot: enSpot,
-  spotSport: enSpotSport
+  spotSport: enSpotSport,
+  spotSurface: enSpotSurface
 };

@@ -30,7 +30,15 @@ const required = [
   "wind",
   "temperature",
   "precipitation",
-  "indoor"
+  "indoor",
+  "allSports",
+  "chipAll",
+  "chipMaster",
+  "chipSecret",
+  "chipBeginner",
+  "chipAmateur",
+  "chipPro",
+  "qualityUnavailable"
 ] as const;
 
 describe("spot card and add-spot catalogs", () => {
@@ -53,6 +61,16 @@ describe("spot card and add-spot catalogs", () => {
     expect(pt.spot.noRatings).toBe("Ainda sem avaliações");
     expect(pt.spotSport.BASKETBALL).toBe("Basquetebol");
     expect(pt.spotSport.SURF).toBe("Surf");
+    expect(pt.spot.qualityUnavailable).toBe("Indisponível");
+    expect(pt.spot.chipAll).toBe("Todos");
+    expect(pt.spot.chipSecret).toBe("Secreto");
+    expect(pt.spot.chipBeginner).toBe("Iniciante");
+    expect(pt.spotSurface.sand).toBe("areia");
+    expect(pt.spot.allSports).toBe("Todos");
+    for (const code of Object.keys(catalogs) as Array<keyof typeof catalogs>) {
+      expect(Object.keys(en.spotSurface).sort()).toEqual(Object.keys(catalogs[code].spotSurface).sort());
+      expect(catalogs[code].spot.qualityUnavailable).not.toBe("UNAVAILABLE");
+    }
     expect(es.spot.waves).not.toBe(en.spot.waves);
     expect(fr.spot.waves).not.toBe(en.spot.waves);
     expect(de.spot.waves).not.toBe(en.spot.waves);

@@ -44,7 +44,21 @@ export const enSpot = {
   saveUnavailable: "Saving spots is not available yet",
   closeDetail: "Close spot detail",
   spots: "Spots",
-  noSpots: "No spots to list."
+  noSpots: "No spots to list.",
+  allSports: "All sports",
+  chipAll: "All",
+  chipMaster: "Master",
+  chipSecret: "Secret",
+  chipBeginner: "Beginner",
+  chipAmateur: "Amateur",
+  chipAdvanced: "Advanced",
+  chipPro: "Pro",
+  chipStandard: "Standard",
+  qualityGood: "Good",
+  qualityFair: "Fair",
+  qualityPoor: "Poor",
+  qualityDangerous: "Dangerous",
+  qualityUnavailable: "Unavailable"
 } as const;
 
 export const ptSpot = {
@@ -91,7 +105,21 @@ export const ptSpot = {
   saveUnavailable: "Guardar spots ainda não está disponível",
   closeDetail: "Fechar detalhe do spot",
   spots: "Spots",
-  noSpots: "Não há spots para listar."
+  noSpots: "Não há spots para listar.",
+  allSports: "Todos",
+  chipAll: "Todos",
+  chipMaster: "Master",
+  chipSecret: "Secreto",
+  chipBeginner: "Iniciante",
+  chipAmateur: "Amador",
+  chipAdvanced: "Avançado",
+  chipPro: "Pro",
+  chipStandard: "Padrão",
+  qualityGood: "Bom",
+  qualityFair: "Razoável",
+  qualityPoor: "Fraco",
+  qualityDangerous: "Perigoso",
+  qualityUnavailable: "Indisponível"
 } as const;
 
 export const esSpot = {
@@ -138,7 +166,21 @@ export const esSpot = {
   saveUnavailable: "Guardar spots aún no está disponible",
   closeDetail: "Cerrar detalle del spot",
   spots: "Spots",
-  noSpots: "No hay spots para listar."
+  noSpots: "No hay spots para listar.",
+  allSports: "Todos",
+  chipAll: "Todos",
+  chipMaster: "Máster",
+  chipSecret: "Secreto",
+  chipBeginner: "Principiante",
+  chipAmateur: "Aficionado",
+  chipAdvanced: "Avanzado",
+  chipPro: "Pro",
+  chipStandard: "Estándar",
+  qualityGood: "Bueno",
+  qualityFair: "Aceptable",
+  qualityPoor: "Malo",
+  qualityDangerous: "Peligroso",
+  qualityUnavailable: "No disponible"
 } as const;
 
 export const frSpot = {
@@ -185,7 +227,21 @@ export const frSpot = {
   saveUnavailable: "L'enregistrement des spots n'est pas encore disponible",
   closeDetail: "Fermer le détail du spot",
   spots: "Spots",
-  noSpots: "Aucun spot à lister."
+  noSpots: "Aucun spot à lister.",
+  allSports: "Tous",
+  chipAll: "Tous",
+  chipMaster: "Master",
+  chipSecret: "Secret",
+  chipBeginner: "Débutant",
+  chipAmateur: "Amateur",
+  chipAdvanced: "Avancé",
+  chipPro: "Pro",
+  chipStandard: "Standard",
+  qualityGood: "Bon",
+  qualityFair: "Correct",
+  qualityPoor: "Mauvais",
+  qualityDangerous: "Dangereux",
+  qualityUnavailable: "Indisponible"
 } as const;
 
 export const deSpot = {
@@ -232,7 +288,21 @@ export const deSpot = {
   saveUnavailable: "Spots speichern ist noch nicht verfügbar",
   closeDetail: "Spot-Details schließen",
   spots: "Spots",
-  noSpots: "Keine Spots zum Anzeigen."
+  noSpots: "Keine Spots zum Anzeigen.",
+  allSports: "Alle",
+  chipAll: "Alle",
+  chipMaster: "Master",
+  chipSecret: "Geheim",
+  chipBeginner: "Anfänger",
+  chipAmateur: "Amateur",
+  chipAdvanced: "Fortgeschritten",
+  chipPro: "Pro",
+  chipStandard: "Standard",
+  qualityGood: "Gut",
+  qualityFair: "Mäßig",
+  qualityPoor: "Schlecht",
+  qualityDangerous: "Gefährlich",
+  qualityUnavailable: "Nicht verfügbar"
 } as const;
 
 export const itSpot = {
@@ -279,7 +349,21 @@ export const itSpot = {
   saveUnavailable: "Salvare gli spot non è ancora disponibile",
   closeDetail: "Chiudi il dettaglio dello spot",
   spots: "Spot",
-  noSpots: "Nessuno spot da elencare."
+  noSpots: "Nessuno spot da elencare.",
+  allSports: "Tutti",
+  chipAll: "Tutti",
+  chipMaster: "Master",
+  chipSecret: "Segreto",
+  chipBeginner: "Principiante",
+  chipAmateur: "Amatore",
+  chipAdvanced: "Avanzato",
+  chipPro: "Pro",
+  chipStandard: "Standard",
+  qualityGood: "Buono",
+  qualityFair: "Discreto",
+  qualityPoor: "Scarso",
+  qualityDangerous: "Pericoloso",
+  qualityUnavailable: "Non disponibile"
 } as const;
 
 export const enSpotSport = {
@@ -558,5 +642,109 @@ export const itSpotSport = {
   SKATEBOARD: "Skateboard"
 } as const;
 
+/** OSM surface tokens that the seed actually stores and the card displays. */
+export const enSpotSurface = {
+  tartan: "tartan",
+  sand: "sand",
+  concrete: "concrete",
+  artificial_turf: "artificial turf",
+  grass: "grass",
+  paved: "paved",
+  ground: "ground",
+  dirt: "dirt",
+  asphalt: "asphalt",
+  compacted: "compacted",
+  water: "water",
+  "concrete:plates": "concrete plates",
+  unpaved: "unpaved",
+  gravel: "gravel"
+} as const;
+
+export const ptSpotSurface = {
+  tartan: "tartan",
+  sand: "areia",
+  concrete: "betão",
+  artificial_turf: "relva artificial",
+  grass: "relva",
+  paved: "pavimentado",
+  ground: "terra",
+  dirt: "terra batida",
+  asphalt: "asfalto",
+  compacted: "compactado",
+  water: "água",
+  "concrete:plates": "lajes de betão",
+  unpaved: "não pavimentado",
+  gravel: "gravilha"
+} as const;
+
+export const esSpotSurface = {
+  tartan: "tartán",
+  sand: "arena",
+  concrete: "hormigón",
+  artificial_turf: "césped artificial",
+  grass: "hierba",
+  paved: "pavimentado",
+  ground: "tierra",
+  dirt: "tierra",
+  asphalt: "asfalto",
+  compacted: "compactado",
+  water: "agua",
+  "concrete:plates": "losas de hormigón",
+  unpaved: "sin pavimentar",
+  gravel: "grava"
+} as const;
+
+export const frSpotSurface = {
+  tartan: "tartan",
+  sand: "sable",
+  concrete: "béton",
+  artificial_turf: "gazon synthétique",
+  grass: "herbe",
+  paved: "revêtu",
+  ground: "terre",
+  dirt: "terre battue",
+  asphalt: "asphalte",
+  compacted: "compacté",
+  water: "eau",
+  "concrete:plates": "dalles de béton",
+  unpaved: "non revêtu",
+  gravel: "gravier"
+} as const;
+
+export const deSpotSurface = {
+  tartan: "Tartan",
+  sand: "Sand",
+  concrete: "Beton",
+  artificial_turf: "Kunstrasen",
+  grass: "Gras",
+  paved: "befestigt",
+  ground: "Boden",
+  dirt: "Erde",
+  asphalt: "Asphalt",
+  compacted: "verdichtet",
+  water: "Wasser",
+  "concrete:plates": "Betonplatten",
+  unpaved: "unbefestigt",
+  gravel: "Kies"
+} as const;
+
+export const itSpotSurface = {
+  tartan: "tartan",
+  sand: "sabbia",
+  concrete: "calcestruzzo",
+  artificial_turf: "erba sintetica",
+  grass: "erba",
+  paved: "pavimentato",
+  ground: "terra",
+  dirt: "terra battuta",
+  asphalt: "asfalto",
+  compacted: "compattato",
+  water: "acqua",
+  "concrete:plates": "lastre di cemento",
+  unpaved: "non pavimentato",
+  gravel: "ghiaia"
+} as const;
+
 export type SpotCopy = { [K in keyof typeof enSpot]: string };
 export type SpotSportCopy = { [K in keyof typeof enSpotSport]: string };
+export type SpotSurfaceCopy = { [K in keyof typeof enSpotSurface]: string };

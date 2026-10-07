@@ -214,6 +214,8 @@ export type SpotLineLabels = {
   temperature: string;
   precipitation: string;
   indoor: string;
+  quality: Record<QualityLabel, string>;
+  surfaces: Record<string, string>;
 };
 
 export const ENGLISH_LINE_LABELS: SpotLineLabels = {
@@ -222,8 +224,59 @@ export const ENGLISH_LINE_LABELS: SpotLineLabels = {
   wind: "Wind",
   temperature: "Temperature",
   precipitation: "Precipitation",
-  indoor: "Indoor"
+  indoor: "Indoor",
+  quality: {
+    GOOD: "Good",
+    FAIR: "Fair",
+    POOR: "Poor",
+    DANGEROUS: "Dangerous",
+    UNAVAILABLE: "Unavailable"
+  },
+  surfaces: {
+    tartan: "tartan",
+    sand: "sand",
+    concrete: "concrete",
+    artificial_turf: "artificial turf",
+    grass: "grass",
+    paved: "paved",
+    ground: "ground",
+    dirt: "dirt",
+    asphalt: "asphalt",
+    compacted: "compacted",
+    water: "water",
+    "concrete:plates": "concrete plates",
+    unpaved: "unpaved",
+    gravel: "gravel"
+  }
 };
+
+/** Clock time for the forecast, in the viewer's locale and timezone. Never the raw ISO string. */
+export function formatObservedClock(iso: string, locale: string, timeZone: string): string | null {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  const formatted = new Intl.DateTimeFormat(locale, {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone
+  }).format(date);
+  return formatted.replace(/\u202f/g, " ").trim();
+}
+
+function lineLabels(override?: Partial<SpotLineLabels> & { quality?: Partial<Record<QualityLabel, string>> }): SpotLineLabels {
+  return {
+    ...ENGLISH_LINE_LABELS,
+    ...override,
+    quality: { ...ENGLISH_LINE_LABELS.quality, ...override?.quality },
+    surfaces: { ...ENGLISH_LINE_LABELS.surfaces, ...override?.surfaces }
+  };
+}
+
+function surfaceWord(raw: string | null | undefined, surfaces: Record<string, string>): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  return surfaces[trimmed.toLowerCase()] ?? trimmed;
+}
 
 function emptyView(category: ConditionCategory, observedAt: string | null, indoor: boolean): ConditionView {
   return {
@@ -277,14 +330,18 @@ export function presentConditions(
 
 export function formatSpotLine(input: {
   sportKey: string;
+  sportName?: string | null;
   name: string;
   breakType?: string | null;
   bottom?: string | null;
   conditions: ConditionView;
-  labels?: SpotLineLabels;
+  labels?: Partial<SpotLineLabels> & { quality?: Partial<Record<QualityLabel, string>> };
+  /** Already formatted in the viewer's locale and timezone. */
+  observedClock?: string | null;
 }): string {
-  const labels = input.labels ?? ENGLISH_LINE_LABELS;
-  const parts = [input.sportKey.trim().toUpperCase(), input.name.trim()];
+  const labels = lineLabels(input.labels);
+  const sport = (input.sportName ?? input.sportKey).trim();
+  const parts = [sport, input.name.trim()];
   const conditions = input.conditions;
   if (conditions.category === "indoor" || conditions.indoor) {
     parts.push(labels.indoor);
@@ -301,14 +358,15 @@ export function formatSpotLine(input: {
       parts.push(`${labels.wind} ${conditions.windCardinal} ${oneDecimal(conditions.windSpeedKmh)} km/h`);
     }
   }
-  const place = [input.breakType, input.bottom].filter((part): part is string => Boolean(part && part.trim()));
+  const bottom = surfaceWord(input.bottom, labels.surfaces);
+  const place = [input.breakType?.trim(), bottom].filter((part): part is string => Boolean(part));
   if (place.length) parts.push(place.join(", "));
-  parts.push(conditions.label);
+  parts.push(labels.quality[conditions.label] ?? conditions.label);
   if (
-    conditions.observedAt &&
+    input.observedClock &&
     (conditions.status === "UNAVAILABLE" || conditions.label === "UNAVAILABLE")
   ) {
-    parts.push(conditions.observedAt);
+    parts.push(input.observedClock);
   }
   return parts.join(" · ");
 }

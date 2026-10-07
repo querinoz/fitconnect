@@ -19,15 +19,16 @@ import {
 import { COLOR_TOKENS } from "@fitconnect/design-tokens";
 import { getMapStyleUrl } from "@fitconnect/maps";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n-provider";
-import { getSport, listSportGroups, type SportId } from "@/lib/sport-intelligence/sport-registry";
+import { dict, type Lang } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n-provider";
+import { listSportGroups, type SportId } from "@/lib/sport-intelligence/sport-registry";
 import type { SpotKind, SpotSummary, SkillLevel } from "@/lib/spots/types";
 import { ZenithSheet } from "@/components/elite-os/zenith-sheet";
 import { ensureMapLibreWorker } from "@/lib/maps/maplibre-setup";
 import { applyQuickChip, isQuickChipActive, QUICK_CHIPS, type QuickChipId } from "./map-filters";
 import { ZenithSpotCard } from "./zenith-spot-card";
 import { AddSpotForm } from "./add-spot-form";
-import { conditionCategory, formatSpotLine, type ConditionView } from "@/lib/spots/condition-rules";
+import { conditionCategory, formatObservedClock, formatSpotLine, type ConditionView, type QualityLabel } from "@/lib/spots/condition-rules";
 
 ensureMapLibreWorker();
 
@@ -41,13 +42,13 @@ const QUICK_SPORTS: ReadonlyArray<{ id: SportId; icon: LucideIcon }> = [
   { id: "STRENGTH", icon: Dumbbell }
 ];
 
-const QUICK_CHIP_LABEL: Record<QuickChipId, string> = {
-  ALL: "All",
-  MASTER: "Master",
-  SECRET: "Secret",
-  BEGINNER: "Beginner",
-  AMATEUR: "Amateur",
-  PROFESSIONAL: "Pro"
+const CLOCK_LOCALE: Record<Lang, string> = {
+  en: "en-GB",
+  pt: "pt-PT",
+  es: "es-ES",
+  fr: "fr-FR",
+  de: "de-DE",
+  it: "it-IT"
 };
 
 type LocationState =
@@ -102,7 +103,7 @@ export function SportsIntelligenceMap({
   const [searchResults, setSearchResults] = useState<Array<{ label: string; lat: number; lng: number }>>([]);
   const [searchStatus, setSearchStatus] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const t = useT();
+  const { lang, t } = useLanguage();
   const [routeStatus, setRouteStatus] = useState<string | null>(null);
   const [addOpen, setAddOpen] = useState(false);
   const [draftPin, setDraftPin] = useState<{ lat: number; lng: number } | null>(null);
@@ -353,20 +354,38 @@ export function SportsIntelligenceMap({
     return () => ac.abort();
   }, [featured, addOpen]);
 
+  const sportNames = dict[lang].spotSport as Record<string, string>;
+  const quality = {
+    GOOD: t("spot", "qualityGood"),
+    FAIR: t("spot", "qualityFair"),
+    POOR: t("spot", "qualityPoor"),
+    DANGEROUS: t("spot", "qualityDangerous"),
+    UNAVAILABLE: t("spot", "qualityUnavailable")
+  } satisfies Record<QualityLabel, string>;
   const conditionLine = featured && conditions
     ? formatSpotLine({
         sportKey: featured.sportKey,
+        sportName: sportNames[featured.sportKey] ?? featured.sportKey,
         name: featured.name,
         breakType: featured.breakType,
         bottom: featured.bottom,
         conditions,
+        observedClock: conditions.observedAt
+          ? formatObservedClock(
+              conditions.observedAt,
+              CLOCK_LOCALE[lang],
+              Intl.DateTimeFormat().resolvedOptions().timeZone
+            )
+          : null,
         labels: {
           waves: t("spot", "waves"),
           period: t("spot", "period"),
           wind: t("spot", "wind"),
           temperature: t("spot", "temperature"),
           precipitation: t("spot", "precipitation"),
-          indoor: t("spot", "indoor")
+          indoor: t("spot", "indoor"),
+          quality,
+          surfaces: dict[lang].spotSurface
         }
       })
     : null;
@@ -384,12 +403,14 @@ export function SportsIntelligenceMap({
               }
             : null;
 
-  const sportLabel = (id: SportId) => {
-    try {
-      return getSport(id).label;
-    } catch {
-      return id;
-    }
+  const sportLabel = (id: string) => sportNames[id] ?? id;
+  const chipLabel = (id: QuickChipId) => {
+    if (id === "ALL") return t("spot", "chipAll");
+    if (id === "MASTER") return t("spot", "chipMaster");
+    if (id === "SECRET") return t("spot", "chipSecret");
+    if (id === "BEGINNER") return t("spot", "chipBeginner");
+    if (id === "AMATEUR") return t("spot", "chipAmateur");
+    return t("spot", "chipPro");
   };
 
   return (
@@ -556,7 +577,7 @@ export function SportsIntelligenceMap({
             }}
             className="zenith-chip min-h-11 shrink-0 rounded-2xl px-3 text-center text-[11px] leading-tight"
           >
-            {t("zenith", "allSports")}
+            {t("spot", "allSports")}
           </button>
           {QUICK_SPORTS.map(({ id, icon: Icon }) => (
             <button
@@ -593,7 +614,7 @@ export function SportsIntelligenceMap({
               }}
               className="zenith-chip shrink-0"
             >
-              {id === "ALL" ? t("zenith", "all") : QUICK_CHIP_LABEL[id]}
+              {chipLabel(id)}
             </button>
           ))}
         </div>
@@ -798,7 +819,13 @@ export function SportsIntelligenceMap({
                       aria-pressed={kind === k}
                       onClick={() => setKind(k)}
                     >
-                      {k === "ALL" ? t("zenith", "all") : k.charAt(0) + k.slice(1).toLowerCase()}
+                      {k === "ALL"
+                        ? t("spot", "chipAll")
+                        : k === "MASTER"
+                          ? t("spot", "chipMaster")
+                          : k === "SECRET"
+                            ? t("spot", "chipSecret")
+                            : t("spot", "chipStandard")}
                     </button>
                   ))}
                 </div>
@@ -816,10 +843,14 @@ export function SportsIntelligenceMap({
                       onClick={() => setSkill(lvl)}
                     >
                       {lvl === "ALL"
-                        ? t("zenith", "all")
-                        : lvl === "PROFESSIONAL"
-                          ? "Pro"
-                          : lvl.charAt(0) + lvl.slice(1).toLowerCase()}
+                        ? t("spot", "chipAll")
+                        : lvl === "BEGINNER"
+                          ? t("spot", "chipBeginner")
+                          : lvl === "AMATEUR"
+                            ? t("spot", "chipAmateur")
+                            : lvl === "ADVANCED"
+                              ? t("spot", "chipAdvanced")
+                              : t("spot", "chipPro")}
                     </button>
                   ))}
                 </div>
@@ -853,7 +884,7 @@ export function SportsIntelligenceMap({
                         aria-pressed={sport === sp.id}
                         onClick={() => setSport(sport === sp.id ? null : sp.id)}
                       >
-                        {sp.label}
+                        {sportLabel(sp.id)}
                       </button>
                     ))}
                   </div>
