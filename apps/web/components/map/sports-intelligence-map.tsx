@@ -464,6 +464,10 @@ export function SportsIntelligenceMap({
             >
               <button
                 type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setSelected(s);
+                }}
                 className={cn(
                   "flex size-9 items-center justify-center rounded-full border-2 text-sm font-bold shadow-lg",
                   s.spotKind === "MASTER" && "border-eos-voltline bg-eos-floor text-eos-voltline",
