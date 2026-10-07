@@ -62,6 +62,11 @@ export function ZenithSpotCard({
 
   return (
     <article className={cn("space-y-3", className)} data-testid="zenith-spot-card" data-spot-kind={spot.spotKind}>
+      {conditionLine ? (
+        <p className="text-xs leading-snug text-white/85" data-testid="spot-condition-line">
+          {conditionLine}
+        </p>
+      ) : null}
       <div className="flex gap-3">
         <div
           className={cn(
@@ -80,11 +85,6 @@ export function ZenithSpotCard({
             <KindBadge spot={spot} />
           </div>
           <p className="truncate text-xs capitalize text-white/55">{meta}</p>
-          {conditionLine ? (
-            <p className="text-xs leading-snug text-white/80" data-testid="spot-condition-line">
-              {conditionLine}
-            </p>
-          ) : null}
           {compact ? null : (
             <div className="flex items-center gap-2 text-xs text-white/60">
               {rating ? (
