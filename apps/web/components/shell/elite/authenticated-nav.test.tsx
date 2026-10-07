@@ -52,6 +52,40 @@ describe("authenticated athlete navigation", () => {
     expect(screen.queryByTestId("zenith-train-fab")).not.toBeInTheDocument();
   });
 
+  it("hides Coach and Admin items from an athlete session and Admin items from a coach session", () => {
+    const privileged = [
+      "/coach/dashboard",
+      "/coach/sessions",
+      "/coach/roster",
+      "/coach/inbox",
+      "/coach/earnings",
+      "/coach/profile",
+      "/admin",
+      "/admin/coach-verification",
+      "/admin/athletes",
+      "/admin/payments",
+      "/admin/analytics"
+    ];
+
+    const { unmount } = render(<AuthenticatedSideRail role="athlete" roleHome="/feed" />);
+    const athleteRail = screen.getByTestId("athlete-side-rail");
+    expect(athleteRail.querySelector('section[aria-label="Coach"]')).toBeNull();
+    expect(athleteRail.querySelector('section[aria-label="Admin"]')).toBeNull();
+    for (const href of privileged) {
+      expect(athleteRail.querySelector(`a[href="${href}"]`)).toBeNull();
+    }
+    unmount();
+
+    render(<AuthenticatedSideRail role="coach" roleHome="/coach/dashboard" />);
+    const coachRail = screen.getByTestId("athlete-side-rail");
+    expect(coachRail.querySelector('section[aria-label="Coach"]')).not.toBeNull();
+    expect(coachRail.querySelector('section[aria-label="Admin"]')).toBeNull();
+    expect(coachRail.querySelector('a[href="/coach/dashboard"]')).not.toBeNull();
+    for (const href of privileged.filter((item) => item === "/admin" || item.startsWith("/admin/"))) {
+      expect(coachRail.querySelector(`a[href="${href}"]`)).toBeNull();
+    }
+  });
+
   it("opens the Mais sheet onto the same destinations and Persona", async () => {
     const user = userEvent.setup();
     render(<MobileMaisSheet role="athlete" />);

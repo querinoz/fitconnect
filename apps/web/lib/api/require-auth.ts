@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import type { ContextUser } from "@fitconnect/api-client";
 import type { AppCapability } from "@fitconnect/types";
@@ -27,8 +28,7 @@ export type AuthFailure = {
 
 export type AuthResult = AuthSuccess | AuthFailure;
 
-function readDemoSessionId(request?: Request): string | null {
-  const header = request?.headers.get("cookie");
+function demoIdFromCookieHeader(header: string | null | undefined): string | null {
   if (!header) return null;
   for (const part of header.split(";")) {
     const [k, ...v] = part.trim().split("=");
@@ -37,10 +37,26 @@ function readDemoSessionId(request?: Request): string | null {
   return null;
 }
 
+/**
+ * Demo session id for server components, which call requireAuth() with no Request.
+ * An explicit Request is authoritative: a missing cookie stays missing.
+ * next/headers is only consulted when the caller did not pass a Request.
+ */
+async function readDemoSessionId(request?: Request): Promise<string | null> {
+  if (request) return demoIdFromCookieHeader(request.headers.get("cookie"));
+  try {
+    const value = (await cookies()).get(DEMO_SESSION_COOKIE)?.value;
+    if (!value) return null;
+    return decodeURIComponent(value);
+  } catch {
+    return null;
+  }
+}
+
 /** Require a Firebase session unless demo mode is explicitly on. */
 export async function requireAuth(request?: Request): Promise<AuthResult> {
   if (isDemoMode()) {
-    const access = demoAccess(readDemoSessionId(request));
+    const access = demoAccess(await readDemoSessionId(request));
     return {
       ok: true,
       user: {
