@@ -7,17 +7,12 @@ import { AuthStoreProvider } from "@/components/auth-store-provider";
 import { ToastHost } from "@/components/ui/toast-host";
 import { AppearanceProvider } from "@/lib/theme/appearance-provider";
 import { ThemeProvider } from "@/lib/theme/theme-provider";
-import { LenisProvider } from "@/lib/motion/lenis-provider";
-import { AppIntroSplash } from "@/components/brand/app-intro-splash";
 import type { Lang } from "@/lib/i18n";
 import { isLandingPath } from "@/lib/landing/landing-path";
+import { shouldUseSmoothScroll } from "@/lib/motion/startup-gates";
 
 // The landing never needs the app dictionaries: only other routes load the language shell.
 const AppLanguageShell = dynamic(() => import("@/components/app-language-shell").then((m) => m.AppLanguageShell));
-const ConvexClientProvider = dynamic(
-  () => import("@/components/convex-client-provider").then((m) => m.ConvexClientProvider),
-  { ssr: false }
-);
 const FirebaseProvider = dynamic(
   () => import("@/components/firebase/firebase-provider").then((m) => m.FirebaseProvider),
   { ssr: false }
@@ -25,6 +20,14 @@ const FirebaseProvider = dynamic(
 const AnalyticsBootstrap = dynamic(
   () =>
     import("@/components/observability/analytics-bootstrap").then((m) => m.AnalyticsBootstrap),
+  { ssr: false }
+);
+const LenisProvider = dynamic(
+  () => import("@/lib/motion/lenis-provider").then((m) => m.LenisProvider),
+  { ssr: false }
+);
+const AppIntroSplash = dynamic(
+  () => import("@/components/brand/app-intro-splash").then((m) => m.AppIntroSplash),
   { ssr: false }
 );
 
@@ -45,9 +48,11 @@ function DevServiceWorkerCleanup() {
 }
 
 /**
- * Firebase, Convex and PostHog are not required to read the marketing landing page.
+ * Firebase and PostHog are not required to read the marketing landing page.
  * Keep them off `/` so Lighthouse does not download those SDKs on first paint.
- * Auth, dashboard and every other route still mount the full runtime.
+ * The Convex React provider is not mounted: no page calls `convex/react`.
+ * Realtime still uses `ConvexHttpClient` from `lib/convex/client.ts` when a channel needs it.
+ * Auth, dashboard and every other route still mount Firebase and analytics.
  */
 function OptionalRuntimeSdks({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -63,13 +68,23 @@ function OptionalRuntimeSdks({ children }: { children: ReactNode }) {
     );
   }
   return (
-    <ConvexClientProvider>
-      <FirebaseProvider>
-        <AnalyticsBootstrap />
-        {children}
-      </FirebaseProvider>
-    </ConvexClientProvider>
+    <FirebaseProvider>
+      <AnalyticsBootstrap />
+      {children}
+    </FirebaseProvider>
   );
+}
+
+function SmoothScroll({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  if (!shouldUseSmoothScroll(pathname)) return <>{children}</>;
+  return <LenisProvider>{children}</LenisProvider>;
+}
+
+function MaybeIntroSplash() {
+  const pathname = usePathname();
+  if (isLandingPath(pathname) || pathname === "/ios") return null;
+  return <AppIntroSplash />;
 }
 
 function LanguageLayer({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) {
@@ -89,16 +104,16 @@ export function Providers({
     <AppearanceProvider>
       <ThemeProvider>
         <LanguageLayer initialLang={initialLang}>
-          <LenisProvider>
+          <SmoothScroll>
             <AuthStoreProvider>
               <OptionalRuntimeSdks>
                 <DevServiceWorkerCleanup />
                 <ToastHost />
-                <AppIntroSplash />
+                <MaybeIntroSplash />
                 {children}
               </OptionalRuntimeSdks>
             </AuthStoreProvider>
-          </LenisProvider>
+          </SmoothScroll>
         </LanguageLayer>
       </ThemeProvider>
     </AppearanceProvider>
