@@ -1,0 +1,6 @@
+# PEM header literal inside a mustNotContain assertion; no private-key body.
+b317827c51dfbe3dca8334d752ee495d2861abe5:scripts/check-ios-testflight.mjs:private-key:78
+# JWT header fragment in the buildProductionEnv test fixture; not a live credential.
+15a3ce50f0da5d08501d6d01e525ee8cccb0be39:apps/web/tests/fixtures/domain.ts:generic-api-key:56
+# Historical .env.example empty assignment; cross-line false positive on the next variable name.
+4f64ea8e3a28bda3c52eb18a18e09a2754a72b16:.env.example:generic-api-key:30
