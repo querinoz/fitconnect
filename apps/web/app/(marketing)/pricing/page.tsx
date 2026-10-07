@@ -25,11 +25,11 @@ const plans = [
     name: "Free",
     monthly: 0,
     annual: 0,
-    desc: "Discover trainers, read 27,000+ reviews, save favourites.",
+    desc: "Discover trainers, read reviews, save favourites.",
     cta: "Start free",
     features: [
       "Unlimited browsing",
-      "Save 10 favourites",
+      "Save favourites",
       "Coach finder quiz",
       "Read every review on the platform",
       "Email support"
@@ -44,10 +44,10 @@ const plans = [
     cta: "Start Athlete",
     features: [
       "Unlimited bookings",
-      "Free 15-min intro with every coach",
+      "Intro call · NOT_VERIFIED",
       "Full athlete dashboard (HRV, sleep, AI workout)",
       "Programs library + lifetime updates",
-      "Priority support · &lt; 2h response",
+      "Priority support · response time NOT_VERIFIED",
       "Recovery-aware booking",
       "Community & clubs access"
     ]
@@ -59,9 +59,9 @@ const plans = [
     desc: "Built for households, run clubs, training partners.",
     cta: "Start Team",
     features: [
-      "Up to 5 athlete profiles",
+      "Athlete profiles · cap NOT_VERIFIED",
       "Shared training calendar",
-      "Group sessions discount (-15%)",
+      "Group session discount · NOT_VERIFIED",
       "Family-friendly billing",
       "Everything in Athlete"
     ]
@@ -74,8 +74,8 @@ const plans = [
     desc: "Run your coaching business from one app. Keep 85%.",
     cta: "Apply as coach",
     features: [
-      "Up to 50 active clients",
-      "Plan builder + 600+ exercise library",
+      "Active clients · cap NOT_VERIFIED",
+      "Plan builder + exercise library",
       "Stripe Connect payouts",
       "Marketing tools + featured listings",
       "Trainer analytics + retention dashboard",
@@ -88,8 +88,8 @@ const plans = [
 const reassurance = [
   {
     icon: ShieldCheck,
-    title: "Free 15-min intro",
-    body: "Every coach. Every time. Switch coaches whenever you want — your athlete profile travels with you."
+    title: "Intro call",
+    body: "A free intro with every coach is NOT_VERIFIED. Switching coaches is available; your athlete profile travels with you."
   },
   {
     icon: HeartPulse,
@@ -99,31 +99,31 @@ const reassurance = [
   {
     icon: Wallet,
     title: "Honest take-home",
-    body: "Coaches keep 85% of every booking — the highest take-home on any marketplace. We post our P&L."
+    body: "Coaches keep 85% of every paid booking. That is the platform fee in billing code (15% platform / 85% coach). A marketplace ranking and a published P&L are NOT_VERIFIED."
   }
 ];
 
 const sessionPriceExamples = [
-  { sport: "Yoga", from: 35, mid: 60, top: 110 },
-  { sport: "Strength", from: 40, mid: 70, top: 130 },
-  { sport: "Surf", from: 50, mid: 80, top: 160 },
-  { sport: "Climbing", from: 45, mid: 70, top: 140 },
-  { sport: "Running", from: 30, mid: 55, top: 100 },
-  { sport: "Cycling", from: 35, mid: 65, top: 120 }
+  "Yoga",
+  "Strength",
+  "Surf",
+  "Climbing",
+  "Running",
+  "Cycling"
 ];
 
 const pricingFaqs = [
   {
     q: "Why is the platform fee so low compared to Future or Caliber?",
-    a: "Future and Caliber bundle a coach into their flat monthly price ($199-$200). FitConnect charges a small platform fee (€12/mo) and lets you choose any coach at their hourly rate. You only pay for the sessions you actually book — typical athletes pay 30-60% less than Future for equivalent coaching hours."
+    a: "FitConnect charges a platform fee (€12/mo) and lets you choose a coach at their hourly rate. You pay for the sessions you book. A savings percentage versus Future or Caliber is NOT_VERIFIED."
   },
   {
     q: "Do you take a cut from coaches?",
-    a: "Yes — a 15% platform fee. Coaches keep 85% of every booking, which is the highest take-home on any marketplace (ClassPass pays studios 30-50%; Mindbody pays nothing because it's SaaS). We publish a quarterly P&L on the methodology page."
+    a: "Yes — a 15% platform fee on paid bookings. Coaches keep 85%. That split is the billing policy in code. A claim that it is the highest take-home on any marketplace, and a published P&L, are NOT_VERIFIED."
   },
   {
     q: "What happens if my coach cancels?",
-    a: "Full refund + 25% credit on your next booking. Our Coach Match team will re-pair you within 48 hours. Repeat offenders are removed from the platform."
+    a: "Cancellation credit and re-pair time are NOT_VERIFIED. There is no measured refund bonus or response SLA in the product policy."
   },
   {
     q: "Can I cancel any time?",
@@ -156,15 +156,7 @@ export default function PricingPage() {
               onChange={setPeriod}
               options={[
                 { value: "monthly" as const, label: "Monthly" },
-                {
-                  value: "annual" as const,
-                  label: "Annual",
-                  badge: (
-                    <span className="rounded-full bg-volt-500/20 px-1.5 py-0.5 text-[10px] font-bold text-volt-300">
-                      −25%
-                    </span>
-                  )
-                }
+                { value: "annual" as const, label: "Annual" }
               ]}
             />
           </div>
@@ -255,27 +247,23 @@ export default function PricingPage() {
                 </h2>
               </div>
               <p className="text-xs text-ink-500">
-                Median listed rates from published coach profiles · not a fabricated roster total
+                Coaches set their own rate. Marketplace medians are DATA REQUIRED.
               </p>
             </div>
             <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {sessionPriceExamples.map((row) => (
+              {sessionPriceExamples.map((sport) => (
                 <div
-                  key={row.sport}
+                  key={sport}
                   className="rounded-2xl border border-ink-800 bg-ink-950/40 p-5"
                 >
-                  <p className="font-display font-semibold text-lg">{row.sport}</p>
-                  <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                    <Tier label="Starter" value={`€${row.from}`} />
-                    <Tier label="Median" value={`€${row.mid}`} highlight />
-                    <Tier label="Elite" value={`€${row.top}`} />
-                  </div>
+                  <p className="font-display font-semibold text-lg">{sport}</p>
+                  <p className="mt-3 text-sm font-semibold text-ink-300">DATA REQUIRED</p>
+                  <p className="mt-1 text-xs text-ink-500">No measured session-rate median.</p>
                 </div>
               ))}
             </div>
             <p className="mt-6 text-xs text-ink-500">
-              Trainers set their own rate. Most offer multi-session packs and intro discounts.
-              All prices in EUR per 60-min session.
+              Trainers set their own rate. Intro discounts are NOT_VERIFIED.
             </p>
         </BentoCard>
       </section>
@@ -285,32 +273,32 @@ export default function PricingPage() {
             <div>
               <p className="fc-eyebrow text-volt-400">Price comparison</p>
               <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold">
-                Real cost for 4 coaching sessions / month
+                Cost versus other coaching products
               </h2>
               <p className="mt-3 text-ink-300">
-                Apples-to-apples math against the players you&apos;ve heard of.
+                Competitor prices and a blended monthly total need a measured source.
               </p>
             </div>
             <ul className="space-y-3 text-sm">
               <li className="flex items-center justify-between rounded-xl bg-ink-950/60 px-4 py-3">
-                <span className="text-ink-300">Future (1 coach included)</span>
-                <span className="font-display font-bold text-ink-100">$199/mo</span>
+                <span className="text-ink-300">Future</span>
+                <span className="font-display font-bold text-ink-100">NOT_VERIFIED</span>
               </li>
               <li className="flex items-center justify-between rounded-xl bg-ink-950/60 px-4 py-3">
-                <span className="text-ink-300">Caliber (1 coach included)</span>
-                <span className="font-display font-bold text-ink-100">$200/mo</span>
+                <span className="text-ink-300">Caliber</span>
+                <span className="font-display font-bold text-ink-100">NOT_VERIFIED</span>
               </li>
               <li className="flex items-center justify-between rounded-2xl bg-glass-md px-4 py-3 ring-1 ring-volt-500/30">
                 <span className="font-medium text-ink-100">
-                  FitConnect (median €55/h × 4 + €9 platform)
+                  FitConnect blended session total
                 </span>
-                <span className="font-display font-bold gradient-text">€229/mo</span>
+                <span className="font-display font-bold gradient-text">DATA REQUIRED</span>
               </li>
             </ul>
         </BentoCard>
         <p className="mt-3 text-center text-xs text-ink-500">
-            For two or fewer sessions / month — typical for most athletes — FitConnect is 40-60%
-            cheaper while giving you a real specialist.
+            A percentage saving versus other products is NOT_VERIFIED. The platform fee on this
+            page is the price in billing code.
         </p>
       </section>
 
@@ -342,31 +330,3 @@ export default function PricingPage() {
   );
 }
 
-function Tier({
-  label,
-  value,
-  highlight
-}: {
-  label: string;
-  value: string;
-  highlight?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "rounded-xl p-2.5",
-        highlight ? "bg-volt-500/10 ring-1 ring-volt-500/30" : "bg-glass-md"
-      )}
-    >
-      <p className="text-[10px] uppercase tracking-widest text-ink-500">{label}</p>
-      <p
-        className={cn(
-          "mt-0.5 font-display font-bold text-lg tabular-nums",
-          highlight && "gradient-text"
-        )}
-      >
-        {value}
-      </p>
-    </div>
-  );
-}
