@@ -4,6 +4,7 @@ import { billingConfigured, hasEntitlement } from "@/lib/identity/access";
 import {
   PLAN_PRICES_EUR,
   planDisplayName,
+  planRecurringInterval,
   resolveStripePriceId,
   type BillingPeriod
 } from "@/lib/stripe/plans";
@@ -34,7 +35,7 @@ async function coachPlanView(period: BillingPeriod): Promise<PlanView> {
       name,
       available,
       period,
-      priceDisplay: `€${eur} / ${period === "annual" ? "year" : "month"}`
+      priceDisplay: `€${eur} / ${planRecurringInterval(period)}`
     };
   }
   try {

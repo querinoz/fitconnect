@@ -5,6 +5,7 @@ import { getConnectAccountPg, upsertConnectAccountPg } from "./persistence";
 import {
   planAmountCents,
   planDisplayName,
+  planRecurringInterval,
   resolveStripePriceId,
   type BillingPeriod,
   type SubscriptionPlan
@@ -154,7 +155,7 @@ export async function createLiveSubscription(
           price_data: {
             currency: "eur",
             unit_amount: amountCents,
-            recurring: { interval: period === "annual" ? ("year" as const) : ("month" as const) },
+            recurring: { interval: planRecurringInterval(period) },
             product_data: { name: planDisplayName(plan) }
           },
           quantity: 1

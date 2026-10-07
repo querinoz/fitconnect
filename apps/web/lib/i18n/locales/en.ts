@@ -1309,7 +1309,9 @@ export const en: Dict = {
     title: "Honest pricing for",
     titleAccent: "honest training",
     subtitle:
-      "€12/mo for the platform. Your coach's rate is whatever they set. No hidden session fees. No 12-month contracts. Pause whenever your life needs it.",
+      "{price} for the platform. Your coach's rate is whatever they set. No hidden session fees. No 12-month contracts. Pause whenever your life needs it.",
+    platformPriceMonthly: "€{amount}/mo",
+    platformPriceAnnual: "€{amount}/year",
     monthly: "Monthly",
     annual: "Annual",
     saveBadge: "Annual",

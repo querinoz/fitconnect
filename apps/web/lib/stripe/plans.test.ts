@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { planAmountCents, planDisplayName, resolveStripePriceId } from "./plans";
+import { planAmountCents, planDisplayName, planRecurringInterval, resolveStripePriceId } from "./plans";
 
 describe("stripe plans", () => {
   it("maps athlete monthly to 1200 cents", () => {
     expect(planAmountCents("athlete", "monthly")).toBe(1200);
+  });
+
+  it("maps athlete annual to 900 cents per year", () => {
+    expect(planAmountCents("athlete", "annual")).toBe(900);
+    expect(planRecurringInterval("annual")).toBe("year");
+    expect(planRecurringInterval("monthly")).toBe("month");
   });
 
   it("maps team annual to 2400 cents", () => {
