@@ -20,6 +20,7 @@ export default function AthleteProfilePage() {
 
   return (
     <AuthGate roles={["athlete", "admin"]}>
+      <div className="mx-auto w-full max-w-2xl px-4 pb-8 pt-3">
       <ProfileTabPanel
         name={user?.name ?? athlete?.name ?? "You"}
         subtitle={athlete ? athlete.sports.join(" · ") : "Athlete profile"}
@@ -43,6 +44,7 @@ export default function AthleteProfilePage() {
           </>
         }
       />
+      </div>
     </AuthGate>
   );
 }

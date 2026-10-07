@@ -4,69 +4,141 @@ export const dynamic = "force-dynamic";
 
 import { useEffect, useState } from "react";
 import { AuthGate } from "@/components/auth-gate";
-import { EliteAppPage } from "@/components/shell/elite";
+import { useAuthStore } from "@/lib/auth-store";
+import { resolveDashboardAthleteId } from "@/lib/dashboard/resolve-scope";
+import { useT } from "@/lib/i18n-provider";
+import type { ThreadMessage } from "@fitconnect/types";
 
 type NotificationRow = {
   id: string;
   title: string;
   body: string;
+  deepLink?: string | null;
   read: boolean;
   createdAt: string;
 };
 
+type Load<T> = { status: "loading" } | { status: "ready"; data: T } | { status: "error" };
+
+/**
+ * Android NotificationsScreen layout: activity header, alerts, then coach messages.
+ * Lists only rows the APIs return. Empty and error stay explicit.
+ */
 function NotificationsBody() {
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [rows, setRows] = useState<NotificationRow[]>([]);
+  const t = useT();
+  const user = useAuthStore((s) => s.user);
+  const athleteId = resolveDashboardAthleteId(user);
+  const [alerts, setAlerts] = useState<Load<NotificationRow[]>>({ status: "loading" });
+  const [messages, setMessages] = useState<Load<ThreadMessage[]>>({ status: "loading" });
 
   useEffect(() => {
     let cancelled = false;
-    void fetch("/api/v1/notifications")
+    void fetch("/api/v1/notifications", { credentials: "include" })
       .then(async (res) => {
         if (!res.ok) throw new Error(String(res.status));
         return (await res.json()) as { notifications?: NotificationRow[] };
       })
       .then((data) => {
-        if (cancelled) return;
-        setRows(Array.isArray(data.notifications) ? data.notifications : []);
-        setStatus("ready");
+        if (!cancelled) setAlerts({ status: "ready", data: Array.isArray(data.notifications) ? data.notifications : [] });
       })
       .catch(() => {
-        if (!cancelled) setStatus("error");
+        if (!cancelled) setAlerts({ status: "error" });
       });
     return () => {
       cancelled = true;
     };
   }, []);
 
+  useEffect(() => {
+    if (!athleteId) {
+      setMessages({ status: "ready", data: [] });
+      return;
+    }
+    let cancelled = false;
+    void fetch(`/api/v1/messages?athleteId=${encodeURIComponent(athleteId)}`, { credentials: "include" })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return (await res.json()) as { messages?: ThreadMessage[] };
+      })
+      .then((data) => {
+        if (!cancelled) setMessages({ status: "ready", data: Array.isArray(data.messages) ? data.messages : [] });
+      })
+      .catch(() => {
+        if (!cancelled) setMessages({ status: "error" });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [athleteId]);
+
+  const rows = alerts.status === "ready" ? alerts.data : [];
+  const inbox = messages.status === "ready" ? messages.data : [];
+  const unread = inbox.filter((m) => m.unread).length;
+
   return (
-    <EliteAppPage
-      eyebrow="Inbox"
-      title="Notifications"
-      subtitle="Only messages stored for this account. Nothing is invented when the list is empty."
-    >
-      {status === "loading" ? (
-        <p className="text-sm text-eos-on-surface-muted">Loading notifications…</p>
-      ) : null}
-      {status === "error" ? (
-        <p className="text-sm text-eos-on-surface-muted">Notifications are unavailable right now.</p>
-      ) : null}
-      {status === "ready" && rows.length === 0 ? (
-        <p className="text-sm text-eos-on-surface-muted">No notifications yet.</p>
-      ) : null}
-      {status === "ready" && rows.length > 0 ? (
-        <ul className="space-y-3">
-          {rows.map((row) => (
-            <li
-              key={row.id}
-              className="rounded-[var(--eos-radius-control)] border border-eos-outline px-4 py-3"
-            >
-              <p className="text-sm font-semibold text-eos-on-surface">{row.title}</p>
-              <p className="mt-1 text-sm text-eos-on-surface-muted">{row.body}</p>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </EliteAppPage>
+    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-10 pt-3" data-testid="athlete_notifications">
+      <header className="zenith-card space-y-2 p-4">
+        <p className="zenith-section-label">{t("zenith", "activityCenter")}</p>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h1 className="font-display text-2xl font-bold text-white">{t("zenith", "notifications")}</h1>
+            <p className="mt-1 text-sm text-white/60">
+              Only messages stored for this account. Nothing is invented when the list is empty.
+            </p>
+          </div>
+          {alerts.status === "ready" ? (
+            <span className="rounded-full border border-eos-voltline/40 px-2 py-1 text-xs font-semibold tabular-nums text-eos-voltline">
+              {String(rows.length).padStart(2, "0")}
+            </span>
+          ) : null}
+        </div>
+        <p className="text-xs text-white/55">
+          {t("zenith", "coachMessages")}
+          {messages.status === "ready" ? ` · ${unread}` : messages.status === "loading" ? " · …" : " · UNAVAILABLE"}
+        </p>
+      </header>
+
+      <section className="space-y-2" data-testid="notification-alerts">
+        <h2 className="zenith-section-label">{t("zenith", "alerts")}</h2>
+        {alerts.status === "loading" ? <p className="zenith-card p-4 text-sm text-white/55">Loading notifications…</p> : null}
+        {alerts.status === "error" ? (
+          <p className="zenith-card p-4 text-sm text-white/70">Notifications are unavailable right now.</p>
+        ) : null}
+        {alerts.status === "ready" && rows.length === 0 ? (
+          <p className="zenith-card p-4 text-sm text-white/70">No notifications yet.</p>
+        ) : null}
+        {alerts.status === "ready" && rows.length > 0 ? (
+          <ul className="space-y-2">
+            {rows.map((row) => (
+              <li key={row.id} className="zenith-card space-y-1 p-4">
+                <p className="text-sm font-semibold text-white">{row.title}</p>
+                <p className="text-sm text-white/75">{row.body}</p>
+                {row.deepLink ? <p className="text-[11px] text-white/40">{row.deepLink}</p> : null}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+
+      <section className="space-y-2" data-testid="notification-messages">
+        <h2 className="zenith-section-label">{t("zenith", "coachMessages")}</h2>
+        {messages.status === "loading" ? <p className="zenith-card p-4 text-sm text-white/55">…</p> : null}
+        {messages.status === "error" ? <p className="zenith-card p-4 text-sm text-white/70">UNAVAILABLE</p> : null}
+        {messages.status === "ready" && inbox.length === 0 ? (
+          <p className="zenith-card p-4 text-sm text-white/70">{t("zenith", "noCoachMessages")}</p>
+        ) : null}
+        {messages.status === "ready" && inbox.length > 0 ? (
+          <ul className="space-y-2">
+            {inbox.map((m) => (
+              <li key={m.id} className="zenith-card space-y-1 p-4">
+                <p className="text-sm text-white/85">{m.preview}</p>
+                <p className="text-[11px] text-white/40">{m.when}</p>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+    </div>
   );
 }
 

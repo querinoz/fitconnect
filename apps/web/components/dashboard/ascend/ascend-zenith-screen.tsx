@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Award, Brain, Sparkles, Watch } from "lucide-react";
+import { ArrowRight, Award, Bell, Brain, Watch } from "lucide-react";
 import { ZenithRing } from "@/components/elite-os/zenith-ring";
 import { ZenithSectionHeader } from "@/components/elite-os/zenith-section";
 import type { MetricAvailability } from "@/components/elite-os/zenith-metric";
 import { useLocale, useT } from "@/lib/i18n-provider";
+import { shellGreeting } from "@/lib/shell/nav-config";
 import { dailyIntake, type IntakeLogEntry } from "@/lib/nutrition/daily-intake";
 import { useTodayTraining } from "@/lib/train/use-today-training";
 import { cn } from "@/lib/utils";
@@ -107,7 +108,7 @@ function MacroRow({ label, logged, target, tone }: { label: string; logged: numb
  */
 export function AscendZenithScreen() {
   const t = useT();
-  const { mobileApp } = useLocale();
+  const { mobileApp, dashboard, nav } = useLocale();
   const readiness = useJson<ReadinessPayload>("/api/v1/readiness");
   const today = useTodayTraining();
   const sport = today.status === "AVAILABLE" ? today.data.today.sportId : null;
@@ -138,22 +139,22 @@ export function AscendZenithScreen() {
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-10 pt-3" data-zenith-screen="ascend">
-      <header className="flex min-h-12 items-start justify-between gap-3">
-        <div>
-          <h1 className="font-display text-[1.375rem] font-bold uppercase leading-tight tracking-[0.04em] text-white">
-            {mobileApp.header.athleteEyebrow}
-          </h1>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
-            {t("zenith", "ascendTitle")} · {t("zenith", "ascendSubtitle")}
-          </p>
+      <header className="space-y-1" data-testid="today_editorial_header">
+        <div className="flex min-h-11 items-center justify-between gap-3">
+          <p className="zenith-section-label">{t("zenith", "todayOverline")}</p>
+          <Link
+            href="/notifications"
+            aria-label={t("zenith", "notifications")}
+            className="flex size-11 items-center justify-center rounded-full text-white/70 hover:text-white"
+          >
+            <Bell className="h-5 w-5" aria-hidden />
+          </Link>
         </div>
-        <Link
-          href="/insights"
-          aria-label={t("zenith", "aiInsight")}
-          className="flex size-11 items-center justify-center rounded-full text-white/80 hover:text-eos-voltline"
-        >
-          <Sparkles className="h-5 w-5" aria-hidden />
-        </Link>
+        <h1 className="font-display text-[1.375rem] font-bold leading-tight text-white">
+          {mobileApp.header.athleteEyebrow}
+        </h1>
+        <p className="text-base text-white/90">{shellGreeting(dashboard.os)}</p>
+        <p className="text-sm text-eos-voltline">{t("zenith", "todayContext")}</p>
       </header>
 
       <section className="space-y-2" data-testid="ascend-glance">
@@ -177,6 +178,18 @@ export function AscendZenithScreen() {
           <ZenithRing label={t("zenith", "load")} fraction={null} status="MISSING" tone="connect" />
         </div>
       </section>
+
+      <div className="grid grid-cols-2 gap-2" data-testid="ascend-actions">
+        <Link href="/train" className="zenith-btn-primary">
+          {t("zenith", "trainTitle")}
+        </Link>
+        <Link href="/nutrition" className="zenith-chip min-h-12 justify-center text-sm">
+          {t("zenith", "nutrition")}
+        </Link>
+        <Link href="/programs" className="zenith-chip col-span-2 min-h-12 justify-center text-sm">
+          {nav.programs}
+        </Link>
+      </div>
 
       <section className="space-y-2" data-testid="ascend-insight">
         <ZenithSectionHeader label={t("zenith", "aiInsight")} />
@@ -226,6 +239,7 @@ export function AscendZenithScreen() {
             <p className="text-[10px] text-white/35">
               {t("zenith", "logged")} · {t("zenith", "estimateTarget")}
             </p>
+            <p className="text-[11px] text-white/45">{t("zenith", "nutritionSnapshotNote")}</p>
           </div>
         </div>
       </section>

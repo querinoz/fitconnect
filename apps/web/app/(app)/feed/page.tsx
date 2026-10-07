@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { Bell, UsersRound } from "lucide-react";
+import { Bell, Search } from "lucide-react";
 import { AuthGate } from "@/components/auth-gate";
+import { BrandLockup } from "@/components/brand/brand-lockup";
 import { COMPOSE_EVENT, CommunityFeed } from "@/components/community/community-feed";
+import { FeedDiscoverySheet } from "@/components/community/feed-discovery-sheet";
 import { FeedNextAction } from "@/components/community/feed-next-action";
 import { FeedStoriesRow } from "@/components/community/feed-stories-row";
 import { useAuthStore } from "@/lib/auth-store";
@@ -11,63 +14,63 @@ import { useT } from "@/lib/i18n-provider";
 import { nextActionFromToday } from "@/lib/train/today-training";
 import { useTodayTraining } from "@/lib/train/use-today-training";
 
-function initials(name?: string | null) {
-  if (!name) return "FC";
-  return (
-    name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((p) => p[0]?.toUpperCase() ?? "")
-      .join("") || "FC"
-  );
-}
-
 function FeedScreen() {
   const t = useT();
   const user = useAuthStore((s) => s.user);
   const today = useTodayTraining();
   const action = today.status === "AVAILABLE" ? nextActionFromToday(today.data) : null;
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-8 pt-1" data-zenith-screen="feed">
-      <header className="flex min-h-12 items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/profile"
-            aria-label={user?.name ?? t("zenith", "you")}
-            className="flex size-9 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white/80 ring-1 ring-white/15"
-          >
-            {initials(user?.name)}
-          </Link>
-          <h1 className="zenith-screen-title">{t("zenith", "feedTitle")}</h1>
-        </div>
+    <div className="relative mx-auto w-full max-w-2xl pb-8" data-zenith-screen="feed">
+      <header
+        className="flex min-h-12 items-center justify-between gap-2 px-3 py-1"
+        data-testid="feed_masthead"
+      >
+        <Link href="/profile" aria-label="FitConnect" className="min-w-0">
+          <BrandLockup layout="inline" logoSize={26} textSize={18} />
+        </Link>
+        <h1 className="sr-only">{t("zenith", "feedTitle")}</h1>
         <div className="flex items-center">
           <Link
-            href="/community"
-            aria-label={t("zenith", "community")}
-            className="flex size-11 items-center justify-center rounded-full text-white/60 hover:text-white"
+            href="/coaches"
+            aria-label={t("discover", "search")}
+            data-testid="feed_search"
+            className="flex size-11 items-center justify-center rounded-full text-white/70 hover:text-white"
           >
-            <UsersRound className="h-5 w-5" aria-hidden />
+            <Search className="h-5 w-5" aria-hidden />
           </Link>
           <Link
             href="/notifications"
             aria-label={t("zenith", "notifications")}
-            className="relative flex size-11 items-center justify-center rounded-full text-white/60 hover:text-white"
+            className="flex size-11 items-center justify-center rounded-full text-white/70 hover:text-white"
           >
             <Bell className="h-5 w-5" aria-hidden />
           </Link>
         </div>
       </header>
 
-      <FeedStoriesRow
-        viewerName={user?.name}
-        onAddStory={() => window.dispatchEvent(new Event(COMPOSE_EVENT))}
+      <div className="px-4">
+        <FeedStoriesRow
+          viewerName={user?.name}
+          onAddStory={() => window.dispatchEvent(new Event(COMPOSE_EVENT))}
+        />
+      </div>
+      <div className="mx-4 mt-2 border-t border-white/15" />
+
+      <div className="space-y-4 px-4 pt-3">
+        <CommunityFeed filteredIds={null} />
+        <FeedNextAction action={action} loading={today.status === "LOADING"} />
+      </div>
+
+      <button
+        type="button"
+        data-testid="feed_menu_open"
+        aria-label={t("zenith", "openDiscovery")}
+        className="absolute inset-y-0 left-0 z-10 w-3"
+        onClick={() => setMenuOpen(true)}
       />
-
-      <CommunityFeed filteredIds={null} />
-
-      <FeedNextAction action={action} loading={today.status === "LOADING"} />
+      <FeedDiscoverySheet open={menuOpen} onClose={() => setMenuOpen(false)} />
     </div>
   );
 }
