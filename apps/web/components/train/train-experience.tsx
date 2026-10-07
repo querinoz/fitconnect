@@ -361,7 +361,7 @@ export function TrainExperience() {
 
   return (
     <div
-      className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10"
+      className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-28 pt-3 lg:pb-10"
       data-testid="train-experience"
       data-zenith-screen="train"
     >

@@ -583,15 +583,25 @@ export function StitchProfileScreen({
           title={p.title}
           kicker={isCoach ? p.coachKicker : p.athleteKicker}
         />
-        <PremiumCard tone="volt" className="p-4 text-center">
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-grad-pulse text-ink-950 shadow-volt-glow ring-2 ring-volt-500/30">
-            <UserRound className="h-8 w-8" />
-          </span>
-          <p className="mt-3 font-display text-xl font-bold">{name}</p>
-          <p className="text-xs text-ink-400">
-            {subtitle ?? (isCoach ? p.coachRole : p.athleteRole)}
-          </p>
-        </PremiumCard>
+        <section className="overflow-hidden rounded-[20px] border border-white/10 bg-eos-mold" data-testid="profile_hero_media">
+          <div
+            className="h-36 bg-[linear-gradient(135deg,var(--eos-floor),color-mix(in_srgb,var(--eos-iris)_35%,var(--eos-floor)),color-mix(in_srgb,var(--eos-telemetry)_18%,transparent))]"
+            data-testid="profile_banner"
+          />
+          <div className="-mt-12 flex flex-col items-center px-4 pb-4">
+            <span
+              className="grid size-24 place-items-center rounded-full border-4 border-eos-voltline bg-eos-mold text-eos-voltline"
+              data-testid="profile_avatar"
+            >
+              <UserRound className="h-10 w-10" aria-hidden />
+            </span>
+            <p className="mt-3 font-display text-xl font-bold text-white">{name}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-eos-voltline">
+              {isCoach ? p.coachRole : p.athleteRole}
+            </p>
+            {subtitle ? <p className="mt-1 text-center text-xs text-white/55">{subtitle}</p> : null}
+          </div>
+        </section>
         <div className="grid grid-cols-2 gap-3">
           <MetricTile label={p.streak} value={`${streakDays}d`} icon={Zap} tone="volt" />
           <MetricTile
