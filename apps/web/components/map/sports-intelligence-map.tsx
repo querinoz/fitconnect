@@ -58,7 +58,8 @@ type LocationState =
 
 type ViewMode = "MAP" | "LIST";
 
-const DEFAULT_VIEW = { latitude: 38.7223, longitude: -9.1393, zoom: 11.2 };
+/** Lisbon and Costa da Caparica in one frame. */
+const DEFAULT_VIEW = { latitude: 38.68, longitude: -9.22, zoom: 10.8 };
 
 function markerGlyph(kind: SpotKind): string {
   if (kind === "MASTER") return "★";
