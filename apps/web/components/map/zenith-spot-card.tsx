@@ -63,7 +63,7 @@ export function ZenithSpotCard({
   return (
     <article className={cn("space-y-3", className)} data-testid="zenith-spot-card" data-spot-kind={spot.spotKind}>
       {conditionLine ? (
-        <p className="text-xs leading-snug text-white/85" data-testid="spot-condition-line">
+        <p className="whitespace-normal break-words text-xs leading-snug text-white/85" data-testid="spot-condition-line">
           {conditionLine}
         </p>
       ) : null}
