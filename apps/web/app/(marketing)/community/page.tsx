@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Cta } from "@/components/cta";
 import { Button } from "@/components/ui/button";
 import { CelebrationRibbon } from "@/components/celebration-ribbon";
+import { CommunityActivityMap } from "@/components/community/community-activity-map";
 import { CommunityFeed } from "@/components/community/community-feed";
 import { CreatePostModal } from "@/components/community/create-post-modal";
 import { SPORTS, type Sport } from "@/lib/data";
@@ -80,15 +81,9 @@ export default function CommunityPage() {
 
         <CelebrationRibbon />
 
-        <section
-          className="mb-8 rounded-2xl border border-ink-800 bg-ink-950/60 p-5"
-          data-testid="community-activity-map"
-          data-state="UNAVAILABLE"
-        >
-          <p className="text-xs uppercase tracking-widest text-ink-500">Community activity map</p>
-          <p className="mt-2 font-display text-lg font-semibold text-ink-50">UNAVAILABLE</p>
-          <p className="mt-1 text-sm text-ink-400">A live community map source is MISSING.</p>
-        </section>
+        <div className="mb-8">
+          <CommunityActivityMap />
+        </div>
 
         <div className="grid gap-8 lg:grid-cols-[280px_1fr_300px]">
           <aside className="space-y-5 lg:sticky lg:top-24 self-start">
