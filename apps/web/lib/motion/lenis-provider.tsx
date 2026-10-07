@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { isLandingPath } from "@/lib/landing/landing-path";
 import { shouldReduceMotion } from "@/lib/motion/should-reduce-motion";
+import { shouldUseSmoothScroll } from "@/lib/motion/startup-gates";
 
 interface LenisProviderProps {
   children: ReactNode;
@@ -35,6 +36,8 @@ function afterHeroPaint(load: () => void): () => void {
 export function LenisProvider({ children }: LenisProviderProps) {
   useEffect(() => {
     if (shouldReduceMotion()) return;
+    // App routes scroll natively. Lenis stays on marketing pages only.
+    if (!shouldUseSmoothScroll(window.location.pathname)) return;
     // Phones and tablets scroll natively (Lenis does not smooth touch by default): download nothing.
     if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
     let cancelled = false;

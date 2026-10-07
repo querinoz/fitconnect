@@ -75,6 +75,11 @@ describe("marketing landing runtime isolation", () => {
     const lenis = source("lib/motion/lenis-provider.tsx");
     expect(lenis).not.toMatch(/from ["']lenis["']/);
     expect(lenis).toMatch(/import\("lenis"\)/);
+    expect(lenis).toMatch(/shouldUseSmoothScroll/);
+    const providers = source("components/providers.tsx");
+    expect(providers).toMatch(/shouldUseSmoothScroll/);
+    expect(providers).not.toMatch(/ConvexClientProvider/);
+    expect(providers).not.toMatch(/from ["']lenis["']/);
   });
 
   it("does not construct ConvexReactClient unless the public URL is absolute http(s)", () => {
