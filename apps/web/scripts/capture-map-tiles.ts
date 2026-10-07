@@ -14,15 +14,15 @@ import path from "node:path";
 import { chromium } from "@playwright/test";
 import { assertMapCanvasPainted, colourStats, rgbFromPng } from "../lib/maps/canvas-colour";
 
+function requiredEnv(name: string, value: string | undefined): string {
+  if (!value) throw new Error(`${name} is required`);
+  return value;
+}
+
 const baseUrl = process.env.BASE_URL ?? "http://localhost:3001";
-const outDir = process.env.MAP_TILES_OUT;
+const outDir = requiredEnv("MAP_TILES_OUT", process.env.MAP_TILES_OUT);
 const buildKind = process.env.MAP_TILES_BUILD ?? "dev";
 const sha = process.env.MAP_TILES_SHA ?? "unknown";
-
-if (!outDir) {
-  console.error("MAP_TILES_OUT is required");
-  process.exit(1);
-}
 
 const shots: Array<{ id: string; route: string; file: string; canvas: string }> = [
   {
