@@ -3,6 +3,7 @@ import { createSupabaseAdminClient } from "@/lib/db/supabase-admin";
 import { pgQuery } from "@/lib/db/pg-pool";
 import { createSupabaseRlsClient } from "@/lib/identity/supabase-rls-client";
 import { canSurfaceCommunityPost } from "@/lib/community/community-social-policy";
+import { publicCommunityAuthorName, publicCommunityAvatar } from "@/lib/community/public-author";
 
 type PostRow = {
   id: string;
@@ -34,8 +35,8 @@ function mapRow(row: PostRow, likes = 0, comments = 0): CommunityPost {
   return {
     id: row.id,
     author: {
-      name: row.author_name,
-      avatar: row.author_avatar ?? "https://i.pravatar.cc/200?img=8",
+      name: publicCommunityAuthorName({ requestedName: row.author_name }),
+      avatar: publicCommunityAvatar(row.author_avatar),
       sport: (row.sport ?? "Running") as Sport
     },
     kind: row.post_kind,

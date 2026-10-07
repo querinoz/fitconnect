@@ -87,4 +87,38 @@ describe("CommunityFeed", () => {
     await user.click(comments);
     expect(await screen.findByText(/no comments yet/i)).toBeInTheDocument();
   });
+
+  it("shows a database post that is outside the old sample id set", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          posts: [
+            {
+              id: "8f1c0b2e-6a4d-4e1a-9c33-0b7e2a91d4c8",
+              author: {
+                name: "athlete@example.com",
+                avatar: "https://i.pravatar.cc/200?img=8",
+                sport: "Running"
+              },
+              kind: "Check-in",
+              text: "Database check-in from persistence",
+              likes: 0,
+              comments: 0,
+              ago: "3m"
+            }
+          ]
+        })
+      })
+    );
+    render(
+      <CommunityFeed filteredIds={new Set(["c-1", "c-2", "c-3"])} />
+    );
+    expect(await screen.findByText(/database check-in from persistence/i)).toBeInTheDocument();
+    expect(screen.getByText("Athlete")).toBeInTheDocument();
+    expect(screen.queryByText("athlete@example.com")).not.toBeInTheDocument();
+    expect(document.querySelector('img[src*="pravatar"]')).toBeNull();
+  });
 });

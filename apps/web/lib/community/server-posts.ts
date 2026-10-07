@@ -1,5 +1,5 @@
 import type { CommunityPost } from "@/lib/data";
-import { COMMUNITY_POSTS } from "@/lib/data";
+import { publicCommunityAuthorName, publicCommunityAvatar } from "@/lib/community/public-author";
 
 export type ServerCommunityPost = CommunityPost & {
   source: "seed" | "user";
@@ -8,17 +8,17 @@ export type ServerCommunityPost = CommunityPost & {
 
 const userPosts = new Map<string, ServerCommunityPost>();
 
-function seedPosts(): ServerCommunityPost[] {
-  return COMMUNITY_POSTS.map((p) => ({
-    ...p,
-    source: "seed" as const,
-    createdAt: new Date(0).toISOString()
-  }));
-}
-
 export function listCommunityPosts(): ServerCommunityPost[] {
-  const merged = [...userPosts.values(), ...seedPosts()];
-  return merged.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return [...userPosts.values()]
+    .map((post) => ({
+      ...post,
+      author: {
+        ...post.author,
+        name: publicCommunityAuthorName({ requestedName: post.author.name }),
+        avatar: publicCommunityAvatar(post.author.avatar)
+      }
+    }))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export function createCommunityPost(

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CommunityPost, Sport } from "@/lib/data";
+import { publicCommunityAuthorName, publicCommunityAvatar } from "@/lib/community/public-author";
 import { useChannel } from "@/lib/realtime/use-channel";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n-provider";
@@ -20,6 +21,14 @@ type PostComment = {
   createdAt: string;
 };
 
+const postKindKey: Record<string, string> = {
+  PR: "pr",
+  "Check-in": "checkin",
+  "Before/After": "beforeAfter",
+  Race: "race",
+  Question: "question"
+};
+
 function withReactions(post: CommunityPost): FeedPost {
   return {
     ...post,
@@ -32,10 +41,21 @@ function withReactions(post: CommunityPost): FeedPost {
 }
 
 export function CommunityFeed({
-  filteredIds
+  filteredIds: _sampleIds = null,
+  textQuery = "",
+  kindFilter = "all",
+  sportFilter = "All"
 }: {
-  filteredIds: Set<string> | null;
+  /**
+   * Accepted so existing callers keep compiling. Sample-id allowlists used to
+   * hide real database posts; they are ignored.
+   */
+  filteredIds?: Set<string> | null;
+  textQuery?: string;
+  kindFilter?: string;
+  sportFilter?: string;
 }) {
+  void _sampleIds;
   const [posts, setPosts] = useState<FeedPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -140,11 +160,12 @@ export function CommunityFeed({
     });
   }, [messages]);
 
-  const visible = filteredIds
-    ? posts.filter(
-        (p) => filteredIds.has(p.id) || p.id.startsWith("c-user-")
-      )
-    : posts;
+  const visible = posts.filter((p) => {
+    if (kindFilter !== "all" && postKindKey[p.kind] !== kindFilter) return false;
+    if (sportFilter !== "All" && p.author.sport !== sportFilter) return false;
+    if (textQuery && !p.text.toLowerCase().includes(textQuery.toLowerCase())) return false;
+    return true;
+  });
 
   const publish = useCallback(async () => {
     if (!draft.trim()) return;
@@ -337,17 +358,28 @@ export function CommunityFeed({
 
       {visible.map((post) => {
         const total = Object.values(post.reactions).reduce((acc, n) => acc + n, 0);
+        const authorName = publicCommunityAuthorName({ requestedName: post.author.name });
+        const avatar = publicCommunityAvatar(post.author.avatar);
         return (
           <article key={post.id} className="zenith-card space-y-2.5 overflow-hidden p-4 pb-1" data-testid="feed-post">
             <header className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={post.author.avatar}
-                alt=""
-                className="h-10 w-10 rounded-full object-cover ring-2 ring-white/15"
-              />
+              {avatar ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={avatar}
+                  alt=""
+                  className="h-10 w-10 rounded-full object-cover ring-2 ring-white/15"
+                />
+              ) : (
+                <span
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-semibold text-white/70"
+                  aria-hidden
+                >
+                  {authorName.slice(0, 1)}
+                </span>
+              )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[15px] font-semibold text-white">{post.author.name}</p>
+                <p className="truncate text-[15px] font-semibold text-white">{authorName}</p>
                 <p className="truncate text-xs text-white/50">
                   {post.author.sport} · {post.ago}
                 </p>

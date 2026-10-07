@@ -943,7 +943,7 @@ export const de = {
       {
         prompt: "Surf-Coach in Ericeira finden",
         answer:
-          "Bester Match in der Nähe: Hana Okafor — Profi-Surferin, ISA Level 2, 4,99 Sterne bei 96 Bewertungen. Spezialisiert auf Pop-up bis zur ersten grünen Welle plus Wettkampfvorbereitung. 70 €/h, Buchung 7 Tage im Voraus. Soll ich ein Fit.Me-Intro senden?"
+          "Surf-Coach-Matches in Ericeira sind UNAVAILABLE. Ein Live-Coach-Verzeichnis ist NOT_CONNECTED, daher hat diese Antwort keinen Coach-Namen, keine Bewertung und keinen Preis."
       },
       {
         prompt: "Warum fühlte sich Mittwoch so schwer an?",
