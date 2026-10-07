@@ -1024,6 +1024,10 @@ export type Dict = {
     title: string;
     titleAccent: string;
     subtitle: string;
+    /** `{amount}` is filled from `PLAN_PRICES_EUR` for the monthly interval. */
+    platformPriceMonthly: string;
+    /** `{amount}` is filled from `PLAN_PRICES_EUR` for the yearly interval. */
+    platformPriceAnnual: string;
     monthly: string;
     annual: string;
     saveBadge: string;

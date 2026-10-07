@@ -1312,7 +1312,9 @@ export const pt = {
     title: "Preços honestos para",
     titleAccent: "treino honesto",
     subtitle:
-      "€12/mês pela plataforma. A tarifa do coach é a que ele definir. Sem taxas escondidas. Sem contratos de 12 meses. Pausa quando precisares.",
+      "{price} pela plataforma. A tarifa do coach é a que ele definir. Sem taxas escondidas. Sem contratos de 12 meses. Pausa quando precisares.",
+    platformPriceMonthly: "€{amount}/mês",
+    platformPriceAnnual: "€{amount}/ano",
     monthly: "Mensal",
     annual: "Anual",
     saveBadge: "Anual",

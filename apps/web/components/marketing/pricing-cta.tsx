@@ -8,22 +8,15 @@ import { startSubscription } from "@/lib/stripe/client";
 import type { BillingPeriod, SubscriptionPlan } from "@/lib/stripe/plans";
 
 type PricingCtaProps = {
-  planName: string;
+  plan: SubscriptionPlan | "free";
   period: BillingPeriod;
   variant?: "default" | "outline";
   children: React.ReactNode;
 };
 
-const PLAN_MAP: Record<string, SubscriptionPlan | "free"> = {
-  Free: "free",
-  Athlete: "athlete",
-  Team: "team",
-  Coach: "coach"
-};
-
-export function PricingCta({ planName, period, variant = "outline", children }: PricingCtaProps) {
+export function PricingCta({ plan, period, variant = "outline", children }: PricingCtaProps) {
   const [loading, setLoading] = useState(false);
-  const mapped = PLAN_MAP[planName] ?? "free";
+  const mapped = plan;
 
   if (mapped === "free") {
     return (

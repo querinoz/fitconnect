@@ -17,73 +17,21 @@ import { cn } from "@/lib/utils";
 import { BentoCard } from "@/components/elite-os/bento-card";
 import { LabelCaps } from "@/components/elite-os/typography";
 import { MagneticToggle } from "@/components/ui-glass/form-system";
+import { useLocale } from "@/lib/i18n-provider";
+import { athletePlatformSurfaces, planPriceLabel } from "@/lib/stripe/pricing-display";
+import type { BillingPeriod } from "@/lib/stripe/plans";
 
-type Period = "monthly" | "annual";
+type Period = BillingPeriod;
 
-const plans = [
-  {
-    name: "Free",
-    monthly: 0,
-    annual: 0,
-    desc: "Discover trainers, read reviews, save favourites.",
-    cta: "Start free",
-    features: [
-      "Unlimited browsing",
-      "Save favourites",
-      "Coach finder quiz",
-      "Read every review on the platform",
-      "Email support"
-    ]
-  },
-  {
-    name: "Athlete",
-    monthly: 12,
-    annual: 9,
-    highlight: true,
-    desc: "Everything you need for serious progress. Pay per session on top.",
-    cta: "Start Athlete",
-    features: [
-      "Unlimited bookings",
-      "Intro call · NOT_VERIFIED",
-      "Full athlete dashboard (HRV, sleep, AI workout)",
-      "Programs library + lifetime updates",
-      "Priority support · response time NOT_VERIFIED",
-      "Recovery-aware booking",
-      "Community & clubs access"
-    ]
-  },
-  {
-    name: "Team",
-    monthly: 29,
-    annual: 24,
-    desc: "Built for households, run clubs, training partners.",
-    cta: "Start Team",
-    features: [
-      "Athlete profiles · cap NOT_VERIFIED",
-      "Shared training calendar",
-      "Group session discount · NOT_VERIFIED",
-      "Family-friendly billing",
-      "Everything in Athlete"
-    ]
-  },
-  {
-    name: "Coach",
-    monthly: 29,
-    annual: 24,
-    coach: true,
-    desc: "Run your coaching business from one app. Keep 85%.",
-    cta: "Apply as coach",
-    features: [
-      "Active clients · cap NOT_VERIFIED",
-      "Plan builder + exercise library",
-      "Stripe Connect payouts",
-      "Marketing tools + featured listings",
-      "Trainer analytics + retention dashboard",
-      "Group sessions & cohort coaching",
-      "Custom branded coach page"
-    ]
-  }
-];
+const PLAN_ORDER = ["free", "athlete", "team", "coach"] as const;
+type PlanKey = (typeof PLAN_ORDER)[number];
+
+const PLAN_FLAGS: Record<PlanKey, { highlight?: boolean; coach?: boolean }> = {
+  free: {},
+  athlete: { highlight: true },
+  team: {},
+  coach: { coach: true }
+};
 
 const reassurance = [
   {
@@ -115,7 +63,7 @@ const sessionPriceExamples = [
 const pricingFaqs = [
   {
     q: "Why is the platform fee so low compared to Future or Caliber?",
-    a: "FitConnect charges a platform fee (€12/mo) and lets you choose a coach at their hourly rate. You pay for the sessions you book. A savings percentage versus Future or Caliber is NOT_VERIFIED."
+    a: "FitConnect charges a platform fee ({monthlyPrice}) and lets you choose a coach at their hourly rate. You pay for the sessions you book. A savings percentage versus Future or Caliber is NOT_VERIFIED."
   },
   {
     q: "Do you take a cut from coaches?",
@@ -133,6 +81,14 @@ const pricingFaqs = [
 
 export default function PricingPage() {
   const [period, setPeriod] = useState<Period>("annual");
+  const copy = useLocale().pricingPage;
+  const priceCopy = {
+    subtitle: copy.subtitle,
+    monthly: copy.platformPriceMonthly,
+    annual: copy.platformPriceAnnual
+  };
+  const surfaces = athletePlatformSurfaces(period, priceCopy);
+  const monthlyAthletePrice = athletePlatformSurfaces("monthly", priceCopy).athletePrice;
   return (
     <main id="main" className="eos-floor">
       <section className="relative isolate overflow-hidden fc-marketing-hero">
@@ -145,18 +101,15 @@ export default function PricingPage() {
             Deploy{" "}
             <span className="gradient-text">Athlete OS & Coach OS</span>
           </h1>
-          <p className="fc-body-muted mx-auto mt-6 max-w-2xl text-lg">
-            €12/mo for the platform. Your coach&apos;s rate is whatever they set. No hidden
-            session fees. No 12-month contracts. Pause whenever your life needs it.
-          </p>
+          <p className="fc-body-muted mx-auto mt-6 max-w-2xl text-lg">{surfaces.hero}</p>
 
           <div className="mt-8">
             <MagneticToggle
               value={period}
               onChange={setPeriod}
               options={[
-                { value: "monthly" as const, label: "Monthly" },
-                { value: "annual" as const, label: "Annual" }
+                { value: "monthly" as const, label: copy.monthly },
+                { value: "annual" as const, label: copy.annual }
               ]}
             />
           </div>
@@ -165,42 +118,45 @@ export default function PricingPage() {
 
       <section className="fc-marketing-container pb-12">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {plans.map((p) => {
-            const price = period === "monthly" ? p.monthly : p.annual;
+          {PLAN_ORDER.map((key) => {
+            const plan = copy.plans[key];
+            const flags = PLAN_FLAGS[key];
+            const priceLabel =
+              key === "athlete"
+                ? surfaces.athletePrice
+                : key === "free"
+                  ? null
+                  : planPriceLabel(key, period, priceCopy);
             return (
               <BentoCard
-                key={p.name}
-                elevation={p.highlight ? "glass" : "1"}
+                key={key}
+                elevation={flags.highlight ? "glass" : "1"}
                 className={cn(
                   "relative flex flex-col p-7",
-                  p.highlight && "border-eos-voltline/30 shadow-[0_0_40px_-12px_rgba(200,255,0,0.25)]"
+                  flags.highlight && "border-eos-voltline/30 shadow-[0_0_40px_-12px_rgba(200,255,0,0.25)]"
                 )}
               >
-                  {p.highlight && (
+                  {flags.highlight && (
                     <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-volt-500 px-3 py-0.5 text-xs font-bold text-ink-950">
                       <Sparkles className="h-3 w-3" /> Most popular
                     </span>
                   )}
-                  {p.coach && (
+                  {flags.coach && (
                     <span className="absolute -top-3 left-6 rounded-full bg-connect-500 px-3 py-0.5 text-xs font-bold text-ink-950">
                       For coaches
                     </span>
                   )}
-                  <h3 className="font-display text-xl font-bold">{p.name}</h3>
-                  <p className="mt-1 text-sm text-ink-400 min-h-[44px]">{p.desc}</p>
-                  <div className="mt-5 flex items-baseline gap-1">
-                    <span className="text-4xl font-bold font-display gradient-text">
-                      €{price}
-                    </span>
-                    <span className="text-ink-400 text-sm">/month</span>
-                  </div>
-                  {period === "annual" && p.monthly > 0 && (
-                    <p className="text-[11px] text-ink-500">
-                      billed €{price * 12} / year
-                    </p>
-                  )}
+                  <h3 className="font-display text-xl font-bold">{plan.name}</h3>
+                  <p className="mt-1 text-sm text-ink-400 min-h-[44px]">{plan.desc}</p>
+                  {priceLabel ? (
+                    <div className="mt-5 flex items-baseline gap-1">
+                      <span className="text-4xl font-bold font-display gradient-text">
+                        {priceLabel}
+                      </span>
+                    </div>
+                  ) : null}
                   <ul className="mt-5 space-y-2.5 flex-1">
-                    {p.features.map((f) => (
+                    {plan.features.map((f) => (
                       <li
                         key={f}
                         className="flex items-start gap-2 text-sm text-ink-200"
@@ -208,13 +164,13 @@ export default function PricingPage() {
                         <div className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-volt-500/15 text-volt-400">
                           <Check className="h-3 w-3" />
                         </div>
-                        <span dangerouslySetInnerHTML={{ __html: f }} />
+                        <span>{f}</span>
                       </li>
                     ))}
                   </ul>
                   <div className="mt-6">
-                    <PricingCta planName={p.name} period={period} variant={p.highlight ? "default" : "outline"}>
-                      {p.cta}
+                    <PricingCta plan={key} period={period} variant={flags.highlight ? "default" : "outline"}>
+                      {plan.cta}
                     </PricingCta>
                   </div>
               </BentoCard>
@@ -318,7 +274,9 @@ export default function PricingPage() {
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-ink-400 text-sm leading-relaxed">{f.a}</p>
+                <p className="mt-3 text-ink-400 text-sm leading-relaxed">
+                  {f.a.replaceAll("{monthlyPrice}", monthlyAthletePrice)}
+                </p>
               </details>
             ))}
         </div>

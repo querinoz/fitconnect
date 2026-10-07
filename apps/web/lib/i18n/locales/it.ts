@@ -1206,9 +1206,11 @@ export const it = {
     title: "Ehrliche Preise für",
     titleAccent: "ehrliches Training",
     subtitle:
-      "12 €/Monat pour la plateforme. Le tarif de votre coach est celui qu'il fixe. Pas de frais cachés. Pas de contrat de 12 mois. Mettez en pause quand vous en avez besoin.",
-    monthly: "Monatlich",
-    annual: "Jährlich",
+      "{price} per la piattaforma. La tariffa del coach è quella che imposta lui. Nessun costo nascosto sulle sessioni. Nessun contratto di 12 mesi. Metti in pausa quando ti serve.",
+    platformPriceMonthly: "{amount} €/mese",
+    platformPriceAnnual: "{amount} €/anno",
+    monthly: "Mensile",
+    annual: "Annuale",
     saveBadge: "Jährlich",
     perMonth: "/Monat",
     billedAnnually: "jährlich abgerechnet",
@@ -1236,7 +1238,7 @@ export const it = {
       },
       athlete: {
         name: "Athlet",
-        desc: "Tout pour des progrès sérieux. Payez les séances en plus.",
+        desc: "Tutto ciò che ti serve per un progresso serio. Le sessioni si pagano a parte.",
         cta: "Commencer Athlet",
         features: [
           "Réservations illimitées",

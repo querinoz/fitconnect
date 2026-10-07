@@ -1,5 +1,7 @@
 # Release Readiness — Full Spectrum Mission
 
+Annual pricing is `OWNER_DECISION_PENDING`. See [ANNUAL_PRICING_OWNER_DECISION.md](./ANNUAL_PRICING_OWNER_DECISION.md). Do not turn annual billing on until Eduardo decides.
+
 **RELEASE STATUS: BLOCKED**
 
 Not READY. External/device P1 blockers remain (Firebase/FCM prod delivery, Stripe LIVE Connect, LiveKit keys, Supabase apply 020, Wear hardware pairing, physical Redmi, iOS Simulator, AI insight HTTP API).

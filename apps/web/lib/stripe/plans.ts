@@ -12,6 +12,11 @@ export function planAmountCents(plan: SubscriptionPlan, period: BillingPeriod): 
   return PLAN_PRICES_EUR[plan][period] * 100;
 }
 
+/** Stripe recurring interval for `planAmountCents`. Annual amounts are per year, not per month. */
+export function planRecurringInterval(period: BillingPeriod): "month" | "year" {
+  return period === "annual" ? "year" : "month";
+}
+
 export function planDisplayName(plan: SubscriptionPlan): string {
   switch (plan) {
     case "athlete":

@@ -5,6 +5,7 @@ import { getConnectAccountPg, upsertConnectAccountPg } from "./persistence";
 import {
   planAmountCents,
   planDisplayName,
+  planRecurringInterval,
   resolveStripePriceId,
   type BillingPeriod,
   type SubscriptionPlan
@@ -144,6 +145,10 @@ export async function createLiveSubscription(
   const successPath = input.successPath?.startsWith("/") ? input.successPath : "/dashboard";
   const cancelPath = input.cancelPath?.startsWith("/") ? input.cancelPath : "/pricing";
   const period = input.period ?? "monthly";
+  // OWNER_DECISION_PENDING (Eduardo). Annual plans must not go live unannounced.
+  // resolveStripePriceId is null while STRIPE_PRICE_* is unset, so no Stripe Price
+  // is attached. Setting STRIPE_PRICE_* would turn catalog billing on. Wait for
+  // Eduardo. Do not add a price. Do not change plan amounts.
   const priceId = resolveStripePriceId(plan, period);
   const amountCents = planAmountCents(plan, period);
 
@@ -154,7 +159,7 @@ export async function createLiveSubscription(
           price_data: {
             currency: "eur",
             unit_amount: amountCents,
-            recurring: { interval: period === "annual" ? ("year" as const) : ("month" as const) },
+            recurring: { interval: planRecurringInterval(period) },
             product_data: { name: planDisplayName(plan) }
           },
           quantity: 1
