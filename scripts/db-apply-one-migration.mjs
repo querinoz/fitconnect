@@ -9,6 +9,10 @@ import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { postgresSslOption } from "./lib/pg-ssl.mjs";
 import { assertMigrationApplyAllowed } from "./lib/pg-apply-guard.mjs";
+import {
+  fileRecordedInMcpTracker,
+  loadAppliedMcpNames
+} from "./lib/supabase-migration-tracker.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fileArg = process.argv[2];
@@ -82,6 +86,16 @@ const { rows } = await client.query(
 );
 if (rows.length) {
   console.log("already applied", fileArg);
+  await client.end();
+  process.exit(0);
+}
+const mcpNames = await loadAppliedMcpNames(client);
+if (fileRecordedInMcpTracker(fileArg, mcpNames)) {
+  console.log("already applied", fileArg, "(supabase_migrations.schema_migrations)");
+  await client.query(
+    "insert into public.schema_migrations (filename) values ($1) on conflict (filename) do nothing",
+    [fileArg]
+  );
   await client.end();
   process.exit(0);
 }

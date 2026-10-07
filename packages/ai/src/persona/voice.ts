@@ -81,7 +81,9 @@ export class PersonaVoiceService {
     profile: VoiceProfile;
     isOnline: boolean;
   }): Promise<{ audioUrl?: string; providerUsed: string }> {
-    if (input.isOnline) {
+    const voiceConfigured =
+      input.profile.voiceId.trim().length > 0 && input.profile.voiceId !== "NOT_CONFIGURED";
+    if (input.isOnline && voiceConfigured && input.profile.provider !== "native") {
       try {
         const result = await this.onlineProvider.synthesize({
           text: input.text,
@@ -103,14 +105,15 @@ export class PersonaVoiceService {
   }
 
   getDefaultVoice(persona: PersonaName, tone: PersonaTone = "friendly"): VoiceProfile {
+    // No provider voice id is shipped here. Adapters speak only when a real id is configured.
     if (persona === "leo") {
       return {
         id: "leo-friendly",
         persona: "leo",
         gender: "male",
         tone,
-        provider: "elevenlabs",
-        voiceId: "leo-pt-br-voice-01",
+        provider: "native",
+        voiceId: "NOT_CONFIGURED",
         locale: "pt-BR",
         name: "Leo Amigável"
       };
@@ -120,8 +123,8 @@ export class PersonaVoiceService {
       persona: "maya",
       gender: "female",
       tone,
-      provider: "elevenlabs",
-      voiceId: "maya-pt-br-voice-01",
+      provider: "native",
+      voiceId: "NOT_CONFIGURED",
       locale: "pt-BR",
       name: "Maya Amigável"
     };

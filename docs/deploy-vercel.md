@@ -90,6 +90,23 @@ For `.github/workflows/vercel-deploy.yml`:
 
 Create GitHub **environment** named `production` and add the secrets.
 
+## Production database migrations
+
+Production applies SQL through the Supabase MCP `apply_migration` tracker, `supabase_migrations.schema_migrations`. That tracker has 017–040. `public.schema_migrations` only has `001_auth.sql` through `032_anon_is_read_only_includes_truncate.sql`, because 033–040 were applied on 2026-09-25 via MCP and were never inserted there.
+
+`pnpm db:supabase:migrate` (`scripts/db-apply-supabase-migrations.mjs`) must not be used against production.
+
+- It used to treat 033–040 as pending and re-run them. `033_spots_redact_and_analytics.sql` creates `training_spots_select_own` with no `IF NOT EXISTS` guard, so the re-run fails and rolls back before 041.
+- The runner now refuses any non-localhost database URL unless `FITCONNECT_APPLY_PRODUCTION=1`. Do not set that flag for production. `.github/workflows/vercel-deploy.yml` calls this script and must not set the flag.
+- On a database that does have the MCP tracker, a file whose name is already recorded there is skipped and then noted in `public.schema_migrations`, so 033–040 are not executed again. That idempotency does not make the command safe to point at production: anything absent from both trackers (041 and later) would still be applied.
+- Do not use `prisma migrate deploy`. `public._prisma_migrations` records `20260518000000_strava_extended`, which is not in the repo. The repo's `20260907140000_init` would recreate existing Strava tables and create further tables without RLS.
+
+Pending production SQL is applied only by a human, via Supabase MCP `apply_migration`, one file at a time. Migration 016 stays frozen. This change does not apply any migration.
+
+## Production Firebase web config
+
+A Vercel Production build (`VERCEL_ENV=production`) fails if any of these public keys is missing or still a placeholder: `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`, `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`. The error names the missing keys and does not accept fallback or demo values. Setting them in the Vercel project is HUMAN_DECISION_REQUIRED for the owner. Also still missing on Production, and not invented here: `NEXT_PUBLIC_APP_URL`, `INTEGRATION_AUTH_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `NEXT_PUBLIC_REALTIME_PROVIDER`.
+
 ## Verify
 
 ```bash

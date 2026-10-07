@@ -16,8 +16,8 @@ create table if not exists public.persona_profiles (
   tone text not null check (tone in ('friendly', 'coach', 'technical', 'energetic', 'calm')) default 'friendly',
   language text not null default 'pt-BR',
   voice_id text,
-  proactive_enabled boolean not null default true,
-  memory_enabled boolean not null default true,
+  proactive_enabled boolean not null default false,
+  memory_enabled boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -49,7 +49,7 @@ create table if not exists public.persona_memories (
   source text not null default 'user_explicit',
   confidence double precision not null default 1.0,
   sensitivity text not null check (sensitivity in ('NORMAL', 'SENSITIVE')) default 'NORMAL',
-  consent_given boolean not null default true,
+  consent_given boolean not null default false,
   expires_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -73,7 +73,7 @@ create table if not exists public.persona_memory_events (
 );
 --;;
 
-create index if not exists persona_mem_events_user_idx on public.persona_memories (user_id, created_at desc);
+create index if not exists persona_mem_events_user_idx on public.persona_memory_events (user_id, created_at desc);
 --;;
 
 -- 5) Persona sessions (chat/voice conversation threads)
@@ -146,7 +146,7 @@ create table if not exists public.persona_voice_profiles (
   persona text not null check (persona in ('leo', 'maya')),
   gender text not null check (gender in ('male', 'female')),
   tone text not null,
-  provider text not null default 'elevenlabs',
+  provider text not null,
   voice_id text not null,
   locale text not null default 'pt-BR',
   name text not null,
@@ -154,22 +154,10 @@ create table if not exists public.persona_voice_profiles (
 );
 --;;
 
-insert into public.persona_voice_profiles (id, persona, gender, tone, provider, voice_id, locale, name, is_default)
-values
-  ('leo-friendly', 'leo', 'male', 'friendly', 'elevenlabs', 'leo-pt-friendly-01', 'pt-BR', 'Leo Amigável', true),
-  ('leo-coach', 'leo', 'male', 'coach', 'elevenlabs', 'leo-pt-coach-01', 'pt-BR', 'Leo Treinador', false),
-  ('leo-technical', 'leo', 'male', 'technical', 'elevenlabs', 'leo-pt-tech-01', 'pt-BR', 'Leo Técnico', false),
-  ('leo-energetic', 'leo', 'male', 'energetic', 'elevenlabs', 'leo-pt-energy-01', 'pt-BR', 'Leo Energético', false),
-  ('leo-calm', 'leo', 'male', 'calm', 'elevenlabs', 'leo-pt-calm-01', 'pt-BR', 'Leo Sereno', false),
-  ('maya-friendly', 'maya', 'female', 'friendly', 'elevenlabs', 'maya-pt-friendly-01', 'pt-BR', 'Maya Amigável', true),
-  ('maya-coach', 'maya', 'female', 'coach', 'elevenlabs', 'maya-pt-coach-01', 'pt-BR', 'Maya Treinadora', false),
-  ('maya-technical', 'maya', 'female', 'technical', 'elevenlabs', 'maya-pt-tech-01', 'pt-BR', 'Maya Técnica', false),
-  ('maya-energetic', 'maya', 'female', 'energetic', 'elevenlabs', 'maya-pt-energy-01', 'pt-BR', 'Maya Energética', false),
-  ('maya-calm', 'maya', 'female', 'calm', 'elevenlabs', 'maya-pt-calm-01', 'pt-BR', 'Maya Serena', false)
-on conflict (id) do update set
-  voice_id = excluded.voice_id,
-  name = excluded.name,
-  is_default = excluded.is_default;
+-- Voice catalog stays empty on purpose.
+-- Provider voice IDs (ElevenLabs and others) are environment configuration, not migration data.
+-- Do not insert placeholder IDs such as leo-pt-friendly-01. Persona stays provider-independent
+-- through the voice adapters; an unconfigured voice is NOT_CONFIGURED, never an invented ID.
 --;;
 
 -- 10) Persona actions and confirmations

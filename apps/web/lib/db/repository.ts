@@ -1,5 +1,6 @@
 import type { ReadinessSnapshot, SessionSummary, ThreadMessage } from "@fitconnect/types";
 import { initialDashboardState, DEMO_ATHLETE_ID } from "@/lib/dashboard/seed";
+import { readLatestReadinessSnapshot } from "@/lib/readiness/canonical-snapshot";
 import { getPrisma } from "./client";
 
 function mapRecovery(s: "green" | "amber" | "red"): ReadinessSnapshot["recoveryStatus"] {
@@ -12,28 +13,23 @@ export async function getAthleteReadiness(
   const db = getPrisma();
   if (db) {
     try {
-      const row = await db.athleteProfile.findUnique({
-        where: { externalId: athleteId }
-      });
-      if (!row) return null;
-      const unsetDefaults = row.readiness === 0 && row.hrv === 0 && !row.sleepHours;
-      if (unsetDefaults) return null;
+      const row = await readLatestReadinessSnapshot(db, athleteId);
+      if (!row || row.hrvMs == null || row.sleepHours == null || row.sleepEfficiency == null) {
+        return null;
+      }
+      const unsetDefaults = row.score === 0 && row.hrvMs === 0 && row.sleepHours === 0;
+      if (unsetDefaults || row.recoveryStatus == null) return null;
       return {
-        athleteId: row.externalId,
-        score: row.readiness,
-        hrvMs: row.hrv,
-        sleepHours: row.sleepHours,
+        athleteId,
+        score: row.score,
+        hrvMs: row.hrvMs,
+        sleepHours: String(row.sleepHours),
         sleepEfficiency: row.sleepEfficiency,
-        recoveryStatus:
-          row.recoveryStatus === "GREEN"
-            ? "green"
-            : row.recoveryStatus === "AMBER"
-              ? "amber"
-              : "red",
-        capturedAt: new Date().toISOString()
+        recoveryStatus: row.recoveryStatus,
+        capturedAt: row.capturedAt ?? new Date().toISOString()
       };
     } catch {
-      /* fall through to seed */
+      /* Canonical table missing or unreadable: do not invent from Prisma AthleteProfile. */
     }
   }
 
