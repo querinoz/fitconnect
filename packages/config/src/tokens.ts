@@ -39,8 +39,8 @@ export const tokens = {
     }
   },
   typography: {
-    display: "Syne",
-    body: "Plus Jakarta Sans"
+    display: "Inter",
+    body: "Inter"
   },
   radius: {
     sm: 8,

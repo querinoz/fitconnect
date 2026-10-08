@@ -21,20 +21,20 @@ export const RADIUS_TOKENS = {
   md: 12,
   lg: 16,
   xl: 24,
-  /** Neumorphic mold cards — ancorados ao ecra. */
-  neumorphic: 20,
+  /** Neumorphic mold cards — ancorados ao ecra. Zenith: same 16 as cards. */
+  neumorphic: 16,
   full: 999,
   // Role radii shared by web (--eos-radius-*, Tailwind rounded-glass*) and Android (EliteRadius).
   /** Nested element inside a card (chip well, inner tile). Web --eos-radius-nested. */
   nested: 12,
   /** Buttons, inputs, menu rows. Web --eos-radius-control. */
-  control: 18,
+  control: 16,
   /** Glass panels and floating chrome. Web Tailwind rounded-glass. */
-  glass: 20,
-  /** Cards. Web --eos-radius-card. */
-  card: 24,
+  glass: 16,
+  /** Cards. Web --eos-radius-card. Canva Zenith: 16 pt (owner decision 8). */
+  card: 16,
   /** Sheets and dialogs (top corners of bottom sheets). Web --eos-radius-modal, rounded-glass-lg. */
-  modal: 28,
+  modal: 24,
 } as const;
 
 /** Elevation levels map to Compose tonal elevation (dp). */
@@ -136,4 +136,47 @@ export const INSTRUMENT_TOKENS = {
   navFabLiftDp: 28,
   /** Ascend hero instrument ring (dp) — alias of heroDp for Compose call sites. */
   ascendHeroDp: 224,
+} as const;
+
+/**
+ * Depth system (Zenith redesign 2026-10-08, owner decision 24: glassmorphism + motion).
+ *
+ * Three layers, bottom to top:
+ *  1. Atmosphere: Floor base + 2-3 soft radial glows in palette hues (iris, telemetry, volt).
+ *  2. Glass: translucent fill + backdrop blur + 1px light-catching gradient border + inner top highlight.
+ *  3. Glow: neon halos for rings, the Persona orb and active states.
+ * Blur budget: at most 3 blurred layers on screen (header, bottom bar, one sheet). Cards over the
+ * static atmosphere use the translucent fill without blur; that keeps scrolling cheap.
+ * Android: real backdrop blur on API 31+ (RenderEffect), translucent scrim below (glassScrimAlpha).
+ * Units: dp for sizes, 0..1 for alphas.
+ */
+export const DEPTH_TOKENS = {
+  glassFillAlpha: 0.055,
+  glassFillStrongAlpha: 0.09,
+  glassStrokeTopAlpha: 0.2,
+  glassStrokeBottomAlpha: 0.04,
+  glassHighlightAlpha: 0.1,
+  glassScrimAlpha: 0.78,
+  glassChromeTintAlpha: 0.55,
+  blurCard: 20,
+  blurChrome: 24,
+  blurSheet: 32,
+  maxBlurLayers: 3,
+  shadowCardY: 12,
+  shadowCardBlur: 32,
+  shadowCardAlpha: 0.45,
+  shadowFloatY: 20,
+  shadowFloatBlur: 48,
+  shadowFloatAlpha: 0.6,
+  glowRadius: 24,
+  glowAlpha: 0.45,
+  glowActiveAlpha: 0.6,
+  atmosphereGlowIrisAlpha: 0.2,
+  atmosphereGlowTelemetryAlpha: 0.12,
+  atmosphereGlowVoltAlpha: 0.07,
+  atmosphereGlowRadiusFraction: 0.75,
+  bottomBarHeight: 72,
+  bottomBarInset: 12,
+  orbDiameter: 64,
+  orbLift: 22,
 } as const;

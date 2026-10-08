@@ -53,8 +53,8 @@ object EliteRadius {
     val Md: Dp get() = EliteSurfaceRadius.MD.dp
     val Lg: Dp get() = EliteSurfaceRadius.LG.dp
     val Xl: Dp get() = EliteSurfaceRadius.XL.dp
-    /** Gym-layout media / soft chrome — alias of XL (24). Prefer over raw Lg for hero cards. */
-    val Media: Dp get() = EliteSurfaceRadius.XL.dp
+    /** Media and hero cards. Zenith: same 16 as every card (owner decision 8). */
+    val Media: Dp get() = EliteSurfaceRadius.CARD.dp
     /** Soft floating chrome (nav wells) — honeycomb cell radius token. */
     val SoftChrome: Dp get() = EliteSurfaceAtmosphere.HONEYCOMB_CELL_RADIUS.dp
     val Full: Dp get() = EliteSurfaceRadius.FULL.dp
@@ -62,13 +62,13 @@ object EliteRadius {
     // Role radii, same values as web --eos-radius-* (packages/design-tokens RADIUS_TOKENS).
     /** Nested element inside a card. Web --eos-radius-nested (12). */
     val Nested: Dp get() = EliteSurfaceRadius.NESTED.dp
-    /** Buttons, inputs, menu rows. Web --eos-radius-control (18). */
+    /** Buttons, inputs, menu rows. Web --eos-radius-control (16). */
     val Control: Dp get() = EliteSurfaceRadius.CONTROL.dp
-    /** Glass panels and floating chrome. Web rounded-glass (20). */
+    /** Glass panels and floating chrome. Web rounded-glass (16). */
     val Glass: Dp get() = EliteSurfaceRadius.GLASS.dp
-    /** Cards. Web --eos-radius-card (24). */
+    /** Cards. Web --eos-radius-card (16). */
     val Card: Dp get() = EliteSurfaceRadius.CARD.dp
-    /** Sheets and dialogs. Web --eos-radius-modal (28). */
+    /** Sheets and dialogs. Web --eos-radius-modal (24). */
     val Modal: Dp get() = EliteSurfaceRadius.MODAL.dp
 }
 

@@ -14,9 +14,11 @@ export {
   GLASS_TOKENS,
   ATMOSPHERE_TOKENS,
   INSTRUMENT_TOKENS,
+  DEPTH_TOKENS,
 } from "./layout";
-export { TYPE_TOKENS, type TypeToken } from "./typography";
-export { SEMANTIC_TOKENS, CHART_TOKENS, GRADIENT_TOKENS } from "./semantic";
+export { MOTION_TIMING_TOKENS } from "./motion";
+export { TYPE_TOKENS, FONT_FAMILY_TOKENS, type TypeToken } from "./typography";
+export { SEMANTIC_TOKENS, CHART_TOKENS, RING_TOKENS, GRADIENT_TOKENS } from "./semantic";
 
 /**
  * COLOR_TOKENS — cross-platform single source of truth for FitConnect colours.
@@ -150,6 +152,29 @@ export const COLOR_TOKENS = {
   // ── Glass surface (floating chrome — nav, FAB, badges) ────────────────────
   glassBg: "rgba(255, 255, 255, 0.07)",
   glassBorder: "rgba(255, 255, 255, 0.13)",
+
+  // ── Zenith depth system (2026-10-08) — glass, glow, atmosphere ────────────
+  // Alphas of existing palette hues only; no new hue. See DEPTH_TOKENS in layout.ts.
+  glassFill: "rgba(255, 255, 255, 0.055)",
+  glassFillStrong: "rgba(255, 255, 255, 0.09)",
+  glassStroke: "rgba(255, 255, 255, 0.2)",
+  glassStrokeFaint: "rgba(255, 255, 255, 0.04)",
+  glassHighlight: "rgba(255, 255, 255, 0.1)",
+  glassScrim: "rgba(7, 11, 20, 0.78)",
+  glassChrome: "rgba(10, 14, 24, 0.55)",
+  shadowDeep: "rgba(0, 0, 0, 0.45)",
+  glowVolt: "rgba(200, 255, 0, 0.45)",
+  glowIris: "rgba(108, 99, 255, 0.45)",
+  glowTelemetry: "rgba(60, 215, 255, 0.4)",
+  atmosphereIris: "rgba(108, 99, 255, 0.2)",
+  atmosphereTelemetry: "rgba(60, 215, 255, 0.12)",
+  atmosphereVolt: "rgba(200, 255, 0, 0.07)",
+
+  // ── Ring hues (Canva 01, owner override of ADR-011 for rings only) ────────
+  ringReadiness: "#3dbc62",
+  ringRecovery: "#1ec0c8",
+  ringSleep: "#9975de",
+  ringLoad: "#40addf",
 
   // ── Text ──────────────────────────────────────────────────────────────────
   onSurface: "#e4e1ee",

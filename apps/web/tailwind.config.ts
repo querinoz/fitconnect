@@ -248,8 +248,8 @@ const config: Config = {
         "grad-depth": "var(--grad-depth)"
       },
       borderRadius: {
-        glass: "20px",
-        "glass-lg": "28px",
+        glass: "16px",
+        "glass-lg": "24px",
         "eos-nested": "var(--eos-radius-nested)",
         "eos-control": "var(--eos-radius-control)",
         "eos-card": "var(--eos-radius-card)",

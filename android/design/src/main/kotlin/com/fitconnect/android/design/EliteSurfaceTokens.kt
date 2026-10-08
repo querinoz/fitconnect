@@ -7,6 +7,9 @@ package com.fitconnect.android.design
  */
 object EliteSurfaceColors {
     const val ALERT: Long = 0xFFFF3A5CL
+    const val ATMOSPHERE_IRIS: Long = 0x336C63FFL
+    const val ATMOSPHERE_TELEMETRY: Long = 0x1F3CD7FFL
+    const val ATMOSPHERE_VOLT: Long = 0x12C8FF00L
     const val CARBON: Long = 0xFF111827L
     const val CHART_AXIS: Long = 0xFF5B6478L
     const val CHART_DIV_COOL_1: Long = 0xFF00758EL
@@ -44,6 +47,16 @@ object EliteSurfaceColors {
     const val FLOOR: Long = 0xFF070B14L
     const val GLASS_BG: Long = 0x12FFFFFFL
     const val GLASS_BORDER: Long = 0x21FFFFFFL
+    const val GLASS_CHROME: Long = 0x8C0A0E18L
+    const val GLASS_FILL: Long = 0x0EFFFFFFL
+    const val GLASS_FILL_STRONG: Long = 0x17FFFFFFL
+    const val GLASS_HIGHLIGHT: Long = 0x1AFFFFFFL
+    const val GLASS_SCRIM: Long = 0xC7070B14L
+    const val GLASS_STROKE: Long = 0x33FFFFFFL
+    const val GLASS_STROKE_FAINT: Long = 0x0AFFFFFFL
+    const val GLOW_IRIS: Long = 0x736C63FFL
+    const val GLOW_TELEMETRY: Long = 0x663CD7FFL
+    const val GLOW_VOLT: Long = 0x73C8FF00L
     const val INSTRUMENT_BEZEL: Long = 0xFF161A22L
     const val INSTRUMENT_FACE: Long = 0xFF0A0E15L
     const val INSTRUMENT_GROOVE: Long = 0xFF05070BL
@@ -76,6 +89,11 @@ object EliteSurfaceColors {
     const val PATENT_STEEL: Long = 0xFF7A8899L
     const val PERFORMANCE: Long = 0xFF00E090L
     const val RECOVERY: Long = 0xFFFFB020L
+    const val RING_LOAD: Long = 0xFF40ADDFL
+    const val RING_READINESS: Long = 0xFF3DBC62L
+    const val RING_RECOVERY: Long = 0xFF1EC0C8L
+    const val RING_SLEEP: Long = 0xFF9975DEL
+    const val SHADOW_DEEP: Long = 0x73000000L
     const val SURFACE: Long = 0xFF13121BL
     const val SURFACE_CONTAINER: Long = 0xFF1F1F28L
     const val SURFACE_CONTAINER_HIGH: Long = 0xFF2A2933L
@@ -112,13 +130,13 @@ object EliteSurfaceRadius {
     const val MD: Int = 12
     const val LG: Int = 16
     const val XL: Int = 24
-    const val NEUMORPHIC: Int = 20
+    const val NEUMORPHIC: Int = 16
     const val FULL: Int = 999
     const val NESTED: Int = 12
-    const val CONTROL: Int = 18
-    const val GLASS: Int = 20
-    const val CARD: Int = 24
-    const val MODAL: Int = 28
+    const val CONTROL: Int = 16
+    const val GLASS: Int = 16
+    const val CARD: Int = 16
+    const val MODAL: Int = 24
 }
 
 object EliteSurfaceElevation {
@@ -201,6 +219,56 @@ object EliteSurfaceInstrument {
     const val ASCEND_HERO_DP: Int = 224
 }
 
+object EliteSurfaceDepth {
+    const val GLASS_FILL_ALPHA: Float = 0.055f
+    const val GLASS_FILL_STRONG_ALPHA: Float = 0.09f
+    const val GLASS_STROKE_TOP_ALPHA: Float = 0.2f
+    const val GLASS_STROKE_BOTTOM_ALPHA: Float = 0.04f
+    const val GLASS_HIGHLIGHT_ALPHA: Float = 0.1f
+    const val GLASS_SCRIM_ALPHA: Float = 0.78f
+    const val GLASS_CHROME_TINT_ALPHA: Float = 0.55f
+    const val BLUR_CARD: Int = 20
+    const val BLUR_CHROME: Int = 24
+    const val BLUR_SHEET: Int = 32
+    const val MAX_BLUR_LAYERS: Int = 3
+    const val SHADOW_CARD_Y: Int = 12
+    const val SHADOW_CARD_BLUR: Int = 32
+    const val SHADOW_CARD_ALPHA: Float = 0.45f
+    const val SHADOW_FLOAT_Y: Int = 20
+    const val SHADOW_FLOAT_BLUR: Int = 48
+    const val SHADOW_FLOAT_ALPHA: Float = 0.6f
+    const val GLOW_RADIUS: Int = 24
+    const val GLOW_ALPHA: Float = 0.45f
+    const val GLOW_ACTIVE_ALPHA: Float = 0.6f
+    const val ATMOSPHERE_GLOW_IRIS_ALPHA: Float = 0.2f
+    const val ATMOSPHERE_GLOW_TELEMETRY_ALPHA: Float = 0.12f
+    const val ATMOSPHERE_GLOW_VOLT_ALPHA: Float = 0.07f
+    const val ATMOSPHERE_GLOW_RADIUS_FRACTION: Float = 0.75f
+    const val BOTTOM_BAR_HEIGHT: Int = 72
+    const val BOTTOM_BAR_INSET: Int = 12
+    const val ORB_DIAMETER: Int = 64
+    const val ORB_LIFT: Int = 22
+}
+
+object EliteSurfaceMotionSpec {
+    const val QUICK_MS: Int = 150
+    const val STANDARD_MS: Int = 250
+    const val EMPHASIZED_MS: Int = 400
+    const val COMPLEX_MS: Int = 700
+    const val STAGGER_MS: Int = 45
+    const val ENTRANCE_OFFSET_DP: Int = 14
+    const val PRESS_SCALE: Float = 0.96f
+    const val SELECT_SCALE: Float = 1.02f
+    const val RING_FILL_MS: Int = 900
+    const val SHEET_MS: Int = 320
+    const val ORB_IDLE_MS: Int = 2400
+    const val ORB_IDLE_SCALE: Float = 1.06f
+    const val ORB_THINKING_MS: Int = 1800
+    const val ORB_SPEAKING_SCALE: Float = 1.12f
+    const val ORB_GLOW_IDLE_ALPHA: Float = 0.6f
+    const val RADIAL_MENU_MS: Int = 280
+}
+
 object EliteSurfaceMotion {
     const val MICRO_MS: Int = 150
     const val UI_MS: Int = 220
@@ -217,21 +285,21 @@ object EliteSurfaceType {
     const val DISPLAY_L_SIZE_SP: Float = 32f
     const val DISPLAY_L_LINE_HEIGHT_SP: Float = 36f
     const val DISPLAY_L_WEIGHT: Int = 700
-    const val DISPLAY_L_TRACKING: Float = -0.6f
+    const val DISPLAY_L_TRACKING: Float = -0.64f
     const val DISPLAY_L_FAMILY: String = "display"
     const val HEADLINE_SIZE_SP: Float = 24f
-    const val HEADLINE_LINE_HEIGHT_SP: Float = 30f
-    const val HEADLINE_WEIGHT: Int = 700
-    const val HEADLINE_TRACKING: Float = -0.4f
+    const val HEADLINE_LINE_HEIGHT_SP: Float = 32f
+    const val HEADLINE_WEIGHT: Int = 600
+    const val HEADLINE_TRACKING: Float = -0.24f
     const val HEADLINE_FAMILY: String = "display"
     const val TITLE_SIZE_SP: Float = 20f
-    const val TITLE_LINE_HEIGHT_SP: Float = 26f
+    const val TITLE_LINE_HEIGHT_SP: Float = 28f
     const val TITLE_WEIGHT: Int = 600
     const val TITLE_TRACKING: Float = -0.2f
     const val TITLE_FAMILY: String = "body"
     const val SUBTITLE_SIZE_SP: Float = 16f
     const val SUBTITLE_LINE_HEIGHT_SP: Float = 22f
-    const val SUBTITLE_WEIGHT: Int = 600
+    const val SUBTITLE_WEIGHT: Int = 500
     const val SUBTITLE_TRACKING: Float = 0f
     const val SUBTITLE_FAMILY: String = "body"
     const val BODY_SIZE_SP: Float = 15f
@@ -242,23 +310,23 @@ object EliteSurfaceType {
     const val CAPTION_SIZE_SP: Float = 12f
     const val CAPTION_LINE_HEIGHT_SP: Float = 16f
     const val CAPTION_WEIGHT: Int = 500
-    const val CAPTION_TRACKING: Float = 0.2f
+    const val CAPTION_TRACKING: Float = 0.1f
     const val CAPTION_FAMILY: String = "body"
     const val OVERLINE_SIZE_SP: Float = 11f
     const val OVERLINE_LINE_HEIGHT_SP: Float = 14f
     const val OVERLINE_WEIGHT: Int = 600
-    const val OVERLINE_TRACKING: Float = 1.2f
+    const val OVERLINE_TRACKING: Float = 1f
     const val OVERLINE_FAMILY: String = "body"
     const val METRIC_SIZE_SP: Float = 28f
     const val METRIC_LINE_HEIGHT_SP: Float = 32f
-    const val METRIC_WEIGHT: Int = 300
+    const val METRIC_WEIGHT: Int = 600
     const val METRIC_TRACKING: Float = -0.4f
     const val METRIC_FAMILY: String = "mono"
     const val METRIC_HERO_SIZE_SP: Float = 52f
     const val METRIC_HERO_LINE_HEIGHT_SP: Float = 52f
-    const val METRIC_HERO_WEIGHT: Int = 300
+    const val METRIC_HERO_WEIGHT: Int = 600
     const val METRIC_HERO_TRACKING: Float = -1.2f
-    const val METRIC_HERO_FAMILY: String = "body"
+    const val METRIC_HERO_FAMILY: String = "mono"
     const val MONOSPACE_SIZE_SP: Float = 13f
     const val MONOSPACE_LINE_HEIGHT_SP: Float = 18f
     const val MONOSPACE_WEIGHT: Int = 500
@@ -274,6 +342,15 @@ object EliteSurfaceSemantic {
     const val FOCUS: Long = 0xFF6C63FFL
     const val CTA: Long = 0xFFC8FF00L
     const val TRUST: Long = 0xFF00DDB4L
+}
+
+object EliteSurfaceRings {
+    const val READINESS: Long = 0xFF3DBC62L
+    const val RECOVERY: Long = 0xFF1EC0C8L
+    const val SLEEP: Long = 0xFF9975DEL
+    const val LOAD: Long = 0xFF40ADDFL
+    const val CALORIES: Long = 0xFFC8FF00L
+    const val TRACK: Long = 0xFF1A2028L
 }
 
 object EliteSurfaceCharts {

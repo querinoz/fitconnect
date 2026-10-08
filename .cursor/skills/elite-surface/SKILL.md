@@ -28,7 +28,11 @@ Naming per `docs/adr/ADR-007-naming-elite-os-surface.md`: **Elite OS** is the pr
 
 ## Typography
 
-Syne (display/headlines) · Plus Jakarta Sans (body) · JetBrains Mono (metrics, `SYS.*` labels). On Android, `EliteTypography.kt` maps **all** Material3 typography slots to bundled fonts — do not rely on unmapped slots (they fall back to Roboto and misalign metrics).
+**Inter for every role** since the Zenith redesign (owner decision 7, 2026-10-08): web via `next/font` (`--font-inter`, with `--font-sans` / `--font-display` / `--font-mono` all pointing at it), Android via bundled Inter Regular/Medium/SemiBold/Bold in `design-ui/res/font`. Numerics and telemetry use Inter with tabular figures (`tnum`), not a monospace face. On Android, `EliteTypography.kt` maps **all** Material3 typography slots to Inter — do not rely on unmapped slots (they fall back to Roboto and misalign metrics).
+
+## Zenith depth + motion (2026-10-08)
+
+Glassmorphism and motion are the house style (owner decision 24). Use the shared primitives, not ad-hoc translucency: web `components/zenith/*` (ZenithAtmosphere, GlassCard, GlowRing, ZenithOrb, ZenithBottomBar, motion helpers) and Android `designui/zenith/*`. Tokens: `DEPTH_TOKENS`, `MOTION_TIMING_TOKENS`, `RING_TOKENS`. Max three blurred layers per screen; every animation collapses when reduced motion is on.
 
 ## Neu-glass (Android athlete)
 

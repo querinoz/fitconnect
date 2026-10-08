@@ -174,6 +174,9 @@ function generateKotlin() {
   const glass = parseSimpleObject(layoutTs, "GLASS_TOKENS");
   const atmosphere = parseSimpleObject(layoutTs, "ATMOSPHERE_TOKENS");
   const instrument = parseSimpleObject(layoutTs, "INSTRUMENT_TOKENS");
+  const depth = parseSimpleObject(layoutTs, "DEPTH_TOKENS");
+  const motionSpec = parseSimpleObject(motionTs, "MOTION_TIMING_TOKENS");
+  const rings = parseSimpleObject(semanticTs, "RING_TOKENS");
   const type = parseTypeTokens(typeTs);
   const semantic = parseSimpleObject(semanticTs, "SEMANTIC_TOKENS");
   const charts = parseSimpleObject(semanticTs, "CHART_TOKENS");
@@ -241,6 +244,22 @@ function generateKotlin() {
     ),
     "}",
     "",
+    "object EliteSurfaceDepth {",
+    ...depth.map(([k, v]) =>
+      Number.isInteger(v)
+        ? `    const val ${toConstName(k)}: Int = ${Math.round(v)}`
+        : `    const val ${toConstName(k)}: Float = ${v}f`,
+    ),
+    "}",
+    "",
+    "object EliteSurfaceMotionSpec {",
+    ...motionSpec.map(([k, v]) =>
+      Number.isInteger(v)
+        ? `    const val ${toConstName(k)}: Int = ${Math.round(v)}`
+        : `    const val ${toConstName(k)}: Float = ${v}f`,
+    ),
+    "}",
+    "",
     "object EliteSurfaceMotion {",
     `    const val MICRO_MS: Int = ${motion.microMs}`,
     `    const val UI_MS: Int = ${motion.uiMs}`,
@@ -265,6 +284,14 @@ function generateKotlin() {
   for (const [k, ref] of semantic) {
     lines.push(
       `    const val ${toConstName(k)}: Long = 0x${resolveRef(ref, "SEMANTIC")}L`,
+    );
+  }
+  lines.push("}", "");
+
+  lines.push("object EliteSurfaceRings {");
+  for (const [k, ref] of rings) {
+    lines.push(
+      `    const val ${toConstName(k)}: Long = 0x${resolveRef(ref, "RING")}L`,
     );
   }
   lines.push("}", "");

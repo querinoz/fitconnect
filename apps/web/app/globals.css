@@ -8,6 +8,11 @@
 
 /* ── shadcn / Radix UI compatibility tokens ── */
 :root {
+  /* Zenith type (owner decision 7): every family role resolves to Inter (next/font, --font-inter). */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
   --background: 0 0% 100%;
   --foreground: 222 47% 11%;
   --muted: 210 40% 96%;
@@ -2683,4 +2688,12 @@ html[data-motion="reduced"] .nivis-hero-kenburns {
   .pwa-titlebar ~ main {
     padding-top: max(0px, env(titlebar-area-height, 0));
   }
+}
+
+/* Zenith: "mono" is Inter with tabular figures, so numbers and telemetry columns stay aligned. */
+.font-mono,
+code,
+kbd,
+samp {
+  font-variant-numeric: tabular-nums;
 }

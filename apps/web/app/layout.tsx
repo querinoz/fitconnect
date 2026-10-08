@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { ModalSlot } from "@/components/shell/modal-slot";
@@ -7,33 +7,15 @@ import { DEFAULT_LANG } from "@/lib/i18n";
 import { introBootstrapScript } from "@/lib/motion/startup-gates";
 import { buildMetadata } from "@/lib/seo/site-metadata";
 
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
+// Zenith redesign (owner decision 7, 2026-10-08): Inter for every role. One variable font file
+// (all weights) replaces Syne + Plus Jakarta Sans + JetBrains Mono. --font-sans, --font-display and
+// --font-mono all resolve to it in globals.css; numerics get tabular figures via .font-mono / .tabular-nums.
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
   display: "swap",
   preload: true,
-  adjustFontFallback: true,
-  weight: ["400", "500", "600", "700"]
-});
-
-// swap, not optional: the landing's LCP is the Syne headline. With `optional` it stays invisible for the
-// block period and first paints after hydration JS; with `swap` it paints at first paint in the
-// metric-matched fallback (adjustFontFallback) and Syne replaces it without layout shift.
-const display = Syne({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  preload: true,
-  adjustFontFallback: true,
-  weight: ["600", "700", "800"]
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  preload: false,
-  weight: ["400", "500", "700"]
+  adjustFontFallback: true
 });
 
 /**
@@ -61,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang={DEFAULT_LANG}
-      className={`${sans.variable} ${display.variable} ${mono.variable} dark`}
+      className={`${inter.variable} dark`}
       suppressHydrationWarning
     >
       {/*

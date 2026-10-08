@@ -60,6 +60,22 @@ export const CHART_SERIES_ORDER = [
   "chartSeries4",
 ] as const;
 
+/**
+ * Ring roles (Ascend "At a glance", TRAIN readiness, Persona home). Canva 01 colours at full neon.
+ *
+ * OWNER OVERRIDE of ADR-011 for rings (Eduardo, 2026-10-08, decisions 2 and 3): rings use the Canva
+ * hues at full intensity. ADR-011 still governs multi-series charts (CHART_TOKENS above stays
+ * desaturated). Colour is never the only signal: every ring always shows its label and value.
+ */
+export const RING_TOKENS = {
+  readiness: "ringReadiness",
+  recovery: "ringRecovery",
+  sleep: "ringSleep",
+  load: "ringLoad",
+  calories: "voltline",
+  track: "instrumentTrack",
+} as const;
+
 export const GRADIENT_TOKENS = {
   floorFade: ["floor", "surface"],
   voltGlow: ["voltlineDim", "floor"],

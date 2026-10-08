@@ -125,3 +125,8 @@ docs/qa/apk-dex/
 
 # Files an agent could not delete on the device (deletion permission not granted) are parked here for a human to remove
 /_to_delete/
+
+# Local dev-server and build logs written into worktrees by tooling
+/dev-*.log
+/android-build.log
+/android-shots/

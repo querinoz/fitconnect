@@ -2,6 +2,8 @@ package com.fitconnect.android.designui.neumorphic
 
 import com.fitconnect.android.design.EliteSurfaceCharts
 import com.fitconnect.android.design.EliteSurfaceColors
+import com.fitconnect.android.design.EliteSurfaceDepth
+import com.fitconnect.android.design.EliteSurfaceRings
 import com.fitconnect.android.design.EliteSurfaceGlass
 import com.fitconnect.android.design.EliteSurfaceRadius
 import com.fitconnect.android.designui.theme.toColor
@@ -23,7 +25,30 @@ class EosGlassColorsTest {
         assertEquals(12, EliteSurfaceGlass.BLUR_STANDARD)
         assertEquals(10, EliteSurfaceGlass.BLUR_MIN)
         assertEquals(16, EliteSurfaceGlass.BLUR_MAX)
-        assertEquals(20, EliteSurfaceRadius.NEUMORPHIC)
+        // Zenith redesign (owner decision 8): molded cards share the 16 pt card corner.
+        assertEquals(16, EliteSurfaceRadius.NEUMORPHIC)
+        assertEquals(EliteSurfaceRadius.CARD, EliteSurfaceRadius.NEUMORPHIC)
+    }
+
+    /** Canva 01 ring hues at full neon (owner override of ADR-011 for rings only, 2026-10-08). */
+    @Test
+    fun ringRolesUseCanvaZenithHues() {
+        assertEquals(0xFF3DBC62L, EliteSurfaceRings.READINESS)
+        assertEquals(0xFF1EC0C8L, EliteSurfaceRings.RECOVERY)
+        assertEquals(0xFF9975DEL, EliteSurfaceRings.SLEEP)
+        assertEquals(0xFF40ADDFL, EliteSurfaceRings.LOAD)
+        assertEquals(EliteSurfaceColors.VOLTLINE, EliteSurfaceRings.CALORIES)
+        // ADR-011 still governs multi-series charts: chart series stay desaturated.
+        assertEquals(0xFF7EA200L, EliteSurfaceCharts.READINESS)
+    }
+
+    /** Glass depth budget: never more than three blurred layers, blur inside the 16-32 dp band. */
+    @Test
+    fun depthTokensKeepBlurBudget() {
+        assertEquals(3, EliteSurfaceDepth.MAX_BLUR_LAYERS)
+        assert(EliteSurfaceDepth.BLUR_CARD in 16..32)
+        assert(EliteSurfaceDepth.BLUR_CHROME in 16..32)
+        assert(EliteSurfaceDepth.GLASS_SCRIM_ALPHA >= 0.7f) { "fallback scrim must keep AA text contrast" }
     }
 
     @Test

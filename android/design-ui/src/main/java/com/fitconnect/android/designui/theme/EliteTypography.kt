@@ -11,31 +11,34 @@ import com.fitconnect.android.designui.R
 
 /**
  * Typography maps generated TYPE_TOKENS.
- * Syne / Plus Jakarta Sans / JetBrains Mono are bundled under res/font.
+ *
+ * Zenith redesign (owner decision 7, 2026-10-08): Inter for every role, same as the web
+ * (next/font Inter). Real Regular / Medium / SemiBold / Bold files are bundled under res/font
+ * (OFL, see android/design-ui/FONT_LICENSE_Inter_OFL.txt), so weights are never synthesised.
+ * The "mono" role is Inter with tabular figures ("tnum"), used for metrics and telemetry.
  *
  * Every Material3 slot is mapped so screens never fall back to platform Roboto.
  */
-private val Syne = FontFamily(Font(R.font.syne_regular, FontWeight.Normal))
-private val PlusJakarta = FontFamily(Font(R.font.plus_jakarta_sans_regular, FontWeight.Normal))
-private val JetBrainsMono = FontFamily(Font(R.font.jetbrains_mono_regular, FontWeight.Normal))
+val EliteInter = FontFamily(
+    Font(R.font.inter_regular, FontWeight.Normal),
+    Font(R.font.inter_medium, FontWeight.Medium),
+    Font(R.font.inter_semibold, FontWeight.SemiBold),
+    Font(R.font.inter_bold, FontWeight.Bold),
+)
 
 private fun style(
     size: Float,
     lineHeight: Float,
     weight: Int,
     tracking: Float,
-    family: String,
+    @Suppress("UNUSED_PARAMETER") family: String,
 ): TextStyle = TextStyle(
     fontSize = size.sp,
     lineHeight = lineHeight.sp,
     fontWeight = FontWeight(weight),
     letterSpacing = tracking.sp,
     fontFeatureSettings = "tnum",
-    fontFamily = when (family) {
-        "display" -> Syne
-        "mono" -> JetBrainsMono
-        else -> PlusJakarta
-    },
+    fontFamily = EliteInter,
 )
 
 val EliteTypographyStyles = Typography(

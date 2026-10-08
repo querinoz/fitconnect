@@ -198,6 +198,30 @@
 
   --eos-glass-bg: rgba(255, 255, 255, 0.07);
   --eos-glass-border: rgba(255, 255, 255, 0.13);
+
+  /* ── Zenith depth system (2026-10-08): glass, glow, atmosphere. Mirrors COLOR_TOKENS. ── */
+  --eos-glass-fill: rgba(255, 255, 255, 0.055);
+  --eos-glass-fill-strong: rgba(255, 255, 255, 0.09);
+  --eos-glass-stroke: rgba(255, 255, 255, 0.2);
+  --eos-glass-stroke-faint: rgba(255, 255, 255, 0.04);
+  --eos-glass-highlight: rgba(255, 255, 255, 0.1);
+  --eos-glass-scrim: rgba(7, 11, 20, 0.78);
+  --eos-glass-chrome: rgba(10, 14, 24, 0.55);
+  --eos-shadow-deep: rgba(0, 0, 0, 0.45);
+  --eos-glow-volt: rgba(200, 255, 0, 0.45);
+  --eos-glow-iris: rgba(108, 99, 255, 0.45);
+  --eos-glow-telemetry: rgba(60, 215, 255, 0.4);
+  --eos-atmosphere-iris: rgba(108, 99, 255, 0.2);
+  --eos-atmosphere-telemetry: rgba(60, 215, 255, 0.12);
+  --eos-atmosphere-volt: rgba(200, 255, 0, 0.07);
+  /* Ring hues: Canva 01 at full neon. Owner override of ADR-011 for rings only (2026-10-08). */
+  --eos-ring-readiness: #3dbc62;
+  --eos-ring-recovery: #1ec0c8;
+  --eos-ring-sleep: #9975de;
+  --eos-ring-load: #40addf;
+  --eos-blur-card: 20px;
+  --eos-blur-chrome: 24px;
+  --eos-blur-sheet: 32px;
   --eos-glass-blur: 12px;
 
   /* ── Glass surface tiers ── */
@@ -217,9 +241,9 @@
 
   /* ── Radius (hyper-rounded) ── */
   --eos-radius-nested: 12px;
-  --eos-radius-control: 18px;
-  --eos-radius-card: 24px;
-  --eos-radius-modal: 28px;
+  --eos-radius-control: 16px;
+  --eos-radius-card: 16px;
+  --eos-radius-modal: 24px;
   --eos-radius-pill: 9999px;
 
   /* ── FC System radius (marketing compat) ── */

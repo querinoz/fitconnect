@@ -62,3 +62,28 @@ export const MOTION_TOKENS = {
 } as const;
 
 export type MotionTokens = typeof MOTION_TOKENS;
+
+/**
+ * Zenith motion timings (Canva 02, 03, 04, 13). Milliseconds and unitless scales, flat so the
+ * Kotlin generator can emit them (EliteSurfaceMotionSpec). Every animation using these must
+ * collapse to an instant state change when reduced motion is on (web prefers-reduced-motion /
+ * data-motion="reduced"; Android animator duration scale 0 or the app's reduce-motion setting).
+ */
+export const MOTION_TIMING_TOKENS = {
+  quickMs: 150,
+  standardMs: 250,
+  emphasizedMs: 400,
+  complexMs: 700,
+  staggerMs: 45,
+  entranceOffsetDp: 14,
+  pressScale: 0.96,
+  selectScale: 1.02,
+  ringFillMs: 900,
+  sheetMs: 320,
+  orbIdleMs: 2400,
+  orbIdleScale: 1.06,
+  orbThinkingMs: 1800,
+  orbSpeakingScale: 1.12,
+  orbGlowIdleAlpha: 0.6,
+  radialMenuMs: 280,
+} as const;

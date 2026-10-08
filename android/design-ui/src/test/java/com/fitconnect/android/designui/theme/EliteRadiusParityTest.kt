@@ -12,10 +12,12 @@ import org.junit.Test
 class EliteRadiusParityTest {
     @Test
     fun roleRadiiMatchWeb() {
+        // Zenith redesign (owner decision 8, 2026-10-08): 16 pt cards, 24 pt sheets.
         assertEquals(12.dp, EliteRadius.Nested)
-        assertEquals(18.dp, EliteRadius.Control)
-        assertEquals(20.dp, EliteRadius.Glass)
-        assertEquals(24.dp, EliteRadius.Card)
-        assertEquals(28.dp, EliteRadius.Modal)
+        assertEquals(16.dp, EliteRadius.Control)
+        assertEquals(16.dp, EliteRadius.Glass)
+        assertEquals(16.dp, EliteRadius.Card)
+        assertEquals(24.dp, EliteRadius.Modal)
+        assertEquals(16.dp, EliteRadius.Media)
     }
 }
