@@ -899,4 +899,9 @@ HR: %5$s</string>
     <string name="athlete_load_error_body">Check your connection or retry. Offline cache may be incomplete.</string>
     <string name="athlete_load_timeout_title">Taking too long</string>
     <string name="athlete_load_timeout_body">The request did not finish. Try again; this is not live telemetry.</string>
+    <!-- Screen overline (system label above athlete screens) -->
+    <string name="athlete_os_overline">ATHLETE OS</string>
+    <string name="athlete_os_overline_today">ATHLETE OS · TODAY</string>
+    <string name="athlete_os_overline_analysis">ATHLETE OS · ANALYSIS</string>
+    <string name="athlete_os_overline_sleep">ATHLETE OS · SLEEP</string>
 </resources>

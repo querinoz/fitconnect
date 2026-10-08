@@ -1,5 +1,7 @@
 package com.fitconnect.android.athlete.ui.sleep
 
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,7 +58,7 @@ fun SleepScreen() {
     AthleteScreenScaffold(
         title = "Sleep",
         subtitle = "Night architecture · not a clinical sleep study",
-        overline = "ATHLETE OS · SLEEP",
+        overline = stringResource(R.string.athlete_os_overline_sleep),
         testTag = "athlete_sleep",
     ) {
         item { EliteBadge(text = score.kind.name) }

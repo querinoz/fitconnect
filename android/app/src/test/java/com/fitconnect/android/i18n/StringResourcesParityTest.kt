@@ -133,6 +133,22 @@ class StringResourcesParityTest {
      * Screens already moved to string resources must not regain hard-coded English UI copy.
      * Brand and product names are allowed.
      */
+    /** The athlete overline and the nav "selected" suffix were English under pt-PT. */
+    @Test
+    fun athleteOverlineAndNavSelectedSuffixAreLocalized() {
+        val athleteUi = File(androidRoot, "athlete/src/main/java/com/fitconnect/android/athlete/ui")
+        val offenders = athleteUi.walkTopDown().filter { it.extension == "kt" }
+            .filter { it.readText().contains("\"ATHLETE OS") }
+            .map { it.name }.toList()
+        assertEquals(emptyList<String>(), offenders)
+        val nav = File(androidRoot, "design-ui/src/main/java/com/fitconnect/android/designui/components/EliteNavigation.kt").readText()
+        assertFalse(nav.contains(", selected\""))
+        val pt = File(androidRoot, "design-ui/src/main/res/values/strings.xml").readText()
+        assertTrue(pt.contains("<string name=\"eos_nav_selected\">%1\$s, selecionado</string>"))
+        val athletePt = File(androidRoot, "athlete/src/main/res/values/strings.xml").readText()
+        assertFalse(athletePt.contains(">ATHLETE OS"))
+    }
+
     @Test
     fun localizedScreensHaveNoHardCodedCopy() {
         val allowed = setOf("FitConnect", "Health Connect", "HEALTH CONNECT", "SYS.FEED", "SYS.ONBOARD", "HRV")

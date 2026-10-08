@@ -1,5 +1,7 @@
 package com.fitconnect.android.designui.components
 
+import com.fitconnect.android.designui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
@@ -131,6 +133,7 @@ fun EliteNavRail(
 
 @Composable
 private fun EliteNavRailTab(item: EliteNavItem, expanded: Boolean) {
+    val tabDescription = if (item.selected) stringResource(R.string.eos_nav_selected, item.label) else item.label
     val selectedColor = MaterialTheme.colorScheme.primary
     val idleColor = MaterialTheme.colorScheme.onSurfaceVariant
     val onSelected = MaterialTheme.colorScheme.onPrimary
@@ -155,13 +158,7 @@ private fun EliteNavRailTab(item: EliteNavItem, expanded: Boolean) {
                 },
             )
             .padding(vertical = EliteSpace.Xs)
-            .semantics {
-                contentDescription = if (item.selected) {
-                    "${item.label}, selected"
-                } else {
-                    item.label
-                }
-            }
+            .semantics { contentDescription = tabDescription }
             .testTag(item.testTag),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(EliteSpace.Xxs),
@@ -201,6 +198,7 @@ fun RowScope.EliteNavTab(
 ) {
     val idleColor = MaterialTheme.colorScheme.onSurfaceVariant
     val onSelected = if (docked) selectedColor else MaterialTheme.colorScheme.onPrimary
+    val tabDescription = if (item.selected) stringResource(R.string.eos_nav_selected, item.label) else item.label
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val reduceMotion = reduceMotionEnabled()
@@ -226,13 +224,7 @@ fun RowScope.EliteNavTab(
                 indication = null,
             )
             .padding(vertical = EliteSpace.Xs)
-            .semantics {
-                contentDescription = if (item.selected) {
-                    "${item.label}, selected"
-                } else {
-                    item.label
-                }
-            }
+            .semantics { contentDescription = tabDescription }
             .testTag(item.testTag),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(EliteSpace.Xxs),

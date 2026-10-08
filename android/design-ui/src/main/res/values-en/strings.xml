@@ -87,4 +87,6 @@
     <string name="eos_error_retry">Try again</string>
     <string name="eos_error_icon">Error</string>
     <string name="eos_error_state">STATE · ERROR</string>
+    <!-- Navigation tab accessibility (selected state) -->
+    <string name="eos_nav_selected">%1$s, selected</string>
 </resources>

@@ -160,7 +160,7 @@
     <!-- Settings -->
     <string name="athlete_settings_title">Definições</string>
     <string name="athlete_settings_subtitle">Aparência · idioma · conta</string>
-    <string name="athlete_settings_overline">ATHLETE OS · PREFERÊNCIAS</string>
+    <string name="athlete_settings_overline">ATLETA · PREFERÊNCIAS</string>
     <string name="athlete_settings_sys">CENTRO DE DEFINIÇÕES</string>
     <string name="athlete_settings_header_body">Aparência, idioma, notificações e conta.</string>
     <string name="athlete_settings_fcm_status">PENDING_HUMAN para FCM em produção</string>
@@ -498,7 +498,7 @@
     <!-- Activity cockpit (increment 6b) -->
     <string name="athlete_activity_title">Atividade</string>
     <string name="athlete_activity_subtitle">Cockpit ao vivo · %1$s</string>
-    <string name="athlete_activity_overline">ATHLETE OS · CAPTURA</string>
+    <string name="athlete_activity_overline">ATLETA · CAPTURA</string>
     <string name="athlete_activity_hr_unavailable">DADOS INDISPONÍVEIS</string>
     <string name="athlete_activity_start_failed">FALHA AO INICIAR: preparação exterior indisponível. Verifica a permissão de GPS e tenta de novo.</string>
     <string name="athlete_activity_outdoor_status">Exterior %1$s · pts %2$d</string>
@@ -599,7 +599,7 @@ FC: %5$s</string>
     <string name="athlete_monitor_session">sessão %1$s</string>
     <string name="athlete_route_title">Percurso</string>
     <string name="athlete_route_subtitle">GPS guardado · funciona offline</string>
-    <string name="athlete_route_overline">ATHLETE OS · MAPA</string>
+    <string name="athlete_route_overline">ATLETA · MAPA</string>
     <string name="athlete_route_activity">Atividade %1$s · %2$s</string>
     <string name="athlete_routes_no_gps_hint">O desporto ativo não tem GPS: abre TREINAR e escolhe um desporto de resistência para gravar percursos.</string>
     <string name="athlete_routes_title">Percursos</string>
@@ -899,4 +899,9 @@ FC: %5$s</string>
     <string name="athlete_load_error_body">Verifica a ligação ou tenta de novo. A cache offline pode estar incompleta.</string>
     <string name="athlete_load_timeout_title">Está a demorar demasiado</string>
     <string name="athlete_load_timeout_body">O pedido não terminou. Tenta de novo; isto não é telemetria em tempo real.</string>
+    <!-- Screen overline (system label above athlete screens) -->
+    <string name="athlete_os_overline">ATLETA</string>
+    <string name="athlete_os_overline_today">ATLETA · HOJE</string>
+    <string name="athlete_os_overline_analysis">ATLETA · ANÁLISE</string>
+    <string name="athlete_os_overline_sleep">ATLETA · SONO</string>
 </resources>

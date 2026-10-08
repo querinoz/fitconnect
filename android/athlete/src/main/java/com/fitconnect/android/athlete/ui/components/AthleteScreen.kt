@@ -52,7 +52,7 @@ fun AthleteScreenScaffold(
     testTag: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    overline: String? = "ATHLETE OS",
+    overline: String? = stringResource(R.string.athlete_os_overline),
     showTitle: Boolean = true,
     floating: (@Composable BoxScope.() -> Unit)? = null,
     floatingAlignment: Alignment = Alignment.BottomEnd,

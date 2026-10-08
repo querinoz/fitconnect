@@ -1,5 +1,7 @@
 package com.fitconnect.android.athlete.ui.discover
 
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -191,7 +193,7 @@ fun DiscoverScreen() {
             } else {
                 "Coach marketplace · telemetry when synced"
             },
-            overline = "ATHLETE OS · ANALYSIS",
+            overline = stringResource(R.string.athlete_os_overline_analysis),
             testTag = "athlete_discover",
             showTitle = false,
         ) {

@@ -148,7 +148,7 @@ fun CommunityScreen(
             else -> stringResource(R.string.athlete_community_subtitle_fail_closed)
         },
         showTitle = !embeddedInFeed,
-        overline = if (embeddedInFeed) null else "ATHLETE OS",
+        overline = if (embeddedInFeed) null else stringResource(R.string.athlete_os_overline),
         testTag = "athlete_community",
     ) {
         item {

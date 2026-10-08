@@ -1,5 +1,7 @@
 package com.fitconnect.android.athlete.ui.daily
 
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,7 +51,7 @@ fun DailyActivityScreen() {
     AthleteScreenScaffold(
         title = "Daily activity",
         subtitle = "Steps · load · recovery · ${DemoPersona.MODE_LABEL}",
-        overline = "ATHLETE OS · TODAY",
+        overline = stringResource(R.string.athlete_os_overline_today),
         testTag = "athlete_daily",
     ) {
         item { EliteBadge(text = if (missing) "DATA SOURCE REQUIRED" else DemoPersona.MODE_LABEL) }
