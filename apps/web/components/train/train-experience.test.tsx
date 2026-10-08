@@ -54,7 +54,7 @@ describe("TrainExperience", () => {
     expect(screen.getByText(/your session is about to begin/i)).toBeInTheDocument();
     // Readiness is fetched async: LOADING first, then an explicit unavailable state (never a number).
     const readinessCard = screen.getByTestId("train-readiness-card");
-    expect(await within(readinessCard).findByText(/data unavailable/i)).toBeInTheDocument();
+    expect(await within(readinessCard).findByText(/sem dados/i)).toBeInTheDocument();
     expect(readinessCard).not.toHaveTextContent(/\d+\s*\/100/);
     expect(screen.queryByText(/142 bpm|\d+ kcal/i)).not.toBeInTheDocument();
 

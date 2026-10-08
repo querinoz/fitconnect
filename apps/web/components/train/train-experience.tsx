@@ -429,7 +429,7 @@ export function TrainExperience() {
           />
           {detailsOpen ? <TodaySessionDetails engine={engine} /> : null}
           <TrainReadinessRecovery readiness={readiness} />
-          <TrainWeekProgress week={week} sourceLabel="Completed sessions on this device" />
+          <TrainWeekProgress week={week} />
           <TrainBestSpot sportId={engine.sportId} />
           <ZenithSportSelector
             open={sportPickerOpen}

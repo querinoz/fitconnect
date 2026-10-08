@@ -4,25 +4,27 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  Bike,
-  ChevronDown,
+  Barbell,
+  Bicycle,
+  CaretDown,
   Clock,
-  Dumbbell,
-  Footprints,
-  Layers,
-  Mountain,
-  MoreHorizontal,
+  DotsThree,
+  Mountains,
+  PersonSimpleRun,
   Play,
   Shuffle,
-  Swords,
+  Stack,
+  Sword,
   Volleyball,
   Waves,
-  type LucideIcon
-} from "lucide-react";
+  type Icon as PhosphorIcon
+} from "@phosphor-icons/react";
 import { ZenithRing } from "@/components/elite-os/zenith-ring";
 import { ZenithSectionHeader } from "@/components/elite-os/zenith-section";
 import { ZenithSpotCard } from "@/components/map/zenith-spot-card";
-import { useT } from "@/lib/i18n-provider";
+import { dict, type Lang } from "@/lib/i18n";
+import { useLanguage, useT } from "@/lib/i18n-provider";
+import { trainCopy } from "./train-copy";
 import { getSport, listSportGroups, type SportId } from "@/lib/sport-intelligence/sport-registry";
 import type { SpotSummary } from "@/lib/spots/types";
 import type { TodaySportEngineState } from "@/lib/train/use-today-sport-engine";
@@ -30,30 +32,33 @@ import type { ReadinessView } from "@/lib/train/types";
 import type { WeekActivity } from "@/lib/train/week-activity";
 import { cn } from "@/lib/utils";
 
-const GROUP_ICON: Record<string, LucideIcon> = {
-  STRENGTH: Dumbbell,
-  ENDURANCE: Footprints,
+const GROUP_ICON: Record<string, PhosphorIcon> = {
+  STRENGTH: Barbell,
+  ENDURANCE: PersonSimpleRun,
   TEAM: Volleyball,
   RACKET: Volleyball,
-  COMBAT: Swords,
+  COMBAT: Sword,
   HYBRID: Shuffle,
-  OUTDOOR: Mountain
+  OUTDOOR: Mountains
 };
 
-const SPORT_ICON: Partial<Record<SportId, LucideIcon>> = {
-  CYCLING: Bike,
-  MOUNTAIN_BIKING: Bike,
+const SPORT_ICON: Partial<Record<SportId, PhosphorIcon>> = {
+  CYCLING: Bicycle,
+  MOUNTAIN_BIKING: Bicycle,
   SWIMMING: Waves,
   ROWING: Waves
 };
 
-export function sportIcon(sportId: SportId): LucideIcon {
-  if (SPORT_ICON[sportId]) return SPORT_ICON[sportId] as LucideIcon;
+export function sportIcon(sportId: SportId): PhosphorIcon {
+  if (SPORT_ICON[sportId]) return SPORT_ICON[sportId] as PhosphorIcon;
   const group = listSportGroups().find((g) => g.sports.some((s) => s.id === sportId));
-  return (group && GROUP_ICON[group.id]) || Dumbbell;
+  return (group && GROUP_ICON[group.id]) || Barbell;
 }
 
-function sportLabel(sportId: SportId) {
+/** Localized sport name (spotSport covers every registry id), registry label as fallback. */
+export function sportLabel(sportId: SportId, lang: Lang = "en") {
+  const local = (dict[lang]?.spotSport as Record<string, string> | undefined)?.[sportId];
+  if (local) return local;
   try {
     return getSport(sportId).label;
   } catch {
@@ -61,22 +66,15 @@ function sportLabel(sportId: SportId) {
   }
 }
 
-const INTENSITY_BADGE: Record<string, string> = {
-  restore: "Restore",
-  recover: "Recover",
-  moderate: "Moderate",
-  high: "Quality",
-  peak: "Peak"
-};
-
 /** Canva: SELECTED SPORT · Trail Run ⌄ · [Change sport] */
 export function TrainSelectedSport({ sportId, onChange }: { sportId: SportId; onChange: () => void }) {
   const t = useT();
+  const { lang } = useLanguage();
   const Icon = sportIcon(sportId);
   return (
     <section className="flex items-center gap-3" data-testid="train-selected-sport">
       <span className="flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-eos-voltline text-eos-voltline">
-        <Icon className="h-6 w-6" aria-hidden />
+        <Icon size={24} aria-hidden />
       </span>
       <div className="min-w-0 flex-1">
         <p className="zenith-section-label">{t("zenith", "selectedSport")}</p>
@@ -86,8 +84,8 @@ export function TrainSelectedSport({ sportId, onChange }: { sportId: SportId; on
           className="inline-flex min-h-9 max-w-full items-center gap-1 text-left text-xl font-bold text-white"
           aria-haspopup="dialog"
         >
-          <span className="truncate">{sportLabel(sportId)}</span>
-          <ChevronDown className="h-5 w-5 shrink-0 text-white/60" aria-hidden />
+          <span className="truncate">{sportLabel(sportId, lang)}</span>
+          <CaretDown size={18} className="shrink-0 text-white/60" aria-hidden />
         </button>
       </div>
       <button type="button" onClick={onChange} className="zenith-chip shrink-0" aria-haspopup="dialog">
@@ -110,6 +108,8 @@ export function TrainTodayWorkout({
   onToggleDetails: () => void;
 }) {
   const t = useT();
+  const { lang } = useLanguage();
+  const copy = trainCopy(lang);
   const { session } = engine.card;
   const title = session.explanation?.what?.trim() || session.title;
   const durations = session.blocks.map((b) => (typeof b.durationMin === "number" ? b.durationMin : 0));
@@ -117,8 +117,8 @@ export function TrainTodayWorkout({
   const lines = session.blocks
     .filter((b) => b.kind !== "WARMUP" && b.kind !== "COOLDOWN")
     .slice(0, 2)
-    .map((b) => `${b.title}${b.durationMin ? ` · ${b.durationMin} min` : ""}`);
-  const badge = INTENSITY_BADGE[session.plannedIntensity];
+    .map((b) => `${copy.blockKind[b.kind] ?? b.title}${b.durationMin ? ` · ${b.durationMin} min` : ""}`);
+  const badge = copy.intensity[session.plannedIntensity as keyof typeof copy.intensity];
 
   return (
     <section className="zenith-card space-y-3 p-4" data-testid="today-sport-engine" data-zenith-card="todays-workout">
@@ -133,14 +133,14 @@ export function TrainTodayWorkout({
       </div>
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/55">
         <span className="inline-flex items-center gap-1">
-          <Clock className="h-3.5 w-3.5" aria-hidden />
+          <Clock size={14} aria-hidden />
           {session.durationMin} min
         </span>
         <span className="inline-flex items-center gap-1">
-          <Layers className="h-3.5 w-3.5" aria-hidden />
-          {session.blocks.length} blocks
+          <Stack size={14} aria-hidden />
+          {copy.blocks(session.blocks.length)}
         </span>
-        <span>{engine.card.adapted ? "Adapted" : "Catalog session"}</span>
+        <span>{engine.card.adapted ? copy.adapted : copy.catalogSession}</span>
       </p>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0 space-y-0.5 text-xs text-white/60">
@@ -172,7 +172,7 @@ export function TrainTodayWorkout({
           }}
           data-testid="train-today-start"
         >
-          <Play className="h-4 w-4 fill-current" aria-hidden />
+          <Play size={16} weight="fill" aria-hidden />
           {t("zenith", "startWorkout")}
         </button>
         <button
@@ -183,7 +183,7 @@ export function TrainTodayWorkout({
           aria-label={t("zenith", "sessionOptions")}
           className="flex size-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-white/80"
         >
-          <MoreHorizontal className="h-5 w-5" aria-hidden />
+          <DotsThree size={22} weight="bold" aria-hidden />
         </button>
       </div>
     </section>
@@ -193,9 +193,11 @@ export function TrainTodayWorkout({
 /** Canva: READINESS (ring) + RECOVERY cards. Never invents a score. */
 export function TrainReadinessRecovery({ readiness }: { readiness: ReadinessView }) {
   const t = useT();
+  const { lang } = useLanguage();
+  const copy = trainCopy(lang);
   const pending = readiness.source === "pending";
   const available = readiness.available && readiness.score != null;
-  const band = readiness.band ? readiness.band.charAt(0) + readiness.band.slice(1).toLowerCase() : null;
+  const band = readiness.band ? (copy.band[readiness.band] ?? readiness.band) : null;
 
   return (
     <div className="grid grid-cols-2 gap-3">
@@ -213,10 +215,10 @@ export function TrainReadinessRecovery({ readiness }: { readiness: ReadinessView
             hideLabel
           />
           <p className="text-[11px] font-semibold leading-tight text-white/85">
-            {available ? band : pending ? "…" : "Data unavailable"}
+            {available ? band : pending ? "…" : copy.noData}
           </p>
         </div>
-        <ArrowRight className="ml-auto h-4 w-4 text-white/40" aria-hidden />
+        <ArrowRight size={16} className="ml-auto text-white/40" aria-hidden />
       </Link>
 
       <Link href="/settings/wearables" className="zenith-card flex flex-col gap-2 p-4" data-testid="train-recovery-card">
@@ -224,19 +226,20 @@ export function TrainReadinessRecovery({ readiness }: { readiness: ReadinessView
         <p className="font-display text-3xl font-bold text-white/30" aria-hidden>
           —
         </p>
-        <p className="text-xs font-semibold uppercase tracking-wide text-white/50">Not connected</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-white/50">{copy.notConnected}</p>
         <p className="text-xs text-white/45">{t("zenith", "connectSource")}</p>
-        <ArrowRight className="ml-auto h-4 w-4 text-white/40" aria-hidden />
+        <ArrowRight size={16} className="ml-auto text-white/40" aria-hidden />
       </Link>
     </div>
   );
 }
 
-const DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 
 /** Canva: PROGRESS · This week · N workouts · M–S bars (real completions only). */
-export function TrainWeekProgress({ week, sourceLabel }: { week: WeekActivity; sourceLabel: string }) {
+export function TrainWeekProgress({ week, sourceLabel }: { week: WeekActivity; sourceLabel?: string }) {
   const t = useT();
+  const { lang } = useLanguage();
+  const copy = trainCopy(lang);
   const peak = Math.max(1, ...week.days);
   return (
     <section className="zenith-card flex items-end justify-between gap-4 p-4" data-testid="train-week-progress">
@@ -246,7 +249,7 @@ export function TrainWeekProgress({ week, sourceLabel }: { week: WeekActivity; s
         <p className="text-sm text-white/60">
           <span className="font-semibold tabular-nums text-white">{week.total}</span> {t("zenith", "workouts")}
         </p>
-        <p className="text-[10px] text-white/35">{sourceLabel}</p>
+        <p className="text-[10px] text-white/35">{sourceLabel ?? copy.weekSource}</p>
       </div>
       <ol className="flex items-end gap-2" aria-label={`${week.total} ${t("zenith", "workouts")}`}>
         {week.days.map((count, i) => (
@@ -264,7 +267,7 @@ export function TrainWeekProgress({ week, sourceLabel }: { week: WeekActivity; s
               aria-hidden
             />
             <span className={cn("text-[10px]", i === week.todayIndex ? "text-white" : "text-white/40")}>
-              {DAY_LETTERS[i]}
+              {copy.dayLetters[i]}
             </span>
           </li>
         ))}
@@ -282,6 +285,8 @@ type SpotState =
 /** Canva: BEST SPOT TODAY — first real spot for the selected sport; else an honest pointer to the map. */
 export function TrainBestSpot({ sportId }: { sportId: SportId }) {
   const t = useT();
+  const { lang } = useLanguage();
+  const copy = trainCopy(lang);
   const [state, setState] = useState<SpotState>({ status: "LOADING" });
 
   useEffect(() => {
@@ -315,10 +320,10 @@ export function TrainBestSpot({ sportId }: { sportId: SportId }) {
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm text-white/55">
             {state.status === "LOADING"
-              ? "Looking for spots…"
+              ? copy.lookingForSpots
               : state.status === "UNAVAILABLE"
-                ? "Spot data unavailable right now."
-                : `No ${sportLabel(sportId).toLowerCase()} spots mapped yet.`}
+                ? copy.spotsUnavailable
+                : copy.noSpots(sportLabel(sportId, lang))}
           </p>
           <Link href="/map" className="zenith-chip shrink-0">
             {t("zenith", "exploreMap")}
