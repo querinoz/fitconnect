@@ -237,16 +237,33 @@ export function selectHabitsForAthlete(state: DashboardState, athleteId: string)
   return state.habits.filter((h) => h.athleteId === athleteId);
 }
 
+function makeEmptyCoachMetrics(coachId: string) {
+  return {
+    coachId,
+    activeAthletes: 0,
+    revenueMtd: "—",
+    sessionsWeek: 0,
+    retention: 0
+  };
+}
+
+/**
+ * Stable fallback per coach. A fresh object on every call made zustand's
+ * useSyncExternalStore see a new snapshot each render ("getSnapshot should be cached")
+ * and crashed /coach/dashboard with "Maximum update depth exceeded" for coaches
+ * without metrics (no coach plan yet).
+ */
+const emptyCoachMetricsCache = new Map<string, ReturnType<typeof makeEmptyCoachMetrics>>();
+
 export function selectCoachMetrics(state: DashboardState, coachId: string) {
-  return (
-    state.coachMetrics.find((m) => m.coachId === coachId) ?? {
-      coachId,
-      activeAthletes: 0,
-      revenueMtd: "—",
-      sessionsWeek: 0,
-      retention: 0
-    }
-  );
+  const found = state.coachMetrics.find((m) => m.coachId === coachId);
+  if (found) return found;
+  let empty = emptyCoachMetricsCache.get(coachId);
+  if (!empty) {
+    empty = makeEmptyCoachMetrics(coachId);
+    emptyCoachMetricsCache.set(coachId, empty);
+  }
+  return empty;
 }
 
 export type {
