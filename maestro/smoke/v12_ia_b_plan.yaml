@@ -3,7 +3,7 @@ appId: com.fitconnect.android
 # B — Plan separation (summary CTA → dedicated plan)
 - launchApp
 - extendedWaitUntil:
-    visible: "TRAIN"
+    visible: "TRAIN|TREINAR"
     timeout: 45000
 - tapOn:
     id: "athlete_train_fab"

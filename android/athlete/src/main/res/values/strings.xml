@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idioma por omissão: pt-PT. Inglês em values-en/. Mesmas chaves nos dois (StringResourcesParityTest). -->
+<resources>
+    <string name="athlete_dest_feed">Feed</string>
+    <string name="athlete_dest_map">Mapa</string>
+    <string name="athlete_dest_dashboard">Ascend</string>
+    <string name="athlete_dest_profile">Perfil</string>
+    <string name="athlete_dest_ascend">Progresso</string>
+    <string name="athlete_dest_activity">Treinar</string>
+    <string name="athlete_dest_activity_route">Percurso</string>
+    <string name="athlete_dest_sport_selector">Desporto</string>
+    <string name="athlete_dest_train_plan">Plano</string>
+    <string name="athlete_dest_routes">Percursos</string>
+    <string name="athlete_dest_workout">Treino guiado</string>
+    <string name="athlete_dest_training">Sessões</string>
+    <string name="athlete_dest_session">Sessão</string>
+    <string name="athlete_dest_fight">Fight Mode</string>
+    <string name="athlete_dest_nutrition">Nutrição</string>
+    <string name="athlete_dest_discover">Descobrir</string>
+    <string name="athlete_dest_programs">Programas</string>
+    <string name="athlete_dest_sports">Desportos</string>
+    <string name="athlete_dest_community">Comunidade</string>
+    <string name="athlete_dest_recovery">Recuperação</string>
+    <string name="athlete_dest_telemetry">Telemetria</string>
+    <string name="athlete_dest_ai">IA</string>
+    <string name="athlete_dest_notifications">Notificações</string>
+    <string name="athlete_dest_sleep">Sono</string>
+    <string name="athlete_dest_daily">Diário</string>
+    <string name="athlete_dest_settings">Definições</string>
+    <string name="athlete_dest_vault">Conquistas</string>
+    <string name="athlete_dest_home">Hoje</string>
+    <string name="athlete_nav_train_fab">TREINAR</string>
+    <string name="athlete_nav_train_a11y">Treinar</string>
+    <string name="athlete_a11y_notifications">Notificações</string>
+    <string name="athlete_nav_primary">Navegação principal</string>
+</resources>

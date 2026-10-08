@@ -34,7 +34,7 @@ fun CoachSettingsScreen() {
     val themeMode by container.platform.themeSettings.observe().collectAsState(initial = ThemeMode.SYSTEM)
     val accent by container.platform.themeSettings.observeAccent()
         .collectAsState(initial = AccentPreset.VOLTLINE)
-    val locale by container.platform.localeManager.observe().collectAsState(initial = AppLocale.EN)
+    val locale by container.platform.localeManager.observe().collectAsState(initial = com.fitconnect.android.foundation.i18n.DEFAULT_APP_LOCALE)
 
     CoachScreenScaffold(
         title = "Settings",

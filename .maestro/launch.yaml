@@ -25,7 +25,7 @@ name: Launch athlete OS
 - tapOn:
     id: "auth_password"
 - inputText: "password1"
-- tapOn: "Sign in"
+- tapOn: "Sign in|Entrar"
 - repeat:
     times: 8
     commands:

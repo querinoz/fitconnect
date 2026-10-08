@@ -50,6 +50,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import android.content.Intent
 import androidx.activity.ComponentActivity
@@ -252,6 +253,10 @@ fun AthleteOsApp(
     val compact = widthDp < 600
     val expandedRail = widthDp >= 1240
     val useRail = !compact
+    val tabLabels = AthleteDest.bottomTabs.associateWith { stringResource(it.labelRes) }
+    val trainFabLabel = stringResource(R.string.athlete_nav_train_fab)
+    val trainA11y = stringResource(R.string.athlete_nav_train_a11y)
+    val notificationsA11y = stringResource(R.string.athlete_a11y_notifications)
     val navItems = AthleteDest.bottomTabs.map { dest ->
         val selected = current?.startsWith(dest.route) == true ||
             (dest == AthleteDest.PROFILE && current == AthleteDest.SETTINGS.route) ||
@@ -259,7 +264,7 @@ fun AthleteOsApp(
             (dest == AthleteDest.MAP && current == AthleteDest.DISCOVER.route) ||
             (dest == AthleteDest.FEED && current == AthleteDest.COMMUNITY.route)
         EliteNavItem(
-            label = dest.label,
+            label = tabLabels.getValue(dest),
             icon = when (dest) {
                 AthleteDest.FEED -> if (selected) Icons.Filled.DynamicFeed else Icons.Outlined.DynamicFeed
                 AthleteDest.MAP -> if (selected) Icons.Filled.Map else Icons.Outlined.Map
@@ -344,7 +349,7 @@ fun AthleteOsApp(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Outlined.Notifications,
-                                            contentDescription = "Notifications",
+                                            contentDescription = notificationsA11y,
                                             tint = EliteSurfaceColors.INSTRUMENT_MUTED.toColor(),
                                         )
                                     }
@@ -369,6 +374,8 @@ fun AthleteOsApp(
                         EosPremiumBottomNavigation(
                             modifier = Modifier.testTag("athlete_bottom_nav"),
                             items = navItems,
+                            trainLabel = trainFabLabel,
+                            trainContentDescription = trainA11y,
                             onTrainClick = {
                                 navController.navigate(AthleteDest.ACTIVITY.route)
                             },

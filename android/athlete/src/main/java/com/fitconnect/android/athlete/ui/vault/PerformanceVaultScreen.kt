@@ -43,7 +43,7 @@ import com.fitconnect.ascend.domain.MissionKind
 @Composable
 fun PerformanceVaultScreen() {
     val container = LocalAthleteContainer.current
-    val locale by container.platform.localeManager.observe().collectAsState(initial = AppLocale.EN)
+    val locale by container.platform.localeManager.observe().collectAsState(initial = com.fitconnect.android.foundation.i18n.DEFAULT_APP_LOCALE)
     val lang = locale.bcp47
     var athleteId by remember { mutableStateOf("") }
     LaunchedEffect(Unit) {

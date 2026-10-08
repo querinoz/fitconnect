@@ -311,7 +311,7 @@ fun ProfileScreen(
             item {
                 val ascend = container.ascend.snapshot(athleteId)
                 val locale by container.platform.localeManager.observe().collectAsState(
-                    initial = com.fitconnect.android.foundation.i18n.AppLocale.EN,
+                    initial = com.fitconnect.android.foundation.i18n.DEFAULT_APP_LOCALE,
                 )
                 val t = { key: String -> com.fitconnect.ascend.copy.AscendCopy.t(locale.bcp47, key) }
                 val titles = com.fitconnect.ascend.titles.TitleRegistry.unlocked(ascend)

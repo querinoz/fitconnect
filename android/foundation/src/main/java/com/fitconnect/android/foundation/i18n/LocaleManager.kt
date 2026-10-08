@@ -20,11 +20,20 @@ enum class AppLocale(
     DE("de", "Deutsch"),
 }
 
+/**
+ * Default interface language when the athlete has not picked one: European Portuguese.
+ * Mirrors the web, whose default dictionary is `pt` (apps/web/lib/i18n).
+ */
+val DEFAULT_APP_LOCALE: AppLocale = AppLocale.PT_PT
+
 interface LocaleManager {
     suspend fun current(): AppLocale
     fun observe(): Flow<AppLocale>
+
+    /** The athlete's explicit choice, or null when nothing was picked yet. */
+    fun observeExplicit(): Flow<AppLocale?> = observe()
     suspend fun set(locale: AppLocale)
-    fun formatNumber(value: Number, locale: AppLocale = AppLocale.EN): String
+    fun formatNumber(value: Number, locale: AppLocale = DEFAULT_APP_LOCALE): String
     fun isRtl(locale: AppLocale): Boolean = locale.rtl
 }
 
@@ -32,14 +41,18 @@ class DefaultLocaleManager(
     private val keyValueStore: KeyValueStore,
 ) : LocaleManager {
     override suspend fun current(): AppLocale {
-        val raw = keyValueStore.get(PreferenceKeys.LOCALE) ?: return AppLocale.EN
-        return AppLocale.entries.firstOrNull { it.bcp47 == raw } ?: AppLocale.EN
+        val raw = keyValueStore.get(PreferenceKeys.LOCALE) ?: return DEFAULT_APP_LOCALE
+        return parse(raw) ?: DEFAULT_APP_LOCALE
     }
 
     override fun observe(): Flow<AppLocale> =
-        keyValueStore.observe(PreferenceKeys.LOCALE).map { raw ->
-            AppLocale.entries.firstOrNull { it.bcp47 == raw } ?: AppLocale.EN
-        }
+        keyValueStore.observe(PreferenceKeys.LOCALE).map { raw -> parse(raw) ?: DEFAULT_APP_LOCALE }
+
+    override fun observeExplicit(): Flow<AppLocale?> =
+        keyValueStore.observe(PreferenceKeys.LOCALE).map { raw -> parse(raw) }
+
+    private fun parse(raw: String?): AppLocale? =
+        raw?.let { value -> AppLocale.entries.firstOrNull { it.bcp47 == value } }
 
     override suspend fun set(locale: AppLocale) {
         keyValueStore.set(PreferenceKeys.LOCALE, locale.bcp47)

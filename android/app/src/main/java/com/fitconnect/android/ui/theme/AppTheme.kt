@@ -22,6 +22,12 @@ import com.fitconnect.android.foundation.i18n.AppLocale
 import com.fitconnect.android.foundation.i18n.LocaleApplier
 import com.fitconnect.android.foundation.theme.AccentPreset
 import com.fitconnect.android.foundation.theme.ThemeMode
+import kotlinx.coroutines.flow.map
+
+private sealed interface LocaleState {
+    data object Loading : LocaleState
+    data class Ready(val explicit: AppLocale?) : LocaleState
+}
 
 val LocalAppContainer = staticCompositionLocalOf<AppContainer> {
     error("AppContainer not provided")
@@ -38,7 +44,11 @@ fun FitConnectTheme(
 ) {
     val mode by container.themeSettings.observe().collectAsState(initial = ThemeMode.DARK)
     val accent by container.themeSettings.observeAccent().collectAsState(initial = AccentPreset.VOLTLINE)
-    val locale by container.localeManager.observe().collectAsState(initial = AppLocale.EN)
+    // Wait for the stored preference before touching the app locale, so an explicit
+    // English choice does not flash through pt-PT (each change recreates the activity).
+    val localeState by remember(container) {
+        container.localeManager.observeExplicit().map { LocaleState.Ready(it) }
+    }.collectAsState(initial = LocaleState.Loading)
     val context = LocalContext.current
     val activity = context as? ComponentActivity
     val federatedHost = remember(activity, container.config.firebaseAuthConfigured) {
@@ -48,8 +58,9 @@ fun FitConnectTheme(
             UnavailableFederatedAuthHost
         }
     }
-    LaunchedEffect(locale) {
-        LocaleApplier.apply(context, locale)
+    LaunchedEffect(localeState) {
+        val ready = localeState as? LocaleState.Ready ?: return@LaunchedEffect
+        LocaleApplier.applyPreferred(context, ready.explicit)
     }
     CompositionLocalProvider(
         LocalAppContainer provides container,

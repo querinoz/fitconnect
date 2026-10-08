@@ -6,7 +6,7 @@ appId: com.fitconnect.android
     timeout: 12000
 - runFlow:
     when:
-      visible: "Continue"
+      visible: "Continue|Continuar"
     commands:
       - assertVisible: "Continue"
       - takeScreenshot: smoke_welcome

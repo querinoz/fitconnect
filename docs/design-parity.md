@@ -1,0 +1,66 @@
+# Design parity: web and Android
+
+Status: living audit, started 2026-10-08 (Europe/Lisbon).
+Scope: `apps/web` (desktop and mobile viewport) and `android/` (`:app` plus `:athlete`, debug package `com.fitconnect.android.debug`).
+Owner rule: the web must look like the mobile app. The Android app is the visual reference unless a section says otherwise.
+
+Evidence lives in `docs/qa/screenshots/design-parity/` with a `MANIFEST.md` (platform, device, OS, screen, route, language, state, commit, timestamp, result, sha256).
+
+## 1. How the audit was run
+
+- Web: headless Chromium (Playwright from `apps/web`) against the local dev server `http://localhost:3002`, viewports 1440x900 and Pixel 7 emulation (412x915), `Accept-Language: pt-PT`.
+- Android: emulator `fitconnect_phone` (Pixel 7 profile, Android 17 image, 1080x2400, system locale en-US), debug build with `-Pfitconnect.apiBaseUrl=http://10.0.2.2:3002`, screenshots via `adb screencap`.
+- Android in-app screens were reached with the documented debug LOCAL_DEMO persona (`DemoPersona.INES`). Content on those screens is demo content of the debug build, not production data.
+- Web authenticated screens (feed, dashboard, map, profile, settings) were NOT captured: the dev server runs with `NEXT_PUBLIC_DEMO_MODE=false` and Firebase auth, so they need a real signed-in session. Signed-out pages (sign-in, community, pricing) were captured.
+
+## 2. Design tokens
+
+| Area | Web | Android | Parity |
+| --- | --- | --- | --- |
+| Source of truth | `packages/design-tokens` (TS) re-exported to web; CSS variables in `apps/web/app/elite-os.css` are hand-written | `android/design/.../EliteSurfaceTokens.kt` generated from `packages/design-tokens` by `scripts/generate-kotlin-tokens.mjs` | Partial. Kotlin is generated and drift-checked (`pnpm tokens:kotlin:check`, CI). CSS is a manual copy; `tokens-sync.test.ts` only checks 40 hand-picked pairs. |
+| Floor / background | `--eos-floor #070B14` | `EliteSurfaceColors.FLOOR #070B14` | Match |
+| Accent (lime) | `--eos-voltline #C8FF00` | `VOLTLINE #C8FF00` | Match |
+| Secondary accents | iris `#6C63FF` used a lot on web sign-in (arrow bullets, chips, gradient headline in teal `#00DDB4`) | iris used only for focus and the SOCIAL section label | Mismatch in usage, not in values. Web sign-in hero uses a lime-to-teal gradient headline and iris bullets; Android uses white text with a single lime hero. |
+| Typography | Syne (display), Plus Jakarta Sans (body), JetBrains Mono (labels) via `next/font` | Same three families bundled in `design-ui/src/main/res/font` | Families match. Android ships only the Regular weight of each family, so bold text is synthesized. |
+| Radii | `--eos-radius-control 18px`, `--eos-radius-card 24px`, `--eos-radius-modal 28px`, Tailwind `rounded-glass 20px` | `RADIUS_TOKENS`: sm 8, md 12, lg 16, xl 24, neumorphic 20, full 999. Primary buttons are full pills | Mismatch. Web control radius (18px) has no token on Android, and the web primary CTA is a rounded rectangle on desktop sign-in while Android CTAs are pills. `--eos-radius-*` is not in `packages/design-tokens`. |
+| Spacing | Tailwind scale plus `--eos-stack-*` | `SPACING_TOKENS` 2/4/8/12/16/20/24/32/40/48/64 | Web stack variables are not derived from `SPACING_TOKENS`. |
+| Glass cards | `.eos-glass` / `rounded-glass` with 18px blur | `EosGlassSurface` (chrome) and `EosNeumorphic` (data cards), blur 10 to 16 | Same intent. Values come from different places. |
+
+## 3. Language
+
+| Platform | Before (2026-10-08) | After increment 1 |
+| --- | --- | --- |
+| Web | Default dictionary `pt`, but `Accept-Language` wins, so English browsers get English. Some pt pages still show English status strings (community: `UNAVAILABLE`, `NOT_CONNECTED`, `A live celebration source is MISSING.`). | Unchanged in increment 1. |
+| Android | `values/strings.xml` was English. `LocaleManager` defaulted to `AppLocale.EN` and `AppTheme` forced the app locale to English on first run, so the app showed English (`Get Started`, `Welcome`, `Continue anonymously`, `YOUR TRAINING. CONNECTED.`) even though pt-PT strings existed. | pt-PT is the default: `values/` holds pt-PT, English moved to `values-en/`, `DEFAULT_APP_LOCALE = PT_PT`. The athlete dock, TRAIN caption, auth, guest, splash and onboarding render in pt-PT. `StringResourcesParityTest` fails if the two locales drift. |
+
+Remaining English on Android: copy hard-coded inside `:athlete`, `:design-ui`, `:community` and `:coach` composables (feed chips, story labels, profile command surface, settings, discovery sheet, appearance card on auth). These need string resources screen by screen.
+
+Note: the web keeps honouring `Accept-Language`; Android now ignores the system language until the athlete picks one in Settings, because the owner asked for pt-PT by default.
+
+## 4. Navigation
+
+| Item | Web | Android | Parity |
+| --- | --- | --- | --- |
+| Primary dock | `getShellNavItems`: Feed, Mapa, [Treinar FAB], Ascend, Perfil | `AthleteDest.bottomTabs`: Feed, Map, [TRAIN FAB], Ascend, Profile | Same destinations and order. Labels were English on Android; pt-PT after increment 1. |
+| Full menu | `lib/shell/authenticated-ia.ts` FEATURES: one list for the desktop side rail and the mobile `Mais` sheet, with a route-coverage test | No full menu. A left "Discover" sheet on Feed lists a different, partly unimplemented set (Find a Specialist, Following, Saved, Records, Goals, Help) with English copy | Mismatch. Planned: one Android menu list mirroring the web FEATURES ids and groups, opened from a `Mais` entry, with a parity test against the web list. |
+| Drawer rule | n/a | `AGENTS.md` section 6 forbids a navigation drawer (Material 3 Expressive) | The Android `Mais` entry must be a bottom sheet, not a drawer. |
+| Guest path | n/a | `Continuar sem conta` returns to the sign-in screen when local auth is off (release-like config) | Dead end; flagged, not changed. |
+
+## 5. Core screens
+
+| Screen | Web (desktop / mobile) | Android | Main gaps |
+| --- | --- | --- | --- |
+| Welcome / sign-in | Two-column marketing layout on desktop; on mobile the fixed marketing header overlaps the hero headline and the "Começar" pill wraps to two lines. Social buttons Google, LinkedIn, Microsoft, Apple | Full-bleed cinematic splash with one lime pill CTA, then a centred auth card (email, password, Google, Apple) | Different structure. Mobile web header overlap is a layout bug. Provider sets differ (web has LinkedIn and Microsoft). |
+| Home / dashboard | Not captured (needs session) | Ascend: readiness and load rings, readiness card, sport session card | Pending web capture. |
+| Map | Not captured (needs session) | MapLibre map with spot sheet | Pending web capture. |
+| Community | Signed-out page with marketing header; status values in English | Embedded in Feed (stories, chips, posts) | Different IA: web has a standalone community page, Android merges it into Feed. |
+| Pricing | Public page | No pricing screen (Coach upsell lives in Profile) | Web only by design. |
+| Profile / settings | Not captured (needs session) | Profile command surface, experience switcher, Coach upsell | Pending web capture. |
+
+## 6. Plan and status
+
+1. Android pt-PT default with string resources and a parity test. Done in increment 1.
+2. Android `Mais` menu built from one list that mirrors the web FEATURES ids, plus a cross-platform parity test.
+3. Token drift: check every `COLOR_TOKENS` entry that has a `--eos-*` variable, and move web radii into `packages/design-tokens` so Android gets them through the generator.
+4. Web mobile marketing header overlap on sign-in and community.
+5. Capture web authenticated screens once a demo-mode server or a test session is available, then align dashboard, map and profile layouts.

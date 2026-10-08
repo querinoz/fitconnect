@@ -57,7 +57,7 @@ fun SettingsScreen(
         .collectAsState(initial = AccentPreset.VOLTLINE)
     val honeycomb by container.platform.themeSettings.observeHoneycomb()
         .collectAsState(initial = HoneycombIntensity.SUBTLE)
-    val locale by container.platform.localeManager.observe().collectAsState(initial = AppLocale.EN)
+    val locale by container.platform.localeManager.observe().collectAsState(initial = com.fitconnect.android.foundation.i18n.DEFAULT_APP_LOCALE)
     var athleteId by remember { mutableStateOf("") }
     var prefs by remember { mutableStateOf(AscendPrefs()) }
     var confirmDelete by remember { mutableStateOf(false) }

@@ -2,7 +2,7 @@
 appId: com.fitconnect.android
 ---
 - extendedWaitUntil:
-    visible: "Welcome back"
+    visible: "Welcome back|Bem-vindo de volta"
     timeout: 20000
 - tapOn:
     id: "auth_email"

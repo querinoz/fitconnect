@@ -36,7 +36,7 @@ appId: com.fitconnect.android
     timeout: 15000
 - takeScreenshot: docs/qa/v12-ia/E-dashboard-nutrition-cta
 - back
-- tapOn: "Profile"
+- tapOn: "Profile|Perfil"
 - extendedWaitUntil:
     visible:
       id: "athlete_profile"

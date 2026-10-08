@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English (secondary locale). Default locale is pt-PT in values/. -->
+<resources>
+    <string name="athlete_dest_feed">Feed</string>
+    <string name="athlete_dest_map">Map</string>
+    <string name="athlete_dest_dashboard">Ascend</string>
+    <string name="athlete_dest_profile">Profile</string>
+    <string name="athlete_dest_ascend">Progress</string>
+    <string name="athlete_dest_activity">Train</string>
+    <string name="athlete_dest_activity_route">Route</string>
+    <string name="athlete_dest_sport_selector">Sport</string>
+    <string name="athlete_dest_train_plan">Plan</string>
+    <string name="athlete_dest_routes">Routes</string>
+    <string name="athlete_dest_workout">Guided</string>
+    <string name="athlete_dest_training">Sessions</string>
+    <string name="athlete_dest_session">Session</string>
+    <string name="athlete_dest_fight">Fight</string>
+    <string name="athlete_dest_nutrition">Nutrition</string>
+    <string name="athlete_dest_discover">Discover</string>
+    <string name="athlete_dest_programs">Programs</string>
+    <string name="athlete_dest_sports">Sports</string>
+    <string name="athlete_dest_community">Community</string>
+    <string name="athlete_dest_recovery">Recover</string>
+    <string name="athlete_dest_telemetry">Telemetry</string>
+    <string name="athlete_dest_ai">AI</string>
+    <string name="athlete_dest_notifications">Alerts</string>
+    <string name="athlete_dest_sleep">Sleep</string>
+    <string name="athlete_dest_daily">Daily</string>
+    <string name="athlete_dest_settings">Settings</string>
+    <string name="athlete_dest_vault">Achievements</string>
+    <string name="athlete_dest_home">Today</string>
+    <string name="athlete_nav_train_fab">TRAIN</string>
+    <string name="athlete_nav_train_a11y">Train</string>
+    <string name="athlete_a11y_notifications">Notifications</string>
+    <string name="athlete_nav_primary">Primary navigation</string>
+</resources>

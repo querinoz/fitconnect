@@ -2,28 +2,28 @@ appId: com.fitconnect.android
 ---
 - launchApp
 - extendedWaitUntil:
-    visible: "Continue"
+    visible: "Continue|Continuar"
     timeout: 20000
-- tapOn: "Continue"
+- tapOn: "Continue|Continuar"
 - runFlow: ../_unified_email_login_athlete.yaml
 - repeat:
     times: 8
     commands:
       - runFlow:
           when:
-            visible: "Continue"
+            visible: "Continue|Continuar"
           commands:
-            - tapOn: "Continue"
+            - tapOn: "Continue|Continuar"
       - runFlow:
           when:
-            visible: "Skip for now"
+            visible: "Skip for now|Saltar por agora"
           commands:
-            - tapOn: "Skip for now"
+            - tapOn: "Skip for now|Saltar por agora"
       - runFlow:
           when:
-            visible: "Enter Athlete OS"
+            visible: "Enter Athlete OS|Entrar no Athlete OS"
           commands:
-            - tapOn: "Enter Athlete OS"
+            - tapOn: "Enter Athlete OS|Entrar no Athlete OS"
       - runFlow:
           when:
             visible:

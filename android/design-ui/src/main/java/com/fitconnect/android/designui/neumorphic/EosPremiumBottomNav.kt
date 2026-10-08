@@ -44,6 +44,8 @@ fun EosPremiumBottomNavigation(
     trainSelected: Boolean = false,
     trainTestTag: String = "athlete_train_fab",
     trainContentDescription: String = "Train",
+    /** Caption under the TRAIN cradle; callers pass the localized string. */
+    trainLabel: String = "TRAIN",
 ) {
     val volt = EliteSurfaceColors.VOLTLINE.toColor()
     val mold = EliteSurfaceColors.MOLD_SURFACE.toColor()
@@ -131,7 +133,7 @@ fun EosPremiumBottomNavigation(
                     modifier = Modifier.testTag(trainTestTag),
                 )
                 Text(
-                    text = "TRAIN",
+                    text = trainLabel,
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.2.sp,

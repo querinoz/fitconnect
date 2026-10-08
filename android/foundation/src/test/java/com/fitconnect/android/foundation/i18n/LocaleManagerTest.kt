@@ -6,8 +6,10 @@ import com.fitconnect.android.foundation.storage.KeyValueStore
 import com.fitconnect.android.foundation.storage.PreferenceKeys
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -31,9 +33,27 @@ class LocaleManagerTest {
     }
 
     @Test
-    fun defaultsToEnglish() = runBlocking {
+    fun defaultsToEuropeanPortuguese() = runBlocking {
         val manager = DefaultLocaleManager(store)
+        assertEquals(AppLocale.PT_PT, manager.current())
+        assertEquals(AppLocale.PT_PT, manager.observe().first())
+        assertNull(manager.observeExplicit().first())
+    }
+
+    @Test
+    fun explicitEnglishChoiceIsKept() = runBlocking {
+        val manager = DefaultLocaleManager(store)
+        manager.set(AppLocale.EN)
         assertEquals(AppLocale.EN, manager.current())
+        assertEquals(AppLocale.EN, manager.observeExplicit().first())
+    }
+
+    @Test
+    fun unknownStoredTagFallsBackToDefault() = runBlocking {
+        val manager = DefaultLocaleManager(store)
+        store.set(PreferenceKeys.LOCALE, "xx-YY")
+        assertEquals(AppLocale.PT_PT, manager.current())
+        assertNull(manager.observeExplicit().first())
     }
 
     @Test

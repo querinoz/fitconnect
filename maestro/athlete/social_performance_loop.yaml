@@ -30,7 +30,7 @@ appId: com.fitconnect.android
       - assertVisible: "Privacy"
       - assertVisible: "Publish to"
       - back
-- tapOn: "Profile"
+- tapOn: "Profile|Perfil"
 - extendedWaitUntil:
     visible: "Connection Center"
     timeout: 10000

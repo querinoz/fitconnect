@@ -1,5 +1,6 @@
 package com.fitconnect.android.athlete.navigation
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -7,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
+import com.fitconnect.android.athlete.R
 import com.fitconnect.android.athlete.ui.activity.ActivityRouteDetailScreen
 import com.fitconnect.android.athlete.ui.activity.ActivityScreen
 import com.fitconnect.android.athlete.ui.activity.RoutesHubScreen
@@ -42,6 +44,7 @@ import com.fitconnect.android.athlete.ui.workout.StrengthWorkoutScreen
  */
 enum class AthleteDest(
     val route: String,
+    /** Stable English id used by contract tests and analytics. UI uses [labelRes]. */
     val label: String,
     val iconLabel: String,
     val bottom: Boolean = false,
@@ -89,6 +92,40 @@ enum class AthleteDest(
     VAULT("athlete/vault", "Achievements", "V"),
     /** Legacy Today path aliases Dashboard. */
     HOME("athlete/home", "Today", "H");
+
+    /** Localized label (pt-PT by default, English in values-en). */
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            FEED -> R.string.athlete_dest_feed
+            MAP -> R.string.athlete_dest_map
+            DASHBOARD -> R.string.athlete_dest_dashboard
+            PROFILE -> R.string.athlete_dest_profile
+            ASCEND -> R.string.athlete_dest_ascend
+            ACTIVITY -> R.string.athlete_dest_activity
+            ACTIVITY_ROUTE -> R.string.athlete_dest_activity_route
+            SPORT_SELECTOR -> R.string.athlete_dest_sport_selector
+            TRAIN_PLAN -> R.string.athlete_dest_train_plan
+            ROUTES -> R.string.athlete_dest_routes
+            WORKOUT -> R.string.athlete_dest_workout
+            TRAINING -> R.string.athlete_dest_training
+            SESSION -> R.string.athlete_dest_session
+            FIGHT -> R.string.athlete_dest_fight
+            NUTRITION -> R.string.athlete_dest_nutrition
+            DISCOVER -> R.string.athlete_dest_discover
+            PROGRAMS -> R.string.athlete_dest_programs
+            SPORTS -> R.string.athlete_dest_sports
+            COMMUNITY -> R.string.athlete_dest_community
+            RECOVERY -> R.string.athlete_dest_recovery
+            TELEMETRY -> R.string.athlete_dest_telemetry
+            AI -> R.string.athlete_dest_ai
+            NOTIFICATIONS -> R.string.athlete_dest_notifications
+            SLEEP -> R.string.athlete_dest_sleep
+            DAILY -> R.string.athlete_dest_daily
+            SETTINGS -> R.string.athlete_dest_settings
+            VAULT -> R.string.athlete_dest_vault
+            HOME -> R.string.athlete_dest_home
+        }
 
     companion object {
         /** Exactly four primary destinations; Train is the center FAB. Canva: Feed·Map·Ascend·Profile */

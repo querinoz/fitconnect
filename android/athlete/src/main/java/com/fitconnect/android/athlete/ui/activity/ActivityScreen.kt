@@ -109,7 +109,7 @@ fun ActivityScreen(
     var complete by remember { mutableStateOf<ProcessResult?>(null) }
     var completeDismissed by remember { mutableStateOf(false) }
     var processedSession by remember { mutableStateOf<String?>(null) }
-    val locale by container.platform.localeManager.observe().collectAsState(initial = AppLocale.EN)
+    val locale by container.platform.localeManager.observe().collectAsState(initial = com.fitconnect.android.foundation.i18n.DEFAULT_APP_LOCALE)
     val context = LocalContext.current
     var hubReadiness by remember { mutableStateOf<Provenanced<Int>?>(null) }
 

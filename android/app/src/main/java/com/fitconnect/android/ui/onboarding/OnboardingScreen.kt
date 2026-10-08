@@ -24,6 +24,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.R
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Alignment
@@ -51,13 +53,52 @@ import com.fitconnect.android.foundation.storage.setAthleteOnboardingStep
 import kotlinx.coroutines.launch
 
 private val ATHLETE_STEPS = listOf(
-    "Welcome",
-    "Sport",
-    "Goals",
-    "Wearables",
-    "Plan",
-    "Complete",
+    R.string.onb_step_welcome,
+    R.string.onb_step_sport,
+    R.string.onb_step_goals,
+    R.string.onb_step_wearables,
+    R.string.onb_step_plan,
+    R.string.onb_step_complete,
 )
+
+/**
+ * Stored values stay as stable English keys (they go to the identity payload);
+ * only the label shown on screen is localized.
+ */
+private val SPORT_OPTIONS: List<Pair<String, Int>> = listOf(
+    "Running" to R.string.onb_sport_running,
+    "Cycling" to R.string.onb_sport_cycling,
+    "Swimming" to R.string.onb_sport_swimming,
+    "Strength" to R.string.onb_sport_strength,
+    "Multisport" to R.string.onb_sport_multisport,
+)
+
+/** Goal is free text. Known English presets (older installs, store default) still render localized. */
+private val GOAL_OPTIONS: List<Pair<String, Int>> = listOf(
+    "Build consistency" to R.string.onb_goal_consistency,
+    "Race prep" to R.string.onb_goal_race,
+    "Recover smarter" to R.string.onb_goal_recover,
+    "Strength base" to R.string.onb_goal_strength,
+)
+
+private const val WEARABLE_SKIP = "Skip for now"
+private val WEARABLE_OPTIONS: List<Pair<String, Int>> = listOf(
+    "Apple Watch / Health" to R.string.onb_wearable_apple,
+    "Garmin" to R.string.onb_wearable_garmin,
+    "Whoop" to R.string.onb_wearable_whoop,
+    WEARABLE_SKIP to R.string.onb_wearable_skip,
+)
+
+private val PLAN_OPTIONS: List<Pair<String, Int>> = listOf(
+    "Train solo" to R.string.onb_plan_solo,
+    "Train with a coach" to R.string.onb_plan_coach,
+)
+
+@Composable
+private fun optionLabel(options: List<Pair<String, Int>>, key: String): String {
+    val res = options.firstOrNull { it.first == key }?.second
+    return if (res != null) stringResource(res) else key
+}
 
 /**
  * First-run athlete onboarding (6 steps). Persists step + selections locally.
@@ -74,7 +115,7 @@ fun OnboardingScreen(
     var step by remember { mutableIntStateOf(0) }
     var sport by remember { mutableStateOf("Running") }
     var goal by remember { mutableStateOf("Build consistency") }
-    var wearable by remember { mutableStateOf("Skip for now") }
+    var wearable by remember { mutableStateOf(WEARABLE_SKIP) }
     var plan by remember { mutableStateOf("Train solo") }
     var hydrated by remember { mutableStateOf(false) }
 
@@ -138,31 +179,31 @@ fun OnboardingScreen(
             total = ATHLETE_STEPS.size,
             modifier = Modifier.testTag("onboarding_step_$step"),
         )
-        Text("Athlete onboarding", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.onb_title), style = MaterialTheme.typography.headlineSmall)
         Text(
-            "System initialization · ${ATHLETE_STEPS[step]}",
+            stringResource(R.string.onb_step_format, stringResource(ATHLETE_STEPS[step.coerceIn(0, ATHLETE_STEPS.lastIndex)])),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
         when (step) {
             0 -> {
-                Text("Welcome to FitConnect Elite OS", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.onb_welcome_title), style = MaterialTheme.typography.titleLarge)
                 Text(
-                    "Connect. Train. Perform. Configure your cockpit once — change anytime in Profile.",
+                    stringResource(R.string.onb_welcome_body),
                     style = MaterialTheme.typography.bodyLarge,
                 )
                 EliteButton(
-                    label = "Continue",
+                    label = stringResource(R.string.onb_continue),
                     onClick = { persistStep(1) },
                     modifier = Modifier.testTag("onboarding_continue"),
                 )
             }
             1 -> {
-                Text("Choose your primary sport", style = MaterialTheme.typography.titleMedium)
-                listOf("Running", "Cycling", "Swimming", "Strength", "Multisport").forEach { option ->
+                Text(stringResource(R.string.onb_sport_title), style = MaterialTheme.typography.titleMedium)
+                SPORT_OPTIONS.forEach { (option, labelRes) ->
                     EliteChip(
-                        label = option,
+                        label = stringResource(labelRes),
                         selected = sport == option,
                         onClick = {
                             sport = option
@@ -170,22 +211,24 @@ fun OnboardingScreen(
                         },
                     )
                 }
-                Text("Selected: $sport", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.onb_selected_format, optionLabel(SPORT_OPTIONS, sport)), style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(0) })
+                    EliteButton(label = stringResource(R.string.onb_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(0) })
                     EliteButton(
-                        label = "Continue",
+                        label = stringResource(R.string.onb_continue),
                         onClick = { persistStep(2) },
                         modifier = Modifier.testTag("onboarding_continue"),
                     )
                 }
             }
             2 -> {
-                Text("Set a training goal", style = MaterialTheme.typography.titleMedium)
-                listOf("Build consistency", "Race prep", "Recover smarter", "Strength base").forEach { option ->
+                Text(stringResource(R.string.onb_goal_title), style = MaterialTheme.typography.titleMedium)
+                GOAL_OPTIONS.forEach { (goalKey, goalRes) ->
+                    // Goal is free text, so the chip writes the label the athlete sees.
+                    val option = stringResource(goalRes)
                     EliteChip(
                         label = option,
-                        selected = goal == option,
+                        selected = goal == option || goal == goalKey,
                         onClick = {
                             goal = option
                             scope.launch { keyValueStore.setAthleteOnboardingGoal(option) }
@@ -193,20 +236,20 @@ fun OnboardingScreen(
                     )
                 }
                 EliteTextField(
-                    value = goal,
+                    value = optionLabel(GOAL_OPTIONS, goal),
                     onValueChange = {
                         goal = it
                         scope.launch { keyValueStore.setAthleteOnboardingGoal(it) }
                     },
-                    label = "Goal",
+                    label = stringResource(R.string.onb_goal_label),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
                     modifier = Modifier.testTag("onboarding_goal"),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(1) })
+                    EliteButton(label = stringResource(R.string.onb_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(1) })
                     EliteButton(
-                        label = "Continue",
+                        label = stringResource(R.string.onb_continue),
                         enabled = goal.isNotBlank(),
                         onClick = { persistStep(3) },
                         modifier = Modifier.testTag("onboarding_continue"),
@@ -214,79 +257,79 @@ fun OnboardingScreen(
                 }
             }
             3 -> {
-                Text("Wearables", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.onb_wearables_title), style = MaterialTheme.typography.titleMedium)
                 Text(
                     if (isLocalDemoSession) {
-                        "Connect devices later from Profile → Telemetry. LOCAL_DEMO does not call production APIs."
+                        stringResource(R.string.onb_wearables_body_demo)
                     } else {
-                        "Connect devices later from Profile → Telemetry."
+                        stringResource(R.string.onb_wearables_body)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                listOf("Apple Watch / Health", "Garmin", "Whoop", "Skip for now").forEach { option ->
-                    EliteChip(label = option, selected = wearable == option, onClick = { wearable = option })
+                WEARABLE_OPTIONS.forEach { (option, labelRes) ->
+                    EliteChip(label = stringResource(labelRes), selected = wearable == option, onClick = { wearable = option })
                 }
-                Text("Selected: $wearable", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.onb_selected_format, optionLabel(WEARABLE_OPTIONS, wearable)), style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(2) })
+                    EliteButton(label = stringResource(R.string.onb_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(2) })
                     EliteButton(
-                        label = "Skip",
+                        label = stringResource(R.string.onb_skip),
                         variant = EliteButtonVariant.Secondary,
                         onClick = {
-                            wearable = "Skip for now"
+                            wearable = WEARABLE_SKIP
                             persistStep(4)
                         },
                         modifier = Modifier.testTag("onboarding_skip"),
                     )
                     EliteButton(
-                        label = "Continue",
+                        label = stringResource(R.string.onb_continue),
                         onClick = { persistStep(4) },
                         modifier = Modifier.testTag("onboarding_continue"),
                     )
                 }
             }
             4 -> {
-                Text("Plan preview", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.onb_plan_title), style = MaterialTheme.typography.titleMedium)
                 EliteCard {
                     Text(
-                        if (isLocalDemoSession) "Athlete Pro (LOCAL_DEMO)" else "Athlete Pro",
+                        if (isLocalDemoSession) stringResource(R.string.onb_plan_name_demo) else stringResource(R.string.onb_plan_name),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
-                        "Recovery rings · AI directive · coach marketplace · telemetry cockpit",
+                        stringResource(R.string.onb_plan_features),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     if (isLocalDemoSession) {
-                        Text("Billing is simulated — no Stripe charge.", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.onb_plan_demo_billing), style = MaterialTheme.typography.bodySmall)
                     }
                 }
                 // Training-plan preference only — not an account type (every account is an Athlete).
-                listOf("Train solo", "Train with a coach").forEach { option ->
-                    EliteChip(label = option, selected = plan == option, onClick = { plan = option })
+                PLAN_OPTIONS.forEach { (option, labelRes) ->
+                    EliteChip(label = stringResource(labelRes), selected = plan == option, onClick = { plan = option })
                 }
-                Text("Selected: $plan", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.onb_selected_format, optionLabel(PLAN_OPTIONS, plan)), style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(3) })
+                    EliteButton(label = stringResource(R.string.onb_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(3) })
                     EliteButton(
-                        label = "Continue",
+                        label = stringResource(R.string.onb_continue),
                         onClick = { persistStep(5) },
                         modifier = Modifier.testTag("onboarding_continue"),
                     )
                 }
             }
             else -> {
-                Text("You're ready", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.onb_ready_title), style = MaterialTheme.typography.titleLarge)
                 EliteCard {
-                    Text("Sport: $sport", style = MaterialTheme.typography.bodyLarge)
-                    Text("Goal: $goal", style = MaterialTheme.typography.bodyLarge)
-                    Text("Wearable: $wearable", style = MaterialTheme.typography.bodyLarge)
-                    Text("Plan: $plan", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.onb_summary_sport, optionLabel(SPORT_OPTIONS, sport)), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.onb_summary_goal, optionLabel(GOAL_OPTIONS, goal)), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.onb_summary_wearable, optionLabel(WEARABLE_OPTIONS, wearable)), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.onb_summary_plan, optionLabel(PLAN_OPTIONS, plan)), style = MaterialTheme.typography.bodyLarge)
                 }
                 Spacer(modifier = Modifier.height(EliteSpace.Md))
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(4) })
+                    EliteButton(label = stringResource(R.string.onb_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(4) })
                     EliteButton(
-                        label = "Enter Athlete OS",
+                        label = stringResource(R.string.onb_finish),
                         modifier = Modifier.testTag("onboarding_finish"),
                         onClick = {
                             scope.launch {

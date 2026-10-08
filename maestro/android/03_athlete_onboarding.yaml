@@ -14,13 +14,13 @@ appId: com.fitconnect.android.debug
     visible:
       id: "screen_onboarding"
     timeout: 12000
-- tapOn: "Continue"
-- tapOn: "Continue"
+- tapOn: "Continue|Continuar"
+- tapOn: "Continue|Continuar"
 - assertVisible:
     id: "onboarding_goal"
-- tapOn: "Continue"
-- tapOn: "Continue"
-- tapOn: "Continue"
+- tapOn: "Continue|Continuar"
+- tapOn: "Continue|Continuar"
+- tapOn: "Continue|Continuar"
 - tapOn:
     id: "onboarding_finish"
 - extendedWaitUntil:

@@ -6,10 +6,10 @@ appId: com.fitconnect.android.debug
       visible:
         id: "screen_onboarding"
     commands:
-      - tapOn: "Continue"
-      - tapOn: "Continue"
-      - tapOn: "Continue"
-      - tapOn: "Continue"
-      - tapOn: "Continue"
+      - tapOn: "Continue|Continuar"
+      - tapOn: "Continue|Continuar"
+      - tapOn: "Continue|Continuar"
+      - tapOn: "Continue|Continuar"
+      - tapOn: "Continue|Continuar"
       - tapOn:
           id: "onboarding_finish"

@@ -109,6 +109,7 @@ fun AuthScreen(
         if (state.phase == AuthPhase.SUCCESS) onSignedIn()
     }
 
+    val screenDescription = stringResource(R.string.a11y_sign_in_to_fitconnect)
     Box(modifier = Modifier.fillMaxSize()) {
         HoneycombAtmosphere(
             modifier = Modifier.fillMaxSize(),
@@ -121,7 +122,7 @@ fun AuthScreen(
                 .statusBarsPadding()
                 .padding(EliteSpace.Xl)
                 .testTag("screen_auth")
-                .semantics { contentDescription = "Sign in to FitConnect" },
+                .semantics { contentDescription = screenDescription },
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

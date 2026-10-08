@@ -4,9 +4,9 @@ appId: com.fitconnect.android
 - clearState
 - launchApp
 - extendedWaitUntil:
-    visible: "Continue"
+    visible: "Continue|Continuar"
     timeout: 20000
-- tapOn: "Continue"
+- tapOn: "Continue|Continuar"
 - runFlow: ../_unified_email_login_coach.yaml
 # Every account lands as an Athlete: finish athlete onboarding, then switch to Coach in Profile.
 - repeat:
@@ -14,14 +14,14 @@ appId: com.fitconnect.android
     commands:
       - runFlow:
           when:
-            visible: "Continue"
+            visible: "Continue|Continuar"
           commands:
-            - tapOn: "Continue"
+            - tapOn: "Continue|Continuar"
       - runFlow:
           when:
-            visible: "Skip for now"
+            visible: "Skip for now|Saltar por agora"
           commands:
-            - tapOn: "Skip for now"
+            - tapOn: "Skip for now|Saltar por agora"
       - runFlow:
           when:
             visible:
@@ -46,14 +46,14 @@ appId: com.fitconnect.android
             - tapOn: "Enter Coach OS"
       - runFlow:
           when:
-            visible: "Skip for now"
+            visible: "Skip for now|Saltar por agora"
           commands:
-            - tapOn: "Skip for now"
+            - tapOn: "Skip for now|Saltar por agora"
       - runFlow:
           when:
-            visible: "Continue"
+            visible: "Continue|Continuar"
           commands:
-            - tapOn: "Continue"
+            - tapOn: "Continue|Continuar"
 - extendedWaitUntil:
     visible: "Feed"
     timeout: 45000
