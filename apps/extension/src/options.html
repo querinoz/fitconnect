@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <title>FitConnect</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page">
+  <main class="options">
+    <div class="header"><img src="icons/icon-48.png" alt="" /><h1 data-i18n="optionsTitle"></h1></div>
+    <section class="card field">
+      <label for="lang" data-i18n="language"></label>
+      <select id="lang">
+        <option value="pt-PT">Português (Portugal)</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </section>
+    <section class="card">
+      <p class="eyebrow" data-i18n="controls"></p>
+      <label class="check"><input type="checkbox" data-control="workout" /> <span data-i18n="today"></span></label>
+      <label class="check"><input type="checkbox" data-control="session" /> <span data-i18n="session"></span></label>
+      <label class="check"><input type="checkbox" data-control="notifications" /> <span data-i18n="notifications"></span></label>
+      <label class="check"><input type="checkbox" data-control="persona" /> <span data-i18n="persona"></span></label>
+    </section>
+    <section class="card field">
+      <label for="persona" data-i18n="personaVoice"></label>
+      <select id="persona"><option value="leo">Leo</option><option value="maya">Maya</option></select>
+    </section>
+    <section class="card field" id="env-field">
+      <label for="environment" data-i18n="environment"></label>
+      <select id="environment">
+        <option value="production" data-i18n="envProduction"></option>
+        <option value="development" data-i18n="envDevelopment"></option>
+      </select>
+    </section>
+    <div class="row">
+      <button class="btn primary" id="save" type="button" data-i18n="save" style="width:160px"></button>
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
+    <p class="footer" style="text-align:left" data-i18n="privacyNote"></p>
+  </main>
+  <script src="options.js" type="module"></script>
+</body>
+</html>

@@ -1,66 +1,28 @@
 {
-  "name": "FitConnect — Train with world-class specialists",
+  "id": "/",
+  "name": "FitConnect",
   "short_name": "FitConnect",
-  "description": "Connect with verified specialist personal trainers across yoga, surf, climbing, BJJ and more — in person or online. Built around HRV, sleep and recovery-aware coaching.",
-  "lang": "en",
+  "description": "Treino com especialistas verificados, ioga, surf, escalada, BJJ e muito mais, presencial ou online. Coaching que respeita a VFC, o sono e a recuperação.",
+  "lang": "pt-PT",
   "dir": "ltr",
-  "start_url": "/",
+  "start_url": "/dashboard?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#090402",
-  "theme_color": "#bfee16",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#070B14",
+  "theme_color": "#070B14",
   "categories": ["health", "fitness", "lifestyle", "sports"],
   "icons": [
-    {
-      "src": "/brand/fitconnect-logo-192.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "any"
-    },
-    {
-      "src": "/brand/fitconnect-logo-512.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "any"
-    },
-    {
-      "src": "/brand/fitconnect-logo-512.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/apple-touch-icon.png",
-      "type": "image/png",
-      "sizes": "180x180",
-      "purpose": "maskable"
-    }
+    { "src": "/brand/fitconnect-logo-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/brand/fitconnect-logo-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/brand/fitconnect-logo-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180", "purpose": "any" }
   ],
   "shortcuts": [
-    {
-      "name": "Find a coach",
-      "short_name": "Discover",
-      "url": "/discover",
-      "description": "Browse 12,000+ verified specialist coaches"
-    },
-    {
-      "name": "Athlete dashboard",
-      "short_name": "Dashboard",
-      "url": "/dashboard",
-      "description": "Today's readiness, plan and coach messages"
-    },
-    {
-      "name": "Coach dashboard",
-      "short_name": "Coach",
-      "url": "/coach/dashboard",
-      "description": "Roster HRV, revenue and session management"
-    },
-    {
-      "name": "Community",
-      "short_name": "Community",
-      "url": "/community",
-      "description": "PRs, check-ins and meet-ups"
-    }
+    { "name": "Treino de hoje", "short_name": "Treino", "url": "/train", "description": "O treino de hoje e a sessão ao vivo" },
+    { "name": "Painel", "short_name": "Painel", "url": "/dashboard", "description": "Prontidão, plano e mensagens do coach" },
+    { "name": "Notificações", "short_name": "Notificações", "url": "/notifications", "description": "Alertas e mensagens por ler" },
+    { "name": "Encontrar coach", "short_name": "Coaches", "url": "/discover", "description": "Coaches especialistas verificados" }
   ]
 }

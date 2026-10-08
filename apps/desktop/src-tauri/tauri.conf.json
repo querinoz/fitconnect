@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FitConnect",
+  "mainBinaryName": "FitConnect",
+  "version": "0.1.0",
+  "identifier": "com.fitconnect.desktop",
+  "build": {
+    "frontendDist": "../web-shell"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "publisher": "FitConnect",
+    "copyright": "© 2026 FitConnect",
+    "category": "HealthcareAndFitness",
+    "shortDescription": "FitConnect para computador",
+    "longDescription": "A app FitConnect no teu computador: treino de hoje, sessões, notificações e Persona, com acesso rápido pela área de notificação.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "languages": [
+          "Portuguese",
+          "English",
+          "Spanish"
+        ],
+        "displayLanguageSelector": true,
+        "sidebarImage": "icons/nsis-sidebar.bmp",
+        "headerImage": "icons/nsis-header.bmp"
+      },
+      "wix": {
+        "language": [
+          "pt-PT",
+          "en-US",
+          "es-ES"
+        ],
+        "dialogImagePath": "icons/wix-dialog.bmp",
+        "bannerPath": "icons/wix-banner.bmp"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "fitconnect"
+        ]
+      }
+    }
+  }
+}

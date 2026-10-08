@@ -1,0 +1,7 @@
+# Build output and installers are never committed (see docs/desktop-and-extension.md)
+src-tauri/target/
+src-tauri/gen/schemas/
+*.exe
+*.msi
+*.dmg
+*.app

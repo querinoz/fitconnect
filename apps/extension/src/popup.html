@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <title>FitConnect</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="popup" id="app">
+    <header class="header">
+      <img src="icons/icon-48.png" alt="" />
+      <span class="brand" data-i18n="appName">FitConnect</span>
+      <button class="icon-btn" id="open-app" type="button" title="Abrir FitConnect" aria-label="Abrir FitConnect">↗</button>
+      <button class="icon-btn" id="open-options" type="button" title="Opções" aria-label="Opções">⚙</button>
+    </header>
+
+    <section class="card hidden" id="signed-out" data-testid="signed-out">
+      <p class="eyebrow" data-i18n="signedOutTitle"></p>
+      <p class="muted" data-i18n="signedOutBody"></p>
+      <div class="btns" style="margin-top:12px">
+        <button class="btn primary" id="sign-in" type="button" data-i18n="signIn"></button>
+        <button class="btn" id="retry" type="button" data-i18n="retry"></button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="offline">
+      <p class="eyebrow" data-i18n="offline"></p>
+      <button class="btn" id="retry-offline" type="button" data-i18n="retry" style="width:100%"></button>
+    </section>
+
+    <section class="card" id="card-workout" data-control="workout">
+      <p class="eyebrow" data-i18n="today"></p>
+      <div class="row">
+        <div class="grow">
+          <p class="title" id="workout-title"><span class="skeleton" style="display:block;width:70%"></span></p>
+          <div class="chips">
+            <span class="chip" id="workout-duration">—</span>
+            <span class="chip" id="workout-load">—</span>
+          </div>
+        </div>
+        <div class="ring" aria-hidden="false">
+          <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="ring-label">
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3CD7FF"/><stop offset="1" stop-color="#00DDB4"/></linearGradient></defs>
+            <circle class="track" cx="32" cy="32" r="27" fill="none" stroke-width="6" />
+            <circle class="value" id="ring-value" cx="32" cy="32" r="27" fill="none" stroke-width="6" stroke-dasharray="169.6" stroke-dashoffset="169.6" />
+          </svg>
+          <div class="label" id="ring-label"><span><span id="ring-number">—</span><small data-i18n="readiness"></small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="card-session" data-control="session">
+      <p class="eyebrow" data-i18n="session"></p>
+      <div class="btns">
+        <button class="btn primary" id="session-start" type="button" data-i18n="start"></button>
+        <button class="btn" id="session-pause" type="button" data-i18n="pause"></button>
+      </div>
+      <p class="muted" style="margin-top:8px" data-i18n="sessionHint"></p>
+    </section>
+
+    <section class="card link" id="card-notifications" data-control="notifications" tabindex="0" role="button">
+      <div class="row">
+        <div class="count" id="unread-count">—</div>
+        <div class="grow">
+          <p class="title" style="margin:0" data-i18n="notifications"></p>
+          <p class="muted" id="unread-label"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="card-persona" data-control="persona">
+      <div class="row">
+        <div class="orb" aria-hidden="true"></div>
+        <p class="title grow" style="margin:0" data-i18n="persona"></p>
+      </div>
+      <form class="persona-form" id="persona-form">
+        <textarea id="persona-input" maxlength="1000" data-i18n-placeholder="personaPlaceholder"></textarea>
+        <button class="btn primary" type="submit" data-i18n="send"></button>
+      </form>
+      <p class="reply hidden" id="persona-reply" aria-live="polite"></p>
+    </section>
+
+    <p class="footer" data-i18n="privacyNote"></p>
+  </main>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

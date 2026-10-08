@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Local shell only. The remote FitConnect web app gets NO IPC access (no remote.urls entry).",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
