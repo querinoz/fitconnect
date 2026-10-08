@@ -43,3 +43,28 @@ Remaining differences (data reality, no fake data):
 - the viewer avatar shows an initial when the profile has no photo.
 - the Canva "more (⋮)" button is not added (it would have no action yet).
 - the LOCAL_DEMO session title "Threshold intervals" is seed data (English in the demo catalogue).
+
+## Canva 01 — TRAIN (Android)
+
+Matched:
+- "TRAIN" title centred, with a sliders icon on the right (it opens the training plan).
+- sport row: Voltline ring with the sport icon, "DESPORTO ESCOLHIDO", sport name + caret, "Mudar desporto" pill.
+- "TREINO DE HOJE": session name + Iris intensity tag, clock • duration • sport, description,
+  full-width "Iniciar treino" (filled play icon) + a round "more" button (opens the plan).
+- PRONTIDÃO (270° gauge, Readiness→Telemetry→Iris gradient, /100, band label) and RECUPERAÇÃO
+  (value %, band label, hint) side by side, each with an arrow to Recuperação. Demo values carry a DEMO tag.
+- "PROGRESSO / Esta semana": Monday–Sunday bars from real completed sessions, "N treinos",
+  and dashed outlines for days still ahead.
+- "MELHOR SPOT HOJE" card with a navigate button (opens routes when the sport supports GPS).
+- live tracking (countdown/running/paused/finish) still uses the existing cockpit; only the idle Train tab changed.
+  Test tags kept: athlete_activity, outdoor_start/activity_start (the start button),
+  train_change_sport, train_open_plan, train_open_routes.
+
+Remaining differences (data reality):
+- there is no distance or level in the meta line: the recommendation engine has no planned distance or level.
+- there is no interval bar chart in the today card: the recommendation carries no interval structure.
+- "MELHOR SPOT HOJE" is an empty state, because the app has no spot data source yet (the map shows "no spots" too).
+  No spot is invented.
+- the demo user has no primary sport, so it shows "Desporto não definido" (the engine falls back to Força).
+- Maestro flows that use the old `train_nutrition_cta` / `train_adaptation_card` tags are stale
+  (they also target the removed `athlete_train_fab`).

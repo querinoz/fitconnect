@@ -45,6 +45,9 @@ import com.fitconnect.android.athlete.ui.LocalAthleteContainer
 import com.fitconnect.android.athlete.ui.components.AthleteScreenScaffold
 import com.fitconnect.android.athlete.ui.home.honestReadiness
 import com.fitconnect.android.athlete.ui.train.TrainIntelligenceHub
+import com.fitconnect.android.athlete.ui.train.ZenithTrainScreen
+import com.fitconnect.android.sports.intelligence.SportWireIds
+import androidx.compose.foundation.layout.fillMaxSize
 import com.fitconnect.android.capture.GpsFeedStatus
 import com.fitconnect.android.capture.LiveActivityEngine
 import com.fitconnect.android.capture.LiveActivityPhase
@@ -102,6 +105,7 @@ fun ActivityScreen(
     onOpenSportSelector: () -> Unit = {},
     onOpenTrainPlan: () -> Unit = {},
     onOpenRoutes: () -> Unit = {},
+    onOpenRecovery: () -> Unit = {},
 ) {
     val container = LocalAthleteContainer.current
     val engine = container.liveActivity
@@ -281,7 +285,60 @@ fun ActivityScreen(
         gpsUnavailable = snap.gps == GpsFeedStatus.UNAVAILABLE,
     )
     val liveSession = snap.phase != LiveActivityPhase.IDLE
+    val startFree: () -> Unit = startFree@{
+        if (!container.liveCoordinator.claimLocalStart(sport.wireKey)) return@startFree
+        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        if (sport.outdoorGps) {
+            if (!outdoor.hasLocationPermission()) {
+                pendingOutdoorStart = true
+                locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+            } else {
+                scope.launch {
+                    when (outdoor.prepare(sport.wireKey)) {
+                        is AppResult.Ok -> {
+                            startError = null
+                            outdoor.beginCountdownAndTrack()
+                            container.telemetry.wearWorkout.startWorkout(sport.wireKey)
+                        }
+                        is AppResult.Err -> {
+                            startError = resources.getString(R.string.athlete_activity_start_failed)
+                        }
+                    }
+                }
+            }
+        } else {
+            startError = null
+            engine.allowSimulatedGps = true
+            engine.arm(sport.wireKey)
+            engine.beginCountdown()
+            scope.launch { container.telemetry.wearWorkout.startWorkout(sport.wireKey) }
+        }
+    }
+    val idleTrain = snap.phase == LiveActivityPhase.IDLE &&
+        outdoorState.phase == com.fitconnect.android.capture.runtime.OutdoorTrackingPhase.IDLE
     val trainUi = remember(snap.sourceLabel) { AthleteContentResolver.trainSurface(snap.sourceLabel) }
+
+    if (idleTrain) {
+        // Canva 01 TRAIN: the idle Train tab is the Zenith training screen; live tracking keeps the cockpit below.
+        Box(modifier = Modifier.fillMaxSize().testTag("athlete_activity")) {
+            ZenithTrainScreen(
+                readinessProvenanced = hubReadiness,
+                startError = startError,
+                onStartFreeSession = startFree,
+                onStartGuided = onOpenGuided,
+                onOpenFight = onOpenFight,
+                onOpenSportSelector = onOpenSportSelector,
+                onOpenTrainPlan = onOpenTrainPlan,
+                onOpenRoutes = onOpenRoutes,
+                onOpenRecovery = onOpenRecovery,
+                onSportResolved = { id ->
+                    val ws = WorkoutSport.fromKey(SportWireIds.toWire(id))
+                    if (ws != WorkoutSport.CUSTOM) sport = ws
+                },
+            )
+        }
+        return
+    }
 
     AthleteScreenScaffold(
         title = stringResource(R.string.athlete_activity_title),
@@ -366,35 +423,7 @@ fun ActivityScreen(
                             Box(modifier = Modifier.testTag("outdoor_start")) {
                                 EliteButton(
                                     label = stringResource(R.string.athlete_activity_start),
-                                    onClick = {
-                                        if (!container.liveCoordinator.claimLocalStart(sport.wireKey)) return@EliteButton
-                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        if (sport.outdoorGps) {
-                                            if (!outdoor.hasLocationPermission()) {
-                                                pendingOutdoorStart = true
-                                                locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
-                                            } else {
-                                                scope.launch {
-                                                    when (outdoor.prepare(sport.wireKey)) {
-                                                        is AppResult.Ok -> {
-                                                            startError = null
-                                                            outdoor.beginCountdownAndTrack()
-                                                            container.telemetry.wearWorkout.startWorkout(sport.wireKey)
-                                                        }
-                                                        is AppResult.Err -> {
-                                                            startError = resources.getString(R.string.athlete_activity_start_failed)
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            startError = null
-                                            engine.allowSimulatedGps = true
-                                            engine.arm(sport.wireKey)
-                                            engine.beginCountdown()
-                                            scope.launch { container.telemetry.wearWorkout.startWorkout(sport.wireKey) }
-                                        }
-                                    },
+                                    onClick = startFree,
                                     modifier = Modifier.testTag("activity_start"),
                                 )
                             }

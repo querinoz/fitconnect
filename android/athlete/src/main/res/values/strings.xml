@@ -1062,4 +1062,35 @@ FC: %5$s</string>
     </plurals>
     <string name="athlete_offline_cache">CACHE %1$s</string>
     <string name="athlete_offline_cache_unavailable">CACHE INDISPONÍVEL</string>
+    <string name="athlete_train_title">TRAIN</string>
+    <string name="athlete_train_plan_a11y">Abrir plano de treino</string>
+    <string name="athlete_train_selected_sport">Desporto escolhido</string>
+    <string name="athlete_train_change_sport_pill">Mudar desporto</string>
+    <string name="athlete_train_today_workout">Treino de hoje</string>
+    <string name="athlete_train_more">Mais opções de treino</string>
+    <string name="athlete_train_readiness">Prontidão</string>
+    <string name="athlete_train_recovery">Recuperação</string>
+    <string name="athlete_train_of_100">/100</string>
+    <string name="athlete_train_ready_good">Pronto para treinar</string>
+    <string name="athlete_train_ready_moderate">Treino moderado</string>
+    <string name="athlete_train_ready_low">Prioriza a recuperação</string>
+    <string name="athlete_train_recovery_good">A recuperar bem</string>
+    <string name="athlete_train_recovery_partial">Recuperação parcial</string>
+    <string name="athlete_train_recovery_low">Recuperação baixa</string>
+    <string name="athlete_train_recovery_hint_good">Mantém a alimentação e a hidratação.</string>
+    <string name="athlete_train_recovery_hint_partial">Reduz a intensidade hoje.</string>
+    <string name="athlete_train_recovery_hint_low">Dá prioridade ao descanso.</string>
+    <string name="athlete_train_no_data">Sem dados</string>
+    <string name="athlete_train_demo">Demo</string>
+    <string name="athlete_train_progress">Progresso</string>
+    <string name="athlete_train_this_week">Esta semana</string>
+    <string name="athlete_train_weekdays">S,T,Q,Q,S,S,D</string>
+    <string name="athlete_train_best_spot">Melhor spot hoje</string>
+    <string name="athlete_train_no_spot">Sem spots recomendados para hoje</string>
+    <string name="athlete_train_no_spot_hint">Explora as rotas perto de ti.</string>
+    <string name="athlete_train_open_routes_a11y">Abrir rotas</string>
+    <plurals name="athlete_train_workouts">
+        <item quantity="one">%d treino</item>
+        <item quantity="other">%d treinos</item>
+    </plurals>
 </resources>

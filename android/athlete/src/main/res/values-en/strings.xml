@@ -1062,4 +1062,35 @@ HR: %5$s</string>
     </plurals>
     <string name="athlete_offline_cache">CACHE %1$s</string>
     <string name="athlete_offline_cache_unavailable">CACHE UNAVAILABLE</string>
+    <string name="athlete_train_title">TRAIN</string>
+    <string name="athlete_train_plan_a11y">Open training plan</string>
+    <string name="athlete_train_selected_sport">Selected sport</string>
+    <string name="athlete_train_change_sport_pill">Change sport</string>
+    <string name="athlete_train_today_workout">Today’s workout</string>
+    <string name="athlete_train_more">More training options</string>
+    <string name="athlete_train_readiness">Readiness</string>
+    <string name="athlete_train_recovery">Recovery</string>
+    <string name="athlete_train_of_100">/100</string>
+    <string name="athlete_train_ready_good">Good to go</string>
+    <string name="athlete_train_ready_moderate">Train moderately</string>
+    <string name="athlete_train_ready_low">Prioritise recovery</string>
+    <string name="athlete_train_recovery_good">Recovering well</string>
+    <string name="athlete_train_recovery_partial">Partial recovery</string>
+    <string name="athlete_train_recovery_low">Low recovery</string>
+    <string name="athlete_train_recovery_hint_good">Keep fuelling and hydrate.</string>
+    <string name="athlete_train_recovery_hint_partial">Lower the intensity today.</string>
+    <string name="athlete_train_recovery_hint_low">Put rest first.</string>
+    <string name="athlete_train_no_data">No data</string>
+    <string name="athlete_train_demo">Demo</string>
+    <string name="athlete_train_progress">Progress</string>
+    <string name="athlete_train_this_week">This week</string>
+    <string name="athlete_train_weekdays">M,T,W,T,F,S,S</string>
+    <string name="athlete_train_best_spot">Best spot today</string>
+    <string name="athlete_train_no_spot">No recommended spots today</string>
+    <string name="athlete_train_no_spot_hint">Explore routes near you.</string>
+    <string name="athlete_train_open_routes_a11y">Open routes</string>
+    <plurals name="athlete_train_workouts">
+        <item quantity="one">%d workout</item>
+        <item quantity="other">%d workouts</item>
+    </plurals>
 </resources>

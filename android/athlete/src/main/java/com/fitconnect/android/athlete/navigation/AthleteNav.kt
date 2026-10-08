@@ -253,6 +253,7 @@ fun AthleteNavHost(
                 onOpenSportSelector = { navController.navigate(AthleteDest.SPORT_SELECTOR.route) },
                 onOpenTrainPlan = { navController.navigate(AthleteDest.TRAIN_PLAN.route) },
                 onOpenRoutes = { navController.navigate(AthleteDest.ROUTES.route) },
+                onOpenRecovery = { navController.navigate(AthleteDest.RECOVERY.route) },
             )
         }
         composable(
