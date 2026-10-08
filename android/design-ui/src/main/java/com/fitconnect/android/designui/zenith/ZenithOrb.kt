@@ -1,5 +1,6 @@
 package com.fitconnect.android.designui.zenith
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -7,126 +8,161 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.android.design.EliteSurfaceMotionSpec
+import com.fitconnect.android.designui.R
 import com.fitconnect.android.designui.theme.reduceMotionEnabled
 import com.fitconnect.android.designui.theme.toColor
+import kotlin.math.cos
+import kotlin.math.sin
 
 enum class ZenithOrbState { Idle, Listening, Thinking, Speaking }
 
+/** Persona art shown inside the orb: flat vector illustrations, not photos of real people. */
+enum class ZenithPersonaFace(@DrawableRes val drawable: Int) {
+    Leo(R.drawable.persona_leo),
+    Maya(R.drawable.persona_maya),
+}
+
+/** Canva 02 orb timings, as pure numbers for tests. */
+internal object ZenithOrbMotion {
+    const val IDLE_CYCLE_MS = EliteSurfaceMotionSpec.ORB_IDLE_MS
+    const val IDLE_PEAK = EliteSurfaceMotionSpec.ORB_IDLE_SCALE
+    const val THINKING_ORBIT_MS = EliteSurfaceMotionSpec.ORB_THINKING_MS
+    const val SPEAKING_PEAK = EliteSurfaceMotionSpec.ORB_SPEAKING_SCALE
+    const val IDLE_GLOW_ALPHA = EliteSurfaceMotionSpec.ORB_GLOW_IDLE_ALPHA
+    const val THINKING_PARTICLES = 3
+
+    fun glowPeak(state: ZenithOrbState): Float = if (state == ZenithOrbState.Speaking) SPEAKING_PEAK else IDLE_PEAK
+    fun glowAlpha(state: ZenithOrbState): Float = if (state == ZenithOrbState.Speaking) 1f else IDLE_GLOW_ALPHA
+    fun ringColor(state: ZenithOrbState): Long =
+        if (state == ZenithOrbState.Listening) EliteSurfaceColors.TELEMETRY else EliteSurfaceColors.IRIS
+}
+
 /**
- * Persona orb drawn in code (owner decision 21: no Rive). Layers: glow halo, rotating
- * volt/telemetry/iris ring, breathing iris core, specular highlight. Canva 02 timings: idle 2.4 s
- * scale 1.00-1.06, thinking orbit 1.8 s, speaking up to 1.12. Reduced motion: static orb.
+ * Canva 02 Persona orb: the Persona face inside a glowing Iris ring (code-built, no Rive).
+ * Idle: pulse 2.4 s, scale 1.00-1.06, glow 60%. Listening: Telemetry ring with a live waveform
+ * arc. Thinking: 3 particles orbit in 1.8 s. Speaking: glow expands 1.00-1.12 at 100%.
+ * Reduced motion: static orb, state still readable from the ring colour.
  */
 @Composable
 fun ZenithOrb(
     modifier: Modifier = Modifier,
-    diameter: Dp = EliteSurfaceDepthOrb.Diameter,
+    diameter: Dp = ZenithSpec.OrbDiameter,
     state: ZenithOrbState = ZenithOrbState.Idle,
+    face: ZenithPersonaFace = ZenithPersonaFace.Leo,
 ) {
     val reduce = reduceMotionEnabled()
-    val iris = EliteSurfaceColors.IRIS.toColor()
+    val ring = ZenithOrbMotion.ringColor(state).toColor()
     val telemetry = EliteSurfaceColors.TELEMETRY.toColor()
-    val volt = EliteSurfaceColors.VOLTLINE.toColor()
-    val floor = EliteSurfaceColors.FLOOR.toColor()
     val transition = rememberInfiniteTransition(label = "zenithOrb")
-    val peak = if (state == ZenithOrbState.Speaking) EliteSurfaceMotionSpec.ORB_SPEAKING_SCALE else EliteSurfaceMotionSpec.ORB_IDLE_SCALE
-    val breathMs = when (state) {
-        ZenithOrbState.Speaking -> 800
-        ZenithOrbState.Listening -> 1200
-        else -> EliteSurfaceMotionSpec.ORB_IDLE_MS
-    }
-    val breath = transition.animateFloat(
+    val pulse = transition.animateFloat(
         initialValue = 1f,
-        targetValue = peak,
-        animationSpec = infiniteRepeatable(tween(breathMs / 2), RepeatMode.Reverse),
-        label = "breath",
+        targetValue = ZenithOrbMotion.glowPeak(state),
+        animationSpec = infiniteRepeatable(
+            tween(if (state == ZenithOrbState.Speaking) 600 else ZenithOrbMotion.IDLE_CYCLE_MS / 2),
+            RepeatMode.Reverse,
+        ),
+        label = "pulse",
     )
-    val spinMs = if (state == ZenithOrbState.Thinking) EliteSurfaceMotionSpec.ORB_THINKING_MS else EliteSurfaceMotionSpec.ORB_IDLE_MS * 4
-    val spin = transition.animateFloat(
+    val orbit = transition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(spinMs, easing = LinearEasing)),
-        label = "spin",
+        animationSpec = infiniteRepeatable(tween(ZenithOrbMotion.THINKING_ORBIT_MS, easing = LinearEasing)),
+        label = "orbit",
     )
-    val glowAlpha = transition.animateFloat(
-        initialValue = EliteSurfaceMotionSpec.ORB_GLOW_IDLE_ALPHA,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(EliteSurfaceMotionSpec.ORB_IDLE_MS / 2), RepeatMode.Reverse),
-        label = "glow",
+    val wave = transition.animateFloat(
+        initialValue = 0f,
+        targetValue = (2 * Math.PI).toFloat(),
+        animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing)),
+        label = "wave",
     )
-    Canvas(modifier = modifier.size(diameter).testTag("zenith_orb")) {
-        val c = center
-        val r = size.minDimension / 2f
-        val g = if (reduce) EliteSurfaceMotionSpec.ORB_GLOW_IDLE_ALPHA else glowAlpha.value
-        drawCircle(
-            brush = Brush.radialGradient(
-                colors = listOf(iris.copy(alpha = 0.55f * g), telemetry.copy(alpha = 0.25f * g), Color.Transparent),
-                center = c,
-                radius = r * 1.45f,
-            ),
-            radius = r * 1.45f,
-            center = c,
-        )
-        rotate(if (reduce) 0f else spin.value, c) {
-            drawCircle(
-                brush = Brush.sweepGradient(listOf(volt, telemetry, iris, volt), center = c),
-                radius = r - 1.5.dp.toPx(),
-                center = c,
-                style = Stroke(width = 2.5.dp.toPx()),
-            )
-        }
-        val s = if (reduce) 1f else breath.value
-        scale(s, c) {
-            val core = r - 5.dp.toPx()
+    val s = if (reduce) 1f else pulse.value
+    val glowAlpha = ZenithOrbMotion.glowAlpha(state)
+    Box(modifier = modifier.size(diameter).testTag("zenith_orb"), contentAlignment = Alignment.Center) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val c = center
+            val r = size.minDimension / 2f
+            // Outer adaptive glow (scales with the pulse; speaking expands to 1.12).
+            val glowR = r * 1.38f * s
             drawCircle(
                 brush = Brush.radialGradient(
-                    0f to Color.White.copy(alpha = 0.9f),
-                    0.08f to telemetry,
-                    0.55f to iris,
-                    1f to Color(0xFF15123F),
-                    center = Offset(c.x - core * 0.32f, c.y - core * 0.44f),
-                    radius = core * 1.6f,
-                ),
-                radius = core,
-                center = c,
-            )
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(Color.Transparent, floor.copy(alpha = 0.45f)),
+                    0f to ring.copy(alpha = 0.55f * glowAlpha),
+                    0.62f to ring.copy(alpha = 0.22f * glowAlpha),
+                    1f to Color.Transparent,
                     center = c,
-                    radius = core,
+                    radius = glowR,
                 ),
-                radius = core,
+                radius = glowR,
                 center = c,
             )
-            drawCircle(
-                brush = Brush.verticalGradient(
-                    0f to Color.White.copy(alpha = 0.38f),
-                    0.4f to Color.Transparent,
-                    startY = c.y - core,
-                    endY = c.y + core,
-                ),
-                radius = core,
-                center = c,
-            )
+            // Glowing ring.
+            drawCircle(color = ring.copy(alpha = 0.35f), radius = r - 1.dp.toPx(), center = c, style = Stroke(width = 5.dp.toPx()))
+            drawCircle(color = ring, radius = r - 2.dp.toPx(), center = c, style = Stroke(width = 2.5.dp.toPx()))
+        }
+        Image(
+            painter = painterResource(face.drawable),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(diameter * 0.085f)
+                .graphicsLayer {
+                    scaleX = 1f + (s - 1f) * 0.5f
+                    scaleY = 1f + (s - 1f) * 0.5f
+                }
+                .clip(CircleShape)
+                .testTag("zenith_orb_face"),
+        )
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val c = center
+            val r = size.minDimension / 2f
+            if (state == ZenithOrbState.Thinking) {
+                val a0 = if (reduce) 0f else orbit.value
+                repeat(ZenithOrbMotion.THINKING_PARTICLES) { i ->
+                    val a = Math.toRadians((a0 + i * 120f).toDouble())
+                    drawCircle(
+                        color = Color.White,
+                        radius = 2.dp.toPx(),
+                        center = Offset(c.x + (r - 2.dp.toPx()) * cos(a).toFloat(), c.y + (r - 2.dp.toPx()) * sin(a).toFloat()),
+                    )
+                }
+            }
+            if (state == ZenithOrbState.Listening) {
+                val bars = 9
+                val w = 2.dp.toPx()
+                for (i in 0 until bars) {
+                    val phase = if (reduce) 0.5f else ((sin(wave.value + i * 0.7f) + 1f) / 2f)
+                    val h = (0.18f + 0.32f * phase) * r
+                    val x = c.x + (i - (bars - 1) / 2f) * (w * 2.2f)
+                    drawLine(
+                        color = telemetry,
+                        start = Offset(x, c.y + r * 0.62f - h / 2f),
+                        end = Offset(x, c.y + r * 0.62f + h / 2f),
+                        strokeWidth = w,
+                    )
+                }
+            }
         }
     }
-}
-
-internal object EliteSurfaceDepthOrb {
-    val Diameter: Dp get() = com.fitconnect.android.design.EliteSurfaceDepth.ORB_DIAMETER.dp
 }

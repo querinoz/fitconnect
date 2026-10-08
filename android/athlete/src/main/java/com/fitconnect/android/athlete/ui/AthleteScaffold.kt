@@ -71,10 +71,8 @@ import com.fitconnect.android.capture.LiveActivityPhase
 import com.fitconnect.android.design.EliteSurfaceAtmosphere
 import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.android.design.EliteSurfaceInstrument
-import com.fitconnect.android.designui.atmosphere.HoneycombAtmosphere
 import com.fitconnect.android.designui.atmosphere.LocalAtmosphereMotionScale
 import com.fitconnect.android.designui.atmosphere.LocalHoneycombEmptyBoost
-import com.fitconnect.android.designui.components.EliteCinematicBackground
 import com.fitconnect.android.designui.components.EliteHexatar
 import com.fitconnect.android.designui.components.EliteHexatarHeader
 import com.fitconnect.android.designui.components.EliteNavItem
@@ -338,8 +336,8 @@ fun AthleteOsApp(
         Triple(R.string.zenith_radial_nutrition, DesignR.drawable.ph_fork_knife, AthleteDest.NUTRITION),
         Triple(R.string.zenith_radial_sleep, DesignR.drawable.ph_moon, AthleteDest.SLEEP),
         Triple(R.string.zenith_radial_settings, DesignR.drawable.ph_gear, AthleteDest.SETTINGS),
-        Triple(R.string.zenith_radial_insights, DesignR.drawable.ph_chart_line_up, AthleteDest.DASHBOARD),
-        Triple(R.string.zenith_radial_recovery, DesignR.drawable.ph_heartbeat, AthleteDest.RECOVERY),
+        Triple(R.string.zenith_radial_insights, DesignR.drawable.ph_chart_bar, AthleteDest.DASHBOARD),
+        Triple(R.string.zenith_radial_recovery, DesignR.drawable.ph_heart, AthleteDest.RECOVERY),
     )
     val radialItems = radialSpecs.map { (label, icon, dest) ->
         ZenithRadialItem(
@@ -355,7 +353,8 @@ fun AthleteOsApp(
         LocalAthleteContainer provides container,
         LocalAthleteSignOut provides onSignedOut,
         LocalAthleteModeSwitch provides onActiveModeChange,
-        LocalHoneycombIntensity provides if (hideHoneycomb) HoneycombIntensity.OFF else honeycomb,
+        // Canva fidelity: no honeycomb/logo pattern on any athlete screen.
+        LocalHoneycombIntensity provides HoneycombIntensity.OFF,
         LocalHoneycombEmptyBoost provides emptyBoost,
         LocalAtmosphereMotionScale provides motionScale,
         LocalAthleteHeaderController provides headerController,
@@ -368,13 +367,8 @@ fun AthleteOsApp(
         ) {
           // Everything in this box is the backdrop the glass bar blurs (Zenith depth layer 1 + content).
           Box(modifier = Modifier.fillMaxSize().zenithBackdropSource(backdrop)) {
+            // Canva: plain Floor. No video, honeycomb or logo pattern behind the screens.
             ZenithAtmosphere()
-            if (current == AthleteDest.DASHBOARD.route || current == AthleteDest.HOME.route) {
-                EliteCinematicBackground(videoResId = R.raw.demo_motion_clip, alpha = 0.28f)
-            }
-            if (!hideHoneycomb) {
-                HoneycombAtmosphere(strokeColor = MaterialTheme.colorScheme.primary)
-            }
             Scaffold(
                 modifier = Modifier
                     .fillMaxSize()
@@ -397,7 +391,7 @@ fun AthleteOsApp(
                     if (!online || showHeader) Column(modifier = Modifier.fillMaxWidth().statusBarsPadding()) {
                         if (!online) {
                             EliteOfflineBanner(
-                                cacheLabel = cacheStamp?.let { "CACHE $it" } ?: "CACHE UNAVAILABLE",
+                                cacheLabel = cacheStamp?.let { stringResource(R.string.athlete_offline_cache, it) } ?: stringResource(R.string.athlete_offline_cache_unavailable),
                                 pendingCount = pendingOffline,
                                 modifier = Modifier.testTag("athlete_offline_banner"),
                             )
@@ -538,6 +532,7 @@ fun AthleteOsApp(
                     items = radialItems,
                     dismissLabel = radialDismiss,
                     onDismiss = { radialOpen = false },
+                    onOrbClick = { navController.navigate(AthleteDest.AI.route) { launchSingleTop = true } },
                 )
             }
             if (maisOpen) {

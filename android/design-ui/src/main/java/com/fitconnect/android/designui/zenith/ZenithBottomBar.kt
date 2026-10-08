@@ -3,10 +3,8 @@ package com.fitconnect.android.designui.zenith
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -14,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,8 +20,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,9 +27,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
@@ -47,7 +43,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fitconnect.android.design.EliteSurfaceColors
-import com.fitconnect.android.design.EliteSurfaceDepth
 import com.fitconnect.android.design.EliteSurfaceMotionSpec
 import com.fitconnect.android.designui.theme.EliteInter
 import com.fitconnect.android.designui.theme.reduceMotionEnabled
@@ -62,12 +57,15 @@ data class ZenithBarItem(
     val onClick: () -> Unit,
 )
 
-/** Visible height of the floating bar plus its bottom gap (screens pad by this). */
-val ZenithBottomBarReserve: Dp get() = (EliteSurfaceDepth.BOTTOM_BAR_HEIGHT - 4 + 10).dp
+/** Height the bar occupies above the navigation inset (screens pad their content by this). */
+val ZenithBottomBarReserve: Dp get() = ZenithSpec.BarHeight
+
+/** How far the orb centre sits above the bar centre (Canva 02: the orb barely breaks the top edge). */
+internal val OrbRaise: Dp = 6.dp
 
 /**
- * Canva 02 bottom bar (owner decision 1): two tabs, the Persona orb raised in the centre, two
- * tabs. Floating glass (backdrop blur on API 31+), 24dp radius, 12dp side inset.
+ * Canva 02 bottom bar (owner decision 1): Feed, Treino, Persona orb, Perfil, Mais. Full-width dark
+ * bar with a 1dp top hairline (backdrop blur on API 31+), the 56dp orb centred and slightly raised.
  * Tap the orb to open the Persona; long-press opens the radial shortcut menu.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -82,55 +80,55 @@ fun ZenithBottomBar(
     modifier: Modifier = Modifier,
     backdrop: ZenithBackdropState? = null,
     orbState: ZenithOrbState = ZenithOrbState.Idle,
+    face: ZenithPersonaFace = ZenithPersonaFace.Leo,
 ) {
-    val shape = RoundedCornerShape(24.dp)
-    val rim = Brush.verticalGradient(
-        0f to Color.White.copy(alpha = EliteSurfaceDepth.GLASS_STROKE_TOP_ALPHA),
-        1f to Color.White.copy(alpha = EliteSurfaceDepth.GLASS_STROKE_BOTTOM_ALPHA),
-    )
-    val barHeight = (EliteSurfaceDepth.BOTTOM_BAR_HEIGHT - 4).dp
+    val floor = EliteSurfaceColors.FLOOR.toColor()
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(start = EliteSurfaceDepth.BOTTOM_BAR_INSET.dp, end = EliteSurfaceDepth.BOTTOM_BAR_INSET.dp, bottom = 10.dp)
             .testTag("zenith_bottom_bar"),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(barHeight)
-                .shadow(24.dp, shape, clip = false, ambientColor = Color.Black, spotColor = Color.Black)
-                .clip(shape)
                 .then(
                     if (backdrop != null) {
                         Modifier.zenithBackdropGlass(backdrop)
                     } else {
-                        Modifier.background(EliteSurfaceColors.GLASS_SCRIM.toColor())
+                        Modifier.background(floor.copy(alpha = 0.96f))
                     },
                 )
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color.White.copy(alpha = 0.09f),
-                        1f to Color.White.copy(alpha = 0.03f),
-                    ),
-                )
-                .border(BorderStroke(1.dp, rim), shape),
-            verticalAlignment = Alignment.CenterVertically,
+                .background(floor.copy(alpha = 0.55f))
+                .drawBehind {
+                    drawLine(
+                        color = ZenithSpec.CardRimFaint,
+                        start = Offset(0f, 0f),
+                        end = Offset(size.width, 0f),
+                        strokeWidth = 1.dp.toPx(),
+                    )
+                }
+                .navigationBarsPadding(),
         ) {
-            left.forEach { BarTab(it, Modifier.weight(1f)) }
-            Box(modifier = Modifier.weight(1f))
-            right.forEach { BarTab(it, Modifier.weight(1f)) }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(ZenithSpec.BarHeight)
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                left.forEach { BarTab(it, Modifier.weight(1f)) }
+                Box(modifier = Modifier.weight(1.1f))
+                right.forEach { BarTab(it, Modifier.weight(1f)) }
+            }
         }
         val orbInteraction = remember { MutableInteractionSource() }
         Box(
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .offset(y = -(barHeight / 2) + EliteSurfaceDepth.ORB_DIAMETER.dp / 2 - EliteSurfaceDepth.ORB_LIFT.dp)
-                .size(EliteSurfaceDepth.ORB_DIAMETER.dp)
+                .align(Alignment.TopCenter)
+                .offset(y = ZenithSpec.BarHeight / 2 - ZenithSpec.OrbDiameter / 2 - OrbRaise)
+                .size(ZenithSpec.OrbDiameter)
                 .zenithPress(orbInteraction)
-                .clip(CircleShape)
                 .combinedClickable(
                     interactionSource = orbInteraction,
                     indication = null,
@@ -144,7 +142,7 @@ fun ZenithBottomBar(
                 .testTag("zenith_orb_button"),
             contentAlignment = Alignment.Center,
         ) {
-            ZenithOrb(diameter = EliteSurfaceDepth.ORB_DIAMETER.dp - 4.dp, state = orbState)
+            ZenithOrb(diameter = ZenithSpec.OrbDiameter, state = orbState, face = face)
         }
     }
 }
@@ -173,27 +171,19 @@ private fun BarTab(item: ZenithBarItem, modifier: Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            Box(
-                modifier = Modifier
-                    .size(width = 44.dp, height = 30.dp)
-                    .graphicsLayer { alpha = glow }
-                    .background(
-                        Brush.radialGradient(listOf(volt.copy(alpha = 0.32f), Color.Transparent)),
-                        RoundedCornerShape(50),
-                    ),
-            )
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.graphicsLayer { alpha = 0.85f + 0.15f * glow }) {
             Icon(
                 painter = painterResource(if (item.selected) item.iconSelected else item.icon),
                 contentDescription = null,
                 tint = if (item.selected) volt else idle,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(22.dp),
             )
         }
+        Spacer(Modifier.height(4.dp))
         Text(
             text = item.label,
             fontFamily = EliteInter,
-            fontSize = 11.sp,
+            fontSize = 10.sp,
             fontWeight = if (item.selected) FontWeight.SemiBold else FontWeight.Medium,
             color = if (item.selected) volt else idle,
             maxLines = 1,

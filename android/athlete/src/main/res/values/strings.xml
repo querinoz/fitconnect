@@ -1038,4 +1038,6 @@ FC: %5$s</string>
     </plurals>
     <string name="zenith_radial_settings">Definições</string>
     <string name="athlete_home_readiness_demo">Prontidão %1$d · demonstração</string>
+    <string name="athlete_offline_cache">CACHE %1$s</string>
+    <string name="athlete_offline_cache_unavailable">CACHE INDISPONÍVEL</string>
 </resources>

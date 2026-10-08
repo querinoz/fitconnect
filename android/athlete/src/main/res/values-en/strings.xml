@@ -1038,4 +1038,6 @@ HR: %5$s</string>
         <item quantity="other">%d data sources missing</item>
     </plurals>
     <string name="athlete_home_readiness_demo">Readiness %1$d · demo</string>
+    <string name="athlete_offline_cache">CACHE %1$s</string>
+    <string name="athlete_offline_cache_unavailable">CACHE UNAVAILABLE</string>
 </resources>
