@@ -223,10 +223,14 @@ object AthleteCopy {
 
     /** Same thresholds as SportIntelligenceCatalog.intentFor, rendered from ids instead of English text. */
     @Composable
-    fun sessionIntent(sessionType: String, readiness: HonestMetric<Int>): String {
-        val score = readiness.value
+    fun sessionIntent(sessionType: String, readiness: HonestMetric<Int>): String =
+        sessionIntent(sessionType, readiness.value.takeIf { readiness.status == HonestyStatus.AVAILABLE })
+
+    /** [score] is a measured or explicitly-labelled demo readiness; null means unknown. */
+    @Composable
+    fun sessionIntent(sessionType: String, score: Int?): String {
         val intensity = when {
-            readiness.status != HonestyStatus.AVAILABLE || score == null ->
+            score == null ->
                 stringResource(R.string.athlete_intent_unset)
             score >= 70 -> stringResource(R.string.athlete_intent_quality)
             score >= 45 -> stringResource(R.string.athlete_intent_controlled)

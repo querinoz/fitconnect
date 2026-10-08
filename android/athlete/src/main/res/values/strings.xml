@@ -1037,4 +1037,5 @@ FC: %5$s</string>
         <item quantity="other">Faltam %d fontes de dados</item>
     </plurals>
     <string name="zenith_radial_settings">Definições</string>
+    <string name="athlete_home_readiness_demo">Prontidão %1$d · demonstração</string>
 </resources>

@@ -208,6 +208,7 @@ fun TrainIntelligenceHub(
 
         TodaySportSessionCard(
             recommendation = recommendation,
+            demoReadiness = com.fitconnect.android.athlete.ui.home.demoReadinessScore(readinessProvenanced),
             onStart = {
                 if (selectedSport == SportId.MARTIAL_ARTS) onOpenFight()
                 else if (

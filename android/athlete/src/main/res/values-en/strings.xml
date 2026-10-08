@@ -1037,4 +1037,5 @@ HR: %5$s</string>
         <item quantity="one">%d data source missing</item>
         <item quantity="other">%d data sources missing</item>
     </plurals>
+    <string name="athlete_home_readiness_demo">Readiness %1$d · demo</string>
 </resources>

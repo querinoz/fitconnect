@@ -237,6 +237,7 @@ fun HomeScreen(
                 TodaySportSessionCard(
                     recommendation = sportRecommendation,
                     onStart = onOpenActivity,
+                    demoReadiness = demoReadinessScore(readinessUi?.readinessPercent),
                 )
             }
             item {
@@ -335,6 +336,10 @@ fun HomeScreen(
         }
     }
 }
+
+/** The LOCAL_DEMO readiness value, for surfaces that show it labelled as demo; null for anything else. */
+internal fun demoReadinessScore(provenanced: Provenanced<Int>?): Int? =
+    provenanced?.takeIf { it.provenance == AthleteDataProvenance.LOCAL_DEMO }?.value
 
 /** LOCAL_DEMO / insufficient readiness must never be shown as measured AVAILABLE. */
 internal fun honestReadiness(provenanced: Provenanced<Int>?): HonestMetric<Int> = when {
