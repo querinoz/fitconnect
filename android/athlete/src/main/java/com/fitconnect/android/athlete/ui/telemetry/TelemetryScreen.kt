@@ -1,5 +1,8 @@
 package com.fitconnect.android.athlete.ui.telemetry
 
+import com.fitconnect.android.athlete.ui.profile.providerStateLabel
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
@@ -215,16 +218,17 @@ fun TelemetryScreen() {
         item {
             WatchLinkCard(container)
         }
-        item { Text("Providers · LOCAL_DEMO fixtures — Garmin / WHOOP / Oura production APIs are PENDING_HUMAN", style = MaterialTheme.typography.titleMedium) }
+        item { Text(stringResource(R.string.athlete_telemetry_providers_header), style = MaterialTheme.typography.titleMedium) }
         items(devices, key = { it.provider.name }) { device ->
             EliteCard {
                 Text(device.displayName, style = MaterialTheme.typography.titleMedium)
-                val sync = device.lastSyncAt?.let { "last sync ${(System.currentTimeMillis() - it.epochMs) / 60_000} min ago" }
-                    ?: "never synced"
-                Text("${device.state} · $sync", style = MaterialTheme.typography.bodyMedium)
+                val sync = device.lastSyncAt?.let {
+                    stringResource(R.string.athlete_telemetry_last_sync, ((System.currentTimeMillis() - it.epochMs) / 60_000).toInt())
+                } ?: stringResource(R.string.athlete_telemetry_never_synced)
+                Text("${providerStateLabel(device.state)} · $sync", style = MaterialTheme.typography.bodyMedium)
                 val connected = device.state == ProviderConnectionState.CONNECTED
                 EliteButton(
-                    label = if (connected) "Sync now" else "Connect",
+                    label = if (connected) stringResource(R.string.athlete_telemetry_sync_now) else stringResource(R.string.athlete_telemetry_connect),
                     variant = EliteButtonVariant.Secondary,
                     onClick = {
                         scope.launch {

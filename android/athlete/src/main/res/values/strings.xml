@@ -108,7 +108,7 @@
     <!-- Community feed, composer and create-post sheet -->
     <string name="athlete_community_title">Comunidade</string>
     <string name="athlete_community_subtitle_media">Equipa · feed de media</string>
-    <string name="athlete_community_subtitle_demo">Comunidade LOCAL_DEMO · feed de exemplo</string>
+    <string name="athlete_community_subtitle_demo">Comunidade de demonstração · feed de exemplo</string>
     <string name="athlete_community_subtitle_remote">Comunidade remota · /api/v1/community</string>
     <string name="athlete_community_subtitle_fail_closed">Comunidade indisponível (fail-closed)</string>
     <string name="athlete_community_chip_for_you">Para ti</string>
@@ -163,18 +163,18 @@
     <string name="athlete_settings_overline">ATLETA · PREFERÊNCIAS</string>
     <string name="athlete_settings_sys">CENTRO DE DEFINIÇÕES</string>
     <string name="athlete_settings_header_body">Aparência, idioma, notificações e conta.</string>
-    <string name="athlete_settings_fcm_status">PENDING_HUMAN para FCM em produção</string>
+    <string name="athlete_settings_fcm_status">Notificações push em produção por configurar</string>
     <string name="athlete_settings_honeycomb">Atmosfera honeycomb</string>
     <string name="athlete_settings_honeycomb_body">Malha subtil a 6% de Volt no fundo do Athlete OS. Desligado é um fundo liso. Sem intensidade máxima, por design.</string>
     <string name="athlete_settings_hc_body">Quando ativo, os treinos guiados concluídos podem ser gravados no Health Connect. Desligado por omissão: a FitConnect nunca grava sem aviso.</string>
     <string name="athlete_settings_hc_a11y">Gravar treinos concluídos no Health Connect</string>
     <string name="athlete_settings_notifications">Notificações</string>
-    <string name="athlete_settings_notifications_body">O push usa FCM quando existe google-services.json. A entrega no dispositivo fica PENDING_HUMAN até existirem as credenciais da Firebase Console e da Play.</string>
+    <string name="athlete_settings_notifications_body">As notificações push usam FCM quando a configuração Firebase está presente. A entrega no dispositivo aguarda as credenciais da Firebase Console e da Play.</string>
     <string name="athlete_settings_open_alerts">Abrir alertas</string>
     <string name="athlete_settings_haptics">Vibração do ASCEND</string>
     <string name="athlete_settings_progression">Notificações de progressão do ASCEND</string>
     <string name="athlete_settings_delete_title">Eliminar conta</string>
-    <string name="athlete_settings_delete_body">Remove a identidade da app FitConnect e os tokens Strava deste utilizador. A eliminação do utilizador no Firebase Auth fica PENDING_HUMAN. Contas LOCAL_DEMO são recusadas.</string>
+    <string name="athlete_settings_delete_body">Remove a identidade da app FitConnect e os tokens Strava deste utilizador. A eliminação no Firebase Auth é concluída pela equipa. Contas de demonstração não podem ser eliminadas.</string>
     <string name="athlete_settings_delete_confirm">Confirmar ELIMINAR</string>
     <string name="athlete_settings_delete_request">Pedir eliminação da conta</string>
     <string name="athlete_settings_delete_denied">Eliminação recusada</string>
@@ -550,7 +550,7 @@ FC: %5$s</string>
     <string name="athlete_activity_share_title">Partilhar sessão</string>
     <string name="athlete_activity_ai_insight">INSIGHT IA · RECOMENDADO: revê o ritmo face à zona 3. Não é aconselhamento médico.</string>
     <string name="athlete_activity_production">PRODUÇÃO</string>
-    <string name="athlete_activity_production_body">O GPS LIVE do FusedLocation não é reclamado em LOCAL_DEMO. A injeção geo do emulador é GPS.EMULATOR. A FC do Health Services está INDISPONÍVEL neste dispositivo, salvo se a verificação indicar AVAILABLE.</string>
+    <string name="athlete_activity_production_body">Em modo de demonstração, o GPS ao vivo não é apresentado como real. No emulador a localização é simulada. A frequência cardíaca do Health Services só aparece quando o dispositivo a disponibiliza.</string>
     <string name="athlete_activity_watch_feed">DADOS DO RELÓGIO</string>
     <string name="athlete_activity_watch_none">Sem pacotes Data Layer. O emparelhamento requer um nó FitConnect Wear acessível.</string>
     <string name="athlete_activity_gps_simulated_copy">GPS: percurso QA simulado (não é hardware)</string>
@@ -590,9 +590,9 @@ FC: %5$s</string>
     <!-- Training extras (increment 6b) -->
     <string name="athlete_telemetry_live_metrics">MÉTRICAS AO VIVO</string>
     <string name="athlete_monitor_live">TELEMETRIA AO VIVO</string>
-    <string name="athlete_monitor_countdown">SYS.CONTAGEM</string>
+    <string name="athlete_monitor_countdown">CONTAGEM</string>
     <string name="athlete_monitor_paused">EM PAUSA</string>
-    <string name="athlete_monitor_finish">SYS.FIM</string>
+    <string name="athlete_monitor_finish">A TERMINAR</string>
     <string name="athlete_monitor_complete">CONCLUÍDO</string>
     <string name="athlete_monitor_idle">INATIVO</string>
     <string name="athlete_monitor_title">MONITOR AO VIVO · %1$s</string>
@@ -915,4 +915,24 @@ FC: %5$s</string>
     <string name="zenith_radial_settings">Configurações</string>
     <string name="zenith_radial_insights">Insights</string>
     <string name="zenith_radial_recovery">Recuperação</string>
+    <!-- Phase 1 bug fixes: human labels instead of raw enums -->
+    <string name="athlete_source_demo">demonstração</string>
+    <string name="athlete_settings_push_pending">Push por configurar</string>
+    <string name="athlete_profile_honeycomb_off">Favos · desligado</string>
+    <string name="athlete_profile_honeycomb_subtle">Favos · subtil</string>
+    <string name="athlete_device_state_available">Disponível</string>
+    <string name="athlete_device_state_unavailable">Indisponível</string>
+    <string name="athlete_device_state_connected">Ligado</string>
+    <string name="athlete_device_state_disconnected">Desligado</string>
+    <string name="athlete_device_state_permission_required">Permissão necessária</string>
+    <string name="athlete_device_state_permission_denied">Permissão recusada</string>
+    <string name="athlete_device_state_auth_expired">Sessão expirada</string>
+    <string name="athlete_device_state_error">Erro</string>
+    <string name="athlete_recovery_demo_disclaimer">Calculado a partir de sinais vitais de demonstração — não é um diagnóstico médico. O estado corporal usa a Performance Intelligence (recuperar, pronto, sobrecarregado).</string>
+    <string name="athlete_sports_catalog_demo">Catálogo de métricas · demonstração</string>
+    <string name="athlete_telemetry_providers_header">Fornecedores · dados de demonstração — as APIs de produção Garmin, WHOOP e Oura aguardam aprovação dos parceiros</string>
+    <string name="athlete_telemetry_last_sync">última sincronização há %1$d min</string>
+    <string name="athlete_telemetry_never_synced">nunca sincronizado</string>
+    <string name="athlete_telemetry_sync_now">Sincronizar agora</string>
+    <string name="athlete_telemetry_connect">Ligar</string>
 </resources>

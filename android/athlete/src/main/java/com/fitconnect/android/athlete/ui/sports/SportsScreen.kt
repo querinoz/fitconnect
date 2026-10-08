@@ -1,5 +1,7 @@
 package com.fitconnect.android.athlete.ui.sports
 
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.lazy.items
@@ -84,7 +86,7 @@ fun SportsScreen() {
                     val sport = engine.profile(selected)
                     Text(sport.displayName, style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "Category ${sport.category.name} · LOCAL_DEMO metrics catalog",
+                        stringResource(R.string.athlete_sports_catalog_demo),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     sport.allMetrics().take(6).forEach { metric ->

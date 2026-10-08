@@ -58,7 +58,10 @@
     <string name="eos_map_recenter">Recenter</string>
     <string name="eos_map_recenter_a11y">Recenter map on current location</string>
     <string name="eos_map_tiles_unavailable">Map tiles unavailable · showing local route polyline</string>
-    <string name="eos_map_summary">Route %1$d points. %2$s. %3$s. %4$s. %5$s.</string>
+    <plurals name="eos_map_summary">
+        <item quantity="one">Route with %1$d point. %2$s. %3$s. %4$s. %5$s.</item>
+        <item quantity="other">Route with %1$d points. %2$s. %3$s. %4$s. %5$s.</item>
+    </plurals>
     <string name="eos_map_distance_unavailable">distance unavailable</string>
     <string name="eos_map_duration_unavailable">duration unavailable</string>
     <string name="eos_map_speed_unavailable">speed unavailable</string>

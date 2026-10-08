@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -284,7 +285,7 @@ fun ActivityScreen(
 
     AthleteScreenScaffold(
         title = stringResource(R.string.athlete_activity_title),
-        subtitle = stringResource(R.string.athlete_activity_subtitle, trainUi.sourceLabel),
+        subtitle = stringResource(R.string.athlete_activity_subtitle, humanSourceLabel(trainUi.sourceLabel)),
         overline = stringResource(R.string.athlete_activity_overline),
         testTag = "athlete_activity",
         floatingAlignment = Alignment.BottomCenter,
@@ -311,10 +312,12 @@ fun ActivityScreen(
                                 .testTag("activity_outdoor_phase")
                                 .semantics { contentDescription = statusLine },
                         )
+                        // Test hook only (raw enum for instrumented tests); zero size, never shown.
                         Text(
                             outdoorState.phase.name,
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier
+                                .size(0.dp)
                                 .testTag("outdoor_phase_value")
                                 .semantics { contentDescription = outdoorState.phase.name },
                         )
@@ -322,6 +325,7 @@ fun ActivityScreen(
                             outdoorState.acceptedPoints.toString(),
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier
+                                .size(0.dp)
                                 .testTag("outdoor_accepted_points")
                                 .semantics {
                                     contentDescription = outdoorState.acceptedPoints.toString()
@@ -763,13 +767,13 @@ fun ActivityScreen(
                         }
                         complete?.snapshot?.conversions?.forEach { conv ->
                             Text(
-                                "${AscendCopy.t(locale.bcp47, conv.headlineKey)} · ${if (conv.demoLabeled) "LOCAL_DEMO" else ""}",
+                                "${AscendCopy.t(locale.bcp47, conv.headlineKey)} · ${if (conv.demoLabeled) stringResource(R.string.athlete_source_demo) else ""}",
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
                         complete?.snapshot?.segments?.forEach { seg ->
                             Text(
-                                "${AscendCopy.t(locale.bcp47, seg.nameKey)} · ${seg.distanceKm} km · LOCAL_DEMO",
+                                "${AscendCopy.t(locale.bcp47, seg.nameKey)} · ${seg.distanceKm} km · ${stringResource(R.string.athlete_source_demo)}",
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.testTag("ascend_segment_demo"),
                             )
@@ -911,4 +915,11 @@ private fun mapModeLabel(mode: EliteMapMode): String = when (mode) {
     EliteMapMode.PACE -> stringResource(R.string.athlete_map_mode_pace)
     EliteMapMode.HEART_RATE -> stringResource(R.string.athlete_map_mode_heart_rate)
     EliteMapMode.ELEVATION -> stringResource(R.string.athlete_map_mode_elevation)
+}
+
+/** Source chips show words, not wire ids (LOCAL_DEMO -> "demonstração"). */
+@Composable
+internal fun humanSourceLabel(source: String): String = when {
+    source.equals("LOCAL_DEMO", ignoreCase = true) -> stringResource(R.string.athlete_source_demo)
+    else -> source
 }

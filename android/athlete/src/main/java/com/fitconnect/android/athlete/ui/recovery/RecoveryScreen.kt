@@ -1,5 +1,7 @@
 package com.fitconnect.android.athlete.ui.recovery
 
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -59,8 +61,7 @@ fun RecoveryScreen() {
             item {
                 EliteCard {
                     Text(
-                        "CALCULATED from LOCAL_DEMO vitals — not a medical diagnosis. " +
-                            "Body state uses Performance Intelligence (RESTORE / READY / STRAINED).",
+                        stringResource(R.string.athlete_recovery_demo_disclaimer),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }

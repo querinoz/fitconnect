@@ -108,7 +108,7 @@
     <!-- Community feed, composer and create-post sheet -->
     <string name="athlete_community_title">Community</string>
     <string name="athlete_community_subtitle_media">Squad · media feed</string>
-    <string name="athlete_community_subtitle_demo">LOCAL_DEMO community · seed feed</string>
+    <string name="athlete_community_subtitle_demo">Demo community · sample feed</string>
     <string name="athlete_community_subtitle_remote">Remote community · /api/v1/community</string>
     <string name="athlete_community_subtitle_fail_closed">Community fail-closed</string>
     <string name="athlete_community_chip_for_you">For you</string>
@@ -163,18 +163,18 @@
     <string name="athlete_settings_overline">ATHLETE OS · PREFS</string>
     <string name="athlete_settings_sys">SETTINGS COMMAND</string>
     <string name="athlete_settings_header_body">Appearance, language, notifications, and account controls.</string>
-    <string name="athlete_settings_fcm_status">PENDING_HUMAN for FCM prod</string>
+    <string name="athlete_settings_fcm_status">Production push notifications not configured yet</string>
     <string name="athlete_settings_honeycomb">Honeycomb atmosphere</string>
     <string name="athlete_settings_honeycomb_body">Subtle mesh at 6% Volt on the Athlete OS floor. Off is a flat floor. No full intensity — anti-casino.</string>
     <string name="athlete_settings_hc_body">When enabled, completed guided workouts can be written to Health Connect. Off by default — FitConnect never writes silently.</string>
     <string name="athlete_settings_hc_a11y">Write completed workouts to Health Connect</string>
     <string name="athlete_settings_notifications">Notifications</string>
-    <string name="athlete_settings_notifications_body">Push uses FCM when google-services.json is present. Device delivery remains PENDING_HUMAN until Firebase Console + Play credentials exist.</string>
+    <string name="athlete_settings_notifications_body">Push notifications use FCM when the Firebase configuration is present. Device delivery is waiting on Firebase Console and Play credentials.</string>
     <string name="athlete_settings_open_alerts">Open alerts</string>
     <string name="athlete_settings_haptics">ASCEND haptics</string>
     <string name="athlete_settings_progression">ASCEND progression notifications</string>
     <string name="athlete_settings_delete_title">Account deletion</string>
-    <string name="athlete_settings_delete_body">Removes FitConnect app identity and Strava tokens for this user. Firebase Auth user deletion remains PENDING_HUMAN. LOCAL_DEMO accounts are refused.</string>
+    <string name="athlete_settings_delete_body">Removes the FitConnect app identity and Strava tokens for this user. Firebase Auth deletion is completed by the team. Demo accounts cannot be deleted.</string>
     <string name="athlete_settings_delete_confirm">Confirm DELETE</string>
     <string name="athlete_settings_delete_request">Request account deletion</string>
     <string name="athlete_settings_delete_denied">Deletion denied</string>
@@ -550,7 +550,7 @@ HR: %5$s</string>
     <string name="athlete_activity_share_title">Share session</string>
     <string name="athlete_activity_ai_insight">AI INSIGHT · RECOMMENDED: review pace vs zone 3. Not medical advice.</string>
     <string name="athlete_activity_production">PRODUCTION</string>
-    <string name="athlete_activity_production_body">FusedLocation LIVE GPS is not claimed in LOCAL_DEMO. Emulator geo inject is GPS.EMULATOR. Health Services HR is UNAVAILABLE on this host unless probed AVAILABLE.</string>
+    <string name="athlete_activity_production_body">In demo mode, live GPS is never presented as real. On the emulator the location is simulated. Health Services heart rate only appears when the device provides it.</string>
     <string name="athlete_activity_watch_feed">WATCH FEED</string>
     <string name="athlete_activity_watch_none">No Data Layer packets. Pairing requires a reachable FitConnect Wear node.</string>
     <string name="athlete_activity_gps_simulated_copy">GPS: simulated QA route (not hardware)</string>
@@ -590,9 +590,9 @@ HR: %5$s</string>
     <!-- Training extras (increment 6b) -->
     <string name="athlete_telemetry_live_metrics">LIVE METRICS</string>
     <string name="athlete_monitor_live">LIVE TELEMETRY</string>
-    <string name="athlete_monitor_countdown">SYS.COUNTDOWN</string>
+    <string name="athlete_monitor_countdown">COUNTDOWN</string>
     <string name="athlete_monitor_paused">PAUSED</string>
-    <string name="athlete_monitor_finish">SYS.FINISH</string>
+    <string name="athlete_monitor_finish">FINISHING</string>
     <string name="athlete_monitor_complete">COMPLETE</string>
     <string name="athlete_monitor_idle">IDLE</string>
     <string name="athlete_monitor_title">LIVE MONITOR · %1$s</string>
@@ -915,4 +915,24 @@ HR: %5$s</string>
     <string name="zenith_radial_settings">Settings</string>
     <string name="zenith_radial_insights">Insights</string>
     <string name="zenith_radial_recovery">Recovery</string>
+    <!-- Phase 1 bug fixes: human labels instead of raw enums -->
+    <string name="athlete_source_demo">demo</string>
+    <string name="athlete_settings_push_pending">Push not configured</string>
+    <string name="athlete_profile_honeycomb_off">Honeycomb · off</string>
+    <string name="athlete_profile_honeycomb_subtle">Honeycomb · subtle</string>
+    <string name="athlete_device_state_available">Available</string>
+    <string name="athlete_device_state_unavailable">Unavailable</string>
+    <string name="athlete_device_state_connected">Connected</string>
+    <string name="athlete_device_state_disconnected">Disconnected</string>
+    <string name="athlete_device_state_permission_required">Permission required</string>
+    <string name="athlete_device_state_permission_denied">Permission denied</string>
+    <string name="athlete_device_state_auth_expired">Sign-in expired</string>
+    <string name="athlete_device_state_error">Error</string>
+    <string name="athlete_recovery_demo_disclaimer">Calculated from demo vitals — not a medical diagnosis. Body state uses Performance Intelligence (restore, ready, strained).</string>
+    <string name="athlete_sports_catalog_demo">Metrics catalog · demo</string>
+    <string name="athlete_telemetry_providers_header">Providers · demo data — Garmin, WHOOP and Oura production APIs await partner approval</string>
+    <string name="athlete_telemetry_last_sync">last synced %1$d min ago</string>
+    <string name="athlete_telemetry_never_synced">never synced</string>
+    <string name="athlete_telemetry_sync_now">Sync now</string>
+    <string name="athlete_telemetry_connect">Connect</string>
 </resources>

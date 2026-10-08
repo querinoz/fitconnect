@@ -58,7 +58,10 @@
     <string name="eos_map_recenter">Recentrar</string>
     <string name="eos_map_recenter_a11y">Recentrar o mapa na localização atual</string>
     <string name="eos_map_tiles_unavailable">Mosaicos do mapa indisponíveis · a mostrar o traçado local</string>
-    <string name="eos_map_summary">Percurso com %1$d pontos. %2$s. %3$s. %4$s. %5$s.</string>
+    <plurals name="eos_map_summary">
+        <item quantity="one">Percurso com %1$d ponto. %2$s. %3$s. %4$s. %5$s.</item>
+        <item quantity="other">Percurso com %1$d pontos. %2$s. %3$s. %4$s. %5$s.</item>
+    </plurals>
     <string name="eos_map_distance_unavailable">distância indisponível</string>
     <string name="eos_map_duration_unavailable">duração indisponível</string>
     <string name="eos_map_speed_unavailable">velocidade indisponível</string>

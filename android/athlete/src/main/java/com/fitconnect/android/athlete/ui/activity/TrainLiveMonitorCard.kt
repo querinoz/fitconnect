@@ -60,7 +60,7 @@ fun TrainLiveMonitorCard(
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
                         EosGlassBadge(
-                            text = sourceLabel,
+                            text = humanSourceLabel(sourceLabel),
                             modifier = Modifier.weight(1f, fill = false),
                             contentColor = EosNeumorphicColors.TextPrimary,
                         )
@@ -85,7 +85,7 @@ fun TrainLiveMonitorCard(
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
                         EosGlassBadge(
-                            text = sourceLabel,
+                            text = humanSourceLabel(sourceLabel),
                             contentColor = EosNeumorphicColors.TextPrimary,
                         )
                         EosGlassBadge(
@@ -96,14 +96,7 @@ fun TrainLiveMonitorCard(
                 }
             }
             EliteSysLabel(stringResource(R.string.athlete_monitor_title, workoutSportLabel(sport).uppercase()))
-            if (sessionId.isNotBlank()) {
-                Text(
-                    stringResource(R.string.athlete_monitor_session, sessionId),
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            // The session UUID is an internal id; it is no longer printed on the card.
             if (!liveSession) {
                 Text(
                     "—",

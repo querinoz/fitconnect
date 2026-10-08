@@ -1,5 +1,7 @@
 package com.fitconnect.android.ui.auth
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
@@ -242,18 +244,23 @@ private fun IdentityBody(
                 onSubmit = { email, password, _ -> viewModel.signInEmail(email, password) },
             )
             Spacer(modifier = Modifier.height(EliteSpace.Md))
-            Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
+            // Equal-width, equal-height pair: unweighted, the second button was squeezed into a
+            // narrow column and wrapped "Criar conta" into a tall pill.
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
+            ) {
                 EliteButton(
                     label = stringResource(R.string.auth_forgot_link),
                     variant = EliteButtonVariant.Ghost,
                     onClick = { viewModel.setMode(AuthFormMode.FORGOT) },
-                    modifier = Modifier.testTag("auth_forgot_link"),
+                    modifier = Modifier.weight(1f).fillMaxHeight().testTag("auth_forgot_link"),
                 )
                 EliteButton(
                     label = stringResource(R.string.auth_signup_link),
                     variant = EliteButtonVariant.Ghost,
                     onClick = { viewModel.setMode(AuthFormMode.EMAIL_REGISTER) },
-                    modifier = Modifier.testTag("auth_signup_link"),
+                    modifier = Modifier.weight(1f).fillMaxHeight().testTag("auth_signup_link"),
                 )
             }
             if (showIdentityCore) {

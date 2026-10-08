@@ -22,12 +22,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import kotlinx.coroutines.delay
 import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.shared.geo.RoutePoint
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
+import org.maplibre.android.maps.MapLibreMapOptions
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.layers.CircleLayer
@@ -47,6 +49,9 @@ import org.maplibre.geojson.Point
 object FitConnectMapStyles {
     /** Same dark OpenFreeMap style as web (`packages/maps`). */
     const val OPENFREEMAP_DARK = "https://tiles.openfreemap.org/styles/dark"
+
+    /** If the style has not rendered by then, the caller falls back to the canvas route map. */
+    const val STYLE_LOAD_TIMEOUT_MS = 10_000L
 }
 
 private const val SOURCE_ROUTE = "fc-route"
@@ -95,7 +100,12 @@ fun MapLibreRouteMap(
                 // DisposableEffect, so MapLibre must be initialised here as well or MapView throws
                 // MapLibreConfigurationException the first time a route map appears mid-session.
                 runCatching { MapLibre.getInstance(ctx.applicationContext) }
-                MapView(ctx).also { view ->
+                // Floor-coloured load surface (MapLibre's default is a light beige that showed as a
+                // blank card on dark glass) and TextureView so the map composites inside Compose.
+                val options = MapLibreMapOptions.createFromAttributes(ctx)
+                    .foregroundLoadColor((EliteSurfaceColors.FLOOR and 0xFFFFFFFFL).toInt())
+                    .textureMode(true)
+                MapView(ctx, options).also { view ->
                     mapView = view
                     view.onCreate(null)
                     view.addOnDidFailLoadingMapListener { error ->
@@ -154,6 +164,11 @@ fun MapLibreRouteMap(
             view.onDestroy()
             mapView = null
         }
+    }
+
+    LaunchedEffect(Unit) {
+        delay(FitConnectMapStyles.STYLE_LOAD_TIMEOUT_MS)
+        if (!styleReady) onMapFailed?.invoke("style_load_timeout")
     }
 
     LaunchedEffect(points.size, follow, completed, styleReady) {

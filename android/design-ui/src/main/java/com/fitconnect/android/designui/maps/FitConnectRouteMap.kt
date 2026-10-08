@@ -23,6 +23,7 @@ import com.fitconnect.android.designui.components.EliteButton
 import com.fitconnect.android.designui.components.EliteButtonVariant
 import com.fitconnect.android.designui.components.EliteChip
 import com.fitconnect.shared.geo.RoutePoint
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.designui.R
 
@@ -56,8 +57,9 @@ fun FitConnectRouteMap(
         EliteRouteVertex(it.latitude, it.longitude, altitudeM = it.altitudeM)
     }
     // Same parts as RouteCameraLogic.summaryText, rendered with localized words.
-    val a11y = stringResource(
-        R.string.eos_map_summary,
+    val a11y = pluralStringResource(
+        R.plurals.eos_map_summary,
+        points.size,
         points.size,
         distanceM?.let { "%.2f km".format(it / 1000.0) } ?: stringResource(R.string.eos_map_distance_unavailable),
         durationMs?.let { RouteCameraLogic.formatDuration(it) } ?: stringResource(R.string.eos_map_duration_unavailable),

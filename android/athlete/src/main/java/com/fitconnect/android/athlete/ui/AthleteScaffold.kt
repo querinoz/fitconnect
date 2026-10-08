@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dashboard
@@ -390,7 +391,10 @@ fun AthleteOsApp(
                     WindowInsetsSides.Horizontal + WindowInsetsSides.Top,
                 ),
                 topBar = {
-                    Column(modifier = Modifier.fillMaxWidth()) {
+                    // Only emit a top bar when it has content: an empty Column still counts as a
+                    // top bar for Material3 Scaffold, which then drops the status-bar inset and
+                    // screens without the premium header drew under the status bar.
+                    if (!online || showHeader) Column(modifier = Modifier.fillMaxWidth().statusBarsPadding()) {
                         if (!online) {
                             EliteOfflineBanner(
                                 cacheLabel = cacheStamp?.let { "CACHE $it" } ?: "CACHE UNAVAILABLE",

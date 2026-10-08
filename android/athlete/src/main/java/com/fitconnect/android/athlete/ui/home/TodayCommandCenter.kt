@@ -180,7 +180,7 @@ fun TodaySessionHeroSection(
     EliteSessionHeroCard(
         title = title,
         subtitle = subtitle,
-        metaLeft = if (session?.isDemo == true && !hideDemoMeta) "LOCAL_DEMO" else stringResource(R.string.athlete_home_session_meta),
+        metaLeft = if (session?.isDemo == true && !hideDemoMeta) stringResource(R.string.athlete_source_demo) else stringResource(R.string.athlete_home_session_meta),
         metaRight = stringResource(R.string.athlete_home_session_when_ready),
         ctaLabel = stringResource(R.string.athlete_home_session_start),
         onCta = {

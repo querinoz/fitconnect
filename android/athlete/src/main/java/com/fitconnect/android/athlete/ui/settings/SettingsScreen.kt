@@ -187,7 +187,7 @@ fun SettingsScreen(
                         variant = EliteButtonVariant.Secondary,
                         onClick = onOpenNotifications,
                     )
-                    HexStatus("PENDING_HUMAN")
+                    HexStatus(stringResource(R.string.athlete_settings_push_pending))
                     Text(stringResource(R.string.athlete_settings_haptics), style = MaterialTheme.typography.titleSmall)
                     EliteSwitch(
                         checked = prefs.hapticsEnabled,

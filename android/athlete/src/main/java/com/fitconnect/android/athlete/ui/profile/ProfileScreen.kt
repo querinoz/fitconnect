@@ -399,7 +399,9 @@ fun ProfileScreen(
                     EliteSettingsRow(
                         title = stringResource(R.string.athlete_profile_appearance),
                         icon = Icons.Outlined.Palette,
-                        trailing = "HONEYCOMB · ${honeycomb.name}",
+                        trailing = stringResource(
+                            if (honeycomb.name == "OFF") R.string.athlete_profile_honeycomb_off else R.string.athlete_profile_honeycomb_subtle,
+                        ),
                         onClick = onOpenSettings,
                     )
                     EliteSettingsRow(
@@ -520,7 +522,7 @@ fun ProfileScreen(
                 EliteStack(spacing = EliteSpace.Sm) {
                     Text(device.displayName, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        stringResource(R.string.athlete_profile_device_state, device.state.name, device.readableMetricCount),
+                        stringResource(R.string.athlete_profile_device_state, providerStateLabel(device.state), device.readableMetricCount),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -617,3 +619,18 @@ private fun achievementDomain(category: AchievementCategory) = when (category) {
     AchievementCategory.COACHING,
     -> EliteSurfaceColors.PATENT_STEEL.toColor()
 }
+
+/** Localized provider connection state (never the raw enum). */
+@Composable
+internal fun providerStateLabel(state: ProviderConnectionState): String = stringResource(
+    when (state) {
+        ProviderConnectionState.AVAILABLE -> R.string.athlete_device_state_available
+        ProviderConnectionState.UNAVAILABLE -> R.string.athlete_device_state_unavailable
+        ProviderConnectionState.CONNECTED -> R.string.athlete_device_state_connected
+        ProviderConnectionState.DISCONNECTED -> R.string.athlete_device_state_disconnected
+        ProviderConnectionState.PERMISSION_REQUIRED -> R.string.athlete_device_state_permission_required
+        ProviderConnectionState.PERMISSION_DENIED -> R.string.athlete_device_state_permission_denied
+        ProviderConnectionState.AUTH_EXPIRED -> R.string.athlete_device_state_auth_expired
+        ProviderConnectionState.ERROR -> R.string.athlete_device_state_error
+    },
+)
