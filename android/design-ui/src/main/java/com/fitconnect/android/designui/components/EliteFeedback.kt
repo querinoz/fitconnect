@@ -27,6 +27,8 @@ import com.fitconnect.android.designui.atmosphere.HoneycombMesh
 import com.fitconnect.android.designui.atmosphere.LocalHoneycombEmptyBoost
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 @Composable
 fun EliteEmptyState(
@@ -71,7 +73,7 @@ fun EliteEmptyState(
                 style = Stroke(width = 2.dp.toPx()),
             )
         }
-        EliteSysLabel("EMPTY")
+        EliteSysLabel(stringResource(R.string.eos_empty_label))
         Text(title, style = MaterialTheme.typography.headlineMedium)
         Text(
             body,

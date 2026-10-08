@@ -46,6 +46,9 @@ import com.fitconnect.android.sports.intelligence.HonestMetric
 import com.fitconnect.android.sports.intelligence.SessionHonestyBundle
 import com.fitconnect.android.sports.intelligence.SportIntelligenceCatalog
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
 
 @Composable
 fun HomeScreen(
@@ -159,16 +162,16 @@ fun HomeScreen(
         }
         val readinessUi = todayUi
         AthleteScreenScaffold(
-            title = home.greeting,
-            subtitle = "How you are · what to do · what changed",
-            overline = "TODAY",
+            title = AthleteCopy.greeting(home.greeting),
+            subtitle = stringResource(R.string.athlete_home_subtitle),
+            overline = stringResource(R.string.athlete_home_overline),
             testTag = "athlete_home",
             showTitle = false,
             floating = null,
         ) {
             item {
                 TodayEditorialHeader(
-                    greeting = home.greeting,
+                    greeting = AthleteCopy.greeting(home.greeting),
                     identityBadge = if (container.platform.config.visualQaChromeDiet) {
                         null
                     } else {
@@ -185,7 +188,7 @@ fun HomeScreen(
                     item {
                         EliteCard(variant = EliteCardVariant.Metric) {
                             Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
-                                EliteSysLabel("NEEDS ATTENTION")
+                                EliteSysLabel(stringResource(R.string.athlete_home_needs_attention))
                                 home.readiness.warnings.forEach { warning ->
                                     Text(warning, color = MaterialTheme.colorScheme.error)
                                 }
@@ -197,27 +200,27 @@ fun HomeScreen(
                     TodayDualRingSection(
                         readinessPercent = ui.readinessPercent.value,
                         loadNormalized = ui.load.value,
-                        readinessStatus = if (ui.readinessPercent.value >= 70) "STATUS: EXCELLENT" else "STATUS: BUILD",
-                        loadStatus = if (ui.load.value <= 0.8f) "LOAD: OPTIMAL" else "LOAD: HIGH",
-                        recoveryCaption = "RECOVERY: ${ui.sleepLabel.value.ifBlank { "—" }}",
-                        activityCaption = if (ui.load.value >= 0.7f) "ACTIVITY: HIGH" else "ACTIVITY: STEADY",
+                        readinessStatus = stringResource(if (ui.readinessPercent.value >= 70) R.string.athlete_home_status_excellent else R.string.athlete_home_status_build),
+                        loadStatus = stringResource(if (ui.load.value <= 0.8f) R.string.athlete_home_load_optimal else R.string.athlete_home_load_high),
+                        recoveryCaption = stringResource(R.string.athlete_home_recovery_caption, ui.sleepLabel.value.ifBlank { "—" }),
+                        activityCaption = stringResource(if (ui.load.value >= 0.7f) R.string.athlete_home_activity_high else R.string.athlete_home_activity_steady),
                     )
                 }
                 item {
                     val readiness = ui.readinessPercent.value.coerceIn(0, 100)
                     EliteTelemetryInsight(
-                        label = "READINESS",
+                        label = stringResource(R.string.athlete_home_readiness_label),
                         value = "$readiness",
                         unit = "/100",
-                        trend = home.readiness.recommendation.takeIf { it.isNotBlank() },
-                        context = "Sleep ${ui.sleepLabel.value.ifBlank { "—" }} · load ${(ui.load.value * 100).toInt()}%",
+                        trend = home.readiness.recommendation.takeIf { it.isNotBlank() }?.let { AthleteCopy.engineLine(it) },
+                        context = stringResource(R.string.athlete_home_readiness_context, ui.sleepLabel.value.ifBlank { "—" }, (ui.load.value * 100).toInt()),
                         insight = when {
-                            readiness >= 70 -> "Recovery supports high-intensity training today."
-                            readiness >= 45 -> "Keep intensity moderate; prioritize quality over volume."
-                            else -> "Favor recovery and mobility before hard sessions."
+                            readiness >= 70 -> stringResource(R.string.athlete_home_insight_high)
+                            readiness >= 45 -> stringResource(R.string.athlete_home_insight_moderate)
+                            else -> stringResource(R.string.athlete_home_insight_low)
                         },
                         demo = ui.isAnyDemo,
-                        actionLabel = "Open recovery",
+                        actionLabel = stringResource(R.string.athlete_home_open_recovery),
                         onAction = onOpenRecovery,
                     )
                 }
@@ -238,10 +241,10 @@ fun HomeScreen(
             }
             item {
                 EliteCard(onClick = onOpenNutrition) {
-                    EliteSysLabel("NUTRITION · SNAPSHOT")
-                    Text("Open Nutrition domain", style = MaterialTheme.typography.titleMedium)
+                    EliteSysLabel(stringResource(R.string.athlete_home_nutrition_snapshot))
+                    Text(stringResource(R.string.athlete_home_open_nutrition), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "CTA only — diary lives under Nutrition, not Dashboard.",
+                        stringResource(R.string.athlete_home_nutrition_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -250,7 +253,7 @@ fun HomeScreen(
             item {
                 TodaySessionHeroSection(
                     session = recentSessions.firstOrNull(),
-                    recommendation = home.readiness.recommendation,
+                    recommendation = AthleteCopy.engineLine(home.readiness.recommendation),
                     onStart = onOpenActivity,
                     onOpenSession = { sessionId ->
                         if (sessionId.startsWith("demo:")) {
@@ -264,13 +267,13 @@ fun HomeScreen(
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                     EliteButton(
-                        label = "TRAIN",
+                        label = stringResource(R.string.athlete_home_btn_train),
                         onClick = onOpenActivity,
                         variant = EliteButtonVariant.Primary,
                         modifier = Modifier.weight(1f),
                     )
                     EliteButton(
-                        label = "NUTRITION",
+                        label = stringResource(R.string.athlete_home_btn_nutrition),
                         onClick = onOpenNutrition,
                         variant = EliteButtonVariant.Secondary,
                         modifier = Modifier.weight(1f),
@@ -280,7 +283,7 @@ fun HomeScreen(
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                     EliteButton(
-                        label = "PROGRAMS",
+                        label = stringResource(R.string.athlete_home_btn_programs),
                         onClick = onOpenPrograms,
                         variant = EliteButtonVariant.Secondary,
                         modifier = Modifier.weight(1f),

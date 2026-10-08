@@ -38,4 +38,47 @@
     <string name="eos_experience_become_coach">TORNAR-ME COACH</string>
     <string name="eos_experience_switching_athlete">A mudar para atleta…</string>
     <string name="eos_experience_switching_coach">A mudar para coach…</string>
+    <!-- Route map copy (increment 6a) -->
+    <string name="eos_map_title">Mapa</string>
+    <string name="eos_map_body">Visualização do percurso</string>
+    <string name="eos_map_permission_title">Permissão de localização negada</string>
+    <string name="eos_map_permission_body">Permite a localização para gravar GPS ao ar livre. A FitConnect não inventa coordenadas.</string>
+    <string name="eos_map_gps_title">GPS indisponível</string>
+    <string name="eos_map_gps_body">Ainda sem posição. O percurso fica vazio até chegar uma posição real; nunca é simulado em produção.</string>
+    <string name="eos_map_unavailable_title">Mapa indisponível</string>
+    <string name="eos_map_timeout_body">O traçado não carregou a tempo. Tenta de novo ou continua sem mapa.</string>
+    <string name="eos_map_failed_body">O traçado não carregou. Tenta de novo ou continua sem mapa.</string>
+    <string name="eos_map_activity_route">Percurso da atividade</string>
+    <string name="eos_map_empty_title">A tua primeira sessão desenha este mapa.</string>
+    <string name="eos_map_empty_body">É preciso um traçado GPS gravado. Os percursos nunca são inventados.</string>
+    <string name="eos_map_start_session">Iniciar sessão</string>
+    <string name="eos_map_try_again">Tentar de novo</string>
+    <string name="eos_map_gps_quality_a11y">Qualidade do GPS: %1$s</string>
+    <string name="eos_map_following">A seguir</string>
+    <string name="eos_map_recenter">Recentrar</string>
+    <string name="eos_map_recenter_a11y">Recentrar o mapa na localização atual</string>
+    <string name="eos_map_tiles_unavailable">Mosaicos do mapa indisponíveis · a mostrar o traçado local</string>
+    <string name="eos_map_summary">Percurso com %1$d pontos. %2$s. %3$s. %4$s. %5$s.</string>
+    <string name="eos_map_distance_unavailable">distância indisponível</string>
+    <string name="eos_map_duration_unavailable">duração indisponível</string>
+    <string name="eos_map_speed_unavailable">velocidade indisponível</string>
+    <!-- Patent and tier progress (increment 6a) -->
+    <string name="eos_patent_none_a11y">ainda sem patente</string>
+    <string name="eos_patent_a11y">patente %1$s, grau %2$d</string>
+    <string name="eos_patent_sessions_to_grade">%1$s sessões até ao grau %2$s</string>
+    <string name="eos_patent_sessions_to_patent">%1$s sessões até %2$s</string>
+    <string name="eos_patent_days_to_patent">%1$s dias até %2$s</string>
+    <string name="eos_patent_ready">%1$s pronto</string>
+    <string name="eos_patent_held">%1$s alcançado</string>
+    <string name="eos_patent_toward">Rumo a %1$s</string>
+    <string name="eos_patent_first_sessions">As primeiras sessões desbloqueiam %1$s</string>
+    <string name="eos_patent_consistency_unmeasured">Consistência não medida, nunca inventada</string>
+    <!-- Chip accessibility (increment 6a) -->
+    <string name="eos_chip_action_a11y">Ação: %1$s</string>
+    <!-- Shared cards and headers (increment 6a) -->
+    <string name="eos_demo_data_a11y">Dados de demonstração</string>
+    <string name="eos_session_hero_a11y">Sessão de hoje. %1$s. %2$s. Toca duas vezes para %3$s</string>
+    <string name="eos_session_hero_label">HOJE · SESSÃO</string>
+    <string name="eos_empty_label">VAZIO</string>
+    <string name="eos_home_a11y">Início FitConnect</string>
 </resources>

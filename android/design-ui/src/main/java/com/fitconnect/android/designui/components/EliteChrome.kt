@@ -51,6 +51,8 @@ import com.fitconnect.android.designui.theme.EliteRadius
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.reduceMotionEnabled
 import com.fitconnect.android.foundation.a11y.Accessibility
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 @Composable
 fun EliteDivider(modifier: Modifier = Modifier) {
@@ -89,6 +91,7 @@ fun EliteChip(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val reduceMotion = reduceMotionEnabled()
+    val chipA11y = contentDescription ?: stringResource(R.string.eos_chip_action_a11y, label)
     val scale by animateFloatAsState(
         targetValue = if (!reduceMotion && pressed) 0.94f else 1f,
         animationSpec = spring(dampingRatio = 0.72f, stiffness = 480f),
@@ -150,7 +153,7 @@ fun EliteChip(
             )
             .padding(horizontal = EliteSpace.Lg, vertical = EliteSpace.Sm)
             .semantics {
-                this.contentDescription = contentDescription ?: "Action $label"
+                this.contentDescription = chipA11y
             },
         contentAlignment = Alignment.Center,
     ) {

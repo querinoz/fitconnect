@@ -22,6 +22,9 @@ import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.a11y.Accessibility
 import com.fitconnect.android.sports.intelligence.HonestyStatus
 import com.fitconnect.android.sports.intelligence.TodaySessionRecommendation
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
 
 /**
  * TODAY sport-intelligence session card — sport, type, intent, honest readiness, duration, START.
@@ -33,24 +36,29 @@ fun TodaySportSessionCard(
     onStart: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val profileName = recommendation.sportId.value.replace('_', ' ')
-        .replaceFirstChar { it.uppercase() }
+    // Labels are rendered from stable ids (sport id, session type, honesty status), not engine English.
+    val profileName = AthleteCopy.sport(recommendation.sportId.value)
+    val sessionTypeLabel = AthleteCopy.sessionType(recommendation.sessionType)
+    val intentLabel = AthleteCopy.sessionIntent(recommendation.sessionType, recommendation.honesty.readiness)
     val readinessText = when (recommendation.honesty.readiness.status) {
         HonestyStatus.AVAILABLE ->
-            "Readiness ${recommendation.honesty.readinessDisplay()}"
+            stringResource(R.string.athlete_home_readiness_value, recommendation.honesty.readinessDisplay())
         else ->
-            "Readiness ${recommendation.honesty.readiness.label()}"
+            stringResource(R.string.athlete_home_readiness_value, AthleteCopy.honesty(recommendation.honesty.readiness.status))
     }
+    val minutesLabel = stringResource(R.string.athlete_home_minutes, recommendation.estimatedDurationMin)
+    val reasonLabel = stringResource(R.string.athlete_home_session_reason, profileName, sessionTypeLabel)
+    val startA11y = stringResource(R.string.athlete_home_start_a11y, profileName)
     val a11y = buildString {
         append(profileName)
         append(" · ")
-        append(recommendation.sessionType)
+        append(sessionTypeLabel)
         append(" · ")
-        append(recommendation.intent)
+        append(intentLabel)
         append(" · ")
         append(readinessText)
         append(" · ")
-        append("${recommendation.estimatedDurationMin} min")
+        append(minutesLabel)
     }
 
     EosPremiumCard(
@@ -63,39 +71,39 @@ fun TodaySportSessionCard(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
         ) {
-            EliteSysLabel("TODAY · SPORT SESSION")
+            EliteSysLabel(stringResource(R.string.athlete_home_sport_session))
             Text(
                 text = profileName,
                 style = MaterialTheme.typography.titleLarge,
             )
             Text(
-                text = recommendation.sessionType.replace('_', ' '),
+                text = sessionTypeLabel,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = recommendation.intent,
+                text = intentLabel,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                 HexStatus(readinessText.uppercase())
-                HexStatus("${recommendation.estimatedDurationMin} MIN")
+                HexStatus(stringResource(R.string.athlete_home_minutes_upper, recommendation.estimatedDurationMin))
             }
             Text(
-                text = recommendation.primaryReason(),
+                text = reasonLabel,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             EliteButton(
-                label = "START",
+                label = stringResource(R.string.athlete_home_start),
                 onClick = onStart,
                 variant = EliteButtonVariant.Primary,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = Accessibility.PREFERRED_TOUCH_TARGET_DP.dp)
                     .testTag("today_sport_session_start"),
-                contentDescription = "Start today's $profileName session",
+                contentDescription = startA11y,
             )
         }
     }

@@ -54,6 +54,11 @@ class StringResourcesParityTest {
         val designUi = keys("design-ui", "values")
         assertEquals("Idioma da interface", designUi["eos_language_title"])
         assertEquals("Escuro", designUi["eos_appearance_dark"])
+        assertEquals("A tua primeira sessão desenha este mapa.", designUi["eos_map_empty_title"])
+        assertEquals("Rumo a %1\$s", designUi["eos_patent_toward"])
+        assertEquals("PRONTIDÃO", athlete["athlete_home_readiness_label"])
+        assertEquals("Pesquisar spots, cidades, percursos", athlete["athlete_map_search"])
+        assertEquals("Vídeo", athlete["athlete_post_kind_video"])
     }
 
     /**
@@ -62,7 +67,7 @@ class StringResourcesParityTest {
      */
     @Test
     fun localizedScreensHaveNoHardCodedCopy() {
-        val allowed = setOf("FitConnect", "Health Connect", "SYS.FEED")
+        val allowed = setOf("FitConnect", "Health Connect", "HEALTH CONNECT", "SYS.FEED", "HRV")
         val files = listOf(
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/feed/FeedScreen.kt",
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/community/CommunityScreen.kt",
@@ -74,6 +79,19 @@ class StringResourcesParityTest {
             "design-ui/src/main/java/com/fitconnect/android/designui/components/EliteAppearance.kt",
             "design-ui/src/main/java/com/fitconnect/android/designui/components/EliteLanguage.kt",
             "design-ui/src/main/java/com/fitconnect/android/designui/identity/ActiveExperienceSwitcher.kt",
+            // Increment 6a: dashboard, map, tier progress.
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HomeScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodayCommandCenter.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodayEditorialHeader.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodayMetricStrip.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodaySessionCarousel.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodaySportSessionCard.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodayStreakBar.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HealthConnectStatusCard.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/map/SportsIntelligenceMapScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/map/SpotBottomSheet.kt",
+            "design-ui/src/main/java/com/fitconnect/android/designui/maps/FitConnectRouteMap.kt",
+            "design-ui/src/main/java/com/fitconnect/android/designui/components/ElitePatent.kt",
         )
         val copy = Regex(
             """(?:Text\(\s*|(?:text|label|title|subtitle|actionLabel|sysLabel|contentDescription) = |EliteSysLabel\()"([A-Za-z][^"$]*)"""",

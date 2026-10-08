@@ -42,6 +42,8 @@ import com.fitconnect.android.designui.theme.EliteElevation
 import com.fitconnect.android.designui.theme.EliteMonoTextStyle
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 @Composable
 fun TodayWeekProgressSection(
@@ -52,10 +54,10 @@ fun TodayWeekProgressSection(
 ) {
     EliteWeekProgressHero(
         progressPercent = readinessPercent.coerceIn(0, 100),
-        title = "This week performance",
+        title = stringResource(R.string.athlete_home_week_title),
         leftLabel = "HRV",
         leftValue = hrvLabel,
-        rightLabel = "LOAD",
+        rightLabel = stringResource(R.string.athlete_home_load_short),
         rightValue = loadLabel,
         modifier = modifier,
     )
@@ -90,12 +92,12 @@ fun TodayDualRingSection(
                 EliteInstrumentRing(
                     progress = readinessPercent / 100f,
                     diameter = 112.dp,
-                    contentDescription = "Readiness $readinessPercent percent",
+                    contentDescription = stringResource(R.string.athlete_home_readiness_ring_a11y, readinessPercent),
                     trackColor = volt,
                     pulsing = readinessPercent in 1..99,
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Readiness", style = MaterialTheme.typography.labelSmall)
+                        Text(stringResource(R.string.athlete_home_readiness_ring), style = MaterialTheme.typography.labelSmall)
                         Text(
                             "$readinessPercent%",
                             style = MaterialTheme.typography.titleLarge,
@@ -118,12 +120,12 @@ fun TodayDualRingSection(
                 EliteInstrumentRing(
                     progress = loadPct / 100f,
                     diameter = 112.dp,
-                    contentDescription = "Load $loadPct percent",
+                    contentDescription = stringResource(R.string.athlete_home_load_ring_a11y, loadPct),
                     trackColor = telemetry,
                     pulsing = loadPct in 1..99,
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Load", style = MaterialTheme.typography.labelSmall)
+                        Text(stringResource(R.string.athlete_home_load_ring), style = MaterialTheme.typography.labelSmall)
                         Text(
                             "$loadPct%",
                             style = MaterialTheme.typography.titleLarge,
@@ -152,13 +154,13 @@ fun TodayQuickAccessSection(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
     ) {
-        EliteSysLabel("QUICK ACCESS")
+        EliteSysLabel(stringResource(R.string.athlete_home_quick_access))
         EliteQuickAccessRail(
             items = listOf(
-                EliteQuickAccessItem("train", "Train", Icons.Outlined.DirectionsRun, onOpenTraining),
-                EliteQuickAccessItem("discover", "Discover", Icons.Outlined.Explore, onOpenDiscover),
-                EliteQuickAccessItem("recover", "Recover", Icons.Outlined.SelfImprovement, onOpenRecovery),
-                EliteQuickAccessItem("programs", "Programs", Icons.Outlined.FitnessCenter, onOpenPrograms),
+                EliteQuickAccessItem("train", stringResource(R.string.athlete_home_quick_train), Icons.Outlined.DirectionsRun, onOpenTraining),
+                EliteQuickAccessItem("discover", stringResource(R.string.athlete_home_quick_discover), Icons.Outlined.Explore, onOpenDiscover),
+                EliteQuickAccessItem("recover", stringResource(R.string.athlete_home_quick_recover), Icons.Outlined.SelfImprovement, onOpenRecovery),
+                EliteQuickAccessItem("programs", stringResource(R.string.athlete_home_quick_programs), Icons.Outlined.FitnessCenter, onOpenPrograms),
             ),
         )
     }
@@ -173,14 +175,14 @@ fun TodaySessionHeroSection(
     modifier: Modifier = Modifier,
     hideDemoMeta: Boolean = true,
 ) {
-    val title = session?.title ?: "Outdoor / train"
+    val title = session?.title ?: stringResource(R.string.athlete_home_session_fallback)
     val subtitle = session?.subtitle ?: recommendation
     EliteSessionHeroCard(
         title = title,
         subtitle = subtitle,
-        metaLeft = if (session?.isDemo == true && !hideDemoMeta) "LOCAL_DEMO" else "SESSION",
-        metaRight = "Start when ready",
-        ctaLabel = "Start Session",
+        metaLeft = if (session?.isDemo == true && !hideDemoMeta) "LOCAL_DEMO" else stringResource(R.string.athlete_home_session_meta),
+        metaRight = stringResource(R.string.athlete_home_session_when_ready),
+        ctaLabel = stringResource(R.string.athlete_home_session_start),
         onCta = {
             if (session == null || session.id.startsWith("demo:")) {
                 onStart()
@@ -211,6 +213,8 @@ fun TodayTelemetryDeck(
 ) {
     val volt = EliteSurfaceColors.VOLTLINE.toColor()
     val telemetry = EliteSurfaceColors.TELEMETRY.toColor()
+    val loadTrendA11y = stringResource(R.string.athlete_home_load_trend_a11y)
+    val sessionVolumeA11y = stringResource(R.string.athlete_home_session_volume_a11y)
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -223,13 +227,13 @@ fun TodayTelemetryDeck(
                 verticalArrangement = Arrangement.spacedBy(EliteSpace.Md),
             ) {
                 Text(
-                    "Performance Metrics",
+                    stringResource(R.string.athlete_home_perf_metrics),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = Color.White,
                 )
-                GlowMetricBar(label = "POWER", value = "${powerWatts}W", fraction = (powerWatts / 400f).coerceIn(0.15f, 1f), color = volt)
-                GlowMetricBar(label = "SPEED", value = "${speedKmh}km/h", fraction = (speedKmh / 45f).coerceIn(0.15f, 1f), color = volt)
-                GlowMetricBar(label = "ENDURANCE", value = "$endurancePercent%", fraction = endurancePercent / 100f, color = volt)
+                GlowMetricBar(label = stringResource(R.string.athlete_home_power), value = "${powerWatts}W", fraction = (powerWatts / 400f).coerceIn(0.15f, 1f), color = volt)
+                GlowMetricBar(label = stringResource(R.string.athlete_home_speed), value = "${speedKmh}km/h", fraction = (speedKmh / 45f).coerceIn(0.15f, 1f), color = volt)
+                GlowMetricBar(label = stringResource(R.string.athlete_home_endurance), value = "$endurancePercent%", fraction = endurancePercent / 100f, color = volt)
             }
         }
         Row(
@@ -239,25 +243,25 @@ fun TodayTelemetryDeck(
             // Athlete-facing labels (never "CPU/Memory" — coach/system chrome is out of Zenith IA).
             EosPremiumCard(modifier = Modifier.weight(1f)) {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
-                    Text("Load Trend", style = EliteMonoTextStyle.copy(fontSize = 10.sp), color = telemetry)
+                    Text(stringResource(R.string.athlete_home_load_trend), style = EliteMonoTextStyle.copy(fontSize = 10.sp), color = telemetry)
                     TelemetryAreaChart(
                         color = telemetry,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(72.dp)
-                            .semantics { contentDescription = "Training load trend" },
+                            .semantics { contentDescription = loadTrendA11y },
                     )
                 }
             }
             EosPremiumCard(modifier = Modifier.weight(1f)) {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
-                    Text("Session Volume", style = EliteMonoTextStyle.copy(fontSize = 10.sp), color = volt)
+                    Text(stringResource(R.string.athlete_home_session_volume), style = EliteMonoTextStyle.copy(fontSize = 10.sp), color = volt)
                     TelemetryBarChart(
                         color = volt,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(72.dp)
-                            .semantics { contentDescription = "Session volume bars" },
+                            .semantics { contentDescription = sessionVolumeA11y },
                     )
                 }
             }
@@ -266,9 +270,9 @@ fun TodayTelemetryDeck(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
         ) {
-            SummaryTile(title = "Sessions", value = "$sessionsCount", modifier = Modifier.weight(1f))
-            SummaryTile(title = "Streak", value = "$streakDays", modifier = Modifier.weight(1f))
-            SummaryTile(title = "Efficiency", value = "$efficiencyPercent%", modifier = Modifier.weight(1f))
+            SummaryTile(title = stringResource(R.string.athlete_home_tile_sessions), value = "$sessionsCount", modifier = Modifier.weight(1f))
+            SummaryTile(title = stringResource(R.string.athlete_home_tile_streak), value = "$streakDays", modifier = Modifier.weight(1f))
+            SummaryTile(title = stringResource(R.string.athlete_home_tile_efficiency), value = "$efficiencyPercent%", modifier = Modifier.weight(1f))
         }
     }
 }

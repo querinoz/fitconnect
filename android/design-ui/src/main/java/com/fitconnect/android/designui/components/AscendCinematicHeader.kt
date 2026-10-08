@@ -29,6 +29,8 @@ import com.fitconnect.android.design.EliteSurfaceType
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.foundation.a11y.Accessibility
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 /**
  * Contract chrome for Ascend: peak mark · FITCONNECT / A S C E N D · hex score.
@@ -39,6 +41,7 @@ fun AscendCinematicHeader(
     onMarkClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val homeA11y = stringResource(R.string.eos_home_a11y)
     val volt = EliteSurfaceColors.VOLTLINE.toColor()
     Row(
         modifier = modifier
@@ -51,7 +54,7 @@ fun AscendCinematicHeader(
             modifier = Modifier
                 .size(Accessibility.MIN_TOUCH_TARGET_DP.dp)
                 .clickable(onClick = onMarkClick)
-                .semantics { contentDescription = "FitConnect home" },
+                .semantics { contentDescription = homeA11y },
             contentAlignment = Alignment.Center,
         ) {
             AscendPeakMark(

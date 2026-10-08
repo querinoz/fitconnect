@@ -64,7 +64,7 @@ object RouteCameraLogic {
         return "Route $pointCount points. $dist. $dur. $spd. $qualityLabel."
     }
 
-    private fun formatDuration(ms: Long): String {
+    fun formatDuration(ms: Long): String {
         val totalSec = (ms / 1000).toInt().coerceAtLeast(0)
         val h = totalSec / 3600
         val m = (totalSec % 3600) / 60

@@ -19,6 +19,8 @@ import com.fitconnect.android.designui.theme.EliteMonoTextStyle
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.telemetry.domain.TelemetryUiLabel
 import java.util.Locale
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 @Composable
 fun TodayMetricStrip(
@@ -36,7 +38,7 @@ fun TodayMetricStrip(
         verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
     ) {
         HoneycombDivider()
-        HexStatus(text = "TELEMETRY · $railLabel")
+        HexStatus(text = stringResource(R.string.athlete_home_telemetry_rail, railLabel))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly,
@@ -53,7 +55,7 @@ fun TodayMetricStrip(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 HexMetric(
                     value = sleepLabel.value.take(4),
-                    label = "SLEEP",
+                    label = stringResource(R.string.athlete_home_metric_sleep),
                     modifier = Modifier.testTag("today_metric_sleep"),
                 )
                 Text(sleepLabel.uiLabel.name, style = EliteMonoTextStyle.copy(fontSize = 9.sp), color = EosNeumorphicColors.TextMuted)
@@ -61,7 +63,7 @@ fun TodayMetricStrip(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 HexMetric(
                     value = formatSteps(steps.value),
-                    label = "STEPS",
+                    label = stringResource(R.string.athlete_home_metric_steps),
                     modifier = Modifier.testTag("today_metric_steps"),
                 )
                 Text(steps.uiLabel.name, style = EliteMonoTextStyle.copy(fontSize = 9.sp), color = EosNeumorphicColors.TextMuted)
@@ -69,7 +71,7 @@ fun TodayMetricStrip(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 HexMetric(
                     value = "%.0f".format(load.value),
-                    label = "LOAD",
+                    label = stringResource(R.string.athlete_home_load_short),
                     modifier = Modifier.testTag("today_metric_load"),
                 )
                 Text(load.uiLabel.name, style = EliteMonoTextStyle.copy(fontSize = 9.sp), color = EosNeumorphicColors.TextMuted)

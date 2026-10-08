@@ -40,7 +40,8 @@ Hard-coded English on Android, by screen:
 | Feed header, stories, community chips, composer, create-post sheet, reactions, status messages | pt-PT/en string resources (increment 4a) |
 | Feed "Descobrir" edge sheet | pt-PT/en string resources with the same copy, order and routes as the web `feed-discovery-sheet.tsx`; `feed-discovery-parity.test.ts` checks both locales. "Perto de ti" now opens the map on both platforms. The web pt copy of this sheet was Brazilian Portuguese (esportes, você, salvos) and is now pt-PT. (increment 4a) |
 | Settings, profile (header, rows, connections, hero, achievements), experience switcher, appearance and language pickers, feed post action labels | pt-PT/en string resources (increment 4b). `:design-ui` now has its own `values/` (pt-PT) and `values-en/`, so the pickers are pt-PT on athlete, coach and auth. `StringResourcesParityTest` checks key parity for app, athlete and design-ui and fails if the localized screens regain hard-coded copy. |
-| Map, dashboard, training, tier progress ("8 sessions to grade II"), post-type chips (enum names), coach app screens | Still English. |
+| Dashboard (Ascend), map, spot sheet, route map states, tier progress line, patent badge labels, post-type chips, chip accessibility prefix ("Action"), shared session hero, empty-state label, header home label | pt-PT/en string resources (increment 6a). Stable ids stay in data (sport ids, session types, honesty states, `PostKind`, filter ids); `AthleteCopy` maps them to labels. Fixed engine sentences (PerformanceEngine recommendations, PatentLogic progress phrases, repository greeting) are mapped to resources at display time; their English source is unchanged for the engine unit tests. Still English: debug demo session cards ("Morning run"), real workout titles built from the `Sport` enum. |
+| Training screens, coach app screens | Still English (next increments). |
 
 Note: the web keeps honouring `Accept-Language`; Android now ignores the system language until the athlete picks one in Settings, because the owner asked for pt-PT by default.
 
@@ -58,8 +59,8 @@ Note: the web keeps honouring `Accept-Language`; Android now ignores the system 
 | Screen | Web (desktop / mobile) | Android | Main gaps |
 | --- | --- | --- | --- |
 | Welcome / sign-in | Two-column marketing layout on desktop. Mobile header overlap, "Começar" wrap and logo under the language pill fixed in increment 5 (auth shell now uses the same nav offset as `fc-marketing-hero`). Social buttons Google, LinkedIn, Microsoft, Apple | Full-bleed cinematic splash with one lime pill CTA, then a centred auth card (email, password, Google, Apple) | Different structure (web marketing page vs Android splash). Provider sets differ (web has LinkedIn and Microsoft). |
-| Home / dashboard | Not captured (needs session) | Ascend: readiness and load rings, readiness card, sport session card | Pending web capture. |
-| Map | Not captured (needs session) | MapLibre map with spot sheet | Pending web capture. |
+| Home / dashboard | Not captured (needs session) | Ascend: readiness and load rings, readiness card, sport session card; pt-PT since increment 6a | Pending web capture. |
+| Map | Not captured (needs session) | MapLibre map with spot sheet; search, filters, empty and error states pt-PT since increment 6a | Pending web capture. |
 | Community | Signed-out page with marketing header; honest empty states now localized (increment 5) | Embedded in Feed (stories, chips, posts) | Different IA: web has a standalone community page, Android merges it into Feed. |
 | Pricing | Public page | No pricing screen (Coach upsell lives in Profile) | Web only by design. |
 | Profile / settings | Not captured (needs session) | Profile command surface, experience switcher, Coach upsell | Pending web capture. |
@@ -71,4 +72,6 @@ Note: the web keeps honouring `Accept-Language`; Android now ignores the system 
 3. Token drift: check every `COLOR_TOKENS` entry that has a `--eos-*` variable, and move web radii into `packages/design-tokens` so Android gets them through the generator. Done in increment 3 (33c073f).
 4. Android hard-coded English: feed, community and Discover sheet in 4a (80b18c8); settings, profile and shared design-ui pickers in 4b (068da6d). Still English: map, dashboard, training, tier progress, post-type chips, coach screens.
 5. Web mobile marketing header overlap on sign-in, nav pill wrap, and English status copy on community and sign-in. Done in increment 5.
-6. Capture web authenticated screens once a demo-mode server or a test session is available, then align dashboard, map and profile layouts.
+6. Capture web authenticated screens once a demo-mode server or a test session is available, then align dashboard, map and profile layouts. Skipped for now (no session; the owner asked not to sign in as him).
+7. Android dashboard, map, tier progress, post-type chips and chip accessibility in pt-PT. Done in increment 6a.
+8. Android training screens in pt-PT (increment 6b), coach app in pt-PT with coach lint (increment 7), Mais pill above the Descobrir sheet, "Continuar sem conta", adb e2e selectors (increment 8).

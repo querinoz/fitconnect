@@ -10,6 +10,8 @@ import com.fitconnect.android.designui.components.EliteStack
 import com.fitconnect.android.designui.components.EliteSysLabel
 import com.fitconnect.android.fitness.domain.HealthConnectSdkState
 import com.fitconnect.android.fitness.healthconnect.HealthConnectPermissionState
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 @Composable
 fun HealthConnectStatusCard(
@@ -19,16 +21,16 @@ fun HealthConnectStatusCard(
 ) {
     if (state == HealthConnectSdkState.AVAILABLE) return
     val title = if (state == HealthConnectSdkState.NEEDS_UPDATE) {
-        "Update Health Connect"
+        stringResource(R.string.athlete_hc_update_title)
     } else {
-        "Link Health Connect to see your workouts"
+        stringResource(R.string.athlete_hc_link_title)
     }
     val body = if (state == HealthConnectSdkState.NEEDS_UPDATE) {
-        "Health Connect is installed but needs an update before sessions can appear."
+        stringResource(R.string.athlete_hc_update_body)
     } else {
-        "Install Health Connect to sync workouts, steps, and heart rate on device."
+        stringResource(R.string.athlete_hc_install_body)
     }
-    val cta = if (state == HealthConnectSdkState.NEEDS_UPDATE) "Update" else "Install Health Connect"
+    val cta = stringResource(if (state == HealthConnectSdkState.NEEDS_UPDATE) R.string.athlete_hc_update_cta else R.string.athlete_hc_install_cta)
     EliteCard(modifier = modifier.testTag("health_connect_status")) {
         EliteStack {
             EliteSysLabel("HEALTH CONNECT")
@@ -48,25 +50,25 @@ fun HealthConnectPermissionCard(
 ) {
     if (permissionState == HealthConnectPermissionState.GRANTED) return
     val title = when (permissionState) {
-        HealthConnectPermissionState.PARTIAL -> "Finish Health Connect permissions"
-        else -> "Allow Health Connect access"
+        HealthConnectPermissionState.PARTIAL -> stringResource(R.string.athlete_hc_partial_title)
+        else -> stringResource(R.string.athlete_hc_allow_title)
     }
     val body = when (permissionState) {
         HealthConnectPermissionState.PARTIAL ->
-            "FitConnect needs exercise, steps, heart rate, and distance to show your training data."
+            stringResource(R.string.athlete_hc_partial_body)
         else ->
-            "Grant read access for workouts and recovery metrics. You control what is shared."
+            stringResource(R.string.athlete_hc_allow_body)
     }
     EliteCard(modifier = modifier.testTag("health_connect_permissions")) {
         EliteStack {
-            EliteSysLabel("HEALTH CONNECT · PERMISSIONS")
+            EliteSysLabel(stringResource(R.string.athlete_hc_permissions_label))
             Text(title)
             Text(body)
             EliteButton(
                 label = if (permissionState == HealthConnectPermissionState.PARTIAL) {
-                    "Open settings"
+                    stringResource(R.string.athlete_hc_open_settings)
                 } else {
-                    "Grant access"
+                    stringResource(R.string.athlete_hc_grant)
                 },
                 onClick = if (permissionState == HealthConnectPermissionState.PARTIAL) {
                     onOpenSettings
@@ -74,9 +76,9 @@ fun HealthConnectPermissionCard(
                     onRequestPermissions
                 },
                 contentDescription = if (permissionState == HealthConnectPermissionState.PARTIAL) {
-                    "Open Health Connect settings"
+                    stringResource(R.string.athlete_hc_open_settings_a11y)
                 } else {
-                    "Grant Health Connect access"
+                    stringResource(R.string.athlete_hc_grant_a11y)
                 },
             )
         }

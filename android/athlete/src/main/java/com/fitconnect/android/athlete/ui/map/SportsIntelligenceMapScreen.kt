@@ -31,6 +31,9 @@ import com.fitconnect.android.designui.maps.EliteMapPhase
 import com.fitconnect.android.designui.maps.FitConnectRouteMap
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
 
 /**
  * Sports Intelligence Map™ — Canva parity surface.
@@ -57,7 +60,7 @@ fun SportsIntelligenceMapScreen(
                 .fillMaxWidth()
                 .padding(horizontal = EliteSpace.Md, vertical = EliteSpace.Sm)
                 .testTag("map_search"),
-            placeholder = { Text("Search spots, cities, routes") },
+            placeholder = { Text(stringResource(R.string.athlete_map_search)) },
             singleLine = true,
             shape = RoundedCornerShape(999.dp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -79,7 +82,7 @@ fun SportsIntelligenceMapScreen(
         ) {
             listOf("ALL", "RUN", "RIDE", "SWIM", "STRENGTH", "HIKE").forEach { sport ->
                 EliteChip(
-                    label = if (sport == "ALL") "All Sports" else sport,
+                    label = if (sport == "ALL") stringResource(R.string.athlete_map_all_sports) else AthleteCopy.sport(sport),
                     selected = kindFilter == sport || (sport == "ALL" && kindFilter == "ALL"),
                     onClick = { kindFilter = sport },
                 )
@@ -95,7 +98,7 @@ fun SportsIntelligenceMapScreen(
         ) {
             listOf("ALL", "MASTER", "SECRET", "BEGINNER", "AMATEUR", "PRO").forEach { skill ->
                 EliteChip(
-                    label = if (skill == "ALL") "All" else skill.lowercase().replaceFirstChar { it.titlecase() },
+                    label = skillLabel(skill),
                     selected = skillFilter == skill,
                     onClick = { skillFilter = skill },
                 )
@@ -115,7 +118,7 @@ fun SportsIntelligenceMapScreen(
                 modifier = Modifier.fillMaxSize(),
             )
             Text(
-                text = "UNAVAILABLE — no spots in view",
+                text = stringResource(R.string.athlete_map_no_spots),
                 style = MaterialTheme.typography.labelMedium,
                 color = EliteSurfaceColors.ON_SURFACE.toColor().copy(alpha = 0.55f),
                 modifier = Modifier
@@ -125,4 +128,16 @@ fun SportsIntelligenceMapScreen(
             )
         }
     }
+}
+
+/** Filter ids stay in English (they match the API); only the chip label is localized. */
+@Composable
+private fun skillLabel(skill: String): String = when (skill) {
+    "ALL" -> stringResource(R.string.athlete_map_all)
+    "MASTER" -> stringResource(R.string.athlete_map_skill_master)
+    "SECRET" -> stringResource(R.string.athlete_map_skill_secret)
+    "BEGINNER" -> stringResource(R.string.athlete_map_skill_beginner)
+    "AMATEUR" -> stringResource(R.string.athlete_map_skill_amateur)
+    "PRO" -> stringResource(R.string.athlete_map_skill_pro)
+    else -> skill.lowercase().replaceFirstChar { it.titlecase() }
 }

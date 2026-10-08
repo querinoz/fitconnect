@@ -18,6 +18,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteMonoTextStyle
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 /**
  * Telemetry insight stack: label → primary metric → trend → context → insight → optional action.
@@ -37,14 +39,15 @@ fun EliteTelemetryInsight(
     onAction: (() -> Unit)? = null,
 ) {
     val volt = EliteSurfaceColors.VOLTLINE.toColor()
+    val demoA11y = stringResource(R.string.eos_demo_data_a11y)
     val a11y = buildString {
         append(label)
         append(' ')
         append(value)
         unit?.let { append(' '); append(it) }
-        trend?.let { append(". "); append(it) }
-        insight?.let { append(". "); append(it) }
-        if (demo) append(". Demo data")
+        trend?.let { append(". "); append(it.trimEnd('.')) }
+        insight?.let { append(". "); append(it.trimEnd('.')) }
+        if (demo) append(". ").append(demoA11y)
     }
     EosPremiumCard(
         modifier = modifier

@@ -19,6 +19,8 @@ import com.fitconnect.android.designui.neumorphic.EosNeumorphicColors
 import com.fitconnect.android.designui.theme.EliteMonoTextStyle
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 @Composable
 fun TodayStreakBar(
@@ -41,12 +43,12 @@ fun TodayStreakBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "PERFORMANCE STREAK",
+                text = stringResource(R.string.athlete_home_streak_title),
                 style = EliteMonoTextStyle.copy(fontSize = 10.sp),
                 color = EosNeumorphicColors.TextMuted,
             )
             Text(
-                text = "$days DAYS",
+                text = stringResource(R.string.athlete_home_streak_days, days),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = EliteSurfaceColors.RECOVERY.toColor(),
             )

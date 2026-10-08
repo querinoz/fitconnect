@@ -23,6 +23,8 @@ import com.fitconnect.android.designui.components.EliteEmptyState
 import com.fitconnect.android.designui.components.EliteErrorView
 import com.fitconnect.android.designui.components.EliteSkeleton
 import com.fitconnect.android.designui.theme.toColor
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 enum class EliteMapPhase {
     Loading,
@@ -94,6 +96,28 @@ object EliteMapPhaseLogic {
         return EliteMapFailureKind.None
     }
 
+    /** Localized copy for the UI; [copy] keeps the English reference used by unit tests. */
+    @Composable
+    fun localizedCopy(kind: EliteMapFailureKind): EliteMapStatusCopy = when (kind) {
+        EliteMapFailureKind.None -> EliteMapStatusCopy(stringResource(R.string.eos_map_title), stringResource(R.string.eos_map_body))
+        EliteMapFailureKind.PermissionDenied -> EliteMapStatusCopy(
+            stringResource(R.string.eos_map_permission_title),
+            stringResource(R.string.eos_map_permission_body),
+        )
+        EliteMapFailureKind.GpsUnavailable -> EliteMapStatusCopy(
+            stringResource(R.string.eos_map_gps_title),
+            stringResource(R.string.eos_map_gps_body),
+        )
+        EliteMapFailureKind.Timeout -> EliteMapStatusCopy(
+            stringResource(R.string.eos_map_unavailable_title),
+            stringResource(R.string.eos_map_timeout_body),
+        )
+        EliteMapFailureKind.LoadFailed -> EliteMapStatusCopy(
+            stringResource(R.string.eos_map_unavailable_title),
+            stringResource(R.string.eos_map_failed_body),
+        )
+    }
+
     fun copy(kind: EliteMapFailureKind): EliteMapStatusCopy = when (kind) {
         EliteMapFailureKind.None -> EliteMapStatusCopy(
             title = "Map",
@@ -139,9 +163,12 @@ fun EliteRouteMap(
     phase: EliteMapPhase = if (points.size >= 2) EliteMapPhase.Success else EliteMapPhase.Empty,
     failureKind: EliteMapFailureKind = EliteMapFailureKind.None,
     onRetry: (() -> Unit)? = null,
-    contentDescription: String = "Activity route",
+    contentDescription: String = stringResource(R.string.eos_map_activity_route),
 ) {
-    val statusCopy = EliteMapPhaseLogic.copy(failureKind)
+    val statusCopy = EliteMapPhaseLogic.localizedCopy(failureKind)
+    val firstSessionTitle = stringResource(R.string.eos_map_empty_title)
+    val firstSessionBody = stringResource(R.string.eos_map_empty_body)
+    val startSessionLabel = stringResource(R.string.eos_map_start_session)
     when (phase) {
         EliteMapPhase.Loading -> {
             EliteSkeleton(
@@ -156,16 +183,16 @@ fun EliteRouteMap(
         EliteMapPhase.Empty -> {
             val emptyTitle = when (failureKind) {
                 EliteMapFailureKind.GpsUnavailable -> statusCopy.title
-                else -> "Your first session draws this map."
+                else -> firstSessionTitle
             }
             val emptyBody = when (failureKind) {
                 EliteMapFailureKind.GpsUnavailable -> statusCopy.body
-                else -> "A recorded GPS trace is required. Routes are never invented."
+                else -> firstSessionBody
             }
             EliteEmptyState(
                 title = emptyTitle,
                 body = emptyBody,
-                actionLabel = "Start session",
+                actionLabel = startSessionLabel,
                 onAction = onRetry,
                 modifier = modifier.testTag("elite_route_map_empty"),
             )
@@ -174,16 +201,16 @@ fun EliteRouteMap(
         EliteMapPhase.Error -> {
             EliteErrorView(
                 title = if (failureKind == EliteMapFailureKind.None) {
-                    "Map unavailable"
+                    stringResource(R.string.eos_map_unavailable_title)
                 } else {
                     statusCopy.title
                 },
                 body = if (failureKind == EliteMapFailureKind.None) {
-                    "The trace did not load. Retry or continue without a map."
+                    stringResource(R.string.eos_map_failed_body)
                 } else {
                     statusCopy.body
                 },
-                retryLabel = "Try again",
+                retryLabel = stringResource(R.string.eos_map_try_again),
                 onRetry = onRetry,
                 modifier = modifier.testTag(
                     when (failureKind) {
@@ -199,9 +226,9 @@ fun EliteRouteMap(
     }
     if (points.size < 2) {
         EliteEmptyState(
-            title = "Your first session draws this map.",
-            body = "A recorded GPS trace is required. Routes are never invented.",
-            actionLabel = "Start session",
+            title = firstSessionTitle,
+            body = firstSessionBody,
+            actionLabel = startSessionLabel,
             onAction = onRetry,
             modifier = modifier.testTag("elite_route_map_empty"),
         )

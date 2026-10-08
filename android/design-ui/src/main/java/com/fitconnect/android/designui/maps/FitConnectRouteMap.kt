@@ -23,6 +23,8 @@ import com.fitconnect.android.designui.components.EliteButton
 import com.fitconnect.android.designui.components.EliteButtonVariant
 import com.fitconnect.android.designui.components.EliteChip
 import com.fitconnect.shared.geo.RoutePoint
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 /**
  * Route visualization shell: MapLibre primary, Canvas [EliteRouteMap] fallback.
@@ -53,13 +55,17 @@ fun FitConnectRouteMap(
     val vertices = points.map {
         EliteRouteVertex(it.latitude, it.longitude, altitudeM = it.altitudeM)
     }
-    val a11y = RouteCameraLogic.summaryText(
-        distanceM = distanceM,
-        durationMs = durationMs,
-        avgSpeedMps = avgSpeedMps,
-        pointCount = points.size,
-        qualityLabel = qualityLabel,
+    // Same parts as RouteCameraLogic.summaryText, rendered with localized words.
+    val a11y = stringResource(
+        R.string.eos_map_summary,
+        points.size,
+        distanceM?.let { "%.2f km".format(it / 1000.0) } ?: stringResource(R.string.eos_map_distance_unavailable),
+        durationMs?.let { RouteCameraLogic.formatDuration(it) } ?: stringResource(R.string.eos_map_duration_unavailable),
+        avgSpeedMps?.let { "%.1f km/h".format(it * 3.6) } ?: stringResource(R.string.eos_map_speed_unavailable),
+        qualityLabel,
     )
+    val gpsQualityA11y = stringResource(R.string.eos_map_gps_quality_a11y, qualityLabel)
+    val recenterA11y = stringResource(R.string.eos_map_recenter_a11y)
 
     Column(
         modifier = modifier
@@ -79,13 +85,13 @@ fun FitConnectRouteMap(
                 onClick = {},
                 modifier = Modifier
                     .testTag("route_gps_quality")
-                    .semantics { contentDescription = "GPS quality $qualityLabel" },
+                    .semantics { contentDescription = gpsQualityA11y },
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!completed && points.isNotEmpty()) {
                     Box(modifier = Modifier.testTag("outdoor_recenter")) {
                         EliteButton(
-                            label = if (camera.shouldFollow) "Following" else "Recenter",
+                            label = stringResource(if (camera.shouldFollow) R.string.eos_map_following else R.string.eos_map_recenter),
                             variant = EliteButtonVariant.Ghost,
                             onClick = {
                                 camera = camera.recenter()
@@ -93,7 +99,7 @@ fun FitConnectRouteMap(
                             },
                             modifier = Modifier
                                 .testTag("route_recenter")
-                                .semantics { contentDescription = "Recenter map on current location" },
+                                .semantics { contentDescription = recenterA11y },
                         )
                     }
                 }
@@ -133,7 +139,7 @@ fun FitConnectRouteMap(
                 )
                 if (mapFailed && phase == EliteMapPhase.Success) {
                     Text(
-                        "Map tiles unavailable · showing local route polyline",
+                        stringResource(R.string.eos_map_tiles_unavailable),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier
                             .align(Alignment.BottomStart)

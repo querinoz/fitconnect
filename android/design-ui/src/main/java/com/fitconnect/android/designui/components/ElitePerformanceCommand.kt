@@ -39,6 +39,8 @@ import com.fitconnect.android.designui.theme.EliteRadius
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.foundation.a11y.Accessibility
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 /**
  * Week progress hero — reference density (ring + twin metrics), FitConnect palette.
@@ -211,6 +213,7 @@ fun EliteSessionHeroCard(
     val iris = EliteSurfaceColors.IRIS.toColor()
     val volt = EliteSurfaceColors.VOLTLINE.toColor()
     val shape = RoundedCornerShape(EliteRadius.Media)
+    val heroA11y = stringResource(R.string.eos_session_hero_a11y, title, subtitle, ctaLabel)
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -232,7 +235,7 @@ fun EliteSessionHeroCard(
                 shape,
             )
             .testTag("elite_session_hero")
-            .semantics { contentDescription = "Today session. $title. $subtitle. Double tap to $ctaLabel" },
+            .semantics { contentDescription = heroA11y },
     ) {
         Column(
             modifier = Modifier
@@ -241,7 +244,7 @@ fun EliteSessionHeroCard(
                 .fillMaxWidth(0.78f),
             verticalArrangement = Arrangement.spacedBy(EliteSpace.Xs),
         ) {
-            EliteSysLabel("TODAY · SESSION")
+            EliteSysLabel(stringResource(R.string.eos_session_hero_label))
             Text(
                 text = title,
                 style = MaterialTheme.typography.headlineSmall,

@@ -29,6 +29,7 @@ import com.fitconnect.android.designui.components.EliteChip
 import com.fitconnect.android.designui.components.EliteFlowRow
 import com.fitconnect.android.designui.components.EliteTextField
 import com.fitconnect.android.designui.theme.EliteSpace
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
 
 /**
  * First-class CREATE sheet: post types + privacy consent + distribution targets.
@@ -75,8 +76,9 @@ fun CreatePostSheet(
                     PostKind.PERFORMANCE,
                 ).forEach { k ->
                     EliteChip(
-                        label = if (kind == k) "[${k.name}]" else k.name,
-                        contentDescription = stringResource(R.string.athlete_create_post_type_a11y, k.name),
+                        label = AthleteCopy.postKind(k),
+                        selected = kind == k,
+                        contentDescription = stringResource(R.string.athlete_create_post_type_a11y, AthleteCopy.postKind(k)),
                         onClick = { kind = k },
                     )
                 }

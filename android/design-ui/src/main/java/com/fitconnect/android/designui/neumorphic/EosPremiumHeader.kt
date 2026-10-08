@@ -26,6 +26,8 @@ import com.fitconnect.android.designui.brand.EosFitConnectLockup
 import com.fitconnect.android.designui.theme.EliteMonoTextStyle
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.isCompactAthleteHeader
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 @Composable
 fun EosPremiumHeader(
@@ -33,6 +35,7 @@ fun EosPremiumHeader(
     onLogoTap: () -> Unit = {},
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
+    val homeA11y = stringResource(R.string.eos_home_a11y)
     val compact = isCompactAthleteHeader()
     Row(
         modifier = modifier
@@ -48,7 +51,7 @@ fun EosPremiumHeader(
             modifier = Modifier
                 .weight(1f)
                 .clickable(onClick = onLogoTap)
-                .semantics { contentDescription = "FitConnect home" },
+                .semantics { contentDescription = homeA11y },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
         ) {

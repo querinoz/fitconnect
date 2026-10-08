@@ -27,6 +27,8 @@ import com.fitconnect.android.designui.neumorphic.EosNeumorphicColors
 import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.neumorphic.EosPremiumWell
 import com.fitconnect.android.designui.theme.EliteSpace
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 @Composable
 fun TodayCompactAiCta(
@@ -85,11 +87,11 @@ fun TodaySessionCarousel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Recent sessions",
+                text = stringResource(R.string.athlete_home_recent_sessions),
                 style = MaterialTheme.typography.titleMedium,
             )
             EliteButton(
-                label = "See all",
+                label = stringResource(R.string.athlete_home_see_all),
                 variant = EliteButtonVariant.Ghost,
                 onClick = onSeeAll,
             )
@@ -97,7 +99,7 @@ fun TodaySessionCarousel(
         if (sessions.isEmpty()) {
             EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "No sessions yet. Connect Health Connect or start a workout.",
+                    text = stringResource(R.string.athlete_home_no_sessions),
                     style = MaterialTheme.typography.bodyMedium,
                     color = EosNeumorphicColors.TextMuted,
                 )
@@ -156,7 +158,7 @@ private fun TodaySessionCarouselCard(
                     points = session.sparkline.mapIndexed { index, y ->
                         EliteChartPoint(index.toFloat(), y)
                     },
-                    contentDescription = "Session trend for ${session.title}",
+                    contentDescription = stringResource(R.string.athlete_home_session_trend_a11y, session.title),
                 ),
                 modifier = Modifier.fillMaxWidth(),
                 height = 48,

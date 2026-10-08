@@ -38,4 +38,47 @@
     <string name="eos_experience_become_coach">BECOME A COACH</string>
     <string name="eos_experience_switching_athlete">Switching to Athlete…</string>
     <string name="eos_experience_switching_coach">Switching to Coach…</string>
+    <!-- Route map copy (increment 6a) -->
+    <string name="eos_map_title">Map</string>
+    <string name="eos_map_body">Route visualization</string>
+    <string name="eos_map_permission_title">Location permission denied</string>
+    <string name="eos_map_permission_body">Allow location to record outdoor GPS. FitConnect does not invent coordinates.</string>
+    <string name="eos_map_gps_title">GPS unavailable</string>
+    <string name="eos_map_gps_body">No location fix yet. Routes stay empty until a real fix arrives — never simulated in production.</string>
+    <string name="eos_map_unavailable_title">Map unavailable</string>
+    <string name="eos_map_timeout_body">The trace did not load in time. Retry or continue without a map.</string>
+    <string name="eos_map_failed_body">The trace did not load. Retry or continue without a map.</string>
+    <string name="eos_map_activity_route">Activity route</string>
+    <string name="eos_map_empty_title">Your first session draws this map.</string>
+    <string name="eos_map_empty_body">A recorded GPS trace is required. Routes are never invented.</string>
+    <string name="eos_map_start_session">Start session</string>
+    <string name="eos_map_try_again">Try again</string>
+    <string name="eos_map_gps_quality_a11y">GPS quality %1$s</string>
+    <string name="eos_map_following">Following</string>
+    <string name="eos_map_recenter">Recenter</string>
+    <string name="eos_map_recenter_a11y">Recenter map on current location</string>
+    <string name="eos_map_tiles_unavailable">Map tiles unavailable · showing local route polyline</string>
+    <string name="eos_map_summary">Route %1$d points. %2$s. %3$s. %4$s. %5$s.</string>
+    <string name="eos_map_distance_unavailable">distance unavailable</string>
+    <string name="eos_map_duration_unavailable">duration unavailable</string>
+    <string name="eos_map_speed_unavailable">speed unavailable</string>
+    <!-- Patent and tier progress (increment 6a) -->
+    <string name="eos_patent_none_a11y">no patent earned yet</string>
+    <string name="eos_patent_a11y">patent %1$s, grade %2$d</string>
+    <string name="eos_patent_sessions_to_grade">%1$s sessions to grade %2$s</string>
+    <string name="eos_patent_sessions_to_patent">%1$s sessions to %2$s</string>
+    <string name="eos_patent_days_to_patent">%1$s days to %2$s</string>
+    <string name="eos_patent_ready">%1$s ready</string>
+    <string name="eos_patent_held">%1$s held</string>
+    <string name="eos_patent_toward">Toward %1$s</string>
+    <string name="eos_patent_first_sessions">First sessions unlock %1$s</string>
+    <string name="eos_patent_consistency_unmeasured">Consistency not measured — not invented</string>
+    <!-- Chip accessibility (increment 6a) -->
+    <string name="eos_chip_action_a11y">Action %1$s</string>
+    <!-- Shared cards and headers (increment 6a) -->
+    <string name="eos_demo_data_a11y">Demo data</string>
+    <string name="eos_session_hero_a11y">Today session. %1$s. %2$s. Double tap to %3$s</string>
+    <string name="eos_session_hero_label">TODAY · SESSION</string>
+    <string name="eos_empty_label">EMPTY</string>
+    <string name="eos_home_a11y">FitConnect home</string>
 </resources>

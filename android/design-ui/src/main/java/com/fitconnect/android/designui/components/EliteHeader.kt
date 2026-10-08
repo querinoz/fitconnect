@@ -38,6 +38,8 @@ import com.fitconnect.android.designui.theme.EliteRadius
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.foundation.a11y.Accessibility
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 @Composable
 fun EliteHeader(
@@ -51,6 +53,7 @@ fun EliteHeader(
     rank: PatentRank? = null,
     collapsedFraction: Float = 0f,
 ) {
+    val homeA11y = stringResource(R.string.eos_home_a11y)
     val height = EliteSurfaceInstrument.HEADER_DP.dp
     val visible = (1f - collapsedFraction).coerceIn(0f, 1f)
     val volt = EliteSurfaceColors.VOLTLINE.toColor()
@@ -75,7 +78,7 @@ fun EliteHeader(
             Row(
                 modifier = Modifier
                     .clickable(onClick = onLogoTap)
-                    .semantics { contentDescription = "FitConnect home" }
+                    .semantics { contentDescription = homeA11y }
                     .padding(end = EliteSpace.Sm),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),

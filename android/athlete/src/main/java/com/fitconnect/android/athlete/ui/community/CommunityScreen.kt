@@ -52,6 +52,7 @@ import com.fitconnect.android.designui.components.EliteTextField
 import com.fitconnect.android.designui.theme.EliteSpace
 import kotlinx.coroutines.launch
 import java.util.UUID
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
 
 /**
  * Athlete community feed via :community engines.
@@ -184,7 +185,7 @@ fun CommunityScreen(
                     EliteFlowRow {
                         composerKinds.forEach { option ->
                             EliteChip(
-                                label = option.name,
+                                label = AthleteCopy.postKind(option),
                                 selected = draftKind == option,
                                 onClick = { draftKind = option },
                             )
@@ -254,7 +255,7 @@ fun CommunityScreen(
                     authorName = author?.displayName ?: post.authorId,
                     authorInitials = initialsOf(author?.displayName ?: post.authorId),
                     avatarName = author?.avatarUri,
-                    kindLabel = post.kind.name,
+                    kindLabel = AthleteCopy.postKind(post.kind).uppercase(),
                     timeLabel = relativeTime(post.audit.createdAtEpochMs, nowLabel = nowLabel),
                     body = post.text,
                     imageName = media?.thumbnailUrl ?: media?.localUri,

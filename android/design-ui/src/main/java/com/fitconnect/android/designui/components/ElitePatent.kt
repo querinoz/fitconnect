@@ -34,6 +34,8 @@ import com.fitconnect.android.designui.theme.EliteMonoTextStyle
 import com.fitconnect.android.designui.theme.EliteRadius
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 fun Patent.fillColor(): Color = when (this) {
     Patent.INICIADO -> EliteSurfaceColors.PATENT_STEEL.toColor()
@@ -63,9 +65,9 @@ fun EliteTierBadge(
     val onFill = rank?.patent?.onFillColor() ?: EliteSurfaceColors.ON_PATENT_STEEL.toColor()
     val roman = rank?.let { PatentLogic.roman(it.grade) }.orEmpty()
     val spoken = if (rank == null) {
-        "no patent earned yet"
+        stringResource(R.string.eos_patent_none_a11y)
     } else {
-        "patent ${rank.patent.name.lowercase()}, grade ${PatentLogic.spokenGrade(rank.grade)}"
+        stringResource(R.string.eos_patent_a11y, rank.patent.name.lowercase(), rank.grade)
     }
     Box(
         modifier = modifier
@@ -99,14 +101,14 @@ fun EliteTierChip(
 ) {
     val fill = rank.patent.fillColor()
     val onFill = rank.patent.onFillColor()
+    val spoken = stringResource(R.string.eos_patent_a11y, rank.patent.name.lowercase(), rank.grade)
     Row(
         modifier = modifier
             .background(fill, RoundedCornerShape(EliteRadius.Full))
             .padding(horizontal = EliteSpace.Md, vertical = EliteSpace.Xs)
             .testTag("elite_tier_chip")
             .semantics {
-                contentDescription =
-                    "patent ${rank.patent.name.lowercase()}, grade ${PatentLogic.spokenGrade(rank.grade)}"
+                contentDescription = spoken
             },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs),
@@ -127,6 +129,7 @@ fun EliteTierProgress(
     fill: Color,
     modifier: Modifier = Modifier,
 ) {
+    val remainingText = localizedPatentRemaining(remaining)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -137,7 +140,7 @@ fun EliteTierProgress(
         EliteInstrumentRing(
             progress = progress.coerceIn(0f, 1f),
             diameter = 96.dp,
-            contentDescription = remaining,
+            contentDescription = remainingText,
             trackColor = fill,
             pulsing = progress in 0.01f..0.99f,
         ) {
@@ -153,10 +156,45 @@ fun EliteTierProgress(
         ) {
             EliteSysLabel(title)
             Text(
-                remaining,
+                remainingText,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
+}
+
+/**
+ * PatentLogic builds `remainingLabel` as fixed English phrases (kept for its unit tests).
+ * This maps each known phrase to a localized string; patent names (INICIADO, ATIVO...) are
+ * product names and stay as they are. Unknown text is shown unchanged.
+ */
+@Composable
+fun localizedPatentRemaining(label: String): String {
+    val text = label.trim()
+    Regex("^(\\d+) sessions to grade (\\w+)$").find(text)?.let {
+        return stringResource(R.string.eos_patent_sessions_to_grade, it.groupValues[1], it.groupValues[2])
+    }
+    Regex("^(\\d+) sessions to (\\w+)$").find(text)?.let {
+        return stringResource(R.string.eos_patent_sessions_to_patent, it.groupValues[1], it.groupValues[2])
+    }
+    Regex("^(\\d+) days to (\\w+)$").find(text)?.let {
+        return stringResource(R.string.eos_patent_days_to_patent, it.groupValues[1], it.groupValues[2])
+    }
+    Regex("^(\\w+) ready$").find(text)?.let {
+        return stringResource(R.string.eos_patent_ready, it.groupValues[1])
+    }
+    Regex("^(\\w+) held$").find(text)?.let {
+        return stringResource(R.string.eos_patent_held, it.groupValues[1])
+    }
+    Regex("^Toward (\\w+)$").find(text)?.let {
+        return stringResource(R.string.eos_patent_toward, it.groupValues[1])
+    }
+    Regex("^First sessions unlock (\\w+)$").find(text)?.let {
+        return stringResource(R.string.eos_patent_first_sessions, it.groupValues[1])
+    }
+    if (text == "Consistency not measured — not invented") {
+        return stringResource(R.string.eos_patent_consistency_unmeasured)
+    }
+    return label
 }

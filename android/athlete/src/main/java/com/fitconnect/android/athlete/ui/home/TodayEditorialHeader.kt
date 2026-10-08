@@ -23,6 +23,8 @@ import com.fitconnect.android.designui.neumorphic.EosGlassBadge
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.foundation.a11y.Accessibility
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 /**
  * Dashboard masthead — greeting first, then context. Brand chrome lives in shell header.
@@ -46,7 +48,7 @@ fun TodayEditorialHeader(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            EliteSysLabel("TODAY")
+            EliteSysLabel(stringResource(R.string.athlete_home_overline))
             Row(
                 horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs),
                 verticalAlignment = Alignment.CenterVertically,
@@ -67,7 +69,7 @@ fun TodayEditorialHeader(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Notifications,
-                            contentDescription = "Notifications",
+                            contentDescription = stringResource(R.string.athlete_home_notifications),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -82,7 +84,7 @@ fun TodayEditorialHeader(
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = "How you are · what to do · what changed",
+            text = stringResource(R.string.athlete_home_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = volt,
             maxLines = 1,
