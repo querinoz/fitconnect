@@ -31,6 +31,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun CalendarScreen(
@@ -63,8 +65,8 @@ fun CalendarScreen(
         }
 
         CoachScreenScaffold(
-            title = "Calendar",
-            subtitle = "Sessions from canonical coach schedule",
+            title = stringResource(R.string.coach_calendar),
+            subtitle = stringResource(R.string.coach_sessions_from_canonical_coach_schedule),
             testTag = "coach_calendar",
             showTitle = false,
         ) {
@@ -72,9 +74,9 @@ fun CalendarScreen(
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "SCHEDULE COMMAND",
-                            title = "Calendar",
-                            subtitle = "Coach sessions stay anchored to the canonical schedule and explicit reschedule actions.",
+                            sysLabel = stringResource(R.string.coach_schedule_command),
+                            title = stringResource(R.string.coach_calendar),
+                            subtitle = stringResource(R.string.coach_coach_sessions_stay_anchored_to_the),
                             badge = {
                                 HexBadge(
                                     text = filtered.size.coerceAtMost(99).toString().padStart(2, '0'),
@@ -101,8 +103,8 @@ fun CalendarScreen(
             if (filtered.isEmpty()) {
                 item {
                     EliteEmptyState(
-                        title = "No sessions",
-                        body = "Scheduled sessions appear here when present.",
+                        title = stringResource(R.string.coach_no_sessions),
+                        body = stringResource(R.string.coach_scheduled_sessions_appear_here_when_present),
                     )
                 }
             }
@@ -110,14 +112,14 @@ fun CalendarScreen(
                 EosPremiumCard(onClick = { event.sessionId?.let(onOpenSession) }) {
                     Text(event.title, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Session ${event.sessionId.orEmpty()}",
+                        stringResource(R.string.coach_cal_session, event.sessionId.orEmpty()),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     HexStatus(mode.name)
                     if (event.sessionId != null) {
                         EliteButton(
-                            label = "Move +1h",
+                            label = stringResource(R.string.coach_move_1h),
                             variant = EliteButtonVariant.Secondary,
                             onClick = {
                                 scope.launch {
@@ -139,7 +141,7 @@ fun CalendarScreen(
                             },
                         )
                         EliteButton(
-                            label = "Cancel",
+                            label = stringResource(R.string.coach_cancel),
                             variant = EliteButtonVariant.Ghost,
                             onClick = {
                                 scope.launch {
@@ -161,7 +163,7 @@ fun CalendarScreen(
                 }
             }
             item {
-                EliteButton("All sessions", onClick = onOpenSessions, variant = EliteButtonVariant.Ghost)
+                EliteButton(stringResource(R.string.coach_cal_all_sessions), onClick = onOpenSessions, variant = EliteButtonVariant.Ghost)
             }
         }
     }

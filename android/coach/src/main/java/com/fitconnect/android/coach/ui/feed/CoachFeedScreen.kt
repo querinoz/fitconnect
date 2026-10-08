@@ -63,6 +63,8 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 private val CoachSidebarWidth = 304.dp
 private val CoachEdgeZoneWidth = 48.dp
@@ -85,6 +87,10 @@ fun CoachFeedScreen(
     onOpenProfile: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
+    val a11yProfile = stringResource(R.string.coach_profile)
+    val a11yNotifications = stringResource(R.string.coach_notifications)
+    val a11yOpenDiscoveryMenu = stringResource(R.string.coach_open_discovery_menu)
+    val a11yCloseDiscoveryBackdrop = stringResource(R.string.coach_close_discovery_backdrop)
     val density = LocalDensity.current
     val drawerWidthPx = with(density) { CoachSidebarWidth.toPx() }
     val progress = remember { Animatable(0f) }
@@ -120,12 +126,12 @@ fun CoachFeedScreen(
                         .size(Accessibility.MIN_TOUCH_TARGET_DP.dp)
                         .clip(CircleShape)
                         .clickable(onClick = onOpenProfile)
-                        .semantics { contentDescription = "Profile" },
+                        .semantics { contentDescription = a11yProfile },
                     contentAlignment = Alignment.Center,
                 ) {
                     EliteHexatar(
                         userId = "coach-feed-self",
-                        contentDescription = "You",
+                        contentDescription = stringResource(R.string.coach_you),
                         diameter = 36.dp,
                     )
                 }
@@ -144,7 +150,7 @@ fun CoachFeedScreen(
                     onClick = onOpenNotifications,
                     modifier = Modifier
                         .size(Accessibility.MIN_TOUCH_TARGET_DP.dp)
-                        .semantics { contentDescription = "Notifications" },
+                        .semantics { contentDescription = a11yNotifications },
                 ) {
                     Icon(Icons.Outlined.Notifications, contentDescription = null)
                 }
@@ -162,7 +168,7 @@ fun CoachFeedScreen(
                 .width(CoachEdgeZoneWidth)
                 .zIndex(2f)
                 .testTag("coach_feed_menu_open")
-                .semantics { contentDescription = "Open discovery menu" }
+                .semantics { contentDescription = a11yOpenDiscoveryMenu }
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = { settle(true) })
                 }
@@ -198,7 +204,7 @@ fun CoachFeedScreen(
                         )
                     }
                     .clickable { settle(false) }
-                    .semantics { contentDescription = "Close discovery backdrop" },
+                    .semantics { contentDescription = a11yCloseDiscoveryBackdrop },
             )
 
             Surface(
@@ -293,50 +299,50 @@ fun CoachFeedDiscoverySheet(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Discover", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.coach_discover), style = MaterialTheme.typography.headlineSmall)
             IconButton(onClick = onClose) {
-                Icon(Icons.Outlined.Close, contentDescription = "Close menu")
+                Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.coach_close_menu))
             }
         }
 
         Text(
-            "PROFILE / IDENTITY",
+            stringResource(R.string.coach_sheet_profile_identity),
             style = MaterialTheme.typography.labelMedium,
             color = EliteSurfaceColors.VOLTLINE.toColor(),
         )
-        SheetLink("Profile", "Professional identity and connections", onProfile, "coach_feed_menu_profile")
+        SheetLink(stringResource(R.string.coach_dest_profile), stringResource(R.string.coach_sheet_profile_sub), onProfile, "coach_feed_menu_profile")
 
         Text(
-            "DISCOVER",
+            stringResource(R.string.coach_sheet_discover),
             style = MaterialTheme.typography.labelMedium,
             color = EliteSurfaceColors.VOLTLINE.toColor(),
         )
-        SheetLink("Athletes", "Roster and athlete detail", onAthletes, "coach_feed_menu_athletes")
-        SheetLink("Bookings", "Requests and confirmed slots", onBookings, "coach_feed_menu_bookings")
-        SheetLink("Programs", "Plans and builder", onPrograms, "coach_feed_menu_programs")
-        SheetLink("Calendar", "Schedule overview", onCalendar, "coach_feed_menu_calendar")
+        SheetLink(stringResource(R.string.coach_dest_athletes), stringResource(R.string.coach_sheet_athletes_sub), onAthletes, "coach_feed_menu_athletes")
+        SheetLink(stringResource(R.string.coach_dest_bookings), stringResource(R.string.coach_sheet_bookings_sub), onBookings, "coach_feed_menu_bookings")
+        SheetLink(stringResource(R.string.coach_dest_programs), stringResource(R.string.coach_sheet_programs_sub), onPrograms, "coach_feed_menu_programs")
+        SheetLink(stringResource(R.string.coach_dest_calendar), stringResource(R.string.coach_sheet_calendar_sub), onCalendar, "coach_feed_menu_calendar")
 
         Text(
-            "SOCIAL",
+            stringResource(R.string.coach_sheet_social),
             style = MaterialTheme.typography.labelMedium,
             color = EliteSurfaceColors.IRIS.toColor(),
         )
-        SheetLink("Notifications", "Alerts and mentions", onNotifications, "coach_feed_menu_notifications")
+        SheetLink(stringResource(R.string.coach_notifications), stringResource(R.string.coach_sheet_notifications_sub), onNotifications, "coach_feed_menu_notifications")
 
         Text(
-            "PERFORMANCE",
+            stringResource(R.string.coach_sheet_performance),
             style = MaterialTheme.typography.labelMedium,
             color = EliteSurfaceColors.TELEMETRY.toColor(),
         )
-        SheetLink("Ascend", "Coaching outcomes and progression", onAscend, "coach_feed_menu_ascend")
-        SheetLink("Revenue", "Earnings and payouts", onRevenue, "coach_feed_menu_revenue")
+        SheetLink(stringResource(R.string.coach_dest_ascend), stringResource(R.string.coach_sheet_ascend_sub), onAscend, "coach_feed_menu_ascend")
+        SheetLink(stringResource(R.string.coach_dest_revenue), stringResource(R.string.coach_sheet_revenue_sub), onRevenue, "coach_feed_menu_revenue")
 
         Text(
-            "OTHER",
+            stringResource(R.string.coach_sheet_other),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        SheetLink("Help", "Support and guides", onHelp, "coach_feed_menu_help")
+        SheetLink(stringResource(R.string.coach_sheet_help), stringResource(R.string.coach_sheet_help_sub), onHelp, "coach_feed_menu_help")
         Spacer(modifier = Modifier.height(EliteSpace.Xl))
     }
 }

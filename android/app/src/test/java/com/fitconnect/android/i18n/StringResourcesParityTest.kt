@@ -33,6 +33,15 @@ class StringResourcesParityTest {
     }
 
     @Test
+    fun coachDefaultAndEnglishShareKeys() {
+        assertEquals(keys("coach", "values").keys, keys("coach", "values-en").keys)
+        val plurals = Regex("""<plurals name="([^"]+)"""")
+        fun pluralNames(folder: String) =
+            plurals.findAll(File(androidRoot, "coach/src/main/res/$folder/strings.xml").readText()).map { it.groupValues[1] }.toSet()
+        assertEquals(pluralNames("values"), pluralNames("values-en"))
+    }
+
+    @Test
     fun designUiDefaultAndEnglishShareKeys() {
         assertEquals(keys("design-ui", "values").keys, keys("design-ui", "values-en").keys)
     }
@@ -63,6 +72,10 @@ class StringResourcesParityTest {
         assertEquals("Iniciar", athlete["athlete_activity_start"])
         assertEquals("Registar série", athlete["athlete_workout_log_set"])
         assertEquals("Centro de treino", athlete["athlete_training_title"])
+        val coach = keys("coach", "values")
+        assertEquals("Painel", coach["coach_dest_dashboard"])
+        assertEquals("Centro de comando do plantel", coach["coach_squad_command_center"])
+        assertEquals("Marcações", coach["coach_bookings"])
     }
 
     /**
@@ -109,6 +122,24 @@ class StringResourcesParityTest {
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityRouteDetailScreen.kt",
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/TrainLiveMonitorCard.kt",
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/TrainTelemetryPanel.kt",
+            // Increment 7: coach app.
+            "coach/src/main/java/com/fitconnect/android/coach/ui/CoachScaffold.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/ai/CoachAiScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/analytics/AnalyticsScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/athletes/AthleteDetailScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/athletes/AthletesScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/bookings/BookingsScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/calendar/CalendarScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/components/CoachScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/feed/CoachFeedScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/inbox/InboxScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/notifications/NotificationsScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/overview/OverviewScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/profile/ProfileScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/programs/ProgramsScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/revenue/RevenueScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/sessions/SessionsScreen.kt",
+            "coach/src/main/java/com/fitconnect/android/coach/ui/settings/CoachSettingsScreen.kt",
         )
         val copy = Regex(
             """(?:Text\(\s*|(?:text|label|title|subtitle|actionLabel|sysLabel|contentDescription) = |EliteSysLabel\()"([A-Za-z][^"$]*)"""",

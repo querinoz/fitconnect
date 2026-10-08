@@ -18,6 +18,8 @@ import com.fitconnect.android.coach.ui.components.CoachScreenScaffold
 import com.fitconnect.android.designui.components.EliteCard
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun SessionsScreen(onOpenSession: (String) -> Unit) {
@@ -34,11 +36,11 @@ fun SessionsScreen(onOpenSession: (String) -> Unit) {
         val upcoming = all.filter { it.lifecycle == SessionLifecycle.UPCOMING || it.lifecycle == SessionLifecycle.RESCHEDULED || it.lifecycle == SessionLifecycle.LIVE }
         val past = all.filter { it.lifecycle == SessionLifecycle.COMPLETED || it.lifecycle == SessionLifecycle.CANCELLED }
         CoachScreenScaffold(
-            title = "Sessions",
-            subtitle = "Upcoming · past · attendance · feedback",
+            title = stringResource(R.string.coach_sessions_2),
+            subtitle = stringResource(R.string.coach_upcoming_past_attendance_feedback),
             testTag = "coach_sessions",
         ) {
-            item { Text("Upcoming", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_upcoming), style = MaterialTheme.typography.titleMedium) }
             items(upcoming, key = { it.id }) { session ->
                 EliteCard(onClick = { onOpenSession(session.id) }) {
                     Text(session.title, style = MaterialTheme.typography.titleMedium)
@@ -48,7 +50,7 @@ fun SessionsScreen(onOpenSession: (String) -> Unit) {
                     )
                 }
             }
-            item { Text("Past", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_past), style = MaterialTheme.typography.titleMedium) }
             items(past, key = { it.id }) { session ->
                 EliteCard(onClick = { onOpenSession(session.id) }) {
                     Text(session.title, style = MaterialTheme.typography.titleMedium)
@@ -77,21 +79,21 @@ fun SessionDetailScreen(sessionId: String) {
             testTag = "coach_session_detail",
         ) {
             item {
-                Text("Athletes: ${session.athleteNames.joinToString()}", style = MaterialTheme.typography.bodyLarge)
-                Text("Duration: ${session.durationMin} min", style = MaterialTheme.typography.bodyMedium)
-                Text("Location: ${session.location ?: "Video / remote"}", style = MaterialTheme.typography.bodyMedium)
-                Text("Timezone: ${session.timezone}", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.coach_ses_athletes, session.athleteNames.joinToString()), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.coach_ses_duration, session.durationMin), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.coach_ses_location, session.location ?: stringResource(R.string.coach_ses_remote)), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.coach_ses_timezone, session.timezone.toString()), style = MaterialTheme.typography.bodyMedium)
             }
-            item { Text("Attendance", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_attendance), style = MaterialTheme.typography.titleMedium) }
             items(session.attendance.entries.toList()) { (id, present) ->
-                Text("$id · ${if (present) "Present" else "Absent"}", style = MaterialTheme.typography.bodyMedium)
+                Text("$id · " + if (present) stringResource(R.string.coach_ses_present) else stringResource(R.string.coach_ses_absent), style = MaterialTheme.typography.bodyMedium)
             }
-            item { Text("Attachments", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_attachments), style = MaterialTheme.typography.titleMedium) }
             items(session.attachments) { Text(it, style = MaterialTheme.typography.bodyMedium) }
             item {
-                Text("Coach feedback", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.coach_coach_feedback), style = MaterialTheme.typography.titleMedium)
                 Text(session.coachFeedback ?: "—", style = MaterialTheme.typography.bodyLarge)
-                Text("Athlete feedback", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.coach_athlete_feedback), style = MaterialTheme.typography.titleMedium)
                 Text(session.athleteFeedback ?: "—", style = MaterialTheme.typography.bodyLarge)
             }
             item {
@@ -100,7 +102,7 @@ fun SessionDetailScreen(sessionId: String) {
                         container.coachRepository.rescheduleSession(session.id, session.startEpochMs + 3_600_000)
                         reload()
                     }
-                }) { Text("Reschedule +1 hour", style = MaterialTheme.typography.titleMedium) }
+                }) { Text(stringResource(R.string.coach_reschedule_1_hour), style = MaterialTheme.typography.titleMedium) }
             }
             item {
                 EliteCard(onClick = {
@@ -109,7 +111,7 @@ fun SessionDetailScreen(sessionId: String) {
                         reload()
                     }
                 }) {
-                    Text("Cancel session", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.coach_cancel_session), color = MaterialTheme.colorScheme.error)
                 }
             }
         }

@@ -23,6 +23,8 @@ import com.fitconnect.android.designui.components.EliteLoading
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun CoachScreenScaffold(
@@ -30,7 +32,7 @@ fun CoachScreenScaffold(
     testTag: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    overline: String? = "COACH OS",
+    overline: String? = stringResource(R.string.coach_coach_os),
     showTitle: Boolean = true,
     content: LazyListScope.() -> Unit,
 ) {
@@ -88,13 +90,13 @@ fun <T> CoachLoad(
     when {
         result is AppResult.Ok -> content(result.value)
         result is AppResult.Err -> EliteErrorView(
-            title = "Couldn't load",
-            body = "Check your connection or retry. Offline cache may be incomplete.",
+            title = stringResource(R.string.coach_couldn_t_load),
+            body = stringResource(R.string.coach_check_your_connection_or_retry_offline),
             onRetry = retry,
         )
         timedOut -> EliteErrorView(
-            title = "Taking too long",
-            body = "The request did not finish. Try again when the network is ready.",
+            title = stringResource(R.string.coach_taking_too_long),
+            body = stringResource(R.string.coach_the_request_did_not_finish_try),
             onRetry = retry,
         )
         else -> EliteLoading(modifier = Modifier.padding(EliteSpace.Xl))

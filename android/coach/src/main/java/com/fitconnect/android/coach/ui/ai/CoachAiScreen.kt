@@ -22,6 +22,8 @@ import com.fitconnect.android.designui.components.EliteCard
 import com.fitconnect.android.designui.components.EliteTextField
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun CoachAiScreen() {
@@ -47,16 +49,16 @@ fun CoachAiScreen() {
     }
 
     CoachScreenScaffold(
-        title = "Coach AI",
-        subtitle = "Brief · risks · drafts · decision support",
+        title = stringResource(R.string.coach_coach_ai),
+        subtitle = stringResource(R.string.coach_brief_risks_drafts_decision_support),
         testTag = "coach_ai",
     ) {
         item {
             EliteCard {
-                Text("AI proposes — you decide. Never auto-edits programs.", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.coach_ai_proposes_you_decide_never_auto), style = MaterialTheme.typography.bodySmall)
                 brief?.summary?.let {
                     Text(it.body, style = MaterialTheme.typography.bodyLarge)
-                    Text("Confidence ${it.confidence} · ${it.timestampEpochMs}", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.coach_ai_confidence, it.confidence.toString(), it.timestampEpochMs.toString()), style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
@@ -80,13 +82,13 @@ fun CoachAiScreen() {
             EliteTextField(
                 value = search,
                 onValueChange = { search = it },
-                label = "Natural language (authorized tools only)",
+                label = stringResource(R.string.coach_natural_language_authorized_tools_only),
                 modifier = Modifier.testTag("coach_ai_search"),
             )
         }
         item {
             EliteButton(
-                label = "Search roster",
+                label = stringResource(R.string.coach_search_roster),
                 onClick = {
                     scope.launch {
                         when (val r = container.ai.naturalLanguageSearch(search.ifBlank { "Which athletes need attention?" })) {

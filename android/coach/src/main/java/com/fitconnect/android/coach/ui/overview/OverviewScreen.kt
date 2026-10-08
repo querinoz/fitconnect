@@ -37,6 +37,9 @@ import com.fitconnect.android.designui.components.EliteStack
 import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
+import androidx.compose.ui.res.pluralStringResource
 
 @Composable
 fun OverviewScreen(
@@ -64,9 +67,9 @@ fun OverviewScreen(
     CoachLoad(result, ::reload) { home ->
         val attentionCount = home.athletesNeedingAttention.size
         CoachScreenScaffold(
-            title = home.greeting,
-            subtitle = "Squad command center",
-            overline = "COACH OS",
+            title = coachGreeting(home.greeting),
+            subtitle = stringResource(R.string.coach_squad_command_center),
+            overline = stringResource(R.string.coach_coach_os),
             testTag = "coach_overview",
             showTitle = false,
         ) {
@@ -75,9 +78,9 @@ fun OverviewScreen(
                 EosPremiumCard {
                     EliteStack(spacing = EliteSpace.Md) {
                         EliteZenithHeader(
-                            sysLabel = "CURRENT EXPERIENCE · COACH",
-                            title = home.greeting,
-                            subtitle = "What needs you now — then today's sessions.",
+                            sysLabel = stringResource(R.string.coach_current_experience_coach),
+                            title = coachGreeting(home.greeting),
+                            subtitle = stringResource(R.string.coach_what_needs_you_now_then_today),
                             badge = {
                                 HexBadge(
                                     text = home.pendingBookings.coerceAtMost(99).toString().padStart(2, '0'),
@@ -89,8 +92,8 @@ fun OverviewScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
                         ) {
-                            HexStatus("REALTIME ${link.name}")
-                            HexStatus("${home.upcomingSessions.size} upcoming")
+                            HexStatus(stringResource(R.string.coach_ov_realtime, link.name))
+                            HexStatus(pluralStringResource(R.plurals.coach_ov_upcoming_count, home.upcomingSessions.size, home.upcomingSessions.size))
                         }
                     }
                 }
@@ -98,25 +101,25 @@ fun OverviewScreen(
             item {
                 EosPremiumCard(modifier = Modifier.testTag("coach_what_now")) {
                     EliteStack(spacing = EliteSpace.Sm) {
-                        com.fitconnect.android.designui.components.EliteSysLabel("WHAT NOW")
+                        com.fitconnect.android.designui.components.EliteSysLabel(stringResource(R.string.coach_what_now))
                         Text(
                             text = when {
                                 attentionCount > 0 ->
-                                    "$attentionCount athlete${if (attentionCount == 1) "" else "s"} need attention"
+                                    pluralStringResource(R.plurals.coach_ov_attention, attentionCount, attentionCount)
                                 home.pendingBookings > 0 ->
-                                    "${home.pendingBookings} booking${if (home.pendingBookings == 1) "" else "s"} pending"
+                                    pluralStringResource(R.plurals.coach_ov_bookings_pending, home.pendingBookings, home.pendingBookings)
                                 home.unreadMessages > 0 ->
-                                    "${home.unreadMessages} unread message${if (home.unreadMessages == 1) "" else "s"}"
-                                else -> "Squad stable — no urgent flags"
+                                    pluralStringResource(R.plurals.coach_ov_unread, home.unreadMessages, home.unreadMessages)
+                                else -> stringResource(R.string.coach_ov_stable)
                             },
                             style = MaterialTheme.typography.headlineSmall,
                         )
                         Text(
                             text = when {
-                                attentionCount > 0 -> "Review recovery risk before today's sessions."
-                                home.pendingBookings > 0 -> "Confirm or reschedule pending bookings."
-                                home.unreadMessages > 0 -> "Clear inbox signals so athletes stay unblocked."
-                                else -> "Use the agenda below to stay ahead of the day."
+                                attentionCount > 0 -> stringResource(R.string.coach_ov_hint_attention)
+                                home.pendingBookings > 0 -> stringResource(R.string.coach_ov_hint_bookings)
+                                home.unreadMessages > 0 -> stringResource(R.string.coach_ov_hint_inbox)
+                                else -> stringResource(R.string.coach_ov_hint_agenda)
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -124,10 +127,10 @@ fun OverviewScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                             EliteButton(
                                 label = when {
-                                    attentionCount > 0 -> "REVIEW ATHLETES"
-                                    home.pendingBookings > 0 -> "OPEN BOOKINGS"
-                                    home.unreadMessages > 0 -> "OPEN INBOX"
-                                    else -> "OPEN CALENDAR"
+                                    attentionCount > 0 -> stringResource(R.string.coach_ov_cta_athletes)
+                                    home.pendingBookings > 0 -> stringResource(R.string.coach_ov_cta_bookings)
+                                    home.unreadMessages > 0 -> stringResource(R.string.coach_ov_cta_inbox)
+                                    else -> stringResource(R.string.coach_ov_cta_calendar)
                                 },
                                 onClick = {
                                     when {
@@ -141,7 +144,7 @@ fun OverviewScreen(
                                 modifier = Modifier.weight(1f),
                             )
                             EliteButton(
-                                label = "SESSIONS",
+                                label = stringResource(R.string.coach_sessions),
                                 onClick = onOpenCalendar,
                                 variant = EliteButtonVariant.Secondary,
                                 modifier = Modifier.weight(1f),
@@ -153,68 +156,68 @@ fun OverviewScreen(
             item {
                 EliteStack(spacing = EliteSpace.Sm) {
                     com.fitconnect.android.designui.components.EliteSectionHeader(
-                        title = "Squad KPIs",
-                        overline = "SIGNAL",
+                        title = stringResource(R.string.coach_squad_kpis),
+                        overline = stringResource(R.string.coach_signal),
                     )
-                    EliteMetricCard(label = "Attention", value = "$attentionCount")
-                    EliteMetricCard(label = "Bookings", value = "${home.pendingBookings}")
-                    EliteMetricCard(label = "Inbox", value = "${home.unreadMessages}")
-                    EliteMetricCard(label = "Revenue", value = "€${home.revenueSummaryCents / 100}")
+                    EliteMetricCard(label = stringResource(R.string.coach_attention), value = "$attentionCount")
+                    EliteMetricCard(label = stringResource(R.string.coach_bookings), value = "${home.pendingBookings}")
+                    EliteMetricCard(label = stringResource(R.string.coach_inbox), value = "${home.unreadMessages}")
+                    EliteMetricCard(label = stringResource(R.string.coach_revenue), value = "€${home.revenueSummaryCents / 100}")
                 }
             }
             item {
                 EosPremiumCard {
                     com.fitconnect.android.designui.components.EliteSectionHeader(
-                        title = "AI command brief",
-                        overline = "SYS.AI",
+                        title = stringResource(R.string.coach_ai_command_brief),
+                        overline = stringResource(R.string.coach_sys_ai),
                     )
                     Text(home.aiSummary, style = MaterialTheme.typography.bodyLarge)
-                    HexStatus("BRIEFING READY")
+                    HexStatus(stringResource(R.string.coach_briefing_ready))
                 }
             }
             item {
-                com.fitconnect.android.designui.components.EliteSectionHeader(title = "Today's agenda", overline = "LIVE")
+                com.fitconnect.android.designui.components.EliteSectionHeader(title = stringResource(R.string.coach_today_s_agenda), overline = stringResource(R.string.coach_live))
             }
             items(home.agenda, key = { it.id }) { event ->
                 EliteCard(onClick = { event.sessionId?.let(onOpenSession) }) {
                     Text(event.title, style = MaterialTheme.typography.titleMedium)
-                    HexStatus(if (event.conflict) "CONFLICT" else "ON SCHEDULE")
+                    HexStatus(if (event.conflict) stringResource(R.string.coach_ov_conflict) else stringResource(R.string.coach_ov_on_schedule))
                     if (event.conflict) {
-                        Text("Conflict · travel ${event.travelMinutes}m", color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(R.string.coach_ov_conflict_travel, event.travelMinutes), color = MaterialTheme.colorScheme.error)
                     }
                 }
             }
             item {
-                com.fitconnect.android.designui.components.EliteSectionHeader(title = "Upcoming sessions", overline = "DEPLOY")
+                com.fitconnect.android.designui.components.EliteSectionHeader(title = stringResource(R.string.coach_upcoming_sessions), overline = stringResource(R.string.coach_deploy))
             }
             items(home.upcomingSessions, key = { it.id }) { session ->
                 EliteCard(onClick = { onOpenSession(session.id) }) {
                     Text(session.title, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "${session.athleteNames.joinToString()} · ${session.kind} · ${session.durationMin}m",
+                        stringResource(R.string.coach_ov_session_line, session.athleteNames.joinToString(), session.kind.toString(), session.durationMin),
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                    HexStatus("DEPLOY ${session.durationMin}m")
+                    HexStatus(stringResource(R.string.coach_ov_deploy, session.durationMin))
                 }
             }
             item {
                 com.fitconnect.android.designui.components.EliteSectionHeader(
-                    title = "Athletes requiring attention",
-                    overline = "ALERT",
+                    title = stringResource(R.string.coach_athletes_requiring_attention),
+                    overline = stringResource(R.string.coach_alert),
                 )
             }
             items(home.athletesNeedingAttention, key = { it.id }) { athlete ->
                 EliteCard(onClick = { onOpenAthlete(athlete.id) }) {
                     Text(athlete.displayName, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Recovery ${athlete.recovery?.toString() ?: "NOT_CONNECTED"} · ${athlete.status}",
+                        stringResource(R.string.coach_ov_recovery_line, athlete.recovery?.toString() ?: stringResource(R.string.coach_not_connected), athlete.status.toString()),
                         color = MaterialTheme.colorScheme.error,
                     )
-                    HexStatus("AT RISK")
+                    HexStatus(stringResource(R.string.coach_at_risk_2))
                 }
             }
             item {
-                com.fitconnect.android.designui.components.EliteSectionHeader(title = "Recovery alerts", overline = "PHYSIO")
+                com.fitconnect.android.designui.components.EliteSectionHeader(title = stringResource(R.string.coach_recovery_alerts), overline = stringResource(R.string.coach_physio))
             }
             items(home.recoveryAlerts) { alert ->
                 EliteCard(variant = EliteCardVariant.Metric) {
@@ -222,14 +225,14 @@ fun OverviewScreen(
                 }
             }
             item {
-                com.fitconnect.android.designui.components.EliteSectionHeader(title = "Quick actions", overline = "NAV")
+                com.fitconnect.android.designui.components.EliteSectionHeader(title = stringResource(R.string.coach_quick_actions), overline = stringResource(R.string.coach_nav))
             }
             item {
                 EliteFlowRow {
                     home.quickActions.take(3).forEach { action ->
                         EliteChip(
                             label = action,
-                            contentDescription = "Coach action $action",
+                            contentDescription = stringResource(R.string.coach_ov_action_a11y, action),
                             onClick = {
                                 when {
                                     action.contains("program", true) -> onOpenPrograms()
@@ -244,33 +247,33 @@ fun OverviewScreen(
                 }
             }
             item {
-                com.fitconnect.android.designui.components.EliteSectionHeader(title = "Live activity", overline = "FEED")
+                com.fitconnect.android.designui.components.EliteSectionHeader(title = stringResource(R.string.coach_live_activity), overline = stringResource(R.string.coach_feed))
             }
             items(home.liveFeed, key = { it.id }) { feed ->
                 EliteCard(variant = EliteCardVariant.Glass) {
                     Text(feed.text, style = MaterialTheme.typography.bodyLarge)
-                    HexStatus("LIVE")
+                    HexStatus(stringResource(R.string.coach_live))
                 }
             }
             item {
                 EliteFlowRow {
                     EliteButton(
-                        label = "Athletes",
+                        label = stringResource(R.string.coach_athletes),
                         onClick = onOpenAthletes,
                         variant = EliteButtonVariant.Secondary,
-                        contentDescription = "Open Athletes roster",
+                        contentDescription = stringResource(R.string.coach_open_athletes_roster),
                     )
                     EliteButton(
-                        label = "Analytics",
+                        label = stringResource(R.string.coach_analytics),
                         onClick = onOpenAnalytics,
                         variant = EliteButtonVariant.Ghost,
-                        contentDescription = "Open Analytics",
+                        contentDescription = stringResource(R.string.coach_open_analytics),
                     )
                     EliteButton(
-                        label = "Revenue",
+                        label = stringResource(R.string.coach_revenue),
                         onClick = onOpenRevenue,
                         variant = EliteButtonVariant.Ghost,
-                        contentDescription = "Open Revenue",
+                        contentDescription = stringResource(R.string.coach_open_revenue),
                     )
                 }
             }
@@ -293,28 +296,28 @@ private fun SquadAscendCard() {
     EliteCard(variant = EliteCardVariant.Glass, modifier = Modifier.testTag("coach_squad_challenge")) {
         EliteStack(spacing = EliteSpace.Md) {
             com.fitconnect.android.designui.components.EliteSectionHeader(
-                title = "FC PERFORMANCE WEEK",
-                overline = "SQUAD CHALLENGE",
+                title = stringResource(R.string.coach_fc_performance_week),
+                overline = stringResource(R.string.coach_squad_challenge),
             )
             if (squad == null) {
-                Text("No squad protocol active.", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.coach_no_squad_protocol_active), style = MaterialTheme.typography.bodyMedium)
             } else {
                 Text(
-                    "TARGET  ${(squad.target / 1000.0)} KM",
+                    stringResource(R.string.coach_ov_target, (squad.target / 1000.0).toString()),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
-                    "TEAM PROGRESS  ${"%.1f".format(squad.progress / 1000.0)} / ${"%.0f".format(squad.target / 1000.0)} KM",
+                    stringResource(R.string.coach_ov_team_progress, "%.1f".format(squad.progress / 1000.0), "%.0f".format(squad.target / 1000.0)),
                     style = MaterialTheme.typography.bodyLarge,
                 )
                 squad.contributions.forEach { (athlete, meters) ->
                     Text(
-                        "$athlete · ${"%.1f".format(meters / 1000.0)} km contribution",
+                        stringResource(R.string.coach_ov_contribution, athlete, "%.1f".format(meters / 1000.0)),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
                 Text(
-                    "Recovery distribution is protected. This is participation, not a humiliation ranking. LOCAL_DEMO.",
+                    stringResource(R.string.coach_ov_squad_note),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -345,33 +348,45 @@ private fun LiveSquadCard() {
     EliteCard(variant = EliteCardVariant.Glass, modifier = Modifier) {
         EliteStack(spacing = EliteSpace.Md) {
             com.fitconnect.android.designui.components.EliteSectionHeader(
-                title = "LIVE SQUAD",
-                overline = "WATCH",
+                title = stringResource(R.string.coach_live_squad),
+                overline = stringResource(R.string.coach_watch),
             )
             EliteBadge(text = companion.name)
             Text(
-                "Connection is never faked. CONNECTED requires a reachable FitConnect Wear node.",
+                stringResource(R.string.coach_ov_live_note),
                 style = MaterialTheme.typography.bodySmall,
             )
             if (envelope == null) {
-                Text("ATHLETE · OFFLINE · no live session packet", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.coach_athlete_offline_no_live_session_packet), style = MaterialTheme.typography.bodyMedium)
             } else {
-                Text("ATHLETE · ${envelope?.userId} · session ${envelope?.sessionId}")
+                Text(stringResource(R.string.coach_ov_athlete_session, envelope?.userId.toString(), envelope?.sessionId.toString()))
                 envelope?.samples?.firstOrNull { it.metric == "HEART_RATE" }?.let { hr ->
-                    Text("HR ${hr.value?.toInt() ?: hr.availability.name}")
+                    Text(stringResource(R.string.coach_ov_hr, (hr.value?.toInt() ?: hr.availability.name).toString()))
                 }
             }
             if (!locationAllowed) {
                 Text(
-                    "Location sharing off. Coach map stays empty until the athlete grants COACH_SHARING.",
+                    stringResource(R.string.coach_ov_location_off),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )
             } else {
                 val lat = envelope?.samples?.firstOrNull { it.metric == "LATITUDE" }?.value
                 val lon = envelope?.samples?.firstOrNull { it.metric == "LONGITUDE" }?.value
-                Text("Live map ${lat ?: "—"}, ${lon ?: "—"}")
+                Text(stringResource(R.string.coach_ov_live_map, lat?.toString() ?: "—", lon?.toString() ?: "—"))
             }
         }
+    }
+}
+
+/** Repository greetings are English fixtures ("Good evening, ..."); translate the salutation at display time. */
+@Composable
+private fun coachGreeting(raw: String): String {
+    val m = Regex("""^Good (morning|afternoon|evening), (.+)$""").find(raw) ?: return raw
+    val name = m.groupValues[2]
+    return when (m.groupValues[1]) {
+        "morning" -> stringResource(R.string.coach_greeting_morning, name)
+        "afternoon" -> stringResource(R.string.coach_greeting_afternoon, name)
+        else -> stringResource(R.string.coach_greeting_evening, name)
     }
 }

@@ -25,6 +25,8 @@ import com.fitconnect.android.foundation.i18n.LocaleApplier
 import com.fitconnect.android.foundation.theme.AccentPreset
 import com.fitconnect.android.foundation.theme.ThemeMode
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun CoachSettingsScreen() {
@@ -37,9 +39,9 @@ fun CoachSettingsScreen() {
     val locale by container.platform.localeManager.observe().collectAsState(initial = com.fitconnect.android.foundation.i18n.DEFAULT_APP_LOCALE)
 
     CoachScreenScaffold(
-        title = "Settings",
-        subtitle = "Appearance · language",
-        overline = "COACH OS · PREFS",
+        title = stringResource(R.string.coach_settings),
+        subtitle = stringResource(R.string.coach_appearance_language),
+        overline = stringResource(R.string.coach_coach_os_prefs),
         testTag = "coach_settings",
         showTitle = false,
     ) {
@@ -47,12 +49,12 @@ fun CoachSettingsScreen() {
             EosPremiumCard {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                     EliteZenithHeader(
-                        sysLabel = "SETTINGS COMMAND",
-                        title = "Settings",
-                        subtitle = "Appearance, language, and connected account controls for Coach OS.",
+                        sysLabel = stringResource(R.string.coach_settings_command),
+                        title = stringResource(R.string.coach_settings),
+                        subtitle = stringResource(R.string.coach_appearance_language_and_connected_account_controls),
                         badge = { HexBadge("SYS", tone = HexBadgeTone.Iris) },
                     )
-                    HexStatus("PENDING_HUMAN for FCM prod")
+                    HexStatus(stringResource(R.string.coach_pending_human_for_fcm_prod))
                 }
             }
         }
@@ -91,7 +93,7 @@ fun CoachSettingsScreen() {
         item {
             EliteCard {
                 Text(
-                    "FCM production remains PENDING_HUMAN. This surface stores preferences on-device.",
+                    stringResource(R.string.coach_settings_fcm),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

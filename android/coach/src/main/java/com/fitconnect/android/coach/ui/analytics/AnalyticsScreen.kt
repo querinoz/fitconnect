@@ -20,6 +20,8 @@ import com.fitconnect.android.designui.charts.EliteChartPoint
 import com.fitconnect.android.designui.components.EliteMetricCard
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun AnalyticsScreen() {
@@ -34,54 +36,54 @@ fun AnalyticsScreen() {
 
     CoachLoad(result, ::reload) { analytics ->
         CoachScreenScaffold(
-            title = "Analytics",
-            subtitle = "Derived from roster + sessions · no fabricated revenue",
+            title = stringResource(R.string.coach_analytics),
+            subtitle = stringResource(R.string.coach_derived_from_roster_sessions_no_fabricated),
             testTag = "coach_analytics",
         ) {
             item {
                 val retentionUnavailable = analytics.customMetrics["retention_unavailable"] == 1.0
                 val conversionUnavailable = analytics.customMetrics["conversion_unavailable"] == 1.0
                 val revenueUnavailable = analytics.customMetrics["revenue_unavailable"] == 1.0
-                EliteMetricCard(label = "Attendance", value = "${analytics.attendancePercent}%")
-                EliteMetricCard(label = "Completion", value = "${analytics.programCompletionPercent}%")
+                EliteMetricCard(label = stringResource(R.string.coach_attendance), value = "${analytics.attendancePercent}%")
+                EliteMetricCard(label = stringResource(R.string.coach_completion), value = "${analytics.programCompletionPercent}%")
                 EliteMetricCard(
-                    label = "Retention",
-                    value = if (retentionUnavailable) "Unavailable" else "${analytics.retentionPercent}%",
+                    label = stringResource(R.string.coach_retention),
+                    value = if (retentionUnavailable) stringResource(R.string.coach_unavailable) else "${analytics.retentionPercent}%",
                 )
                 EliteMetricCard(
-                    label = "Conversion",
-                    value = if (conversionUnavailable) "Unavailable" else "${analytics.conversionPercent}%",
+                    label = stringResource(R.string.coach_conversion),
+                    value = if (conversionUnavailable) stringResource(R.string.coach_unavailable) else "${analytics.conversionPercent}%",
                 )
                 EliteMetricCard(
-                    label = "Revenue",
-                    value = if (revenueUnavailable) "Unavailable" else "€${analytics.revenueCents / 100}",
+                    label = stringResource(R.string.coach_revenue),
+                    value = if (revenueUnavailable) stringResource(R.string.coach_unavailable) else "€${analytics.revenueCents / 100}",
                 )
             }
             item {
-                Text("Athlete evolution", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.coach_athlete_evolution), style = MaterialTheme.typography.titleMedium)
                 EliteChart(
                     model = EliteChartModel(
                         kind = EliteChartKind.PERFORMANCE,
                         points = analytics.athleteEvolution.mapIndexed { i, p ->
                             EliteChartPoint(i.toFloat(), p.value)
                         },
-                        contentDescription = "Athlete evolution",
+                        contentDescription = stringResource(R.string.coach_athlete_evolution),
                     ),
                 )
             }
             item {
-                Text("Recovery trends", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.coach_recovery_trends), style = MaterialTheme.typography.titleMedium)
                 EliteChart(
                     model = EliteChartModel(
                         kind = EliteChartKind.RECOVERY,
                         points = analytics.recoveryTrend.mapIndexed { i, p ->
                             EliteChartPoint(i.toFloat(), p.value)
                         },
-                        contentDescription = "Recovery trends",
+                        contentDescription = stringResource(R.string.coach_recovery_trends),
                     ),
                 )
             }
-            item { Text("Custom metrics", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_custom_metrics), style = MaterialTheme.typography.titleMedium) }
             item {
                 analytics.customMetrics.forEach { (k, v) ->
                     Text("$k · $v", style = MaterialTheme.typography.bodyMedium)

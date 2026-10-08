@@ -43,6 +43,8 @@ import com.fitconnect.android.foundation.common.AppResult
 import com.fitconnect.android.foundation.theme.AccentPreset
 import com.fitconnect.android.foundation.theme.ThemeMode
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun ProfileScreen(
@@ -80,8 +82,8 @@ fun ProfileScreen(
     }
 
     CoachScreenScaffold(
-        title = profile?.displayName ?: "Coach",
-        subtitle = "Identity · appearance · workspace",
+        title = profile?.displayName ?: stringResource(R.string.coach_profile_coach),
+        subtitle = stringResource(R.string.coach_identity_appearance_workspace),
         testTag = "coach_profile",
         showTitle = false,
     ) {
@@ -89,9 +91,9 @@ fun ProfileScreen(
             EosPremiumCard {
                 EliteStack(spacing = EliteSpace.Md) {
                     EliteZenithHeader(
-                        sysLabel = "PROFILE COMMAND",
-                        title = profile?.displayName ?: "Coach",
-                        subtitle = "Identity, specialties, documents, and workspace actions from one command surface.",
+                        sysLabel = stringResource(R.string.coach_profile_command),
+                        title = profile?.displayName ?: stringResource(R.string.coach_profile_coach),
+                        subtitle = stringResource(R.string.coach_identity_specialties_documents_and_workspace_actions),
                         badge = {
                             HexBadge(
                                 text = docs.size.coerceAtMost(99).toString().padStart(2, '0'),
@@ -99,7 +101,7 @@ fun ProfileScreen(
                             )
                         },
                     )
-                    HexStatus(if (profile?.verificationBadge == true) "VERIFIED COACH" else "COACH PROFILE")
+                    HexStatus(if (profile?.verificationBadge == true) stringResource(R.string.coach_profile_verified) else stringResource(R.string.coach_profile_badge))
                 }
             }
         }
@@ -161,7 +163,7 @@ fun ProfileScreen(
                         ) {
                             EliteAvatar(initials = initialsOf(p.displayName))
                             EliteStack(spacing = EliteSpace.Xxs) {
-                                EliteSysLabel(if (p.verificationBadge) "VERIFIED COACH" else "COACH")
+                                EliteSysLabel(if (p.verificationBadge) stringResource(R.string.coach_profile_verified) else stringResource(R.string.coach_profile_coach_label))
                                 Text(p.displayName, style = MaterialTheme.typography.titleLarge)
                                 Text(
                                     p.specialties.joinToString(),
@@ -194,7 +196,7 @@ fun ProfileScreen(
                 )
             }
         }
-        item { Text("Sports Intelligence", style = MaterialTheme.typography.titleMedium) }
+        item { Text(stringResource(R.string.coach_sports_intelligence), style = MaterialTheme.typography.titleMedium) }
         items(
             container.coachSports.allSurfaces().take(4),
             key = { it.sport.id.value },
@@ -204,7 +206,7 @@ fun ProfileScreen(
                     Text(surface.sport.displayName, style = MaterialTheme.typography.titleMedium)
                     Text(surface.performanceSummary, style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "Templates: ${surface.programTemplates.joinToString().ifBlank { "—" }}",
+                        stringResource(R.string.coach_profile_templates, surface.programTemplates.joinToString().ifBlank { "—" }),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -214,20 +216,20 @@ fun ProfileScreen(
                 }
             }
         }
-        item { Text("Workspace", style = MaterialTheme.typography.titleMedium) }
+        item { Text(stringResource(R.string.coach_workspace), style = MaterialTheme.typography.titleMedium) }
         item {
             EliteStack {
-                EliteButton("Settings · language", onClick = onOpenSettings, variant = EliteButtonVariant.Secondary)
-                EliteButton("Programs & builder", onClick = onOpenPrograms, variant = EliteButtonVariant.Primary)
-                EliteButton("Sessions", onClick = onOpenSessions, variant = EliteButtonVariant.Ghost)
-                EliteButton("Bookings", onClick = onOpenBookings, variant = EliteButtonVariant.Ghost)
-                EliteButton("Analytics", onClick = onOpenAnalytics, variant = EliteButtonVariant.Ghost)
-                EliteButton("Revenue", onClick = onOpenRevenue, variant = EliteButtonVariant.Ghost)
-                EliteButton("Coach AI", onClick = onOpenAi, variant = EliteButtonVariant.Secondary)
-                EliteButton("Notifications", onClick = onOpenNotifications, variant = EliteButtonVariant.Ghost)
+                EliteButton(stringResource(R.string.coach_profile_settings_language), onClick = onOpenSettings, variant = EliteButtonVariant.Secondary)
+                EliteButton(stringResource(R.string.coach_profile_programs_builder), onClick = onOpenPrograms, variant = EliteButtonVariant.Primary)
+                EliteButton(stringResource(R.string.coach_dest_sessions), onClick = onOpenSessions, variant = EliteButtonVariant.Ghost)
+                EliteButton(stringResource(R.string.coach_dest_bookings), onClick = onOpenBookings, variant = EliteButtonVariant.Ghost)
+                EliteButton(stringResource(R.string.coach_dest_analytics), onClick = onOpenAnalytics, variant = EliteButtonVariant.Ghost)
+                EliteButton(stringResource(R.string.coach_dest_revenue), onClick = onOpenRevenue, variant = EliteButtonVariant.Ghost)
+                EliteButton(stringResource(R.string.coach_coach_ai), onClick = onOpenAi, variant = EliteButtonVariant.Secondary)
+                EliteButton(stringResource(R.string.coach_notifications), onClick = onOpenNotifications, variant = EliteButtonVariant.Ghost)
             }
         }
-        item { Text("Documents & exercise library", style = MaterialTheme.typography.titleMedium) }
+        item { Text(stringResource(R.string.coach_documents_exercise_library), style = MaterialTheme.typography.titleMedium) }
         items(docs, key = { it.id }) { file ->
             EliteCard {
                 EliteStack(spacing = EliteSpace.Xxs) {
@@ -242,7 +244,7 @@ fun ProfileScreen(
         }
         item {
             EliteButton(
-                label = if (confirmDelete) "Confirm DELETE" else "Request account deletion",
+                label = if (confirmDelete) stringResource(R.string.coach_profile_confirm_delete) else stringResource(R.string.coach_profile_request_delete),
                 variant = EliteButtonVariant.Destructive,
                 modifier = Modifier.testTag("coach_delete_account"),
                 onClick = {
@@ -264,7 +266,7 @@ fun ProfileScreen(
         }
         item {
             EliteButton(
-                label = "Sign out",
+                label = stringResource(R.string.coach_sign_out),
                 variant = EliteButtonVariant.Ghost,
                 modifier = Modifier.testTag("coach_sign_out"),
                 onClick = {

@@ -28,6 +28,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun ProgramsScreen(onOpenBuilder: (String) -> Unit) {
@@ -42,8 +44,8 @@ fun ProgramsScreen(onOpenBuilder: (String) -> Unit) {
 
     CoachLoad(result, ::reload) { programs ->
         CoachScreenScaffold(
-            title = "Programs & plans",
-            subtitle = "Templates · drafts · publish · clone · builder",
+            title = stringResource(R.string.coach_programs_plans),
+            subtitle = stringResource(R.string.coach_templates_drafts_publish_clone_builder),
             testTag = "coach_programs",
             showTitle = false,
         ) {
@@ -51,9 +53,9 @@ fun ProgramsScreen(onOpenBuilder: (String) -> Unit) {
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "PROGRAMS COMMAND",
-                            title = "Programs & plans",
-                            subtitle = "Template management, publishing, and builder access without rewriting coach flows.",
+                            sysLabel = stringResource(R.string.coach_programs_command),
+                            title = stringResource(R.string.coach_programs_plans),
+                            subtitle = stringResource(R.string.coach_template_management_publishing_and_builder_access),
                             badge = {
                                 HexBadge(
                                     text = programs.size.coerceAtMost(99).toString().padStart(2, '0'),
@@ -61,7 +63,7 @@ fun ProgramsScreen(onOpenBuilder: (String) -> Unit) {
                                 )
                             },
                         )
-                        HexStatus("BUILDER READY")
+                        HexStatus(stringResource(R.string.coach_builder_ready))
                     }
                 }
             }
@@ -69,8 +71,9 @@ fun ProgramsScreen(onOpenBuilder: (String) -> Unit) {
                 EosPremiumCard(onClick = { onOpenBuilder(program.id) }) {
                     Text(program.title, style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "${program.state} · v${program.version} · ${program.weeks}w · ${program.cycles} cycles" +
-                            if (program.template) " · template" else "",
+                        stringResource(R.string.coach_prog_line, program.state.toString(), program.version, program.weeks, program.cycles).let {
+                            if (program.template) stringResource(R.string.coach_prog_template_suffix, it) else it
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     HexStatus(program.state.toString())
@@ -78,7 +81,7 @@ fun ProgramsScreen(onOpenBuilder: (String) -> Unit) {
                         horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
                         content = {
                             EliteButton(
-                                label = "Clone",
+                                label = stringResource(R.string.coach_clone),
                                 variant = EliteButtonVariant.Secondary,
                                 onClick = {
                                     scope.launch {
@@ -88,7 +91,7 @@ fun ProgramsScreen(onOpenBuilder: (String) -> Unit) {
                                 },
                             )
                             EliteButton(
-                                label = "Open builder",
+                                label = stringResource(R.string.coach_open_builder),
                                 variant = EliteButtonVariant.Ghost,
                                 onClick = { onOpenBuilder(program.id) },
                             )
@@ -114,7 +117,7 @@ fun ProgramBuilderScreen(programId: String) {
     CoachLoad(result, ::reload) { program ->
         CoachScreenScaffold(
             title = program.title,
-            subtitle = "Weeks · cycles · warmup · exercises · supersets · intervals · media",
+            subtitle = stringResource(R.string.coach_weeks_cycles_warmup_exercises_supersets_intervals),
             testTag = "coach_program_builder",
             showTitle = false,
         ) {
@@ -122,9 +125,9 @@ fun ProgramBuilderScreen(programId: String) {
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "BUILDER COMMAND",
+                            sysLabel = stringResource(R.string.coach_builder_command),
                             title = program.title,
-                            subtitle = "Weeks, blocks, warmups, cooldowns, and media stay in the existing builder flow.",
+                            subtitle = stringResource(R.string.coach_weeks_blocks_warmups_cooldowns_and_media),
                             badge = {
                                 HexBadge(
                                     text = program.version.toString().padStart(2, '0'),
@@ -138,30 +141,30 @@ fun ProgramBuilderScreen(programId: String) {
             }
             items(program.blocks, key = { it.id }) { block ->
                 EosPremiumCard {
-                    Text("Week ${block.week} · ${block.dayLabel} · ${block.title}", style = MaterialTheme.typography.titleMedium)
-                    Text("Warmup", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.coach_prog_week, block.week, block.dayLabel, block.title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.coach_warmup), style = MaterialTheme.typography.labelLarge)
                     block.warmup.forEach { Text("· $it", style = MaterialTheme.typography.bodyMedium) }
-                    Text("Exercises", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.coach_exercises), style = MaterialTheme.typography.labelLarge)
                     block.exercises.forEach { ex ->
                         Text(
                             buildString {
                                 append(ex.name)
-                                append(" — ")
+                                append(" · ")
                                 append(ex.detail)
-                                if (ex.isSuperset) append(" · superset")
-                                ex.interval?.let { append(" · interval $it") }
-                                if (ex.restSec > 0) append(" · rest ${ex.restSec}s")
+                                if (ex.isSuperset) append(stringResource(R.string.coach_prog_superset))
+                                ex.interval?.let { append(stringResource(R.string.coach_prog_interval, it.toString())) }
+                                if (ex.restSec > 0) append(stringResource(R.string.coach_prog_rest, ex.restSec))
                             },
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
-                    Text("Cooldown", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.coach_cooldown), style = MaterialTheme.typography.labelLarge)
                     block.cooldown.forEach { Text("· $it", style = MaterialTheme.typography.bodyMedium) }
                     block.notes?.let {
-                        Text("Notes: $it", style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.coach_prog_notes, it), style = MaterialTheme.typography.bodyMedium)
                     }
                     if (block.attachments.isNotEmpty()) {
-                        Text("Attachments: ${block.attachments.joinToString()}", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.coach_prog_attachments, block.attachments.joinToString()), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
@@ -170,7 +173,7 @@ fun ProgramBuilderScreen(programId: String) {
                     horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
                     content = {
                         EliteButton(
-                            label = "Publish",
+                            label = stringResource(R.string.coach_publish),
                             onClick = {
                                 scope.launch {
                                     container.coachRepository.publishProgram(program.id)
@@ -179,7 +182,7 @@ fun ProgramBuilderScreen(programId: String) {
                             },
                         )
                         EliteButton(
-                            label = "Save draft",
+                            label = stringResource(R.string.coach_save_draft),
                             variant = EliteButtonVariant.Secondary,
                             onClick = {
                                 scope.launch {
@@ -189,7 +192,7 @@ fun ProgramBuilderScreen(programId: String) {
                             },
                         )
                         EliteButton(
-                            label = "Clone",
+                            label = stringResource(R.string.coach_clone),
                             variant = EliteButtonVariant.Ghost,
                             onClick = {
                                 scope.launch { container.coachRepository.cloneProgram(program.id) }
@@ -200,7 +203,7 @@ fun ProgramBuilderScreen(programId: String) {
             }
             item {
                 Text(
-                    "Version history: current v${program.version}. Each publish increments version.",
+                    stringResource(R.string.coach_prog_versions, program.version),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

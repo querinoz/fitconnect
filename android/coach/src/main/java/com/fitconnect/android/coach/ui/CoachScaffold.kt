@@ -53,6 +53,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumBottomNavigation
 import com.fitconnect.android.designui.neumorphic.EosTrainActionFab
 import com.fitconnect.android.designui.theme.toColor
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 val LocalCoachContainer = staticCompositionLocalOf<CoachContainer> {
     error("CoachContainer not provided")
@@ -141,7 +143,7 @@ fun CoachOsApp(
             (dest == CoachDest.ASCEND && current == CoachDest.ANALYTICS.route) ||
             (dest == CoachDest.FEED && current == CoachDest.INBOX.route)
         EliteNavItem(
-            label = dest.label,
+            label = CoachCopy.destLabel(dest),
             icon = when (dest) {
                 CoachDest.FEED -> if (selected) Icons.Filled.DynamicFeed else Icons.Outlined.DynamicFeed
                 CoachDest.ASCEND -> if (selected) Icons.Filled.TripOrigin else Icons.Outlined.TripOrigin
@@ -184,7 +186,7 @@ fun CoachOsApp(
                 topBar = {
                     if (!online) {
                         EliteOfflineBanner(
-                            cacheLabel = "CACHE UNAVAILABLE",
+                            cacheLabel = stringResource(R.string.coach_cache_unavailable),
                             pendingCount = pendingOffline,
                             modifier = Modifier.testTag("coach_offline_banner"),
                         )
@@ -200,7 +202,7 @@ fun CoachOsApp(
                             },
                             trainSelected = current == CoachDest.SESSIONS.route,
                             trainTestTag = "coach_train_fab",
-                            trainContentDescription = "Open sessions",
+                            trainContentDescription = stringResource(R.string.coach_open_sessions),
                         )
                     }
                 },
@@ -211,7 +213,7 @@ fun CoachOsApp(
                                 navController.navigate(CoachDest.SESSIONS.route)
                             },
                             selected = current == CoachDest.SESSIONS.route,
-                            contentDescription = "Open sessions",
+                            contentDescription = stringResource(R.string.coach_open_sessions),
                             modifier = Modifier.testTag("coach_train_fab"),
                         )
                     }

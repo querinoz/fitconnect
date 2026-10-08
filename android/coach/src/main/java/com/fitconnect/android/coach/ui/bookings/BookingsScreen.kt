@@ -31,6 +31,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun BookingsScreen() {
@@ -62,8 +64,8 @@ fun BookingsScreen() {
 
     CoachLoad(result, ::reload) { bookings ->
         CoachScreenScaffold(
-            title = "Bookings",
-            subtitle = "Requests · approve · reject · payment · reminders",
+            title = stringResource(R.string.coach_bookings),
+            subtitle = stringResource(R.string.coach_requests_approve_reject_payment_reminders),
             testTag = "coach_bookings",
             showTitle = false,
         ) {
@@ -71,9 +73,9 @@ fun BookingsScreen() {
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "BOOKINGS COMMAND",
-                            title = "Bookings",
-                            subtitle = "Approve requests, protect schedule integrity, and keep payment state fail-closed.",
+                            sysLabel = stringResource(R.string.coach_bookings_command),
+                            title = stringResource(R.string.coach_bookings),
+                            subtitle = stringResource(R.string.coach_approve_requests_protect_schedule_integrity_and),
                             badge = {
                                 HexBadge(
                                     text = bookings.count { it.status == BookingStatus.PENDING }
@@ -84,16 +86,16 @@ fun BookingsScreen() {
                                 )
                             },
                         )
-                        HexStatus("REVISION $bookingRevision")
+                        HexStatus(stringResource(R.string.coach_bk_revision, bookingRevision.toString()))
                     }
                 }
             }
             policy?.let { p ->
                 item {
                     EosPremiumCard {
-                        Text("Cancellation policy", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.coach_cancellation_policy), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "${p.hoursNotice}h notice · ${p.refundPercent}% refund · reminders ${p.reminderHoursBefore.joinToString()}h",
+                            stringResource(R.string.coach_bk_policy, p.hoursNotice, p.refundPercent, p.reminderHoursBefore.joinToString()),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
@@ -102,9 +104,9 @@ fun BookingsScreen() {
             if (bookings.isEmpty()) {
                 item {
                     EliteEmptyState(
-                        title = "No booking requests",
-                        body = "When athletes book an intro, pending requests show up here for approve or reject.",
-                        actionLabel = "Refresh",
+                        title = stringResource(R.string.coach_no_booking_requests),
+                        body = stringResource(R.string.coach_when_athletes_book_an_intro_pending),
+                        actionLabel = stringResource(R.string.coach_refresh),
                         onAction = ::reload,
                     )
                 }
@@ -113,7 +115,7 @@ fun BookingsScreen() {
                     EosPremiumCard {
                         Text(booking.athleteName, style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "${booking.status} · payment ${booking.paymentStatus}",
+                            stringResource(R.string.coach_bk_status_line, booking.status.toString(), booking.paymentStatus.toString()),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         HexStatus("${booking.status} · ${booking.paymentStatus}")
@@ -122,7 +124,7 @@ fun BookingsScreen() {
                             val busy = busyId == booking.id
                             Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                                 EliteButton(
-                                    label = "Approve",
+                                    label = stringResource(R.string.coach_approve),
                                     loading = busy,
                                     enabled = busyId == null,
                                     onClick = {
@@ -139,7 +141,7 @@ fun BookingsScreen() {
                                     },
                                 )
                                 EliteButton(
-                                    label = "Reject",
+                                    label = stringResource(R.string.coach_reject),
                                     variant = EliteButtonVariant.Ghost,
                                     enabled = busyId == null,
                                     onClick = {

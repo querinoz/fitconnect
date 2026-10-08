@@ -25,6 +25,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun NotificationsScreen() {
@@ -39,8 +41,8 @@ fun NotificationsScreen() {
 
     CoachLoad(result, ::reload) { items ->
         CoachScreenScaffold(
-            title = "Notifications",
-            subtitle = "Push-ready inbox · deep links",
+            title = stringResource(R.string.coach_notifications),
+            subtitle = stringResource(R.string.coach_push_ready_inbox_deep_links),
             testTag = "coach_notifications",
             showTitle = false,
         ) {
@@ -48,9 +50,9 @@ fun NotificationsScreen() {
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "NOTIFICATIONS COMMAND",
-                            title = "Notifications",
-                            subtitle = "Coach alerts, pushes, and deep links stay explicit about transport readiness.",
+                            sysLabel = stringResource(R.string.coach_notifications_command),
+                            title = stringResource(R.string.coach_notifications),
+                            subtitle = stringResource(R.string.coach_coach_alerts_pushes_and_deep_links),
                             badge = {
                                 HexBadge(
                                     text = items.size.coerceAtMost(99).toString().padStart(2, '0'),
@@ -58,7 +60,7 @@ fun NotificationsScreen() {
                                 )
                             },
                         )
-                        HexStatus("PUSH READY")
+                        HexStatus(stringResource(R.string.coach_push_ready))
                     }
                 }
             }
@@ -67,7 +69,7 @@ fun NotificationsScreen() {
                     Text(n.title, style = MaterialTheme.typography.titleMedium)
                     Text(n.body, style = MaterialTheme.typography.bodyMedium)
                     Text(n.deepLink, style = MaterialTheme.typography.labelSmall)
-                    HexStatus("DEEP LINK")
+                    HexStatus(stringResource(R.string.coach_deep_link))
                 }
             }
         }

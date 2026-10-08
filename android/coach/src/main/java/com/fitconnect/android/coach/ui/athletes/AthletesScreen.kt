@@ -31,6 +31,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun AthletesScreen(onOpenAthlete: (String) -> Unit) {
@@ -62,8 +64,8 @@ fun AthletesScreen(onOpenAthlete: (String) -> Unit) {
 
     CoachLoad(result, ::reload) { athletes ->
         CoachScreenScaffold(
-            title = "Athletes",
-            subtitle = "Search · filters · tags · groups · teams · status",
+            title = stringResource(R.string.coach_athletes),
+            subtitle = stringResource(R.string.coach_search_filters_tags_groups_teams_status),
             testTag = "coach_athletes",
             showTitle = false,
         ) {
@@ -71,9 +73,9 @@ fun AthletesScreen(onOpenAthlete: (String) -> Unit) {
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "ROSTER COMMAND",
-                            title = "Athletes",
-                            subtitle = "Filter roster health, favorites, and at-risk athletes without changing coach logic.",
+                            sysLabel = stringResource(R.string.coach_roster_command),
+                            title = stringResource(R.string.coach_athletes),
+                            subtitle = stringResource(R.string.coach_filter_roster_health_favorites_and_at),
                             badge = {
                                 HexBadge(
                                     text = athletes.size.coerceAtMost(99).toString().padStart(2, '0'),
@@ -81,13 +83,13 @@ fun AthletesScreen(onOpenAthlete: (String) -> Unit) {
                                 )
                             },
                         )
-                        EliteTextField(value = query, onValueChange = { query = it }, label = "Search")
-                        EliteTextField(value = tag, onValueChange = { tag = it }, label = "Tag")
+                        EliteTextField(value = query, onValueChange = { query = it }, label = stringResource(R.string.coach_search))
+                        EliteTextField(value = tag, onValueChange = { tag = it }, label = stringResource(R.string.coach_tag))
                         Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                             EliteSwitch(checked = favoritesOnly, onCheckedChange = { favoritesOnly = it })
-                            Text("Favorites", style = MaterialTheme.typography.bodyLarge)
+                            Text(stringResource(R.string.coach_favorites), style = MaterialTheme.typography.bodyLarge)
                             EliteSwitch(checked = atRiskOnly, onCheckedChange = { atRiskOnly = it })
-                            Text("At risk", style = MaterialTheme.typography.bodyLarge)
+                            Text(stringResource(R.string.coach_at_risk), style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                 }
@@ -96,17 +98,13 @@ fun AthletesScreen(onOpenAthlete: (String) -> Unit) {
                 EosPremiumCard(onClick = { onOpenAthlete(athlete.id) }) {
                     ElitePersonCard(
                         title = athlete.displayName + if (athlete.favorite) " ★" else "",
-                        subtitle = buildString {
-                            append(athlete.status.name)
-                            append(" · readiness ")
-                            append(athlete.readiness?.toString() ?: "NOT_CONNECTED")
-                            append(" · recovery ")
-                            append(athlete.recovery?.toString() ?: "NOT_CONNECTED")
-                            append(" · attendance ")
-                            append(athlete.attendancePercent)
-                            append("%")
-                            athlete.team?.let { append(" · $it") }
-                        },
+                        subtitle = stringResource(
+                            R.string.coach_roster_line,
+                            athlete.status.name,
+                            athlete.readiness?.toString() ?: stringResource(R.string.coach_not_connected),
+                            athlete.recovery?.toString() ?: stringResource(R.string.coach_not_connected),
+                            athlete.attendancePercent,
+                        ) + (athlete.team?.let { " · $it" } ?: ""),
                     )
                     HexStatus(athlete.status.name.replace('_', ' '))
                     Row(

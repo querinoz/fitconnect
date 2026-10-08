@@ -26,6 +26,9 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun InboxScreen() {
@@ -40,8 +43,8 @@ fun InboxScreen() {
 
     CoachLoad(result, ::reload) { items ->
         CoachScreenScaffold(
-            title = "Unified inbox",
-            subtitle = "Messages · announcements · files · voice · mentions · read status",
+            title = stringResource(R.string.coach_unified_inbox),
+            subtitle = stringResource(R.string.coach_messages_announcements_files_voice_mentions_read),
             testTag = "coach_inbox",
             showTitle = false,
         ) {
@@ -49,9 +52,9 @@ fun InboxScreen() {
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "INBOX COMMAND",
-                            title = "Unified inbox",
-                            subtitle = "Messages, mentions, and files stay explicit about unread state.",
+                            sysLabel = stringResource(R.string.coach_inbox_command),
+                            title = stringResource(R.string.coach_unified_inbox),
+                            subtitle = stringResource(R.string.coach_messages_mentions_and_files_stay_explicit),
                             badge = {
                                 HexBadge(
                                     text = items.count { it.unread }.coerceAtMost(99).toString().padStart(2, '0'),
@@ -59,7 +62,7 @@ fun InboxScreen() {
                                 )
                             },
                         )
-                        HexStatus("${items.count { it.mentioned }} mentions")
+                        HexStatus(items.count { it.mentioned }.let { pluralStringResource(R.plurals.coach_inbox_mentions, it, it) })
                     }
                 }
             }
@@ -75,10 +78,10 @@ fun InboxScreen() {
                         style = MaterialTheme.typography.labelLarge,
                     )
                     Text(item.preview, style = MaterialTheme.typography.titleMedium)
-                    HexStatus(if (item.unread) "UNREAD" else "READ")
-                    if (item.unread) EliteBadge("UNREAD")
-                    if (item.mentioned) EliteBadge("MENTION")
-                    if (item.hasAttachment) EliteBadge("FILE")
+                    HexStatus(if (item.unread) "UNREAD" else stringResource(R.string.coach_inbox_read))
+                    if (item.unread) EliteBadge(stringResource(R.string.coach_unread))
+                    if (item.mentioned) EliteBadge(stringResource(R.string.coach_mention))
+                    if (item.hasAttachment) EliteBadge(stringResource(R.string.coach_file))
                 }
             }
         }

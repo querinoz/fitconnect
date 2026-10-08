@@ -25,6 +25,8 @@ import com.fitconnect.android.designui.components.EliteMetricCard
 import com.fitconnect.android.foundation.common.AppResult
 import com.fitconnect.android.telemetry.integration.CoachAthleteTelemetry
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun AthleteDetailScreen(athleteId: String) {
@@ -46,15 +48,15 @@ fun AthleteDetailScreen(athleteId: String) {
     CoachLoad(result, ::reload) { detail ->
         CoachScreenScaffold(
             title = detail.roster.displayName,
-            subtitle = "Overview · performance · recovery · notes · files",
+            subtitle = stringResource(R.string.coach_overview_performance_recovery_notes_files),
             testTag = "coach_athlete_detail",
         ) {
             item {
-                EliteMetricCard(label = "HRV", value = detail.hrvMs?.let { "$it ms" } ?: "NOT_CONNECTED")
-                EliteMetricCard(label = "Sleep", value = detail.sleepQuality?.toString() ?: "NOT_CONNECTED")
-                EliteMetricCard(label = "Recovery", value = detail.roster.recovery?.toString() ?: "NOT_CONNECTED")
-                EliteMetricCard(label = "Load", value = detail.trainingLoad?.toString() ?: "NOT_CONNECTED")
-                EliteMetricCard(label = "Weight", value = detail.bodyWeightKg?.let { "$it kg" } ?: "NOT_CONNECTED")
+                EliteMetricCard(label = stringResource(R.string.coach_hrv), value = detail.hrvMs?.let { "$it ms" } ?: stringResource(R.string.coach_not_connected))
+                EliteMetricCard(label = stringResource(R.string.coach_sleep), value = detail.sleepQuality?.toString() ?: stringResource(R.string.coach_not_connected))
+                EliteMetricCard(label = stringResource(R.string.coach_recovery), value = detail.roster.recovery?.toString() ?: stringResource(R.string.coach_not_connected))
+                EliteMetricCard(label = stringResource(R.string.coach_load), value = detail.trainingLoad?.toString() ?: stringResource(R.string.coach_not_connected))
+                EliteMetricCard(label = stringResource(R.string.coach_weight), value = detail.bodyWeightKg?.let { "$it kg" } ?: stringResource(R.string.coach_not_connected))
             }
             item {
                 EliteChart(
@@ -63,34 +65,34 @@ fun AthleteDetailScreen(athleteId: String) {
                         points = detail.performanceTimeline.mapIndexed { i, p ->
                             EliteChartPoint(i.toFloat(), p.value)
                         },
-                        contentDescription = "Performance timeline",
+                        contentDescription = stringResource(R.string.coach_performance_timeline),
                     ),
                 )
             }
-            item { Text("Programs", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_programs), style = MaterialTheme.typography.titleMedium) }
             items(detail.programs) { Text(it, style = MaterialTheme.typography.bodyLarge) }
-            item { Text("Goals", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_goals), style = MaterialTheme.typography.titleMedium) }
             items(detail.goals) { Text(it, style = MaterialTheme.typography.bodyLarge) }
-            item { Text("Achievements", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_achievements), style = MaterialTheme.typography.titleMedium) }
             items(detail.achievements) { Text(it, style = MaterialTheme.typography.bodyLarge) }
-            item { Text("Coach notes", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_coach_notes), style = MaterialTheme.typography.titleMedium) }
             items(detail.coachNotes) { note ->
                 EliteCard { Text(note, style = MaterialTheme.typography.bodyLarge) }
             }
             item {
-                Text("Medical", style = MaterialTheme.typography.titleMedium)
-                Text(detail.roster.medicalNotes ?: "None on file", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.coach_medical), style = MaterialTheme.typography.titleMedium)
+                Text(detail.roster.medicalNotes ?: stringResource(R.string.coach_none_on_file), style = MaterialTheme.typography.bodyMedium)
             }
-            item { Text("Files", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_files), style = MaterialTheme.typography.titleMedium) }
             items(detail.files, key = { it.id }) { file ->
                 EliteCard { Text("${file.name} · ${file.mime}", style = MaterialTheme.typography.bodyMedium) }
             }
-            item { Text("Telemetry (athlete-authorized)", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_telemetry_athlete_authorized), style = MaterialTheme.typography.titleMedium) }
             item {
                 val shared = telemetry
                 if (shared == null || shared.sharedMetrics.isEmpty()) {
                     Text(
-                        "No telemetry shared with you. The athlete controls sharing from their Telemetry Center.",
+                        stringResource(R.string.coach_no_telemetry),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 } else {
@@ -105,13 +107,13 @@ fun AthleteDetailScreen(athleteId: String) {
                     }
                 }
             }
-            item { Text("Connected devices", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_connected_devices), style = MaterialTheme.typography.titleMedium) }
             items(detail.devices) { Text(it, style = MaterialTheme.typography.bodyMedium) }
-            item { Text("Session history", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.coach_session_history), style = MaterialTheme.typography.titleMedium) }
             items(detail.sessionHistoryIds) { Text(it, style = MaterialTheme.typography.bodyMedium) }
             item {
                 EliteButton(
-                    label = if (detail.roster.favorite) "Unfavorite" else "Favorite",
+                    label = if (detail.roster.favorite) stringResource(R.string.coach_unfavorite) else stringResource(R.string.coach_favorite),
                     variant = EliteButtonVariant.Secondary,
                     onClick = {
                         scope.launch {

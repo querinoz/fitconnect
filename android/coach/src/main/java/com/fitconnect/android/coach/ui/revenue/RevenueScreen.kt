@@ -25,6 +25,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.coach.R
 
 @Composable
 fun RevenueScreen() {
@@ -45,8 +47,8 @@ fun RevenueScreen() {
 
     CoachLoad(result, ::reload) { revenue ->
         CoachScreenScaffold(
-            title = "Revenue",
-            subtitle = "Subscriptions · bookings · invoices · payouts · Stripe architecture",
+            title = stringResource(R.string.coach_revenue),
+            subtitle = stringResource(R.string.coach_subscriptions_bookings_invoices_payouts_stripe_architecture),
             testTag = "coach_revenue",
             showTitle = false,
         ) {
@@ -54,9 +56,9 @@ fun RevenueScreen() {
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "REVENUE COMMAND",
-                            title = "Revenue",
-                            subtitle = "Coach revenue stays operationally honest: Stripe rail, payout state, and open invoices.",
+                            sysLabel = stringResource(R.string.coach_revenue_command),
+                            title = stringResource(R.string.coach_revenue),
+                            subtitle = stringResource(R.string.coach_coach_revenue_stays_operationally_honest_stripe),
                             badge = {
                                 HexBadge(
                                     text = revenue.subscriptions.coerceAtMost(99).toString().padStart(2, '0'),
@@ -70,24 +72,24 @@ fun RevenueScreen() {
                 }
             }
             item {
-                EliteMetricCard(label = "This week", value = "€${revenue.weekCents / 100}")
-                EliteMetricCard(label = "This month", value = "€${revenue.monthCents / 100}")
-                EliteMetricCard(label = "Pending payout", value = "€${revenue.pendingPayoutCents / 100}")
+                EliteMetricCard(label = stringResource(R.string.coach_this_week), value = "€${revenue.weekCents / 100}")
+                EliteMetricCard(label = stringResource(R.string.coach_this_month), value = "€${revenue.monthCents / 100}")
+                EliteMetricCard(label = stringResource(R.string.coach_pending_payout), value = "€${revenue.pendingPayoutCents / 100}")
             }
             item {
                 EosPremiumCard {
-                    Text("Subscriptions: ${revenue.subscriptions}", style = MaterialTheme.typography.bodyLarge)
-                    Text("Bookings paid: ${revenue.bookingsPaid}", style = MaterialTheme.typography.bodyLarge)
-                    Text("Invoices open: ${revenue.invoicesOpen}", style = MaterialTheme.typography.bodyLarge)
-                    Text("Transfers pending: ${revenue.transfersPending}", style = MaterialTheme.typography.bodyLarge)
-                    Text("Payout: ${revenue.payoutStatus}", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.coach_rev_subscriptions, revenue.subscriptions.toString()), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.coach_rev_bookings_paid, revenue.bookingsPaid.toString()), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.coach_rev_invoices_open, revenue.invoicesOpen.toString()), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.coach_rev_transfers, revenue.transfersPending.toString()), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.coach_rev_payout, revenue.payoutStatus), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "Rail: ${container.payments.rail()}",
+                        stringResource(R.string.coach_rev_rail, container.payments.rail().toString()),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        "Connect: ${connectStatusLabel(connect)}",
+                        stringResource(R.string.coach_rev_connect, connectStatusLabel(connect)),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
