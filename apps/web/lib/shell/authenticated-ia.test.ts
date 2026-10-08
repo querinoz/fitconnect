@@ -56,6 +56,14 @@ describe("authenticated menu covers the route tree", () => {
     }
   });
 
+  it("serves /settings (was 404) by redirecting to a settings page that is in the menu", () => {
+    expect(pages).toContain("/settings");
+    const src = readFileSync(path.join(appDir, "(app)", "settings", "page.tsx"), "utf8");
+    const target = /redirect\("([^"]+)"\)/.exec(src)?.[1];
+    expect(target).toBe("/settings/appearance");
+    expect(menuPaths.has(target!)).toBe(true);
+  });
+
   it("points every menu href at a real page", () => {
     for (const href of allMenuHrefs()) {
       expect(pages).toContain(menuPathname(href));

@@ -115,6 +115,10 @@ export const MENU_ROUTE_EXCLUSIONS: readonly { route: string; reason: string }[]
     reason: "Locale rewrite of the public landing page."
   },
   { route: "/", reason: "Public marketing landing, not an authenticated feature." },
+  {
+    route: "/settings",
+    reason: "Index redirect to /settings/appearance; the menu lists each settings page."
+  },
   { route: "/brand", reason: "Brand specimen, not an authenticated feature." },
   { route: "/app/mobile", reason: "Signed-out mobile demo launcher." },
   { route: "/signin", reason: "Authentication screen, not an in-app feature." },
