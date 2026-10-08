@@ -192,6 +192,33 @@ class AiEngineTest {
     }
 
     @Test
+    fun insightsCarryStableCopyKeysForClientLocalization() {
+        val engine = InsightEngine()
+        val empty = AthleteContextBundle(
+            athleteId = "ath-1",
+            evidence = emptyList(),
+            availableKeys = emptyList(),
+            missingKeys = listOf("hrv", "sleep"),
+            stale = false,
+            communityUntrusted = emptyList(),
+            asOfEpochMs = System.currentTimeMillis(),
+        )
+        val unavailable = engine.fromContext(empty).first()
+        assertEquals("recovery_unavailable", unavailable.copyKey)
+        assertEquals("open_telemetry", unavailable.actionKey)
+        val withProgram = empty.copy(
+            evidence = listOf(com.fitconnect.android.ai.domain.Evidence("Completion", "programs", "completion_pct", "38%")),
+        )
+        val program = engine.fromContext(withProgram).first { it.copyKey == "program_progress" }
+        assertEquals(mapOf("completion" to "38"), program.copyArgs)
+        assertEquals("review_missed", program.actionKey)
+        assertTrue(program.limitationKeys.contains("missing:2"))
+        val recs = com.fitconnect.android.ai.recommendations.RecommendationEngine().fromInsights(listOf(program))
+        assertEquals("coach_adherence", recs.single().copyKey)
+        assertEquals(program.id, recs.single().sourceInsightId)
+    }
+
+    @Test
     fun contextEngineRejectsCrossAthleteForAthleteRole() = runBlocking {
         val ctx = ContextEngine(
             telemetry = richTelemetry,

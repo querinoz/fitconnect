@@ -31,6 +31,9 @@ class InsightEngine(private val nowProvider: () -> Long = System::currentTimeMil
                 Confidence.INSUFFICIENT_DATA,
                 recommendedAction = "Open Telemetry Center and sync",
                 limitations = listOf("No HRV/sleep/readiness evidence in context"),
+                copyKey = "recovery_unavailable",
+                actionKey = "open_telemetry",
+                limitationKeys = listOf("no_recovery_evidence"),
             )
         } else {
             val recoveryEvidence = e.filter {
@@ -53,6 +56,14 @@ class InsightEngine(private val nowProvider: () -> Long = System::currentTimeMil
                 confidence = confidenceFor(recoveryEvidence, bundle.stale),
                 recommendedAction = if (concern) "Reduce today's intensity or rest" else "Proceed with planned session unless coach advises otherwise",
                 limitations = limitations(bundle, recoveryEvidence),
+                copyKey = if (concern) "recovery_attention" else "recovery_snapshot",
+                copyArgs = buildMap {
+                    readiness?.let { put("readiness", "$it") }
+                    hrvTrend?.let { put("hrv_trend", "%.1f".format(it)) }
+                    sleepTrend?.let { put("sleep_trend", "%.1f".format(it)) }
+                },
+                actionKey = if (concern) "reduce" else "proceed",
+                limitationKeys = limitationKeys(bundle, recoveryEvidence),
             )
         }
 
@@ -66,6 +77,10 @@ class InsightEngine(private val nowProvider: () -> Long = System::currentTimeMil
                 confidenceFor(loadEvidence, bundle.stale),
                 recommendedAction = if (load > 4500) "Monitor fatigue; discuss deload with coach" else null,
                 limitations = limitations(bundle, loadEvidence),
+                copyKey = "training_load",
+                copyArgs = mapOf("load" to "%.0f".format(load)),
+                actionKey = if (load > 4500) "monitor_fatigue" else null,
+                limitationKeys = limitationKeys(bundle, loadEvidence),
             )
         }
 
@@ -79,6 +94,10 @@ class InsightEngine(private val nowProvider: () -> Long = System::currentTimeMil
                 confidenceFor(progEvidence, bundle.stale),
                 recommendedAction = if (completion < 40) "Review missed sessions with coach" else null,
                 limitations = limitations(bundle, progEvidence),
+                copyKey = "program_progress",
+                copyArgs = mapOf("completion" to "$completion"),
+                actionKey = if (completion < 40) "review_missed" else null,
+                limitationKeys = limitationKeys(bundle, progEvidence),
             )
         }
 
@@ -91,6 +110,10 @@ class InsightEngine(private val nowProvider: () -> Long = System::currentTimeMil
                 Confidence.MEDIUM,
                 recommendedAction = "Align load with race-week plan from Sports Engine",
                 limitations = listOf("Race tactics remain coach-led"),
+                copyKey = "competition",
+                copyArgs = mapOf("race" to race),
+                actionKey = "align_race",
+                limitationKeys = listOf("race_tactics"),
             )
         }
 
@@ -105,6 +128,10 @@ class InsightEngine(private val nowProvider: () -> Long = System::currentTimeMil
         confidence: Confidence,
         recommendedAction: String?,
         limitations: List<String>,
+        copyKey: String? = null,
+        copyArgs: Map<String, String> = emptyMap(),
+        actionKey: String? = null,
+        limitationKeys: List<String> = emptyList(),
     ) = AiInsight(
         id = "ins-${++seq}",
         kind = kind,
@@ -116,6 +143,10 @@ class InsightEngine(private val nowProvider: () -> Long = System::currentTimeMil
         timestampEpochMs = nowProvider(),
         recommendedAction = recommendedAction,
         limitations = limitations,
+        copyKey = copyKey,
+        copyArgs = copyArgs,
+        actionKey = actionKey,
+        limitationKeys = limitationKeys,
     )
 
     private fun confidenceFor(evidence: List<Evidence>, stale: Boolean): Confidence {
@@ -133,6 +164,14 @@ class InsightEngine(private val nowProvider: () -> Long = System::currentTimeMil
         if (bundle.missingKeys.isNotEmpty()) add("Missing: ${bundle.missingKeys.joinToString()}")
         if (evidence.isEmpty()) add("No supporting evidence")
         add("AI does not recompute HRV, readiness or training load")
+    }
+
+    /** Same rules as [limitations], as stable keys ("missing:N" carries the count). */
+    private fun limitationKeys(bundle: AthleteContextBundle, evidence: List<Evidence>): List<String> = buildList {
+        if (bundle.stale) add("stale")
+        if (bundle.missingKeys.isNotEmpty()) add("missing:${bundle.missingKeys.size}")
+        if (evidence.isEmpty()) add("no_evidence")
+        add("no_recompute")
     }
 
     private fun List<Evidence>.valueOf(key: String): String? = firstOrNull { it.metricKey == key }?.value

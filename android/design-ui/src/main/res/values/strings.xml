@@ -92,4 +92,14 @@
     <string name="eos_error_state">ESTADO · ERRO</string>
     <!-- Navigation tab accessibility (selected state) -->
     <string name="eos_nav_selected">%1$s, selecionado</string>
+    <string name="eos_ai_confidence">Confiança · %1$s</string>
+    <string name="eos_ai_evidence">Evidência</string>
+    <string name="eos_ai_suggested">Sugestão: %1$s</string>
+    <string name="eos_ai_limitations">Limitações: %1$s</string>
+    <string name="eos_ai_why">Porquê?</string>
+    <string name="eos_ai_ask_coach">Perguntar ao treinador</string>
+    <string name="eos_ai_dismiss">Dispensar</string>
+    <string name="eos_ai_helpful">Útil</string>
+    <string name="eos_ai_not_helpful">Pouco útil</string>
+    <string name="eos_ai_insight_cd">Insight de IA: %1$s, confiança %2$s</string>
 </resources>

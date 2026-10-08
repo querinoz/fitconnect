@@ -71,6 +71,11 @@ data class AiInsight(
     val timestampEpochMs: Long,
     val recommendedAction: String?,
     val limitations: List<String>,
+    /** Stable copy ids so clients can localize (title/summary, action, limitations); English fields stay as fallback. */
+    val copyKey: String? = null,
+    val copyArgs: Map<String, String> = emptyMap(),
+    val actionKey: String? = null,
+    val limitationKeys: List<String> = emptyList(),
 )
 
 data class AiRecommendation(
@@ -85,6 +90,9 @@ data class AiRecommendation(
     val confidence: Confidence,
     val timestampEpochMs: Long,
     val overrideable: Boolean = true,
+    /** Stable copy id for client localization; [sourceInsightId] lets the client reuse the insight's localized summary as reason. */
+    val copyKey: String? = null,
+    val sourceInsightId: String? = null,
 )
 
 data class AiActionProposal(

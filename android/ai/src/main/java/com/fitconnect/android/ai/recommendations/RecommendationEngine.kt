@@ -21,6 +21,8 @@ class RecommendationEngine(private val nowProvider: () -> Long = System::current
                     out += rec(
                         RecommendationKind.TRAINING_ADJUSTMENT,
                         "Consider reducing today's intensity",
+                        copyKey = "reduce_intensity",
+                        insightId = insight.id,
                         reason = insight.summary,
                         evidence = insight.evidence,
                         benefit = "Lower acute strain while recovery signals are soft",
@@ -31,6 +33,8 @@ class RecommendationEngine(private val nowProvider: () -> Long = System::current
                     out += rec(
                         RecommendationKind.RECOVERY_ACTION,
                         "Prioritize sleep and easy movement",
+                        copyKey = "prioritize_sleep",
+                        insightId = insight.id,
                         reason = insight.summary,
                         evidence = insight.evidence,
                         benefit = "Support recovery before key sessions",
@@ -43,6 +47,8 @@ class RecommendationEngine(private val nowProvider: () -> Long = System::current
                     out += rec(
                         RecommendationKind.COACH_CONTACT,
                         "Discuss program adherence with coach",
+                        copyKey = "coach_adherence",
+                        insightId = insight.id,
                         reason = insight.summary,
                         evidence = insight.evidence,
                         benefit = "Aligned plan and accountability",
@@ -55,6 +61,8 @@ class RecommendationEngine(private val nowProvider: () -> Long = System::current
                     out += rec(
                         RecommendationKind.SESSION_PREPARATION,
                         "Confirm race-week plan",
+                        copyKey = "race_week",
+                        insightId = insight.id,
                         reason = insight.summary,
                         evidence = insight.evidence,
                         benefit = "Arrive tapered and prepared",
@@ -67,6 +75,8 @@ class RecommendationEngine(private val nowProvider: () -> Long = System::current
                     out += rec(
                         RecommendationKind.MONITORING,
                         "Sync data before acting on AI advice",
+                        copyKey = "sync_first",
+                        insightId = insight.id,
                         reason = insight.summary,
                         evidence = insight.evidence,
                         benefit = "Avoid decisions on missing inputs",
@@ -83,6 +93,8 @@ class RecommendationEngine(private val nowProvider: () -> Long = System::current
     private fun rec(
         kind: RecommendationKind,
         title: String,
+        copyKey: String,
+        insightId: String,
         reason: String,
         evidence: List<com.fitconnect.android.ai.domain.Evidence>,
         benefit: String,
@@ -101,5 +113,7 @@ class RecommendationEngine(private val nowProvider: () -> Long = System::current
         confidence = confidence,
         timestampEpochMs = nowProvider(),
         overrideable = true,
+        copyKey = copyKey,
+        sourceInsightId = insightId,
     )
 }

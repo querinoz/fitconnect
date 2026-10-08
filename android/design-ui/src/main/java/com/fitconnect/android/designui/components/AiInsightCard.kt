@@ -9,6 +9,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.fitconnect.android.designui.theme.EliteSpace
@@ -32,9 +34,10 @@ fun AiInsightCard(
     onFeedbackHelpful: (() -> Unit)? = null,
     onFeedbackNotHelpful: (() -> Unit)? = null,
 ) {
+    val cd = stringResource(R.string.eos_ai_insight_cd, title, confidence)
     EliteCard(
         modifier = modifier.semantics {
-            contentDescription = "AI insight $title confidence $confidence"
+            contentDescription = cd
         },
         variant = EliteCardVariant.Glass,
     ) {
@@ -45,14 +48,14 @@ fun AiInsightCard(
             modifier = Modifier.padding(top = EliteSpace.Xs),
         )
         Text(
-            text = "Confidence · $confidence",
+            text = stringResource(R.string.eos_ai_confidence, confidence),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(top = EliteSpace.Sm),
         )
         if (evidence.isNotEmpty()) {
             Text(
-                text = "Evidence",
+                text = stringResource(R.string.eos_ai_evidence),
                 style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.padding(top = EliteSpace.Sm),
             )
@@ -62,14 +65,14 @@ fun AiInsightCard(
         }
         recommendedAction?.let {
             Text(
-                text = "Suggested: $it",
+                text = stringResource(R.string.eos_ai_suggested, it),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(top = EliteSpace.Sm),
             )
         }
         if (limitations.isNotEmpty()) {
             Text(
-                text = "Limitations: ${limitations.joinToString(" · ")}",
+                text = stringResource(R.string.eos_ai_limitations, limitations.joinToString(" · ")),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = EliteSpace.Xs),
@@ -81,9 +84,9 @@ fun AiInsightCard(
                 .padding(top = EliteSpace.Md),
             horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
         ) {
-            onAskWhy?.let { EliteButton(label = "Why?", variant = EliteButtonVariant.Ghost, onClick = it) }
-            onAskCoach?.let { EliteButton(label = "Ask coach", variant = EliteButtonVariant.Secondary, onClick = it) }
-            onDismiss?.let { EliteButton(label = "Dismiss", variant = EliteButtonVariant.Ghost, onClick = it) }
+            onAskWhy?.let { EliteButton(label = stringResource(R.string.eos_ai_why), variant = EliteButtonVariant.Ghost, onClick = it) }
+            onAskCoach?.let { EliteButton(label = stringResource(R.string.eos_ai_ask_coach), variant = EliteButtonVariant.Secondary, onClick = it) }
+            onDismiss?.let { EliteButton(label = stringResource(R.string.eos_ai_dismiss), variant = EliteButtonVariant.Ghost, onClick = it) }
         }
         if (onFeedbackHelpful != null || onFeedbackNotHelpful != null) {
             Row(
@@ -91,10 +94,10 @@ fun AiInsightCard(
                 horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
             ) {
                 onFeedbackHelpful?.let {
-                    EliteButton(label = "Helpful", variant = EliteButtonVariant.Ghost, onClick = it)
+                    EliteButton(label = stringResource(R.string.eos_ai_helpful), variant = EliteButtonVariant.Ghost, onClick = it)
                 }
                 onFeedbackNotHelpful?.let {
-                    EliteButton(label = "Not helpful", variant = EliteButtonVariant.Ghost, onClick = it)
+                    EliteButton(label = stringResource(R.string.eos_ai_not_helpful), variant = EliteButtonVariant.Ghost, onClick = it)
                 }
             }
         }
