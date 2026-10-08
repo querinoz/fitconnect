@@ -91,6 +91,7 @@ import kotlinx.coroutines.launch
 import android.view.WindowManager
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.GuidedPlanCopy
 import androidx.compose.ui.platform.LocalResources
 
 @Composable
@@ -154,7 +155,7 @@ fun StrengthWorkoutScreen() {
     }
 
     AthleteScreenScaffold(
-        title = snap.plan.name.ifBlank { guidedTitle },
+        title = GuidedPlanCopy.name(snap.plan.workoutId, snap.plan.name).ifBlank { guidedTitle },
         testTag = "athlete_guided_workout",
         overline = stringResource(R.string.athlete_workout_overline),
         subtitle = syncLabel(snap.syncStatus),
@@ -281,7 +282,7 @@ private fun WorkoutHeroSection(
         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
             EliteZenithHeader(
                 sysLabel = stringResource(R.string.athlete_workout_hero),
-                title = snap.plan.name.ifBlank { guidedTitle },
+                title = GuidedPlanCopy.name(snap.plan.workoutId, snap.plan.name).ifBlank { guidedTitle },
                 subtitle = workoutPhaseSubtitle(snap),
             )
             Row(
@@ -297,7 +298,7 @@ private fun WorkoutHeroSection(
             )
             snap.currentSlot?.let { slot ->
                 Text(
-                    text = stringResource(R.string.athlete_workout_current_block, slot.exercise.name, slot.setNumber),
+                    text = stringResource(R.string.athlete_workout_current_block, GuidedPlanCopy.step(slot.exercise.name), slot.setNumber),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -362,7 +363,9 @@ private fun workoutPhaseSubtitle(snap: GuidedSessionSnapshot): String = when (sn
     WorkoutPhase.IDLE,
     WorkoutPhase.PREP,
     WorkoutPhase.RECOVERING,
-    -> GuidedPlanCatalog.card(snap.plan.workoutId.ifBlank { GuidedPlanCatalog.featuredId }).purpose
+    -> GuidedPlanCatalog.card(snap.plan.workoutId.ifBlank { GuidedPlanCatalog.featuredId }).let {
+        GuidedPlanCopy.purpose(it.plan.workoutId, it.purpose)
+    }
     WorkoutPhase.ACTIVE, WorkoutPhase.WARMUP, WorkoutPhase.SUBSTITUTING -> stringResource(R.string.athlete_workout_sub_active)
     WorkoutPhase.REST -> stringResource(R.string.athlete_workout_sub_rest)
     WorkoutPhase.PAUSED -> stringResource(R.string.athlete_workout_sub_paused)
@@ -492,7 +495,7 @@ private fun PrepPhase(
                 verticalArrangement = Arrangement.spacedBy(EliteSpace.Xs),
             ) {
                 Text(
-                    text = snap.plan.name.ifBlank { card.plan.name },
+                    text = GuidedPlanCopy.name(snap.plan.workoutId, snap.plan.name).ifBlank { GuidedPlanCopy.name(card.plan.workoutId, card.plan.name) },
                     style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Black),
                     color = Color.White,
                 )
@@ -504,7 +507,7 @@ private fun PrepPhase(
                         .background(volt),
                 )
                 Text(
-                    text = card.purpose,
+                    text = GuidedPlanCopy.purpose(card.plan.workoutId, card.purpose),
                     style = MaterialTheme.typography.bodyLarge,
                     color = Color.White.copy(alpha = 0.9f),
                 )
@@ -520,7 +523,7 @@ private fun PrepPhase(
                     )
                     PrepMetric(
                         icon = Icons.Outlined.BarChart,
-                        value = card.plannedIntensity.uppercase(),
+                        value = GuidedPlanCopy.level(card.plannedIntensity).uppercase(),
                         label = stringResource(R.string.athlete_workout_planned),
                     )
                     PrepMetric(
@@ -554,8 +557,9 @@ private fun PrepPhase(
             verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
         ) {
             GuidedPlanCatalog.cards().forEach { item ->
+                val itemName = GuidedPlanCopy.name(item.plan.workoutId, item.plan.name)
                 EliteButton(
-                    label = "${item.plan.name} · ${item.plan.estimatedDurationMin} min",
+                    label = "$itemName · ${item.plan.estimatedDurationMin} min",
                     onClick = { onSelectPlan(item.plan.workoutId) },
                     variant = if (item.plan.workoutId == snap.plan.workoutId) {
                         EliteButtonVariant.Primary
@@ -565,7 +569,7 @@ private fun PrepPhase(
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("workout_plan_${item.plan.workoutId}"),
-                    contentDescription = stringResource(R.string.athlete_workout_select_a11y, item.plan.name),
+                    contentDescription = stringResource(R.string.athlete_workout_select_a11y, itemName),
                 )
             }
         }
@@ -619,11 +623,11 @@ private fun ActivePhase(
         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
             EliteSysLabel(text = stringResource(R.string.athlete_workout_active_set, slot.setNumber))
             Text(
-                text = stringResource(R.string.athlete_workout_logged, snap.sets.size, snap.plan.name),
+                text = stringResource(R.string.athlete_workout_logged, snap.sets.size, GuidedPlanCopy.name(snap.plan.workoutId, snap.plan.name)),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Text(text = exercise.name, style = EliteMetricHeroTextStyle)
+            Text(text = GuidedPlanCopy.step(exercise.name), style = EliteMetricHeroTextStyle)
             Text(
                 text = when (slot.side) {
                     SetSide.LEFT -> stringResource(R.string.athlete_workout_side_left)
@@ -693,7 +697,7 @@ private fun ActivePhase(
                 }
             }
             snap.nextSlot?.let {
-                Text(text = stringResource(R.string.athlete_workout_next, it.exercise.name), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = stringResource(R.string.athlete_workout_next, GuidedPlanCopy.step(it.exercise.name)), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             EliteButton(
                 label = stringResource(R.string.athlete_workout_log_set),
@@ -771,7 +775,7 @@ private fun RestPhase(
                 modifier = Modifier.semantics { contentDescription = restA11y },
             )
             snap.currentSlot?.let {
-                Text(text = stringResource(R.string.athlete_workout_next_set, it.exercise.name, it.setNumber))
+                Text(text = stringResource(R.string.athlete_workout_next_set, GuidedPlanCopy.step(it.exercise.name), it.setNumber))
             }
             Text(
                 text = stringResource(R.string.athlete_workout_breathing),

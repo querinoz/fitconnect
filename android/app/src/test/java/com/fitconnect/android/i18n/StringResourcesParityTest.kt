@@ -63,6 +63,22 @@ class StringResourcesParityTest {
     }
 
     @Test
+    fun everyGuidedCatalogPlanHasLocalizedNameAndPurpose() {
+        val dir = "sports/src/main/java/com/fitconnect/android/sports/guided/catalog"
+        val catalog = File(androidRoot, "$dir/GuidedPlanCatalog.kt").readText() + File(androidRoot, "$dir/DefaultGuidedPlan.kt").readText()
+        val ids = Regex("""(?:workoutId = |WORKOUT_ID = )"([a-z_0-9]+)"""").findAll(catalog).map { it.groupValues[1] }.toSet()
+        assertTrue(ids.size >= 6)
+        val copy = File(androidRoot, "athlete/src/main/java/com/fitconnect/android/athlete/ui/i18n/GuidedPlanCopy.kt").readText()
+        for (id in ids) {
+            assertTrue("no localized name for plan $id", copy.contains("\"$id\" -> R.string.athlete_guided_plan_"))
+            assertTrue("no localized purpose for plan $id", copy.contains("\"$id\" -> R.string.athlete_guided_purpose_"))
+        }
+        val athlete = keys("athlete", "values")
+        assertEquals("Força superior", athlete["athlete_guided_plan_upper"])
+        assertEquals("Alta", athlete["athlete_guided_level_high"])
+    }
+
+    @Test
     fun guestScreenOffersNoAnonymousDeadEnd() {
         // Anonymous sessions cannot enter any shell, so the guest screen must not offer one.
         for (folder in listOf("values", "values-en", "values-es")) {

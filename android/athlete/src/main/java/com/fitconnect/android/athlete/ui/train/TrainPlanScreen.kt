@@ -24,6 +24,7 @@ import com.fitconnect.android.foundation.a11y.Accessibility
 import com.fitconnect.android.sports.guided.catalog.GuidedPlanCatalog
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.GuidedPlanCopy
 
 /**
  * Dedicated TRAIN PLAN surface — not a wall inside the training hub.
@@ -70,9 +71,10 @@ fun TrainPlanScreen(
                 onClick = { onOpenSession(card.plan.workoutId) },
                 modifier = Modifier.testTag("train_plan_card_${card.plan.workoutId}"),
             ) {
-                Text(card.plan.name, style = MaterialTheme.typography.titleMedium)
+                Text(GuidedPlanCopy.name(card.plan.workoutId, card.plan.name), style = MaterialTheme.typography.titleMedium)
+                val steps = card.structure.map { GuidedPlanCopy.step(it) }
                 Text(
-                    "${card.plan.estimatedDurationMin} min · ${card.difficulty} · ${card.structure.joinToString(" → ")}",
+                    "${card.plan.estimatedDurationMin} min · ${GuidedPlanCopy.level(card.difficulty)} · ${steps.joinToString(" → ")}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

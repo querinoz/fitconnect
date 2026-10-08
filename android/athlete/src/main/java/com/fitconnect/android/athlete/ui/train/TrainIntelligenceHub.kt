@@ -50,6 +50,7 @@ import com.fitconnect.android.sports.intelligence.TodaySessionRecommendation
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.athlete.R
 import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
+import com.fitconnect.android.athlete.ui.i18n.GuidedPlanCopy
 import androidx.compose.ui.platform.LocalResources
 
 /**
@@ -172,9 +173,8 @@ fun TrainIntelligenceHub(
 
     val planCount = remember { GuidedPlanCatalog.cards().size }
     val guidedPlanFallback = stringResource(R.string.athlete_train_guided_plan)
-    val featuredName = remember {
-        GuidedPlanCatalog.cards().firstOrNull()?.plan?.name
-    } ?: guidedPlanFallback
+    val featuredPlan = remember { GuidedPlanCatalog.cards().firstOrNull()?.plan }
+    val featuredName = featuredPlan?.let { GuidedPlanCopy.name(it.workoutId, it.name) } ?: guidedPlanFallback
 
     Column(
         modifier = modifier
