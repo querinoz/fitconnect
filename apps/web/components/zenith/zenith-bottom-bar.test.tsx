@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ZenithBottomBar } from "./zenith-bottom-bar";
+import { ORB_LONG_PRESS_MS, ZenithBottomBar } from "./zenith-bottom-bar";
 import { ZENITH_BAR_LABELS, zenithBarLabels } from "./bar-labels";
 
 vi.mock("./zenith-orb", () => ({ ZenithOrb: () => <span data-testid="orb" /> }));
@@ -30,5 +30,29 @@ describe("ZenithBottomBar", () => {
     for (const labels of Object.values(ZENITH_BAR_LABELS)) {
       for (const value of Object.values(labels)) expect(value.trim().length).toBeGreaterThan(0);
     }
+  });
+
+  it("orb: tap opens the Persona, long press opens the radial without also opening the Persona", () => {
+    vi.useFakeTimers();
+    const onOrb = vi.fn();
+    const onOrbLongPress = vi.fn();
+    render(
+      <ZenithBottomBar active="/feed" labels={zenithBarLabels("pt")} onOrb={onOrb} onOrbLongPress={onOrbLongPress} onMore={() => {}} />
+    );
+    const orb = screen.getByTestId("zenith-orb-button");
+    fireEvent.click(orb);
+    expect(onOrb).toHaveBeenCalledTimes(1);
+    fireEvent.pointerDown(orb);
+    act(() => {
+      vi.advanceTimersByTime(ORB_LONG_PRESS_MS);
+    });
+    fireEvent.pointerUp(orb);
+    fireEvent.click(orb);
+    expect(onOrbLongPress).toHaveBeenCalledTimes(1);
+    expect(onOrb).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(orb, { key: "F10", shiftKey: true });
+    expect(onOrbLongPress).toHaveBeenCalledTimes(2);
+    expect(orb).toHaveAccessibleDescription("Mantém premido para abrir os atalhos");
+    vi.useRealTimers();
   });
 });

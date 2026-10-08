@@ -1722,7 +1722,7 @@ export const pt = {
     newBadge: "Novo",
     feedTitle: "Feed",
     stories: "Stories",
-    addStory: "Adicionar",
+    addStory: "Adicionar story",
     you: "Tu",
     community: "Comunidade",
     notifications: "Notificações",

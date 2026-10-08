@@ -22,7 +22,9 @@ import { PersonaFloatingButton, PersonaSheet, PersonaVideoOverlay } from "@/comp
 import { usePersonaStore } from "@/lib/persona/store";
 import { ZenithAtmosphere } from "@/components/zenith/zenith-atmosphere";
 import { ZenithBottomBar } from "@/components/zenith/zenith-bottom-bar";
-import { zenithBarLabels } from "@/components/zenith/bar-labels";
+import { zenithBarLabels, zenithRadialLabels } from "@/components/zenith/bar-labels";
+import { ZenithRadialMenu } from "@/components/zenith/zenith-radial-menu";
+import { toZenithOrbState } from "@/components/zenith/zenith-orb";
 
 const FALLBACK_AVATAR = "/brand/fitconnect-logo-192.png";
 
@@ -45,8 +47,12 @@ export function EliteAppShell({
   const { mobileApp, dashboard } = useLocale();
   const { lang } = useLanguage();
   const setPersonaOpen = usePersonaStore((s) => s.setOpen);
+  const persona = usePersonaStore((s) => s.persona);
+  const orbState = usePersonaStore((s) => s.orbState);
   const [maisOpen, setMaisOpen] = useState(false);
-  const athlete = role === "athlete";
+  const [radialOpen, setRadialOpen] = useState(false);
+  // Admin opens athlete surfaces (feed, train, map, ascend), so it gets the athlete bar.
+  const athlete = role !== "coach";
 
   const items = useMemo(
     () => getShellNavItems(role, mobileApp.nav),
@@ -114,9 +120,20 @@ export function EliteAppShell({
           active={pathname}
           labels={zenithBarLabels(lang)}
           onOrb={() => setPersonaOpen(true)}
+          onOrbLongPress={athlete ? () => setRadialOpen(true) : undefined}
           onMore={() => setMaisOpen(true)}
           moreOpen={maisOpen}
           variant={athlete ? "athlete" : "coach"}
+          face={persona}
+          orbState={toZenithOrbState(orbState)}
+        />
+        {/* Canva 02 radial shortcuts: long-press the orb (or Shift+F10 on it). */}
+        <ZenithRadialMenu
+          open={radialOpen}
+          labels={zenithRadialLabels(lang)}
+          onClose={() => setRadialOpen(false)}
+          onOrb={() => setPersonaOpen(true)}
+          face={persona}
         />
         <MobileMaisSheet role={role} open={maisOpen} onOpenChange={setMaisOpen} hideTrigger />
 

@@ -9,14 +9,12 @@
   isolation: isolate;
 }
 .zn-atmosphere-layer {
+  /* FIDELITY (Canva 01/02, 2026-10-08): plain Floor #070B14, no navy gradient, no watermark. */
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(70% 42% at 8% -6%, var(--eos-atmosphere-iris), transparent 70%),
-    radial-gradient(55% 38% at 108% 26%, var(--eos-atmosphere-telemetry), transparent 72%),
-    radial-gradient(80% 46% at 50% 112%, var(--eos-atmosphere-volt), transparent 70%);
+  background: var(--eos-floor);
 }
 
 /* ── Layer 2: glass ──────────────────────────────────────────────────────────────────── */
@@ -24,24 +22,20 @@
 .zenith-card,
 .eos-bento-card,
 .eos-glass {
+  /* Subtle dark glass (Canva 01): near-opaque card fill, faint rim, soft shadow. */
   position: relative;
   border-radius: var(--eos-radius-card);
-  background:
-    linear-gradient(180deg, var(--eos-glass-fill-strong) 0%, var(--eos-glass-fill) 40%, rgba(255, 255, 255, 0.02) 100%),
-    color-mix(in srgb, var(--eos-floor) 64%, transparent);
+  background: rgba(15, 20, 31, 0.88);
   border-color: transparent;
   box-shadow:
-    inset 0 1px 0 var(--eos-glass-highlight),
-    0 12px 32px -14px var(--eos-shadow-deep),
-    0 2px 6px -2px rgba(0, 0, 0, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 28px -16px rgba(0, 0, 0, 0.8);
 }
 .zn-glass {
   border: 0;
 }
 .eos-bento-card[data-elevation="2"] {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, var(--eos-glass-fill-strong) 45%, rgba(255, 255, 255, 0.03) 100%),
-    color-mix(in srgb, var(--eos-floor) 60%, transparent);
+  background: rgba(18, 24, 38, 0.94);
 }
 .zenith-glass {
   box-shadow:
@@ -60,7 +54,7 @@
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--eos-glass-stroke), var(--eos-glass-stroke-faint) 55%, rgba(255, 255, 255, 0.07));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -129,79 +123,135 @@
   transform: scale(0.96);
 }
 
-/* ── Persona orb (code-built, no Rive) ───────────────────────────────────────────────── */
+/* ── Persona orb (Canva 02: Persona face in a glowing Iris ring; code-built, no Rive) ── */
 .zn-orb {
   position: relative;
   display: inline-block;
   flex-shrink: 0;
   border-radius: 9999px;
+  --zn-orb-ring: var(--eos-iris);
 }
 .zn-orb > span {
   position: absolute;
   border-radius: 9999px;
 }
 .zn-orb__glow {
-  inset: -12px;
-  background: radial-gradient(circle, var(--eos-glow-iris) 0%, var(--eos-glow-telemetry) 38%, transparent 70%);
-  filter: blur(6px);
+  inset: -19%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--zn-orb-ring) 55%, transparent) 0%,
+    color-mix(in srgb, var(--zn-orb-ring) 22%, transparent) 62%,
+    transparent 100%
+  );
 }
 .zn-orb__ring {
   inset: 0;
-  background: conic-gradient(from 0deg, var(--eos-voltline), var(--eos-telemetry), var(--eos-iris), var(--eos-voltline));
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  border: 2.5px solid var(--zn-orb-ring);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--zn-orb-ring) 35%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--zn-orb-ring) 45%, transparent);
 }
-.zn-orb__core {
-  inset: 5px;
-  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.9) 0 5%, var(--eos-telemetry) 20%, var(--eos-iris) 56%, #15123f 100%);
-  box-shadow: inset 0 -6px 14px rgba(7, 11, 20, 0.55), 0 0 18px var(--eos-glow-iris);
+.zn-orb__face {
+  inset: 8.5%;
+  overflow: hidden;
+  background: #141838;
 }
-.zn-orb__spec {
-  inset: 5px;
-  background: radial-gradient(60% 38% at 50% 10%, rgba(255, 255, 255, 0.38), transparent 70%);
+.zn-orb__face > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
 }
-.zn-orb[data-state="listening"] .zn-orb__glow {
-  background: radial-gradient(circle, var(--eos-glow-telemetry) 0%, transparent 70%);
+.zn-orb__orbit {
+  inset: 0;
+}
+.zn-orb__particle {
+  position: absolute;
+  inset: 0;
+}
+.zn-orb__particle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px #fff;
+}
+.zn-orb__wave {
+  left: 22%;
+  right: 22%;
+  bottom: 12%;
+  height: 34%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0 !important;
+}
+.zn-orb__wave > span {
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--eos-telemetry);
+  transform-origin: center;
+  animation: zn-orb-wave 900ms ease-in-out infinite alternate;
+}
+@keyframes zn-orb-wave {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zn-orb__wave > span {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}
+html[data-motion="reduced"] .zn-orb__wave > span {
+  animation: none;
+  transform: scaleY(0.6);
 }
 
-/* ── Canva 02 bottom bar ─────────────────────────────────────────────────────────────── */
+/* ── Canva 02 bottom bar: full-width dark bar, 1px top hairline, 56px orb slightly raised ── */
 .zn-bottom-bar {
-  padding: 0 12px calc(10px + env(safe-area-inset-bottom));
   pointer-events: none;
 }
 .zn-bottom-bar__glass {
   pointer-events: auto;
   position: relative;
-  height: 68px;
-  border-radius: 24px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)),
-    var(--eos-glass-chrome);
-  backdrop-filter: blur(var(--eos-blur-chrome)) saturate(170%);
-  -webkit-backdrop-filter: blur(var(--eos-blur-chrome)) saturate(170%);
-  box-shadow: inset 0 1px 0 var(--eos-glass-highlight), 0 22px 48px -18px rgba(0, 0, 0, 0.85);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--eos-floor) 92%, transparent);
+  backdrop-filter: blur(var(--eos-blur-chrome)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--eos-blur-chrome)) saturate(140%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
-.zn-bottom-bar__glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: linear-gradient(180deg, var(--eos-glass-stroke), var(--eos-glass-stroke-faint));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+.zn-bottom-bar__grid {
+  display: grid;
+  height: 64px;
+  grid-template-columns: 1fr 1fr 1.1fr 1fr 1fr;
+  align-items: center;
+  padding: 0 8px;
 }
 .zn-bottom-bar__orb {
-  position: relative;
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
   display: grid;
   place-items: center;
   border-radius: 9999px;
-  transform: translateY(-20px);
-}
-.zn-bottom-bar__orb:active {
-  transform: translateY(-20px) scale(0.96);
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 .zn-bottom-bar__orb:focus-visible,
 .zn-bar-tab:focus-visible {
@@ -212,15 +262,15 @@
   position: relative;
   display: flex;
   min-height: 48px;
-  min-width: 56px;
+  min-width: 48px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 4px;
   border-radius: 16px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
-  color: rgba(228, 225, 238, 0.62);
+  color: rgba(228, 225, 238, 0.66);
 }
 .zn-bar-tab.is-active {
   color: var(--eos-voltline);
@@ -233,14 +283,73 @@
 }
 .zn-bar-tab__glow {
   position: absolute;
-  top: 2px;
+  top: 4px;
   left: 50%;
-  width: 40px;
-  height: 28px;
-  margin-left: -20px;
+  width: 36px;
+  height: 24px;
+  margin-left: -18px;
   border-radius: 9999px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--eos-voltline) 30%, transparent), transparent);
-  filter: blur(2px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--eos-voltline) 22%, transparent), transparent);
+}
+
+/* ── Canva 02 radial shortcuts ───────────────────────────────────────────────────────── */
+.zn-radial {
+  background: color-mix(in srgb, var(--eos-floor) 98.5%, transparent);
+}
+.zn-radial > * {
+  position: absolute;
+}
+.zn-radial__guide {
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.zn-radial__guide--inner {
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+.zn-radial__orb {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+}
+.zn-radial__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--eos-on-surface, #e4e1ee);
+}
+.zn-radial__disc {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: rgba(18, 24, 38, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 12px 28px -14px rgba(0, 0, 0, 0.9);
+}
+.zn-radial__label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.zn-radial__close {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  color: var(--eos-on-surface, #e4e1ee);
+  background: rgba(18, 24, 38, 0.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.zn-radial__item:focus-visible .zn-radial__disc,
+.zn-radial__close:focus-visible,
+.zn-radial__orb:focus-visible {
+  outline: 2px solid var(--eos-voltline);
+  outline-offset: 3px;
 }
 
 /* ── Reduced motion: everything settles instantly ────────────────────────────────────── */
@@ -249,8 +358,7 @@
     animation: none;
   }
   .zn-pressable,
-  .zn-pressable:active,
-  .zn-bottom-bar__orb:active {
+  .zn-pressable:active {
     transition: none;
   }
 }
