@@ -20,12 +20,13 @@ import type { AuthUser } from "@/lib/auth";
 import { FIREBASE_ID_COOKIE } from "@/lib/auth/session-cookie";
 import { refreshServerSession } from "@/lib/auth/refresh-server-session";
 import { authBackend, type AuthBackend } from "./auth-backend";
+import type { AuthErrorCode } from "./auth-error-copy";
 
 export { authBackend, type AuthBackend };
 
 export type AuthResult =
   | { ok: true; mode: AuthBackend; user?: AuthUser }
-  | { ok: false; message: string; code?: GoogleAuthFailure };
+  | { ok: false; message: string; code?: AuthErrorCode };
 
 export type GoogleAuthFailure =
   | "cancelled"
@@ -56,7 +57,7 @@ function mapFirebaseUser(user: User, role: UserRole = "athlete"): AuthUser {
   };
 }
 
-function mapAuthError(error: unknown): { message: string; code?: GoogleAuthFailure } {
+function mapAuthError(error: unknown): { message: string; code: AuthErrorCode } {
   const code = typeof error === "object" && error && "code" in error
     ? String((error as { code: string }).code)
     : "";
@@ -73,10 +74,10 @@ function mapAuthError(error: unknown): { message: string; code?: GoogleAuthFailu
     return { message: "No account available for this provider.", code: "no_account" };
   }
   if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("invalid-email")) {
-    return { message: "Invalid email or password." };
+    return { message: "Invalid email or password.", code: "invalid_credentials" };
   }
   if (code.includes("email-already-in-use")) {
-    return { message: "An account already exists for this email." };
+    return { message: "An account already exists for this email.", code: "email_in_use" };
   }
   return { message: "Could not complete sign-in.", code: "provider" };
 }
@@ -91,7 +92,7 @@ export async function signInWithPassword(
 ): Promise<AuthResult> {
   if (authBackend() === "demo") return { ok: true, mode: "demo" };
   if (authBackend() !== "firebase") {
-    return { ok: false, message: "Authentication is not configured." };
+    return { ok: false, message: "Authentication is not configured.", code: "configuration" };
   }
   try {
     const auth = await firebaseAuth();
@@ -114,7 +115,7 @@ export async function signUpWithPassword(input: {
 }): Promise<AuthResult> {
   if (authBackend() === "demo") return { ok: true, mode: "demo" };
   if (authBackend() !== "firebase") {
-    return { ok: false, message: "Authentication is not configured." };
+    return { ok: false, message: "Authentication is not configured.", code: "configuration" };
   }
   try {
     const auth = await firebaseAuth();
@@ -134,18 +135,18 @@ export async function signUpWithPassword(input: {
 
 export async function signInWithMagicLink(email: string): Promise<AuthResult> {
   if (authBackend() === "demo") {
-    return { ok: false, message: "Magic link is not available in demo mode." };
+    return { ok: false, message: "Magic link is not available in demo mode.", code: "magic_unavailable" };
   }
   return sendPasswordReset(email);
 }
 
 export async function sendPasswordReset(email: string): Promise<AuthResult> {
   if (authBackend() !== "firebase") {
-    return { ok: false, message: "Authentication is not configured." };
+    return { ok: false, message: "Authentication is not configured.", code: "configuration" };
   }
   try {
     const auth = await firebaseAuth();
-    if (!auth) return { ok: false, message: "Authentication is not configured." };
+    if (!auth) return { ok: false, message: "Authentication is not configured.", code: "configuration" };
     await sendPasswordResetEmail(auth, email);
     return { ok: true, mode: "firebase" };
   } catch (error) {
@@ -178,7 +179,7 @@ export async function signInWithOAuth(
   provider: "google" | "apple"
 ): Promise<AuthResult> {
   if (provider === "google") return signInWithGoogle();
-  return { ok: false, message: "This sign-in method is not available yet.", code: "provider" };
+  return { ok: false, message: "This sign-in method is not available yet.", code: "method_unavailable" };
 }
 
 export async function signOutSession(): Promise<void> {

@@ -5,7 +5,8 @@ import { signInWithGoogle, authBackend } from "@/lib/auth/supabase-browser-auth"
 import { applyIdentityToAuthUser, bootstrapProfile } from "@/lib/identity/client";
 import { persistClientAuthSession } from "@/lib/auth/complete-login";
 import { useAuthStore } from "@/lib/auth-store";
-import { useT } from "@/lib/i18n-provider";
+import { useLanguage, useT } from "@/lib/i18n-provider";
+import { authErrorText } from "@/lib/auth/auth-error-copy";
 import { EliteAuthDivider } from "@/components/auth/elite";
 import { LabelCaps } from "@/components/elite-os/typography";
 import { cn } from "@/lib/utils";
@@ -100,6 +101,7 @@ export function OAuthRow({
   onDemoComplete
 }: OAuthRowProps) {
   const t = useT();
+  const { lang } = useLanguage();
   const [pending, setPending] = useState<Provider["id"] | null>(null);
   const [oauthError, setOauthError] = useState<string | null>(null);
 
@@ -110,7 +112,7 @@ export function OAuthRow({
     if (provider.id === "google" && authBackend() === "firebase") {
       const result = await signInWithGoogle();
       if (!result.ok) {
-        setOauthError(result.message);
+        setOauthError(authErrorText(lang, result.code));
         setPending(null);
         return;
       }
@@ -130,13 +132,13 @@ export function OAuthRow({
     }
 
     if (authBackend() === "firebase") {
-      setOauthError("This sign-in method is not available yet.");
+      setOauthError(authErrorText(lang, "method_unavailable"));
       setPending(null);
       return;
     }
 
     if (authBackend() !== "demo") {
-      setOauthError("Authentication is not configured.");
+      setOauthError(authErrorText(lang, "configuration"));
       setPending(null);
       return;
     }

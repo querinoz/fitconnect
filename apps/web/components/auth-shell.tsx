@@ -39,7 +39,8 @@ import { logoutAuthSession } from "@/lib/auth/use-supabase-auth-sync";
 import { useAuthStore } from "@/lib/auth-store";
 import { useAuthHydrated } from "@/lib/use-auth-hydrated";
 import { useOnboardingStore } from "@/lib/onboarding/store";
-import { formatMsg, useLocale, useT } from "@/lib/i18n-provider";
+import { formatMsg, useLanguage, useLocale, useT } from "@/lib/i18n-provider";
+import { authErrorText } from "@/lib/auth/auth-error-copy";
 import { OAuthRow } from "./oauth-row";
 import {
   EliteAuthAlert,
@@ -80,6 +81,7 @@ export function AuthShell({
   embedded = false
 }: AuthShellProps) {
   const t = useT();
+  const { lang } = useLanguage();
   const router = useRouter();
   const searchParams = useSearchParams();
   const registered = useAuthStore((s) => s.registered);
@@ -164,7 +166,7 @@ export function AuthShell({
         const result = await signInWithMagicLink(identifier.includes("@") ? identifier : email);
         setSubmitted(false);
         if (!result.ok) {
-          setError(result.message);
+          setError(authErrorText(lang, result.code));
           return;
         }
         setMagicSent(true);
@@ -185,7 +187,7 @@ export function AuthShell({
       if (authBackend() === "firebase" && identifier.includes("@")) {
         const result = await signInWithPassword(identifier, password);
         if (!result.ok || !result.user) {
-          setError(result.ok ? t("auth", "invalidCredentials") : result.message);
+          setError(result.ok ? t("auth", "invalidCredentials") : authErrorText(lang, result.code));
           setSubmitted(false);
           return;
         }
@@ -205,7 +207,7 @@ export function AuthShell({
     }
 
     if (!termsAccepted) {
-      setError("Accept the terms to create an account.");
+      setError(authErrorText(lang, "terms"));
       setSubmitted(false);
       return;
     }
@@ -219,7 +221,7 @@ export function AuthShell({
       });
       setSubmitted(false);
       if (!result.ok || !result.user) {
-        setError(result.ok ? t("auth", "invalidCredentials") : result.message);
+        setError(result.ok ? t("auth", "invalidCredentials") : authErrorText(lang, result.code));
         return;
       }
       // Bootstrap resolves the account to ATHLETE server-side.
@@ -232,7 +234,7 @@ export function AuthShell({
     }
 
     if (authBackend() !== "demo") {
-      setError("Authentication is not configured.");
+      setError(authErrorText(lang, "configuration"));
       setSubmitted(false);
       return;
     }
@@ -360,7 +362,7 @@ export function AuthShell({
 
             {authErrorParam === "auth-unconfigured" ? (
               <EliteAuthAlert tone="error" className="mb-4">
-                Authentication is not configured for this environment. Contact support.
+                {authErrorText(lang, "configuration_env")}
               </EliteAuthAlert>
             ) : null}
 
