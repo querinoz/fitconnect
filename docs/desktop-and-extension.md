@@ -80,3 +80,16 @@ node apps/extension/scripts/screenshot-extension.mjs <outDir>   # Playwright --l
 - **macOS:** `tauri.conf.json` has macOS settings (min 11.0, `.icns`), but nothing was built or run on a Mac: NOT_VERIFIED.
 - **Linux:** not built: NOT_VERIFIED.
 - If the configured URL is unreachable, the window shows the WebView2 error page (no custom offline page yet).
+- **Signed-out deep links lose the action:** the web middleware redirects to `/signin?next=<path>` and drops the
+  query string, so `fc_action` only survives when the user is already signed in.
+
+## Verification log (2026-10-08, Windows 11 Home 10.0.26200)
+
+- `tauri build`: NSIS `FitConnect_0.1.0_x64-setup.exe` (1.30 MiB) and MSI `pt-PT` / `en-US` / `es-ES` (2.25 MiB each) built.
+  A full per-user install completed (finish page captured) and was then removed with `uninstall.exe /S`.
+- Deep links checked through the WebView2 DevTools endpoint: start URL `/signin?next=/dashboard`; after
+  `FitConnect.exe fitconnect://train/pause` the running instance navigated to `/signin?next=/train` and still only one
+  process existed (single instance OK); `fitconnect://open/admin` (not allowlisted) did not navigate.
+- Extension loaded in Playwright Chromium with `--load-extension`; popup got real `401` responses from the local API and
+  showed the signed-out card in pt-PT, en and es.
+- Screenshots and hashes: `docs/qa/screenshots/desktop-extension/MANIFEST.md`.
