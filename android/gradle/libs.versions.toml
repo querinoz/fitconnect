@@ -3,7 +3,8 @@ agp = "9.3.1"
 kotlin = "2.4.10"
 composeBom = "2026.06.00"
 # Backdrop blur for Zenith glass chrome (MIT, github.com/chrisbanes/haze). RenderEffect on API 31+, tinted scrim below.
-haze = "1.7.3"
+# 1.7.2, not 1.7.3: 1.7.3 pulls Compose 1.12, which requires compileSdk 37 (project is on 36).
+haze = "1.7.2"
 coreKtx = "1.15.0"
 lifecycle = "2.9.0"
 activityCompose = "1.10.0"
