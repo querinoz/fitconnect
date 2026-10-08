@@ -17,12 +17,12 @@ Evidence lives in `docs/qa/screenshots/design-parity/` with a `MANIFEST.md` (pla
 
 | Area | Web | Android | Parity |
 | --- | --- | --- | --- |
-| Source of truth | `packages/design-tokens` (TS) re-exported to web; CSS variables in `apps/web/app/elite-os.css` are hand-written | `android/design/.../EliteSurfaceTokens.kt` generated from `packages/design-tokens` by `scripts/generate-kotlin-tokens.mjs` | Partial. Kotlin is generated and drift-checked (`pnpm tokens:kotlin:check`, CI). CSS is a manual copy; `tokens-sync.test.ts` only checks 40 hand-picked pairs. |
+| Source of truth | `packages/design-tokens` (TS) re-exported to web; CSS variables in `apps/web/app/elite-os.css` are hand-written | `android/design/.../EliteSurfaceTokens.kt` generated from `packages/design-tokens` by `scripts/generate-kotlin-tokens.mjs` | Drift-checked on both sides after increment 3. Kotlin is generated and checked (`pnpm tokens:kotlin:check`, CI). CSS is still hand-written, but `tokens-sync.test.ts` now pairs every `COLOR_TOKENS` entry with its CSS variable by name (81 of 87); the 6 without a web variable (cyan and the light palette) are listed in `NOT_ON_WEB` with a reason, and the test fails if one of them gains a variable or if a value drifts. |
 | Floor / background | `--eos-floor #070B14` | `EliteSurfaceColors.FLOOR #070B14` | Match |
 | Accent (lime) | `--eos-voltline #C8FF00` | `VOLTLINE #C8FF00` | Match |
 | Secondary accents | iris `#6C63FF` used a lot on web sign-in (arrow bullets, chips, gradient headline in teal `#00DDB4`) | iris used only for focus and the SOCIAL section label | Mismatch in usage, not in values. Web sign-in hero uses a lime-to-teal gradient headline and iris bullets; Android uses white text with a single lime hero. |
 | Typography | Syne (display), Plus Jakarta Sans (body), JetBrains Mono (labels) via `next/font` | Same three families bundled in `design-ui/src/main/res/font` | Families match. Android ships only the Regular weight of each family, so bold text is synthesized. |
-| Radii | `--eos-radius-control 18px`, `--eos-radius-card 24px`, `--eos-radius-modal 28px`, Tailwind `rounded-glass 20px` | `RADIUS_TOKENS`: sm 8, md 12, lg 16, xl 24, neumorphic 20, full 999. Primary buttons are full pills | Mismatch. Web control radius (18px) has no token on Android, and the web primary CTA is a rounded rectangle on desktop sign-in while Android CTAs are pills. `--eos-radius-*` is not in `packages/design-tokens`. |
+| Radii | `--eos-radius-control 18px`, `--eos-radius-card 24px`, `--eos-radius-modal 28px`, Tailwind `rounded-glass 20px` | `RADIUS_TOKENS`: sm 8, md 12, lg 16, xl 24, neumorphic 20, full 999. Primary buttons are full pills | Values aligned in increment 3: `RADIUS_TOKENS` gained `nested 12`, `control 18`, `glass 20`, `card 24`, `modal 28`, generated into `EliteSurfaceRadius` and exposed as `EliteRadius.Nested/Control/Glass/Card/Modal`. `tokens-sync.test.ts` checks `--eos-radius-*` and Tailwind `rounded-glass(-lg)` against them; `EliteRadiusParityTest` checks the Android side. The Android `Mais` sheet uses `Modal` and `Control`. Remaining: existing Android screens still use `Lg`/`Xl` literals, and CTA shape still differs (web rounded rectangle on desktop, Android pill). |
 | Spacing | Tailwind scale plus `--eos-stack-*` | `SPACING_TOKENS` 2/4/8/12/16/20/24/32/40/48/64 | Web stack variables are not derived from `SPACING_TOKENS`. |
 | Glass cards | `.eos-glass` / `rounded-glass` with 18px blur | `EosGlassSurface` (chrome) and `EosNeumorphic` (data cards), blur 10 to 16 | Same intent. Values come from different places. |
 
@@ -60,7 +60,7 @@ Note: the web keeps honouring `Accept-Language`; Android now ignores the system 
 ## 6. Plan and status
 
 1. Android pt-PT default with string resources and a parity test. Done in increment 1 (ab783c6).
-2. Android `Mais` menu built from one list that mirrors the web FEATURES ids, plus a cross-platform parity test. Done in increment 2. Remaining: retire or translate the Feed "Discover" sheet.
-3. Token drift: check every `COLOR_TOKENS` entry that has a `--eos-*` variable, and move web radii into `packages/design-tokens` so Android gets them through the generator.
+2. Android `Mais` menu built from one list that mirrors the web FEATURES ids, plus a cross-platform parity test. Done in increment 2 (b69b5f0). Remaining: retire or translate the Feed "Discover" sheet.
+3. Token drift: check every `COLOR_TOKENS` entry that has a `--eos-*` variable, and move web radii into `packages/design-tokens` so Android gets them through the generator. Done in increment 3.
 4. Web mobile marketing header overlap on sign-in and community.
 5. Capture web authenticated screens once a demo-mode server or a test session is available, then align dashboard, map and profile layouts.

@@ -24,6 +24,17 @@ export const RADIUS_TOKENS = {
   /** Neumorphic mold cards — ancorados ao ecra. */
   neumorphic: 20,
   full: 999,
+  // Role radii shared by web (--eos-radius-*, Tailwind rounded-glass*) and Android (EliteRadius).
+  /** Nested element inside a card (chip well, inner tile). Web --eos-radius-nested. */
+  nested: 12,
+  /** Buttons, inputs, menu rows. Web --eos-radius-control. */
+  control: 18,
+  /** Glass panels and floating chrome. Web Tailwind rounded-glass. */
+  glass: 20,
+  /** Cards. Web --eos-radius-card. */
+  card: 24,
+  /** Sheets and dialogs (top corners of bottom sheets). Web --eos-radius-modal, rounded-glass-lg. */
+  modal: 28,
 } as const;
 
 /** Elevation levels map to Compose tonal elevation (dp). */

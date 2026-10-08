@@ -114,6 +114,11 @@ object EliteSurfaceRadius {
     const val XL: Int = 24
     const val NEUMORPHIC: Int = 20
     const val FULL: Int = 999
+    const val NESTED: Int = 12
+    const val CONTROL: Int = 18
+    const val GLASS: Int = 20
+    const val CARD: Int = 24
+    const val MODAL: Int = 28
 }
 
 object EliteSurfaceElevation {

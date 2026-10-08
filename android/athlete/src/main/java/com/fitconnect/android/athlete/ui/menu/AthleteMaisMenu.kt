@@ -73,6 +73,7 @@ import com.fitconnect.android.athlete.navigation.AthleteMenuItem
 import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.android.designui.theme.EliteNavChrome
 import com.fitconnect.android.designui.theme.EliteOpacity
+import com.fitconnect.android.designui.theme.EliteRadius
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.foundation.a11y.Accessibility
@@ -150,7 +151,7 @@ private fun AthleteMaisSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = state,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        shape = RoundedCornerShape(topStart = EliteRadius.Modal, topEnd = EliteRadius.Modal),
         containerColor = EliteSurfaceColors.CARBON.toColor(),
         tonalElevation = EliteSpace.None,
         scrimColor = EliteSurfaceColors.FLOOR.toColor().copy(alpha = 0.7f),
@@ -210,7 +211,7 @@ private fun AthleteMaisSheet(
 @Composable
 private fun MenuRow(item: AthleteMenuItem, selected: Boolean, onClick: () -> Unit) {
     val volt = EliteSurfaceColors.VOLTLINE.toColor()
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(EliteRadius.Control)
     Row(
         modifier = Modifier
             .fillMaxWidth()

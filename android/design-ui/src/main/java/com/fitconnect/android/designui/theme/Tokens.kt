@@ -58,6 +58,18 @@ object EliteRadius {
     /** Soft floating chrome (nav wells) — honeycomb cell radius token. */
     val SoftChrome: Dp get() = EliteSurfaceAtmosphere.HONEYCOMB_CELL_RADIUS.dp
     val Full: Dp get() = EliteSurfaceRadius.FULL.dp
+
+    // Role radii, same values as web --eos-radius-* (packages/design-tokens RADIUS_TOKENS).
+    /** Nested element inside a card. Web --eos-radius-nested (12). */
+    val Nested: Dp get() = EliteSurfaceRadius.NESTED.dp
+    /** Buttons, inputs, menu rows. Web --eos-radius-control (18). */
+    val Control: Dp get() = EliteSurfaceRadius.CONTROL.dp
+    /** Glass panels and floating chrome. Web rounded-glass (20). */
+    val Glass: Dp get() = EliteSurfaceRadius.GLASS.dp
+    /** Cards. Web --eos-radius-card (24). */
+    val Card: Dp get() = EliteSurfaceRadius.CARD.dp
+    /** Sheets and dialogs. Web --eos-radius-modal (28). */
+    val Modal: Dp get() = EliteSurfaceRadius.MODAL.dp
 }
 
 object EliteElevation {
