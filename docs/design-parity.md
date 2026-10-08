@@ -33,7 +33,14 @@ Evidence lives in `docs/qa/screenshots/design-parity/` with a `MANIFEST.md` (pla
 | Web | Default dictionary `pt`, but `Accept-Language` wins, so English browsers get English. Some pt pages still show English status strings (community: `UNAVAILABLE`, `NOT_CONNECTED`, `A live celebration source is MISSING.`). | Unchanged in increment 1. |
 | Android | `values/strings.xml` was English. `LocaleManager` defaulted to `AppLocale.EN` and `AppTheme` forced the app locale to English on first run, so the app showed English (`Get Started`, `Welcome`, `Continue anonymously`, `YOUR TRAINING. CONNECTED.`) even though pt-PT strings existed. | pt-PT is the default: `values/` holds pt-PT, English moved to `values-en/`, `DEFAULT_APP_LOCALE = PT_PT`. The athlete dock, TRAIN caption, auth, guest, splash and onboarding render in pt-PT. `StringResourcesParityTest` fails if the two locales drift. |
 
-Remaining English on Android: copy hard-coded inside `:athlete`, `:design-ui`, `:community` and `:coach` composables (feed chips, story labels, profile command surface, settings, discovery sheet, appearance card on auth). These need string resources screen by screen.
+Hard-coded English on Android, by screen:
+
+| Screen | Status |
+| --- | --- |
+| Feed header, stories, community chips, composer, create-post sheet, reactions, status messages | pt-PT/en string resources (increment 4a) |
+| Feed "Descobrir" edge sheet | pt-PT/en string resources with the same copy, order and routes as the web `feed-discovery-sheet.tsx`; `feed-discovery-parity.test.ts` checks both locales. "Perto de ti" now opens the map on both platforms. The web pt copy of this sheet was Brazilian Portuguese (esportes, você, salvos) and is now pt-PT. (increment 4a) |
+| Settings, profile, appearance and language pickers | increment 4b |
+| Map, dashboard, training, coach app, design-ui cards (feed post actions "Like/Comments/Share") | Still English. |
 
 Note: the web keeps honouring `Accept-Language`; Android now ignores the system language until the athlete picks one in Settings, because the owner asked for pt-PT by default.
 
@@ -60,7 +67,8 @@ Note: the web keeps honouring `Accept-Language`; Android now ignores the system 
 ## 6. Plan and status
 
 1. Android pt-PT default with string resources and a parity test. Done in increment 1 (ab783c6).
-2. Android `Mais` menu built from one list that mirrors the web FEATURES ids, plus a cross-platform parity test. Done in increment 2 (b69b5f0). Remaining: retire or translate the Feed "Discover" sheet.
-3. Token drift: check every `COLOR_TOKENS` entry that has a `--eos-*` variable, and move web radii into `packages/design-tokens` so Android gets them through the generator. Done in increment 3.
-4. Web mobile marketing header overlap on sign-in and community.
-5. Capture web authenticated screens once a demo-mode server or a test session is available, then align dashboard, map and profile layouts.
+2. Android `Mais` menu built from one list that mirrors the web FEATURES ids, plus a cross-platform parity test. Done in increment 2 (b69b5f0). The Feed "Descobrir" sheet is a separate feature that the web also has; it is kept and translated in increment 4a.
+3. Token drift: check every `COLOR_TOKENS` entry that has a `--eos-*` variable, and move web radii into `packages/design-tokens` so Android gets them through the generator. Done in increment 3 (33c073f).
+4. Android hard-coded English: feed, community and Discover sheet in 4a; settings and profile in 4b.
+5. Web mobile marketing header overlap on sign-in and community.
+6. Capture web authenticated screens once a demo-mode server or a test session is available, then align dashboard, map and profile layouts.

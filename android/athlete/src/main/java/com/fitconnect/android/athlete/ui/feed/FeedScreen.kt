@@ -57,9 +57,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.fitconnect.android.athlete.R
 import com.fitconnect.android.athlete.ui.community.CommunityScreen
 import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.android.designui.brand.EosFitConnectLockup
@@ -105,6 +107,7 @@ fun FeedScreen(
     onOpenSettings: () -> Unit,
     onOpenCommunityLegacy: () -> Unit = {},
     onOpenActivity: () -> Unit = onOpenDashboard,
+    onOpenMap: () -> Unit = onOpenDiscover,
 ) {
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -124,6 +127,11 @@ fun FeedScreen(
     }
 
     BackHandler(enabled = isOpen) { settle(false) }
+
+    val searchLabel = stringResource(R.string.athlete_feed_search)
+    val notificationsLabel = stringResource(R.string.athlete_a11y_notifications)
+    val openDiscoveryLabel = stringResource(R.string.athlete_feed_open_discovery)
+    val closeDiscoveryLabel = stringResource(R.string.athlete_feed_close_discovery)
 
     Box(
         modifier = Modifier
@@ -153,7 +161,7 @@ fun FeedScreen(
                         onClick = onOpenDiscover,
                         modifier = Modifier
                             .size(Accessibility.MIN_TOUCH_TARGET_DP.dp)
-                            .semantics { contentDescription = "Search" }
+                            .semantics { contentDescription = searchLabel }
                             .testTag("feed_search"),
                     ) {
                         Icon(Icons.Outlined.Search, contentDescription = null)
@@ -162,7 +170,7 @@ fun FeedScreen(
                         onClick = onOpenNotifications,
                         modifier = Modifier
                             .size(Accessibility.MIN_TOUCH_TARGET_DP.dp)
-                            .semantics { contentDescription = "Notifications" },
+                            .semantics { contentDescription = notificationsLabel },
                     ) {
                         Icon(Icons.Outlined.Notifications, contentDescription = null)
                     }
@@ -188,7 +196,7 @@ fun FeedScreen(
                 .width(FeedEdgeZoneWidth)
                 .zIndex(2f)
                 .testTag("feed_menu_open")
-                .semantics { contentDescription = "Open discovery menu" }
+                .semantics { contentDescription = openDiscoveryLabel }
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = { settle(true) })
                 }
@@ -226,7 +234,7 @@ fun FeedScreen(
                     .clickable {
                         settle(false)
                     }
-                    .semantics { contentDescription = "Close discovery backdrop" },
+                    .semantics { contentDescription = closeDiscoveryLabel },
             )
 
             Surface(
@@ -277,7 +285,7 @@ fun FeedScreen(
                     },
                     onNearby = {
                         settle(false)
-                        onOpenDiscover()
+                        onOpenMap()
                     },
                     onCommunity = {
                         settle(false)
@@ -328,7 +336,7 @@ private fun StoryStrip(
     onOpenProfile: () -> Unit,
 ) {
     val items = listOf(
-        FeedStorySpec("Your Story", null, isAdd = true, onClick = onOpenProfile),
+        FeedStorySpec(stringResource(R.string.athlete_feed_story_add), null, isAdd = true, onClick = onOpenProfile),
         FeedStorySpec("alex.fit", "fc_story_alex", onClick = onOpenDiscover),
         FeedStorySpec("king_kai", "fc_story_kai", onClick = onOpenAscend),
         FeedStorySpec("train.with.em", "fc_story_em", onClick = onOpenDiscover),
@@ -390,56 +398,56 @@ fun FeedDiscoverySheet(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Discover", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.athlete_discovery_title), style = MaterialTheme.typography.headlineSmall)
             IconButton(onClick = onClose) {
-                Icon(Icons.Outlined.Close, contentDescription = "Close menu")
+                Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.athlete_feed_close_discovery))
             }
         }
 
         Text(
-            "PROFILE / IDENTITY",
+            stringResource(R.string.athlete_discovery_section_profile).uppercase(),
             style = MaterialTheme.typography.labelMedium,
             color = EliteSurfaceColors.VOLTLINE.toColor(),
         )
-        SheetLink("Profile", "Identity and connections", onProfile, "feed_menu_profile")
+        SheetLink(stringResource(R.string.athlete_discovery_profile), stringResource(R.string.athlete_discovery_profile_hint), onProfile, "feed_menu_profile")
 
         Text(
-            "DISCOVER",
+            stringResource(R.string.athlete_discovery_section_discover).uppercase(),
             style = MaterialTheme.typography.labelMedium,
             color = EliteSurfaceColors.VOLTLINE.toColor(),
         )
-        SheetLink("Find a Coach", "Search coaches by sport and focus", onFindCoach, "feed_menu_find_coach")
-        SheetLink("Find a Specialist", "Physio, nutrition, performance", onFindSpecialist, "feed_menu_find_specialist")
-        SheetLink("Sports", "Sport catalog", onSports, "feed_menu_sports")
-        SheetLink("Programs", "Enrollment and plans", onPrograms, "feed_menu_programs")
-        SheetLink("Nearby", "Map and local specialists", onNearby, "feed_menu_nearby")
+        SheetLink(stringResource(R.string.athlete_discovery_find_coach), stringResource(R.string.athlete_discovery_find_coach_hint), onFindCoach, "feed_menu_find_coach")
+        SheetLink(stringResource(R.string.athlete_discovery_find_specialist), stringResource(R.string.athlete_discovery_find_specialist_hint), onFindSpecialist, "feed_menu_find_specialist")
+        SheetLink(stringResource(R.string.athlete_discovery_sports), stringResource(R.string.athlete_discovery_sports_hint), onSports, "feed_menu_sports")
+        SheetLink(stringResource(R.string.athlete_discovery_programs), stringResource(R.string.athlete_discovery_programs_hint), onPrograms, "feed_menu_programs")
+        SheetLink(stringResource(R.string.athlete_discovery_nearby), stringResource(R.string.athlete_discovery_nearby_hint), onNearby, "feed_menu_nearby")
 
         Text(
-            "SOCIAL",
+            stringResource(R.string.athlete_discovery_section_social).uppercase(),
             style = MaterialTheme.typography.labelMedium,
             color = EliteSurfaceColors.IRIS.toColor(),
         )
-        SheetLink("Community", "People and posts around you", onCommunity, "feed_menu_community")
-        SheetLink("Following", "Athletes and coaches you follow", onFollowing, "feed_menu_following")
-        SheetLink("Saved", "Saved posts and programs", onSaved, "feed_menu_saved")
-        SheetLink("Notifications", "Alerts and mentions", onNotifications, "feed_menu_notifications")
+        SheetLink(stringResource(R.string.athlete_discovery_community), stringResource(R.string.athlete_discovery_community_hint), onCommunity, "feed_menu_community")
+        SheetLink(stringResource(R.string.athlete_discovery_following), stringResource(R.string.athlete_discovery_following_hint), onFollowing, "feed_menu_following")
+        SheetLink(stringResource(R.string.athlete_discovery_saved), stringResource(R.string.athlete_discovery_saved_hint), onSaved, "feed_menu_saved")
+        SheetLink(stringResource(R.string.athlete_discovery_notifications), stringResource(R.string.athlete_discovery_notifications_hint), onNotifications, "feed_menu_notifications")
 
         Text(
-            "PERFORMANCE",
+            stringResource(R.string.athlete_discovery_section_performance).uppercase(),
             style = MaterialTheme.typography.labelMedium,
             color = EliteSurfaceColors.TELEMETRY.toColor(),
         )
-        SheetLink("Training History", "Past sessions and load", onTrainingHistory, "feed_menu_history")
-        SheetLink("Achievements", "Unlocked milestones", onAchievements, "feed_menu_achievements")
-        SheetLink("Records", "Personal bests", onRecords, "feed_menu_records")
-        SheetLink("Goals", "Active objectives", onGoals, "feed_menu_goals")
+        SheetLink(stringResource(R.string.athlete_discovery_history), stringResource(R.string.athlete_discovery_history_hint), onTrainingHistory, "feed_menu_history")
+        SheetLink(stringResource(R.string.athlete_discovery_achievements), stringResource(R.string.athlete_discovery_achievements_hint), onAchievements, "feed_menu_achievements")
+        SheetLink(stringResource(R.string.athlete_discovery_records), stringResource(R.string.athlete_discovery_records_hint), onRecords, "feed_menu_records")
+        SheetLink(stringResource(R.string.athlete_discovery_goals), stringResource(R.string.athlete_discovery_goals_hint), onGoals, "feed_menu_goals")
 
         Text(
-            "OTHER",
+            stringResource(R.string.athlete_discovery_section_other).uppercase(),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        SheetLink("Help", "Support and guides", onHelp, "feed_menu_help")
+        SheetLink(stringResource(R.string.athlete_discovery_help), stringResource(R.string.athlete_discovery_help_hint), onHelp, "feed_menu_help")
         Spacer(Modifier.height(EliteSpace.Xl))
     }
 }

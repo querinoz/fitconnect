@@ -17,6 +17,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 import com.fitconnect.android.community.distribution.DistributionPlatform
 import com.fitconnect.android.community.domain.PostKind
 import com.fitconnect.android.community.domain.ShareConsent
@@ -47,7 +49,7 @@ fun CreatePostSheet(
     }
 
     EliteBottomSheet(
-        title = "Create post",
+        title = stringResource(R.string.athlete_create_post_title),
         onDismiss = onDismiss,
     ) {
         Column(
@@ -58,11 +60,11 @@ fun CreatePostSheet(
             verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
         ) {
             Text(
-                "Share people, training, places, music — not a metric wall.",
+                stringResource(R.string.athlete_create_post_intro),
                 style = MaterialTheme.typography.bodySmall,
             )
 
-            Text("Type", style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.athlete_create_post_type), style = MaterialTheme.typography.labelMedium)
             EliteFlowRow {
                 listOf(
                     PostKind.TEXT,
@@ -74,7 +76,7 @@ fun CreatePostSheet(
                 ).forEach { k ->
                     EliteChip(
                         label = if (kind == k) "[${k.name}]" else k.name,
-                        contentDescription = "Post type ${k.name}",
+                        contentDescription = stringResource(R.string.athlete_create_post_type_a11y, k.name),
                         onClick = { kind = k },
                     )
                 }
@@ -83,26 +85,26 @@ fun CreatePostSheet(
             EliteTextField(
                 value = text,
                 onValueChange = { text = it },
-                label = "What happened?",
+                label = stringResource(R.string.athlete_create_post_text),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("create_post_text"),
             )
 
-            Text("Privacy", style = MaterialTheme.typography.labelMedium)
-            ConsentRow("Training", consent.shareTraining) { consent = consent.copy(shareTraining = it) }
-            ConsentRow("Sport", consent.shareSport) { consent = consent.copy(shareSport = it) }
-            ConsentRow("Approximate location", consent.shareApproximateLocation) {
+            Text(stringResource(R.string.athlete_create_post_privacy), style = MaterialTheme.typography.labelMedium)
+            ConsentRow(stringResource(R.string.athlete_create_post_consent_training), consent.shareTraining) { consent = consent.copy(shareTraining = it) }
+            ConsentRow(stringResource(R.string.athlete_create_post_consent_sport), consent.shareSport) { consent = consent.copy(shareSport = it) }
+            ConsentRow(stringResource(R.string.athlete_create_post_consent_approx_location), consent.shareApproximateLocation) {
                 consent = consent.copy(shareApproximateLocation = it)
             }
-            ConsentRow("Exact location", consent.shareExactLocation) {
+            ConsentRow(stringResource(R.string.athlete_create_post_consent_exact_location), consent.shareExactLocation) {
                 consent = consent.copy(shareExactLocation = it)
             }
-            ConsentRow("Music metadata", consent.shareMusic) { consent = consent.copy(shareMusic = it) }
+            ConsentRow(stringResource(R.string.athlete_create_post_consent_music), consent.shareMusic) { consent = consent.copy(shareMusic = it) }
             ConsentRow("HRV", consent.shareHrv) { consent = consent.copy(shareHrv = it) }
-            ConsentRow("Route", consent.shareRoute) { consent = consent.copy(shareRoute = it) }
+            ConsentRow(stringResource(R.string.athlete_create_post_consent_route), consent.shareRoute) { consent = consent.copy(shareRoute = it) }
 
-            Text("Publish to", style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.athlete_create_post_publish_to), style = MaterialTheme.typography.labelMedium)
             listOf(
                 DistributionPlatform.FITCONNECT,
                 DistributionPlatform.INSTAGRAM,
@@ -116,7 +118,7 @@ fun CreatePostSheet(
             }
 
             EliteButton(
-                label = "PUBLISH",
+                label = stringResource(R.string.athlete_create_post_publish),
                 onClick = {
                     onPublish(
                         kind,

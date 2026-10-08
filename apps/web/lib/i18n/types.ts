@@ -1353,6 +1353,7 @@ export type Dict = {
     recordsHint: string;
     goals: string;
     goalsHint: string;
+    achievementsHint: string;
     help: string;
     helpHint: string;
     activityCenter: string;

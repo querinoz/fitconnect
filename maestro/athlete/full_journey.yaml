@@ -48,11 +48,11 @@ appId: com.fitconnect.android
     end: 55%, 45%
     duration: 400
 - extendedWaitUntil:
-    visible: "Find a Coach"
+    visible: "Find a coach|Encontrar um coach"
     timeout: 5000
-- assertVisible: "Find a Coach"
+- assertVisible: "Find a coach|Encontrar um coach"
 - assertVisible: "Find a Specialist"
-- tapOn: "Find a Coach"
+- tapOn: "Find a coach|Encontrar um coach"
 - takeScreenshot: athlete_find_coach
 - back
 - tapOn: "Ascend"

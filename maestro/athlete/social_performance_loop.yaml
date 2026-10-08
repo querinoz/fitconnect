@@ -14,21 +14,21 @@ appId: com.fitconnect.android
     end: 55%, 45%
     duration: 400
 - extendedWaitUntil:
-    visible: "Find a Coach"
+    visible: "Find a coach|Encontrar um coach"
     timeout: 8000
 - back
 - tapOn: "Feed"
 - runFlow:
     when:
-      visible: "Create"
+      visible: "Create|Criar"
     commands:
-      - tapOn: "Create"
+      - tapOn: "Create|Criar"
 - runFlow:
     when:
       visible: "CREATE"
     commands:
-      - assertVisible: "Privacy"
-      - assertVisible: "Publish to"
+      - assertVisible: "Privacy|Privacidade"
+      - assertVisible: "Publish to|Publicar em"
       - back
 - tapOn: "Profile|Perfil"
 - extendedWaitUntil:

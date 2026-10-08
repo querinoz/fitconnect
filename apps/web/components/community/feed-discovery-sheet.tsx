@@ -56,7 +56,7 @@ const SECTIONS: SheetSection[] = [
     tone: "text-eos-telemetry",
     items: [
       { title: "trainingHistory", hint: "trainingHistoryHint", href: "/train", testId: "feed_menu_history" },
-      { title: "achievements", hint: "goalsHint", href: "/achievements", testId: "feed_menu_achievements" },
+      { title: "achievements", hint: "achievementsHint", href: "/achievements", testId: "feed_menu_achievements" },
       { title: "records", hint: "recordsHint", href: "/achievements", testId: "feed_menu_records" },
       { title: "goals", hint: "goalsHint", href: "/achievements", testId: "feed_menu_goals" }
     ]
@@ -67,6 +67,9 @@ const SECTIONS: SheetSection[] = [
     items: [{ title: "help", hint: "helpHint", href: "/profile", testId: "feed_menu_help" }]
   }
 ];
+
+/** Exported for the Android parity test (menu-parity / feed-discovery-parity). */
+export const FEED_DISCOVERY_SECTIONS = SECTIONS;
 
 export function FeedDiscoverySheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useT();

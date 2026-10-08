@@ -1871,6 +1871,7 @@ export const en: Dict = {
     recordsHint: "Personal bests",
     goals: "Goals",
     goalsHint: "Active objectives",
+    achievementsHint: "Unlocked milestones",
     help: "Help",
     helpHint: "Support and guides",
     activityCenter: "Activity center",

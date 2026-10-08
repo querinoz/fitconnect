@@ -13,7 +13,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.annotation.StringRes
+import com.fitconnect.android.athlete.R
 import com.fitconnect.android.athlete.data.canonicalAthleteId
 import com.fitconnect.android.athlete.ui.LocalAthleteContainer
 import com.fitconnect.android.athlete.ui.components.AthleteScreenScaffold
@@ -59,6 +63,8 @@ fun CommunityScreen(
 ) {
     val container = LocalAthleteContainer.current
     val scope = rememberCoroutineScope()
+    val resources = LocalResources.current
+    val nowLabel = stringResource(R.string.athlete_community_now)
     var mode by remember { mutableStateOf(CommunityRuntimeMode.FAIL_CLOSED) }
     var posts by remember { mutableStateOf<List<CommunityPost>>(emptyList()) }
     var emptyReason by remember { mutableStateOf<String?>(null) }
@@ -94,11 +100,11 @@ fun CommunityScreen(
             emptyReason = when {
                 page.items.isNotEmpty() -> null
                 mode == CommunityRuntimeMode.LOCAL_DEMO ->
-                    "Create the first post for ${kind.name.lowercase()} — your squad will see it here."
+                    resources.getString(R.string.athlete_community_empty_demo, kind.name.lowercase())
                 mode == CommunityRuntimeMode.REMOTE ->
-                    "When teammates share sessions and wins, they appear here. Pull to refresh anytime."
+                    resources.getString(R.string.athlete_community_empty_remote)
                 else ->
-                    "Connect community services to unlock the live feed."
+                    resources.getString(R.string.athlete_community_empty_fail_closed)
             }
             reactionCounts = page.items.associate { post ->
                 post.id to container.community.reactions.counts(ReactionTargetKind.POST, post.id)
@@ -119,7 +125,7 @@ fun CommunityScreen(
                 container.community.profiles.get(id) ?: UserProfile(id, id, CommunityRole.ATHLETE)
             }
         } catch (t: Throwable) {
-            emptyReason = t.message ?: "Community feed failed"
+            emptyReason = t.message ?: resources.getString(R.string.athlete_community_feed_failed)
             posts = emptyList()
         } finally {
             loading = false
@@ -132,13 +138,13 @@ fun CommunityScreen(
     }
 
     AthleteScreenScaffold(
-        title = if (embeddedInFeed) "" else "Community",
+        title = if (embeddedInFeed) "" else stringResource(R.string.athlete_community_title),
         subtitle = when {
             embeddedInFeed -> null
-            container.platform.config.visualQaChromeDiet -> "Squad · media feed"
-            mode == CommunityRuntimeMode.LOCAL_DEMO -> "LOCAL_DEMO community · seed feed"
-            mode == CommunityRuntimeMode.REMOTE -> "Remote community · /api/v1/community"
-            else -> "Community fail-closed"
+            container.platform.config.visualQaChromeDiet -> stringResource(R.string.athlete_community_subtitle_media)
+            mode == CommunityRuntimeMode.LOCAL_DEMO -> stringResource(R.string.athlete_community_subtitle_demo)
+            mode == CommunityRuntimeMode.REMOTE -> stringResource(R.string.athlete_community_subtitle_remote)
+            else -> stringResource(R.string.athlete_community_subtitle_fail_closed)
         },
         showTitle = !embeddedInFeed,
         overline = if (embeddedInFeed) null else "ATHLETE OS",
@@ -148,23 +154,23 @@ fun CommunityScreen(
             // Media-first Feed: keep filters soft; Create stays primary.
             EliteFlowRow {
                 if (!embeddedInFeed) {
-                    EliteFilterChip(label = "Following", selected = kind == FeedKind.FOLLOWING, onClick = { kind = FeedKind.FOLLOWING })
-                    EliteFilterChip(label = "Official", selected = kind == FeedKind.OFFICIAL, onClick = { kind = FeedKind.OFFICIAL })
-                    EliteFilterChip(label = "Sport", selected = kind == FeedKind.SPORT, onClick = { kind = FeedKind.SPORT })
+                    EliteFilterChip(label = stringResource(R.string.athlete_community_chip_following), selected = kind == FeedKind.FOLLOWING, onClick = { kind = FeedKind.FOLLOWING })
+                    EliteFilterChip(label = stringResource(R.string.athlete_community_chip_official), selected = kind == FeedKind.OFFICIAL, onClick = { kind = FeedKind.OFFICIAL })
+                    EliteFilterChip(label = stringResource(R.string.athlete_community_chip_sport), selected = kind == FeedKind.SPORT, onClick = { kind = FeedKind.SPORT })
                 } else {
                     EliteFilterChip(
-                        label = "For you",
+                        label = stringResource(R.string.athlete_community_chip_for_you),
                         selected = kind == FeedKind.FOLLOWING,
                         onClick = { kind = FeedKind.FOLLOWING },
                     )
                     EliteFilterChip(
-                        label = "Sport",
+                        label = stringResource(R.string.athlete_community_chip_sport),
                         selected = kind == FeedKind.SPORT,
                         onClick = { kind = FeedKind.SPORT },
                     )
                 }
                 EliteFilterChip(
-                    label = "Create",
+                    label = stringResource(R.string.athlete_community_chip_create),
                     selected = true,
                     onClick = { createOpen = true },
                     modifier = Modifier.testTag("community_create_open"),
@@ -174,7 +180,7 @@ fun CommunityScreen(
         if (!embeddedInFeed) {
             item {
                 EliteCard(modifier = Modifier.testTag("community_composer"), variant = EliteCardVariant.Glass) {
-                    Text("What happened today?", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.athlete_community_composer_title), style = MaterialTheme.typography.titleMedium)
                     EliteFlowRow {
                         composerKinds.forEach { option ->
                             EliteChip(
@@ -187,11 +193,11 @@ fun CommunityScreen(
                     EliteTextField(
                         value = draftText,
                         onValueChange = { draftText = it },
-                        label = "Training, recovery, mindset…",
+                        label = stringResource(R.string.athlete_community_composer_hint),
                         modifier = Modifier.testTag("community_post_input"),
                     )
                     EliteButton(
-                        label = "Publish",
+                        label = stringResource(R.string.athlete_community_publish),
                         enabled = draftText.isNotBlank(),
                         onClick = {
                             scope.launch {
@@ -206,16 +212,16 @@ fun CommunityScreen(
                                 status = when (result) {
                                     is PostResult.Created -> {
                                         draftText = ""
-                                        "Published ${result.post.id}"
+                                        resources.getString(R.string.athlete_community_published, result.post.id)
                                     }
-                                    is PostResult.Duplicate -> "Duplicate blocked"
-                                    PostResult.RateLimited -> "Rate limited — wait a moment"
+                                    is PostResult.Duplicate -> resources.getString(R.string.athlete_community_duplicate)
+                                    PostResult.RateLimited -> resources.getString(R.string.athlete_community_rate_limited)
                                     PostResult.Invalid -> when (mode) {
                                         CommunityRuntimeMode.FAIL_CLOSED ->
-                                            "Publish refused — community not configured"
+                                            resources.getString(R.string.athlete_community_publish_refused)
                                         CommunityRuntimeMode.REMOTE ->
-                                            "Publish failed — check API / auth"
-                                        CommunityRuntimeMode.LOCAL_DEMO -> "Invalid post"
+                                            resources.getString(R.string.athlete_community_publish_failed)
+                                        CommunityRuntimeMode.LOCAL_DEMO -> resources.getString(R.string.athlete_community_invalid)
                                     }
                                 }
                                 reload()
@@ -232,9 +238,9 @@ fun CommunityScreen(
         emptyReason?.let { reason ->
             item {
                 EliteEmptyState(
-                    title = "No posts yet",
+                    title = stringResource(R.string.athlete_community_empty_title),
                     body = reason,
-                    actionLabel = "Refresh",
+                    actionLabel = stringResource(R.string.athlete_community_refresh),
                     onAction = { scope.launch { reload() } },
                 )
             }
@@ -249,7 +255,7 @@ fun CommunityScreen(
                     authorInitials = initialsOf(author?.displayName ?: post.authorId),
                     avatarName = author?.avatarUri,
                     kindLabel = post.kind.name,
-                    timeLabel = relativeTime(post.audit.createdAtEpochMs),
+                    timeLabel = relativeTime(post.audit.createdAtEpochMs, nowLabel = nowLabel),
                     body = post.text,
                     imageName = media?.thumbnailUrl ?: media?.localUri,
                     videoRawName = media?.takeIf { it.kind == MediaKind.VIDEO }?.localUri,
@@ -258,7 +264,7 @@ fun CommunityScreen(
                     reactions = ReactionType.entries.map { type ->
                         EliteFeedReaction(
                             id = type.name,
-                            label = type.chipLabel,
+                            label = stringResource(type.labelRes),
                             count = reactionCounts[post.id]?.get(type) ?: 0,
                             selected = myReactions[post.id] == type,
                         )
@@ -279,7 +285,7 @@ fun CommunityScreen(
                                 type,
                             )
                             if (!ok && mode != CommunityRuntimeMode.LOCAL_DEMO) {
-                                status = "Reaction failed"
+                                status = resources.getString(R.string.athlete_community_reaction_failed)
                             }
                             reload()
                         }
@@ -290,10 +296,10 @@ fun CommunityScreen(
                     EliteTextField(
                         value = commentValue,
                         onValueChange = { commentDrafts = commentDrafts + (post.id to it) },
-                        label = "Reply",
+                        label = stringResource(R.string.athlete_community_reply),
                     )
                     EliteButton(
-                        label = "Comment",
+                        label = stringResource(R.string.athlete_community_comment),
                         enabled = commentValue.isNotBlank(),
                         onClick = {
                             scope.launch {
@@ -305,9 +311,9 @@ fun CommunityScreen(
                                 )
                                 if (added != null) {
                                     commentDrafts = commentDrafts - post.id
-                                    status = "Comment added"
+                                    status = resources.getString(R.string.athlete_community_comment_added)
                                 } else {
-                                    status = "Comment failed"
+                                    status = resources.getString(R.string.athlete_community_comment_failed)
                                 }
                                 reload()
                             }
@@ -343,12 +349,12 @@ fun CommunityScreen(
                             idempotencyKey = result.post.id,
                         )
                         distribution.processNext(10)
-                        status = "Published ${result.post.id}"
+                        status = resources.getString(R.string.athlete_community_published, result.post.id)
                         reload()
                     }
-                    is PostResult.Duplicate -> status = "Duplicate blocked"
-                    PostResult.RateLimited -> status = "Rate limited"
-                    PostResult.Invalid -> status = "Invalid post"
+                    is PostResult.Duplicate -> status = resources.getString(R.string.athlete_community_duplicate)
+                    PostResult.RateLimited -> status = resources.getString(R.string.athlete_community_rate_limited)
+                    PostResult.Invalid -> status = resources.getString(R.string.athlete_community_invalid)
                 }
             }
         },
@@ -367,23 +373,28 @@ private val composerKinds = listOf(
     PostKind.PERFORMANCE,
 )
 
-private val ReactionType.chipLabel: String
+@get:StringRes
+private val ReactionType.labelRes: Int
     get() = when (this) {
-        ReactionType.LIKE -> "Like"
-        ReactionType.FIRE -> "Fire"
-        ReactionType.STRONG -> "Strong"
-        ReactionType.CELEBRATE -> "Yes"
-        ReactionType.SUPPORT -> "Support"
-        ReactionType.INSIGHTFUL -> "Insight"
+        ReactionType.LIKE -> R.string.athlete_reaction_like
+        ReactionType.FIRE -> R.string.athlete_reaction_fire
+        ReactionType.STRONG -> R.string.athlete_reaction_strong
+        ReactionType.CELEBRATE -> R.string.athlete_reaction_celebrate
+        ReactionType.SUPPORT -> R.string.athlete_reaction_support
+        ReactionType.INSIGHTFUL -> R.string.athlete_reaction_insightful
     }
 
 private fun initialsOf(name: String): String =
     name.split(" ").mapNotNull { it.firstOrNull()?.uppercaseChar()?.toString() }.take(2).joinToString("").ifBlank { "FC" }
 
-private fun relativeTime(createdAtEpochMs: Long, now: Long = System.currentTimeMillis()): String {
+private fun relativeTime(
+    createdAtEpochMs: Long,
+    nowLabel: String,
+    now: Long = System.currentTimeMillis(),
+): String {
     val minutes = ((now - createdAtEpochMs).coerceAtLeast(0) / 60_000L)
     return when {
-        minutes < 1 -> "now"
+        minutes < 1 -> nowLabel
         minutes < 60 -> "${minutes}m"
         minutes < 1_440 -> "${minutes / 60}h"
         else -> "${minutes / 1_440}d"
