@@ -52,6 +52,7 @@ const FORBIDDEN: RegExp[] = [
 
 const SOURCE_FILES = [
   "app/(marketing)/pricing/page.tsx",
+  "lib/i18n/pricing-copy.ts",
   "app/(marketing)/trainer/page.tsx",
   "app/(marketing)/trainer/[id]/page.tsx",
   "app/(marketing)/programs/page.tsx",

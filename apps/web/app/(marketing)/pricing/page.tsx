@@ -17,7 +17,8 @@ import { cn } from "@/lib/utils";
 import { BentoCard } from "@/components/elite-os/bento-card";
 import { LabelCaps } from "@/components/elite-os/typography";
 import { MagneticToggle } from "@/components/ui-glass/form-system";
-import { useLocale } from "@/lib/i18n-provider";
+import { useLanguage, useLocale } from "@/lib/i18n-provider";
+import { pricingCopy } from "@/lib/i18n/pricing-copy";
 import { athletePlatformSurfaces, planPriceLabel } from "@/lib/stripe/pricing-display";
 import type { BillingPeriod } from "@/lib/stripe/plans";
 
@@ -33,55 +34,13 @@ const PLAN_FLAGS: Record<PlanKey, { highlight?: boolean; coach?: boolean }> = {
   coach: { coach: true }
 };
 
-const reassurance = [
-  {
-    icon: ShieldCheck,
-    title: "Intro call",
-    body: "A free intro with every coach is NOT_VERIFIED. Switching coaches is available; your athlete profile travels with you."
-  },
-  {
-    icon: HeartPulse,
-    title: "No 12-month contracts",
-    body: "Pause any time, no questions asked. We don't think anyone should pay for a service they're not using."
-  },
-  {
-    icon: Wallet,
-    title: "Honest take-home",
-    body: "Coaches keep 85% of every paid booking. That is the platform fee in billing code (15% platform / 85% coach). A marketplace ranking and a published P&L are NOT_VERIFIED."
-  }
-];
-
-const sessionPriceExamples = [
-  "Yoga",
-  "Strength",
-  "Surf",
-  "Climbing",
-  "Running",
-  "Cycling"
-];
-
-const pricingFaqs = [
-  {
-    q: "Why is the platform fee so low compared to Future or Caliber?",
-    a: "FitConnect charges a platform fee ({monthlyPrice}) and lets you choose a coach at their hourly rate. You pay for the sessions you book. A savings percentage versus Future or Caliber is NOT_VERIFIED."
-  },
-  {
-    q: "Do you take a cut from coaches?",
-    a: "Yes — a 15% platform fee on paid bookings. Coaches keep 85%. That split is the billing policy in code. A ranking against other marketplaces, and a published P&L, are NOT_VERIFIED."
-  },
-  {
-    q: "What happens if my coach cancels?",
-    a: "Cancellation credit and re-pair time are NOT_VERIFIED. There is no measured refund bonus or response SLA in the product policy."
-  },
-  {
-    q: "Can I cancel any time?",
-    a: "Yes. Your subscription pauses immediately and you keep access until the end of the current billing cycle. No retention emails, no friction."
-  }
-];
+const REASSURANCE_ICONS = [ShieldCheck, HeartPulse, Wallet] as const;
 
 export default function PricingPage() {
   const [period, setPeriod] = useState<Period>("annual");
   const copy = useLocale().pricingPage;
+  const { lang } = useLanguage();
+  const page = pricingCopy(lang);
   const priceCopy = {
     subtitle: copy.subtitle,
     monthly: copy.platformPriceMonthly,
@@ -95,11 +54,11 @@ export default function PricingPage() {
         <Atmosphere />
         <div className="fc-marketing-container text-center">
           <LabelCaps className="inline-flex items-center gap-1.5 text-eos-voltline">
-            <Sparkles className="h-3.5 w-3.5" /> PRICING TELEMETRY
+            <Sparkles className="h-3.5 w-3.5" /> {page.eyebrow}
           </LabelCaps>
           <h1 className="fc-display-title fc-vt-hero mt-4 text-5xl text-balance md:text-6xl">
-            Deploy{" "}
-            <span className="gradient-text">Athlete OS & Coach OS</span>
+            {page.titleLead}{" "}
+            <span className="gradient-text">{page.titleAccent}</span>
           </h1>
           <p className="fc-body-muted mx-auto mt-6 max-w-2xl text-lg">{surfaces.hero}</p>
 
@@ -136,16 +95,19 @@ export default function PricingPage() {
                   flags.highlight && "border-eos-voltline/30 shadow-[0_0_40px_-12px_rgba(200,255,0,0.25)]"
                 )}
               >
-                  {flags.highlight && (
-                    <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-volt-500 px-3 py-0.5 text-xs font-bold text-ink-950">
-                      <Sparkles className="h-3 w-3" /> Most popular
+                  {/* Badges sit inside the card: the card clips overflow, so a negative offset cut them. */}
+                  {flags.highlight || flags.coach ? (
+                    <span
+                      data-testid={`pricing-badge-${key}`}
+                      className={cn(
+                        "mb-3 inline-flex w-fit items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-ink-950",
+                        flags.highlight ? "bg-volt-500 shadow-[0_0_18px_-4px_var(--eos-glow-volt)]" : "bg-connect-500"
+                      )}
+                    >
+                      {flags.highlight ? <Sparkles className="h-3 w-3" aria-hidden /> : null}
+                      {flags.highlight ? page.popular : page.forCoaches}
                     </span>
-                  )}
-                  {flags.coach && (
-                    <span className="absolute -top-3 left-6 rounded-full bg-connect-500 px-3 py-0.5 text-xs font-bold text-ink-950">
-                      For coaches
-                    </span>
-                  )}
+                  ) : null}
                   <h3 className="font-display text-xl font-bold">{plan.name}</h3>
                   <p className="mt-1 text-sm text-ink-400 min-h-[44px]">{plan.desc}</p>
                   {priceLabel ? (
@@ -182,17 +144,20 @@ export default function PricingPage() {
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {reassurance.map((r) => (
+          {page.reassurance.map((r, index) => {
+            const Icon = REASSURANCE_ICONS[index] ?? ShieldCheck;
+            return (
             <BentoCard key={r.title} elevation="1" className="flex gap-3 p-5">
               <div className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-volt-500/10 text-volt-300">
-                <r.icon className="h-4 w-4" />
+                <Icon className="h-4 w-4" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-ink-100">{r.title}</p>
                 <p className="mt-1 text-sm leading-relaxed text-ink-400">{r.body}</p>
               </div>
             </BentoCard>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -200,29 +165,29 @@ export default function PricingPage() {
         <BentoCard elevation="1" className="p-8 md:p-10">
             <div className="flex items-baseline justify-between flex-wrap gap-3">
               <div>
-                <p className="eyebrow">Per-session rates</p>
+                <p className="eyebrow">{page.ratesEyebrow}</p>
                 <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold">
-                  What your coach actually costs
+                  {page.ratesTitle}
                 </h2>
               </div>
               <p className="text-xs text-ink-500">
-                Coaches set their own rate. Marketplace medians are DATA REQUIRED.
+                {page.ratesNote}
               </p>
             </div>
             <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {sessionPriceExamples.map((sport) => (
+              {page.sports.map((sport) => (
                 <div
                   key={sport}
                   className="rounded-2xl border border-ink-800 bg-ink-950/40 p-5"
                 >
                   <p className="font-display font-semibold text-lg">{sport}</p>
-                  <p className="mt-3 text-sm font-semibold text-ink-300">DATA REQUIRED</p>
-                  <p className="mt-1 text-xs text-ink-500">No measured session-rate median.</p>
+                  <p className="mt-3 text-sm font-semibold text-ink-300">{page.ratesCell}</p>
+                  <p className="mt-1 text-xs text-ink-500">{page.ratesCellNote}</p>
                 </div>
               ))}
             </div>
             <p className="mt-6 text-xs text-ink-500">
-              Trainers set their own rate. Intro discounts are NOT_VERIFIED.
+              {page.ratesFooter}
             </p>
         </BentoCard>
       </section>
@@ -230,43 +195,42 @@ export default function PricingPage() {
       <section className="fc-marketing-container py-12">
         <BentoCard elevation="glass" className="grid items-center gap-6 p-8 md:grid-cols-2 md:p-10">
             <div>
-              <p className="fc-eyebrow text-volt-400">Price comparison</p>
+              <p className="fc-eyebrow text-volt-400">{page.compareEyebrow}</p>
               <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold">
-                Cost versus other coaching products
+                {page.compareTitle}
               </h2>
               <p className="mt-3 text-ink-300">
-                Competitor prices and a blended monthly total need a measured source.
+                {page.compareBody}
               </p>
             </div>
             <ul className="space-y-3 text-sm">
               <li className="flex items-center justify-between rounded-xl bg-ink-950/60 px-4 py-3">
                 <span className="text-ink-300">Future</span>
-                <span className="font-display font-bold text-ink-100">NOT_VERIFIED</span>
+                <span className="font-display font-bold text-ink-100">{page.pending}</span>
               </li>
               <li className="flex items-center justify-between rounded-xl bg-ink-950/60 px-4 py-3">
                 <span className="text-ink-300">Caliber</span>
-                <span className="font-display font-bold text-ink-100">NOT_VERIFIED</span>
+                <span className="font-display font-bold text-ink-100">{page.pending}</span>
               </li>
               <li className="flex items-center justify-between rounded-2xl bg-glass-md px-4 py-3 ring-1 ring-volt-500/30">
                 <span className="font-medium text-ink-100">
-                  FitConnect blended session total
+                  {page.blendedLabel}
                 </span>
-                <span className="font-display font-bold gradient-text">DATA REQUIRED</span>
+                <span className="font-display font-bold gradient-text">{page.noData}</span>
               </li>
             </ul>
         </BentoCard>
         <p className="mt-3 text-center text-xs text-ink-500">
-            A percentage saving versus other products is NOT_VERIFIED. The platform fee on this
-            page is the price in billing code.
+            {page.compareFooter}
         </p>
       </section>
 
       <ComparisonTable />
 
       <section className="fc-marketing-container fc-marketing-section">
-        <h2 className="fc-display-title text-center text-3xl md:text-4xl">Pricing FAQs</h2>
+        <h2 className="fc-display-title text-center text-3xl md:text-4xl">{page.faqTitle}</h2>
         <div className="mx-auto mt-8 max-w-4xl space-y-3">
-          {pricingFaqs.map((f) => (
+          {page.faqs.map((f) => (
             <details
               key={f.q}
               className="group fc-radius-card border border-glass-border bg-glass-md p-5 open:border-volt-500/30 open:bg-glass-hi"
