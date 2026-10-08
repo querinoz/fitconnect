@@ -116,6 +116,16 @@ val LocalAthleteHeaderController = staticCompositionLocalOf { AthleteHeaderContr
 
 val LocalAthletePatentStatus = staticCompositionLocalOf { PatentStatus.none() }
 
+/**
+ * Full-height overlays drawn inside a tab (the Feed "Descobrir" sheet) report here, so the
+ * scaffold hides the floating "Mais" pill instead of drawing it on top of them.
+ */
+class AthleteOverlayState {
+    var sideSheetOpen by mutableStateOf(false)
+}
+
+val LocalAthleteOverlayState = staticCompositionLocalOf<AthleteOverlayState?> { null }
+
 @Composable
 fun AthleteOsApp(
     container: AthleteContainer,
@@ -287,7 +297,9 @@ fun AthleteOsApp(
         )
     }
 
+    val overlayState = remember { AthleteOverlayState() }
     CompositionLocalProvider(
+        LocalAthleteOverlayState provides overlayState,
         LocalAthleteContainer provides container,
         LocalAthleteSignOut provides onSignedOut,
         LocalAthleteModeSwitch provides onActiveModeChange,
@@ -421,7 +433,7 @@ fun AthleteOsApp(
                     }
                 },
             )
-            if (!hideNav && !useRail) {
+            if (!hideNav && !useRail && !overlayState.sideSheetOpen) {
                 // Full athlete menu, same list and groups as the web "Mais" sheet.
                 AthleteMaisMenu(
                     currentRoute = current,

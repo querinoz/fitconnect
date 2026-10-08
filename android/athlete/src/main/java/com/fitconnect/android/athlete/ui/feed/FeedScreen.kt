@@ -40,6 +40,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -62,6 +64,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.LocalAthleteOverlayState
 import com.fitconnect.android.athlete.ui.community.CommunityScreen
 import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.android.designui.brand.EosFitConnectLockup
@@ -127,6 +130,11 @@ fun FeedScreen(
     }
 
     BackHandler(enabled = isOpen) { settle(false) }
+
+    // Hide the scaffold's floating "Mais" pill while the Descobrir sheet is open.
+    val overlayState = LocalAthleteOverlayState.current
+    LaunchedEffect(isOpen, overlayState) { overlayState?.sideSheetOpen = isOpen }
+    DisposableEffect(overlayState) { onDispose { overlayState?.sideSheetOpen = false } }
 
     val searchLabel = stringResource(R.string.athlete_feed_search)
     val notificationsLabel = stringResource(R.string.athlete_a11y_notifications)
