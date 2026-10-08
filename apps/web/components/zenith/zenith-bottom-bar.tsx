@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Barbell, DotsThree, Newspaper, User, type Icon } from "@phosphor-icons/react";
+import { Barbell, DotsThree, Newspaper, SquaresFour, User, UsersThree, type Icon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { ZenithOrb } from "./zenith-orb";
 import { useZenithReducedMotion } from "./motion";
@@ -13,6 +13,8 @@ export type ZenithBarLabels = {
   profile: string;
   more: string;
   orb: string;
+  dashboard: string;
+  roster: string;
 };
 
 type Tab = { href: string; label: string; icon: Icon; match: string[] };
@@ -27,26 +29,37 @@ export function ZenithBottomBar({
   labels,
   onOrb,
   onMore,
-  moreOpen = false
+  moreOpen = false,
+  variant = "athlete"
 }: {
   active: string;
   labels: ZenithBarLabels;
   onOrb: () => void;
   onMore: () => void;
   moreOpen?: boolean;
+  /** Coach gets the same glass bar with its own destinations (no floating Mais pill or orb). */
+  variant?: "athlete" | "coach";
 }) {
-  const left: Tab[] = [
-    { href: "/feed", label: labels.feed, icon: Newspaper, match: ["/feed", "/community"] },
-    { href: "/train", label: labels.train, icon: Barbell, match: ["/train"] }
-  ];
-  const right: Tab[] = [
-    { href: "/profile", label: labels.profile, icon: User, match: ["/profile", "/settings"] }
-  ];
+  const left: Tab[] =
+    variant === "coach"
+      ? [
+          { href: "/coach/dashboard", label: labels.dashboard, icon: SquaresFour, match: ["/coach/dashboard"] },
+          { href: "/coach/roster", label: labels.roster, icon: UsersThree, match: ["/coach/roster", "/coach/athletes"] }
+        ]
+      : [
+          { href: "/feed", label: labels.feed, icon: Newspaper, match: ["/feed", "/community"] },
+          { href: "/train", label: labels.train, icon: Barbell, match: ["/train"] }
+        ];
+  const right: Tab[] =
+    variant === "coach"
+      ? [{ href: "/coach/profile", label: labels.profile, icon: User, match: ["/coach/profile", "/settings"] }]
+      : [{ href: "/profile", label: labels.profile, icon: User, match: ["/profile", "/settings"] }];
   return (
     <nav
       aria-label="Primary"
       data-testid="zenith-bottom-bar"
       data-zenith-nav="canva-02"
+      data-variant={variant}
       className="zn-bottom-bar fixed inset-x-0 bottom-0 z-50 lg:hidden"
     >
       <div className="zn-bottom-bar__glass">

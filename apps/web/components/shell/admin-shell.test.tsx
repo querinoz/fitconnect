@@ -27,4 +27,13 @@ describe("AdminShell", () => {
     expect(screen.getByTestId("admin-nav")).toBeInTheDocument();
     expect(screen.getByText("Admin panel")).toBeInTheDocument();
   });
+
+  it("offsets the content below the fixed marketing pill", () => {
+    render(
+      <AdminShell>
+        <p>Admin panel</p>
+      </AdminShell>
+    );
+    expect(screen.getByTestId("admin-main").className).toMatch(/\bpt-28\b/);
+  });
 });

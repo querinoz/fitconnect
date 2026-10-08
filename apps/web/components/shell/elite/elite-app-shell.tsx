@@ -12,7 +12,6 @@ import {
   shellGreeting
 } from "@/lib/shell/nav-config";
 import { EliteFloatingNav } from "./elite-floating-nav";
-import { EliteMobileDock } from "./elite-mobile-dock";
 import { EliteRouteTransition } from "./elite-route-transition";
 import { AuthenticatedSideRail } from "./authenticated-side-rail";
 import { MobileMaisSheet } from "./mobile-mais-sheet";
@@ -108,27 +107,21 @@ export function EliteAppShell({
           </ShellWorkspace>
         </ShellMain>
 
-        {athlete ? (
-          <>
-            {/* Canva 02 bar (owner decision 1): Feed, Treino, Persona orb, Perfil, Mais. */}
-            <ZenithBottomBar
-              active={pathname}
-              labels={zenithBarLabels(lang)}
-              onOrb={() => setPersonaOpen(true)}
-              onMore={() => setMaisOpen(true)}
-              moreOpen={maisOpen}
-            />
-            <MobileMaisSheet role={role} open={maisOpen} onOpenChange={setMaisOpen} hideTrigger />
-          </>
-        ) : (
-          <>
-            <EliteMobileDock items={items} active={pathname} />
-            <MobileMaisSheet role={role} />
-          </>
-        )}
+        {/* Canva 02 bar (owner decision 1) for both roles on small screens: the floating Mais
+            pill and Persona button used to sit on top of the last cards. Athlete: Feed, Treino,
+            orb, Perfil, Mais. Coach: Painel, Plantel, orb, Perfil, Mais. */}
+        <ZenithBottomBar
+          active={pathname}
+          labels={zenithBarLabels(lang)}
+          onOrb={() => setPersonaOpen(true)}
+          onMore={() => setMaisOpen(true)}
+          moreOpen={maisOpen}
+          variant={athlete ? "athlete" : "coach"}
+        />
+        <MobileMaisSheet role={role} open={maisOpen} onOpenChange={setMaisOpen} hideTrigger />
 
-        {/* Multimodal Persona AI Companion (Leo / Maya). On athlete mobile the bar orb opens it. */}
-        <div className={athlete ? "hidden lg:block" : undefined}>
+        {/* Multimodal Persona AI Companion (Leo / Maya). On mobile the bar orb opens it. */}
+        <div className="hidden lg:block">
           <PersonaFloatingButton />
         </div>
         <PersonaSheet />

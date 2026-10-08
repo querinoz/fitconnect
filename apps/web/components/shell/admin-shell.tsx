@@ -22,7 +22,12 @@ export function AdminShell({ children, className }: AdminShellProps) {
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-eos-iris/10 via-eos-voltline/5 to-transparent"
         />
-        <main id="main" className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        {/* pt clears the fixed marketing pill (it covered the FITCONNECT ADMIN header). */}
+        <main
+          id="main"
+          data-testid="admin-main"
+          className="relative mx-auto max-w-6xl px-4 pb-10 pt-28 sm:px-6"
+        >
           <AdminNav />
           <div className="mt-8">{children}</div>
         </main>
