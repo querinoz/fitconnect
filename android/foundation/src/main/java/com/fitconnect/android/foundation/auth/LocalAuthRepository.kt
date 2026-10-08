@@ -239,6 +239,7 @@ class LocalAuthRepository(
             ),
         )
         keyValueStore?.set(PreferenceKeys.identityProviders(id), providers.joinToString(",") { it.name })
+        email?.let { keyValueStore?.set(PreferenceKeys.localDemoEmail(id), it) }
         val user = AuthUser(
             id = id,
             email = email,
@@ -261,7 +262,7 @@ class LocalAuthRepository(
         val stored = userId?.let { keyValueStore?.get(PreferenceKeys.identityProviders(it)) }.orEmpty()
         return AuthUser(
             id = userId ?: "unknown",
-            email = null,
+            email = userId?.let { keyValueStore?.get(PreferenceKeys.localDemoEmail(it)) },
             role = role,
             emailVerified = true,
             providers = parseProviders(stored),

@@ -76,4 +76,17 @@ class LocalAthleteRepositoryTest {
         repo.toggleTask(taskId)
         assertEquals(before + 1, offline.pendingCount())
     }
+
+    /** Regression: the local profile kept "Inês Costa" after signing in as another demo persona. */
+    @Test
+    fun profileNameFollowsTheSignedInIdentity() = runBlocking {
+        var signedIn: String? = "Inês"
+        val switching = LocalAthleteRepository(
+            connectivity, offline, sports, geo, telemetry.athleteFacade,
+            identityName = { signedIn },
+        )
+        assertEquals("Inês", (switching.profile() as AppResult.Ok).value.displayName)
+        signedIn = "Tomás"
+        assertEquals("Tomás", (switching.profile() as AppResult.Ok).value.displayName)
+    }
 }

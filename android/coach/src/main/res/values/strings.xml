@@ -314,4 +314,20 @@
     <string name="coach_link_unauthorized">SEM AUTORIZAÇÃO</string>
     <string name="coach_link_unavailable">INDISPONÍVEL</string>
     <string name="coach_train_fab">TREINAR</string>
+    <string name="coach_status_active">Ativo</string>
+    <string name="coach_status_at_risk">Em risco</string>
+    <string name="coach_status_injured">Lesionado</string>
+    <string name="coach_status_paused">Em pausa</string>
+    <string name="coach_status_new">Novo</string>
+    <string name="coach_session_kind_in_person">Presencial</string>
+    <string name="coach_session_kind_video">Vídeo</string>
+    <string name="coach_session_kind_live">Ao vivo</string>
+    <string name="coach_session_kind_async">Assíncrona</string>
+    <string name="coach_quick_build_program">Criar programa</string>
+    <string name="coach_quick_approve_bookings">Aprovar marcações</string>
+    <string name="coach_quick_message_roster">Mensagem ao plantel</string>
+    <string name="coach_quick_open_calendar">Abrir calendário</string>
+    <string name="coach_quick_open_roster">Abrir plantel</string>
+    <string name="coach_quick_open_sessions">Abrir sessões</string>
+    <string name="coach_quick_open_bookings">Abrir marcações</string>
 </resources>

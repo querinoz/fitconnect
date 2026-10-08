@@ -1,5 +1,7 @@
 package com.fitconnect.android.coach.di
 
+import com.fitconnect.android.foundation.auth.DemoPersona
+import com.fitconnect.android.foundation.common.AppResult
 import com.fitconnect.android.ai.di.AiContainer
 import com.fitconnect.android.coach.ai.CoachAiPort
 import com.fitconnect.android.coach.ai.EngineCoachAiPort
@@ -57,6 +59,10 @@ class DefaultCoachContainer(
         offline = platform.offline,
         booking = geo.booking,
         availability = geo.availability,
+        identityName = {
+            (platform.authRepository.currentUser() as? AppResult.Ok)?.value?.email
+                .let(DemoPersona::displayNameFor)
+        },
     )
 
     override val coachRepository: CoachRepository = HttpCoachRepository(

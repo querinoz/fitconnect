@@ -172,7 +172,7 @@ fun ProfileScreen(
                                 )
                             }
                         }
-                        Text(p.bio, style = MaterialTheme.typography.bodyLarge)
+                        if (p.bio.isNotBlank()) Text(p.bio, style = MaterialTheme.typography.bodyLarge)
                         Text(
                             "${p.timezone} · ${p.languages.joinToString()}",
                             style = MaterialTheme.typography.bodyMedium,

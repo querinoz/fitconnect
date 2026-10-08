@@ -309,4 +309,20 @@
     <string name="coach_link_unauthorized">UNAUTHORIZED</string>
     <string name="coach_link_unavailable">UNAVAILABLE</string>
     <string name="coach_train_fab">TRAIN</string>
+    <string name="coach_status_active">Active</string>
+    <string name="coach_status_at_risk">At risk</string>
+    <string name="coach_status_injured">Injured</string>
+    <string name="coach_status_paused">Paused</string>
+    <string name="coach_status_new">New</string>
+    <string name="coach_session_kind_in_person">In person</string>
+    <string name="coach_session_kind_video">Video</string>
+    <string name="coach_session_kind_live">Live</string>
+    <string name="coach_session_kind_async">Async</string>
+    <string name="coach_quick_build_program">Build program</string>
+    <string name="coach_quick_approve_bookings">Approve bookings</string>
+    <string name="coach_quick_message_roster">Message roster</string>
+    <string name="coach_quick_open_calendar">Open calendar</string>
+    <string name="coach_quick_open_roster">Open roster</string>
+    <string name="coach_quick_open_sessions">Open sessions</string>
+    <string name="coach_quick_open_bookings">Open bookings</string>
 </resources>

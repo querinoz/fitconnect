@@ -51,5 +51,16 @@ enum class DemoPersona(
 
         fun fromEmail(email: String): DemoPersona? =
             entries.firstOrNull { it.email.equals(email.trim(), ignoreCase = true) }
+
+        /**
+         * LOCAL_DEMO display name for the signed-in email: the persona name, else the email's
+         * local part. Null when there is no email, so callers never fall back to another
+         * account's fixture name.
+         */
+        fun displayNameFor(email: String?): String? {
+            val e = email?.trim().orEmpty()
+            if (e.isEmpty()) return null
+            return fromEmail(e)?.displayName ?: e.substringBefore('@').takeIf { it.isNotBlank() }
+        }
     }
 }

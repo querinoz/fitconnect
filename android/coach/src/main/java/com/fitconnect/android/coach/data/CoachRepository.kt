@@ -76,32 +76,36 @@ class LocalCoachRepository(
     private val offline: OfflineCoordinator,
     private val booking: BookingEngine,
     private val availability: AvailabilityEngine,
+    /** Signed-in identity's display name (LOCAL_DEMO persona). Read on every call so an account switch never shows a stale name. */
+    private val identityName: suspend () -> String? = { null },
 ) : CoachRepository {
+
+    private suspend fun coachName(): String = identityName()?.takeIf { it.isNotBlank() } ?: LOCAL_COACH_FALLBACK_NAME
 
     private val cache = ConcurrentHashMap<String, Any>()
 
     private val roster = mutableListOf(
         RosterAthlete(
-            id = "a1", displayName = "Inês Costa", tags = listOf("endurance", "vip"),
-            groups = listOf("Morning"), team = "Squad A", favorite = true,
+            id = "a1", displayName = "Inês Costa", tags = listOf("resistência", "vip"),
+            groups = listOf("Manhã"), team = "Equipa A", favorite = true,
             status = AthleteStatus.ACTIVE, readiness = null, recovery = null,
-            attendancePercent = 94, medicalNotes = null, privateNotes = "Responds well to Z2 volume",
+            attendancePercent = 94, medicalNotes = null, privateNotes = "Responde bem a volume em Z2",
         ),
         RosterAthlete(
-            id = "a2", displayName = "Sam Okonkwo", tags = listOf("strength"),
-            groups = listOf("Evening"), team = "Squad A", favorite = false,
+            id = "a2", displayName = "Sam Okonkwo", tags = listOf("força"),
+            groups = listOf("Fim de tarde"), team = "Equipa A", favorite = false,
             status = AthleteStatus.ACTIVE, readiness = null, recovery = null,
             attendancePercent = 71, medicalNotes = null, privateNotes = null,
         ),
         RosterAthlete(
-            id = "a3", displayName = "Riley Chen", tags = listOf("triathlon", "vip"),
-            groups = listOf("Morning"), team = "Squad B", favorite = true,
+            id = "a3", displayName = "Riley Chen", tags = listOf("triatlo", "vip"),
+            groups = listOf("Manhã"), team = "Equipa B", favorite = true,
             status = AthleteStatus.ACTIVE, readiness = null, recovery = null,
-            attendancePercent = 88, medicalNotes = null, privateNotes = "Brick sessions preferred Tue",
+            attendancePercent = 88, medicalNotes = null, privateNotes = "Prefere treinos combinados à terça",
         ),
         RosterAthlete(
-            id = "a4", displayName = "Marina Santos", tags = listOf("new", "multisport"),
-            groups = listOf("Onboarding"), team = null, favorite = false,
+            id = "a4", displayName = "Marina Santos", tags = listOf("novo", "multidesporto"),
+            groups = listOf("Integração"), team = null, favorite = false,
             status = AthleteStatus.NEW, readiness = null, recovery = null,
             attendancePercent = 100, medicalNotes = null, privateNotes = null,
         ),
@@ -109,16 +113,16 @@ class LocalCoachRepository(
 
     private val sessions = mutableListOf(
         CoachSession(
-            id = "cs1", title = "Threshold intervals",
+            id = "cs1", title = "Intervalos de limiar",
             athleteIds = listOf("a1"), athleteNames = listOf("Inês Costa"),
             startEpochMs = System.currentTimeMillis() + 3_600_000, durationMin = 55,
             kind = SessionKind.IN_PERSON, lifecycle = SessionLifecycle.UPCOMING,
-            location = "Track · Lane 3", timezone = "Europe/Lisbon",
+            location = "Pista · corredor 3", timezone = "Europe/Lisbon",
             attachments = listOf("threshold-warmup.pdf"), coachFeedback = null,
             athleteFeedback = null, attendance = mapOf("a1" to true),
         ),
         CoachSession(
-            id = "cs2", title = "Video form check",
+            id = "cs2", title = "Análise de técnica por vídeo",
             athleteIds = listOf("a2"), athleteNames = listOf("Sam Okonkwo"),
             startEpochMs = System.currentTimeMillis() + 86_400_000, durationMin = 30,
             kind = SessionKind.VIDEO, lifecycle = SessionLifecycle.UPCOMING,
@@ -127,56 +131,56 @@ class LocalCoachRepository(
             attendance = emptyMap(),
         ),
         CoachSession(
-            id = "cs3", title = "Aerobic endurance",
+            id = "cs3", title = "Resistência aeróbia",
             athleteIds = listOf("a1", "a3"), athleteNames = listOf("Inês Costa", "Riley Chen"),
             startEpochMs = System.currentTimeMillis() - 86_400_000, durationMin = 90,
             kind = SessionKind.LIVE, lifecycle = SessionLifecycle.COMPLETED,
-            location = "Coastal loop", timezone = "Europe/Lisbon",
+            location = "Circuito costeiro", timezone = "Europe/Lisbon",
             attachments = listOf("form-check.jpg"),
-            coachFeedback = "Solid pacing — protect tomorrow.",
-            athleteFeedback = "Felt strong after 60'",
+            coachFeedback = "Ritmo sólido — protege o dia de amanhã.",
+            athleteFeedback = "Senti-me forte depois dos 60'",
             attendance = mapOf("a1" to true, "a3" to true),
         ),
     )
 
     private val programs = mutableListOf(
         CoachProgram(
-            id = "cp1", title = "VO2 Build · 8 weeks", weeks = 8, cycles = 2,
+            id = "cp1", title = "Construção VO2 · 8 semanas", weeks = 8, cycles = 2,
             state = ProgramPublishState.PUBLISHED, version = 3, template = false,
             blocks = listOf(
                 ProgramBlock(
-                    id = "b1", week = 3, dayLabel = "Tue", title = "Threshold",
-                    warmup = listOf("10 min easy", "Drills"),
+                    id = "b1", week = 3, dayLabel = "Ter", title = "Limiar",
+                    warmup = listOf("10 min fácil", "Técnica de corrida"),
                     exercises = listOf(
-                        ProgramExercise("Intervals", "5×4 min", isSuperset = false, interval = "4/2", restSec = 120),
-                        ProgramExercise("Strides", "4×20s", isSuperset = true, interval = null, restSec = 60),
+                        ProgramExercise("Intervalos", "5×4 min", isSuperset = false, interval = "4/2", restSec = 120),
+                        ProgramExercise("Acelerações", "4×20s", isSuperset = true, interval = null, restSec = 60),
                     ),
-                    cooldown = listOf("10 min easy", "Mobility"),
-                    notes = "Keep last rep honest",
+                    cooldown = listOf("10 min fácil", "Mobilidade"),
+                    notes = "Última repetição a sério",
                     attachments = listOf("f6"),
                 ),
             ),
         ),
         CoachProgram(
-            id = "cp2", title = "Base Template", weeks = 4, cycles = 1,
+            id = "cp2", title = "Modelo base", weeks = 4, cycles = 1,
             state = ProgramPublishState.DRAFT, version = 1, template = true,
             blocks = listOf(
                 ProgramBlock(
-                    id = "b2", week = 1, dayLabel = "Mon", title = "Easy",
+                    id = "b2", week = 1, dayLabel = "Seg", title = "Fácil",
                     warmup = listOf("5 min"), exercises = listOf(
                         ProgramExercise("Z2", "45 min", false, null, 0),
                     ),
-                    cooldown = listOf("Stretch"), notes = null, attachments = emptyList(),
+                    cooldown = listOf("Alongamentos"), notes = null, attachments = emptyList(),
                 ),
             ),
         ),
     )
 
     private val inbox = mutableListOf(
-        InboxItem("i1", InboxKind.MESSAGE, "Inês Costa", "Can we move Thursday?", System.currentTimeMillis() - 3_600_000, true, false, false),
-        InboxItem("i2", InboxKind.MENTION, "Squad A", "@Maya recovery flag on Sam", System.currentTimeMillis() - 7_200_000, true, true, false),
-        InboxItem("i3", InboxKind.FILE, "Riley Chen", "Shared brick plan.pdf", System.currentTimeMillis() - 86_400_000, false, false, true),
-        InboxItem("i4", InboxKind.ANNOUNCEMENT, "You", "Week 3 focus: quality over volume", System.currentTimeMillis() - 172_800_000, false, false, false),
+        InboxItem("i1", InboxKind.MESSAGE, "Inês Costa", "Podemos mudar a sessão de quinta?", System.currentTimeMillis() - 3_600_000, true, false, false),
+        InboxItem("i2", InboxKind.MENTION, "Equipa A", "@Maya alerta de recuperação do Sam", System.currentTimeMillis() - 7_200_000, true, true, false),
+        InboxItem("i3", InboxKind.FILE, "Riley Chen", "Partilhou plano-combinado.pdf", System.currentTimeMillis() - 86_400_000, false, false, true),
+        InboxItem("i4", InboxKind.ANNOUNCEMENT, "Tu", "Foco da semana 3: qualidade acima do volume", System.currentTimeMillis() - 172_800_000, false, false, false),
     )
 
     override suspend fun overview(): AppResult<CoachOverview> {
@@ -186,8 +190,8 @@ class LocalCoachRepository(
             athlete.status == AthleteStatus.AT_RISK || (recovery != null && recovery < 55)
         }
         val snap = CoachOverview(
-            greeting = "Good evening, Coach Tomás",
-            aiSummary = "Readiness and recovery are NOT_CONNECTED. No health numbers are stored in this local roster.",
+            greeting = "Good ${dayPart()}, ${coachName()}",
+            aiSummary = "Prontidão e recuperação sem ligação. Este plantel local não guarda números de saúde.",
             agenda = calendarSeed().take(3),
             upcomingSessions = upcoming,
             athletesNeedingAttention = attention,
@@ -202,9 +206,9 @@ class LocalCoachRepository(
             ),
             quickActions = listOf("Build program", "Approve bookings", "Message roster", "Open calendar"),
             liveFeed = listOf(
-                ActivityFeedItem("af1", "Alex completed aerobic endurance", System.currentTimeMillis() - 3_600_000),
-                ActivityFeedItem("af2", "Booking request · Marina Santos", System.currentTimeMillis() - 5_400_000),
-                ActivityFeedItem("af3", "Riley uploaded form video", System.currentTimeMillis() - 8_000_000),
+                ActivityFeedItem("af1", "Alex concluiu resistência aeróbia", System.currentTimeMillis() - 3_600_000),
+                ActivityFeedItem("af2", "Pedido de marcação · Marina Santos", System.currentTimeMillis() - 5_400_000),
+                ActivityFeedItem("af3", "Riley enviou vídeo de técnica", System.currentTimeMillis() - 8_000_000),
             ),
         )
         cache["overview"] = snap
@@ -410,11 +414,11 @@ class LocalCoachRepository(
     override suspend fun profile(): AppResult<CoachProfile> = AppResult.Ok(
         CoachProfile(
             id = "coach-maya",
-            displayName = "Tomás Rivera",
-            specialties = listOf("Running", "Triathlon"),
+            displayName = coachName(),
+            specialties = listOf("Corrida", "Triatlo"),
             timezone = "Europe/Lisbon",
-            languages = listOf("EN", "PT"),
-            bio = "Performance coach · endurance systems · offline-first OS",
+            languages = listOf("PT", "EN"),
+            bio = "Coach de performance · resistência e triatlo",
             verificationBadge = true,
         ),
     )
@@ -423,17 +427,17 @@ class LocalCoachRepository(
         listOf(
             CoachFileRef("f1", "threshold-warmup.pdf", "application/pdf", 240_000, "PDF"),
             CoachFileRef("f2", "drill-video.mp4", "video/mp4", 12_000_000, "VIDEO"),
-            CoachFileRef("f5", "A-skip library", "application/x-exercise", 0, "EXERCISE_LIBRARY"),
+            CoachFileRef("f5", "Biblioteca de skipping A", "application/x-exercise", 0, "EXERCISE_LIBRARY"),
         ),
     )
 
     private fun calendarSeed(): List<CalendarEvent> {
         val now = System.currentTimeMillis()
         return listOf(
-            CalendarEvent("e1", "Threshold intervals", now + 3_600_000, now + 6_900_000, "cs1", null, 15, false),
-            CalendarEvent("e2", "Video form check", now + 86_400_000, now + 88_200_000, "cs2", "FREQ=WEEKLY", 0, false),
-            CalendarEvent("e3", "Squad A brick", now + 50_400_000, now + 54_000_000, null, null, 25, true),
-            CalendarEvent("e4", "Availability block", now + 172_800_000, now + 190_800_000, null, null, 0, false),
+            CalendarEvent("e1", "Intervalos de limiar", now + 3_600_000, now + 6_900_000, "cs1", null, 15, false),
+            CalendarEvent("e2", "Análise de técnica por vídeo", now + 86_400_000, now + 88_200_000, "cs2", "FREQ=WEEKLY", 0, false),
+            CalendarEvent("e3", "Treino combinado · Equipa A", now + 50_400_000, now + 54_000_000, null, null, 25, true),
+            CalendarEvent("e4", "Bloco de disponibilidade", now + 172_800_000, now + 190_800_000, null, null, 0, false),
         )
     }
 
@@ -463,4 +467,14 @@ class LocalCoachRepository(
             notes = request.notes,
         )
     }
+}
+
+/** Neutral label when no signed-in identity name is known; never another person's name. */
+internal const val LOCAL_COACH_FALLBACK_NAME = "Coach"
+
+/** English day-part id; OverviewScreen.coachGreeting localizes the salutation. */
+private fun dayPart(): String = when (java.time.LocalTime.now().hour) {
+    in 5..11 -> "morning"
+    in 12..18 -> "afternoon"
+    else -> "evening"
 }

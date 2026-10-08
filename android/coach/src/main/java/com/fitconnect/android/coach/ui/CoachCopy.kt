@@ -1,5 +1,7 @@
 package com.fitconnect.android.coach.ui
 
+import com.fitconnect.android.coach.domain.SessionKind
+import com.fitconnect.android.coach.domain.AthleteStatus
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -64,4 +66,43 @@ object CoachCopy {
 
     @Composable
     fun linkState(state: ProductRealtimeLinkState): String = stringResource(linkStateRes(state))
+
+    @StringRes
+    fun athleteStatusRes(status: AthleteStatus): Int = when (status) {
+        AthleteStatus.ACTIVE -> R.string.coach_status_active
+        AthleteStatus.AT_RISK -> R.string.coach_status_at_risk
+        AthleteStatus.INJURED -> R.string.coach_status_injured
+        AthleteStatus.PAUSED -> R.string.coach_status_paused
+        AthleteStatus.NEW -> R.string.coach_status_new
+    }
+
+    @Composable
+    fun athleteStatus(status: AthleteStatus): String = stringResource(athleteStatusRes(status))
+
+    @StringRes
+    fun sessionKindRes(kind: SessionKind): Int = when (kind) {
+        SessionKind.IN_PERSON -> R.string.coach_session_kind_in_person
+        SessionKind.VIDEO -> R.string.coach_session_kind_video
+        SessionKind.LIVE -> R.string.coach_session_kind_live
+        SessionKind.ASYNC -> R.string.coach_session_kind_async
+    }
+
+    @Composable
+    fun sessionKind(kind: SessionKind): String = stringResource(sessionKindRes(kind))
+
+    /** Quick-action ids stay English (routing matches on them); only the chip label is localized. */
+    @StringRes
+    fun quickActionRes(action: String): Int? = when (action) {
+        "Build program" -> R.string.coach_quick_build_program
+        "Approve bookings" -> R.string.coach_quick_approve_bookings
+        "Message roster" -> R.string.coach_quick_message_roster
+        "Open calendar" -> R.string.coach_quick_open_calendar
+        "Open roster" -> R.string.coach_quick_open_roster
+        "Open sessions" -> R.string.coach_quick_open_sessions
+        "Open bookings" -> R.string.coach_quick_open_bookings
+        else -> null
+    }
+
+    @Composable
+    fun quickAction(action: String): String = quickActionRes(action)?.let { stringResource(it) } ?: action
 }

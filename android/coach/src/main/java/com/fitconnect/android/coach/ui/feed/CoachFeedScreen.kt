@@ -1,5 +1,7 @@
 package com.fitconnect.android.coach.ui.feed
 
+import androidx.compose.ui.unit.sp
+import com.fitconnect.android.designui.brand.EosFitConnectLockup
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -58,9 +60,6 @@ import com.fitconnect.android.designui.components.EliteHexatar
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.foundation.a11y.Accessibility
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
@@ -135,17 +134,8 @@ fun CoachFeedScreen(
                         diameter = 36.dp,
                     )
                 }
-                Text(
-                    text = buildAnnotatedString {
-                        withStyle(SpanStyle(color = MaterialTheme.colorScheme.onBackground)) {
-                            append("Fit")
-                        }
-                        withStyle(SpanStyle(color = EliteSurfaceColors.VOLTLINE.toColor())) {
-                            append("Connect")
-                        }
-                    },
-                    style = MaterialTheme.typography.titleLarge,
-                )
+                // Official FitConnect lockup (same as the athlete header), not an ad-hoc text wordmark.
+                EosFitConnectLockup(markSize = 28.dp, wordmarkSize = 16.sp)
                 IconButton(
                     onClick = onOpenNotifications,
                     modifier = Modifier

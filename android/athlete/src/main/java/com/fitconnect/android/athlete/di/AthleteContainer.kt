@@ -1,5 +1,7 @@
 package com.fitconnect.android.athlete.di
 
+import com.fitconnect.android.foundation.auth.DemoPersona
+import com.fitconnect.android.foundation.common.AppResult
 import android.content.pm.ApplicationInfo
 import com.fitconnect.android.ai.di.AiContainer
 import com.fitconnect.android.athlete.data.AthleteRepository
@@ -105,6 +107,10 @@ class DefaultAthleteContainer(
             sports = sports,
             geo = geo,
             telemetry = telemetry.athleteFacade,
+            identityName = {
+                (platform.authRepository.currentUser() as? AppResult.Ok)?.value?.email
+                    .let(DemoPersona::displayNameFor)
+            },
         ),
     )
     private val debuggable =

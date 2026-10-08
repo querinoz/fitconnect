@@ -195,7 +195,7 @@ fun OverviewScreen(
                 EliteCard(onClick = { onOpenSession(session.id) }) {
                     Text(session.title, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        stringResource(R.string.coach_ov_session_line, session.athleteNames.joinToString(), session.kind.toString(), session.durationMin),
+                        stringResource(R.string.coach_ov_session_line, session.athleteNames.joinToString(), CoachCopy.sessionKind(session.kind), session.durationMin),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     HexStatus(stringResource(R.string.coach_ov_deploy, session.durationMin))
@@ -211,7 +211,7 @@ fun OverviewScreen(
                 EliteCard(onClick = { onOpenAthlete(athlete.id) }) {
                     Text(athlete.displayName, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        stringResource(R.string.coach_ov_recovery_line, athlete.recovery?.toString() ?: stringResource(R.string.coach_not_connected), athlete.status.toString()),
+                        stringResource(R.string.coach_ov_recovery_line, athlete.recovery?.toString() ?: stringResource(R.string.coach_not_connected), CoachCopy.athleteStatus(athlete.status)),
                         color = MaterialTheme.colorScheme.error,
                     )
                     HexStatus(stringResource(R.string.coach_at_risk_2))
@@ -231,9 +231,10 @@ fun OverviewScreen(
             item {
                 EliteFlowRow {
                     home.quickActions.take(3).forEach { action ->
+                        val actionLabel = CoachCopy.quickAction(action)
                         EliteChip(
-                            label = action,
-                            contentDescription = stringResource(R.string.coach_ov_action_a11y, action),
+                            label = actionLabel,
+                            contentDescription = stringResource(R.string.coach_ov_action_a11y, actionLabel),
                             onClick = {
                                 when {
                                     action.contains("program", true) -> onOpenPrograms()

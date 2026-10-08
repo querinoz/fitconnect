@@ -21,4 +21,13 @@ class DemoPersonaTest {
         assertNull(DemoPersona.fromEmail("coach@fitconnect.app"))
         assertNull(DemoPersona.fromEmail("tomas.coach@example.com"))
     }
+
+    @Test
+    fun displayNameComesFromTheSignedInEmailOnly() {
+        assertEquals("Tomás", DemoPersona.displayNameFor("tomas@fitconnect.demo"))
+        assertEquals("Inês", DemoPersona.displayNameFor(" INES@fitconnect.demo "))
+        assertEquals("ana", DemoPersona.displayNameFor("ana@example.com"))
+        assertNull(DemoPersona.displayNameFor(null))
+        assertNull(DemoPersona.displayNameFor("  "))
+    }
 }

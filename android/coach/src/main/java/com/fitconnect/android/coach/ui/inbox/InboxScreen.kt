@@ -79,8 +79,8 @@ fun InboxScreen() {
                         style = MaterialTheme.typography.labelLarge,
                     )
                     Text(item.preview, style = MaterialTheme.typography.titleMedium)
-                    HexStatus(if (item.unread) stringResource(R.string.coach_unread) else stringResource(R.string.coach_inbox_read))
-                    if (item.unread) EliteBadge(stringResource(R.string.coach_unread))
+                    // One unread marker (badge); the status line only reports the read state.
+                    if (item.unread) EliteBadge(stringResource(R.string.coach_unread)) else HexStatus(stringResource(R.string.coach_inbox_read))
                     if (item.mentioned) EliteBadge(stringResource(R.string.coach_mention))
                     if (item.hasAttachment) EliteBadge(stringResource(R.string.coach_file))
                 }

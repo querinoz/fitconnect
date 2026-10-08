@@ -1,5 +1,6 @@
 package com.fitconnect.android.coach.ui.athletes
 
+import com.fitconnect.android.coach.ui.CoachCopy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -100,13 +101,13 @@ fun AthletesScreen(onOpenAthlete: (String) -> Unit) {
                         title = athlete.displayName + if (athlete.favorite) " ★" else "",
                         subtitle = stringResource(
                             R.string.coach_roster_line,
-                            athlete.status.name,
+                            CoachCopy.athleteStatus(athlete.status),
                             athlete.readiness?.toString() ?: stringResource(R.string.coach_not_connected),
                             athlete.recovery?.toString() ?: stringResource(R.string.coach_not_connected),
                             athlete.attendancePercent,
                         ) + (athlete.team?.let { " · $it" } ?: ""),
                     )
-                    HexStatus(athlete.status.name.replace('_', ' '))
+                    HexStatus(CoachCopy.athleteStatus(athlete.status))
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs),
                         content = {

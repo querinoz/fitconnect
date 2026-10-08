@@ -78,6 +78,8 @@ class LocalAthleteRepository(
     private val sports: SportsContainer,
     private val geo: GeoContainer,
     private val telemetry: AthleteTelemetryFacade,
+    /** Signed-in identity's display name (LOCAL_DEMO persona), read per call so account switches never keep the previous name. */
+    private val identityName: suspend () -> String? = { null },
 ) : AthleteRepository {
 
     private val cache = ConcurrentHashMap<String, Any>()
@@ -266,7 +268,7 @@ class LocalAthleteRepository(
         AppResult.Ok(
             AthleteProfile(
                 id = "ath-1",
-                displayName = "Inês Costa",
+                displayName = identityName()?.takeIf { it.isNotBlank() } ?: AthleteDemoCatalog.DEMO_ATHLETE_DISPLAY_NAME,
                 sports = listOf(SportId.RUNNING, SportId.CYCLING, SportId.GYM),
                 goals = listOf("Sub-40 10K", "Build aerobic base"),
                 medicalNotes = "No contraindications on file",

@@ -40,6 +40,8 @@ object PreferenceKeys {
 
     fun flagKey(flag: String) = stringPreferencesKey("flag.$flag")
     fun identityProviders(uid: String) = stringPreferencesKey("identity.providers.$uid")
+    /** LOCAL_DEMO only: sign-in email for display-name lookup (never a credential). */
+    fun localDemoEmail(uid: String) = stringPreferencesKey("identity.local_demo_email.$uid")
 }
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "fitconnect_prefs")
