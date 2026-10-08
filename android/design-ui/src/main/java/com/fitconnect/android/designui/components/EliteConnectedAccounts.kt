@@ -6,6 +6,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 import com.fitconnect.android.designui.theme.EliteSpace
 
 @Composable
@@ -23,9 +25,9 @@ fun EliteConnectedAccounts(
 ) {
     EliteCard(modifier = modifier.testTag("connected_accounts")) {
         EliteStack(spacing = EliteSpace.Md) {
-            EliteSysLabel("CONNECTED ACCOUNTS")
+            EliteSysLabel(stringResource(R.string.eos_accounts_title))
             Text(
-                "Identity providers linked to this session. Accounts are never merged silently.",
+                stringResource(R.string.eos_accounts_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -47,14 +49,14 @@ private fun ProviderRow(
     EliteStack(spacing = EliteSpace.Xxs) {
         Text(name, style = MaterialTheme.typography.titleMedium)
         Text(
-            if (connected) "CONNECTED" else "NOT CONNECTED",
+            stringResource(if (connected) R.string.eos_accounts_connected else R.string.eos_accounts_not_connected),
             style = MaterialTheme.typography.labelLarge,
             color = if (connected) MaterialTheme.colorScheme.primary
             else MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (connected && onDisconnect != null) {
             EliteButton(
-                label = "Disconnect $name",
+                label = stringResource(R.string.eos_accounts_disconnect, name),
                 variant = EliteButtonVariant.Ghost,
                 enabled = !busy,
                 onClick = onDisconnect,
@@ -62,7 +64,7 @@ private fun ProviderRow(
             )
         } else if (!connected) {
             EliteButton(
-                label = "Connect $name",
+                label = stringResource(R.string.eos_accounts_connect, name),
                 variant = EliteButtonVariant.Secondary,
                 enabled = !busy,
                 onClick = onConnect,

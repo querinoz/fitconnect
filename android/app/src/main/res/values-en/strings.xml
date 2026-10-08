@@ -20,7 +20,6 @@
     <string name="auth_signup_body">Register a FitConnect identity. Password must be at least 8 characters.</string>
     <string name="auth_signup_submit">Create identity</string>
     <string name="auth_forgot_link">Forgot password</string>
-    <string name="auth_forgot_body">We will send a password reset email if this identity exists. LOCAL_DEMO simulates delivery.</string>
     <string name="auth_forgot_submit">Send reset link</string>
     <string name="auth_continue_google">Continue with Google</string>
     <string name="auth_continue_apple">Continue with Apple</string>
@@ -116,14 +115,12 @@
     <string name="onb_goal_label">Goal</string>
     <string name="onb_wearables_title">Wearables</string>
     <string name="onb_wearables_body">Connect devices later from Profile → Telemetry.</string>
-    <string name="onb_wearables_body_demo">Connect devices later from Profile → Telemetry. LOCAL_DEMO does not call production APIs.</string>
     <string name="onb_wearable_apple">Apple Watch / Health</string>
     <string name="onb_wearable_garmin">Garmin</string>
     <string name="onb_wearable_whoop">Whoop</string>
     <string name="onb_wearable_skip">Skip for now</string>
     <string name="onb_plan_title">Plan preview</string>
     <string name="onb_plan_name">Athlete Pro</string>
-    <string name="onb_plan_name_demo">Athlete Pro (LOCAL_DEMO)</string>
     <string name="onb_plan_features">Recovery rings · AI directive · coach marketplace · telemetry cockpit</string>
     <string name="onb_plan_demo_billing">Billing is simulated, no Stripe charge.</string>
     <string name="onb_plan_solo">Train solo</string>
@@ -151,14 +148,10 @@
     <string name="onb_coach_spec_hybrid">Hybrid</string>
     <string name="onb_coach_spec_recovery">Recovery</string>
     <string name="onb_coach_selected">Selected: %1$s</string>
-    <string name="onb_coach_docs_demo">Certification / liability upload is simulated in LOCAL_DEMO.</string>
     <string name="onb_coach_docs_live">Upload certification / liability documents when available.</string>
-    <string name="onb_coach_doc_uploaded_demo">Uploaded (LOCAL_DEMO)</string>
     <string name="onb_coach_doc_skip">Skip for now</string>
     <string name="onb_coach_hourly">Hourly rate (EUR)</string>
-    <string name="onb_coach_stripe_demo">Production Stripe Connect remains HUMAN_PENDING. This step only records LOCAL_DEMO state.</string>
     <string name="onb_coach_stripe_live">Stripe Connect setup continues in Profile when production billing is enabled.</string>
-    <string name="onb_coach_stripe_pending_demo">Connect pending (LOCAL_DEMO)</string>
     <string name="onb_coach_stripe_simulated">Simulated connected</string>
     <string name="onb_coach_stripe_pending">Connect pending</string>
     <string name="onb_coach_review_name">Name: %1$s</string>
@@ -167,4 +160,11 @@
     <string name="onb_coach_review_rate">Rate: €%1$s / hr</string>
     <string name="onb_coach_review_payouts">Payouts: %1$s</string>
     <string name="onb_coach_finish">Enter Coach OS</string>
+    <string name="auth_forgot_body">We will send a password reset email if this account exists. In demo mode, delivery is simulated.</string>
+    <string name="onb_wearables_body_demo">Connect devices later in Profile › Telemetry. Demo mode doesn’t call production services.</string>
+    <string name="onb_plan_name_demo">Athlete Pro (demo)</string>
+    <string name="onb_coach_docs_demo">In demo mode, certification and liability insurance uploads are simulated.</string>
+    <string name="onb_coach_doc_uploaded_demo">Uploaded (demo)</string>
+    <string name="onb_coach_stripe_demo">Production Stripe Connect payouts are still awaiting setup. This step only records the demo state.</string>
+    <string name="onb_coach_stripe_pending_demo">Connection pending (demo)</string>
 </resources>

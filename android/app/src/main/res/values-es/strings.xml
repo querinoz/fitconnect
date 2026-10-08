@@ -17,7 +17,6 @@
     <string name="auth_signup_body">Registra una identidad FitConnect. La contraseña debe tener al menos 8 caracteres.</string>
     <string name="auth_signup_submit">Crear identidad</string>
     <string name="auth_forgot_link">¿Olvidaste la contraseña?</string>
-    <string name="auth_forgot_body">Enviaremos un correo de restablecimiento si esta identidad existe. LOCAL_DEMO simula el envío.</string>
     <string name="auth_forgot_submit">Enviar enlace</string>
     <string name="auth_continue_google">Continuar con Google</string>
     <string name="auth_continue_apple">Continuar con Apple</string>
@@ -115,14 +114,12 @@
     <string name="onb_goal_label">Objetivo</string>
     <string name="onb_wearables_title">Dispositivos</string>
     <string name="onb_wearables_body">Conecta dispositivos más tarde en Perfil → Telemetría.</string>
-    <string name="onb_wearables_body_demo">Conecta dispositivos más tarde en Perfil → Telemetría. LOCAL_DEMO no llama a APIs de producción.</string>
     <string name="onb_wearable_apple">Apple Watch / Salud</string>
     <string name="onb_wearable_garmin">Garmin</string>
     <string name="onb_wearable_whoop">Whoop</string>
     <string name="onb_wearable_skip">Omitir por ahora</string>
     <string name="onb_plan_title">Vista previa del plan</string>
     <string name="onb_plan_name">Athlete Pro</string>
-    <string name="onb_plan_name_demo">Athlete Pro (LOCAL_DEMO)</string>
     <string name="onb_plan_features">Anillos de recuperación · directiva de IA · marketplace de coaches · panel de telemetría</string>
     <string name="onb_plan_demo_billing">Facturación simulada, sin cargo en Stripe.</string>
     <string name="onb_plan_solo">Entrenar solo</string>
@@ -150,14 +147,10 @@
     <string name="onb_coach_spec_hybrid">Híbrido</string>
     <string name="onb_coach_spec_recovery">Recuperación</string>
     <string name="onb_coach_selected">Seleccionado: %1$s</string>
-    <string name="onb_coach_docs_demo">La subida de certificación y seguro de responsabilidad se simula en LOCAL_DEMO.</string>
     <string name="onb_coach_docs_live">Sube los documentos de certificación y seguro de responsabilidad cuando estén disponibles.</string>
-    <string name="onb_coach_doc_uploaded_demo">Subido (LOCAL_DEMO)</string>
     <string name="onb_coach_doc_skip">Omitir por ahora</string>
     <string name="onb_coach_hourly">Tarifa por hora (EUR)</string>
-    <string name="onb_coach_stripe_demo">Stripe Connect de producción sigue HUMAN_PENDING. Este paso solo registra el estado LOCAL_DEMO.</string>
     <string name="onb_coach_stripe_live">La configuración de Stripe Connect continúa en Perfil cuando la facturación de producción esté activa.</string>
-    <string name="onb_coach_stripe_pending_demo">Conexión pendiente (LOCAL_DEMO)</string>
     <string name="onb_coach_stripe_simulated">Conexión simulada</string>
     <string name="onb_coach_stripe_pending">Conexión pendiente</string>
     <string name="onb_coach_review_name">Nombre: %1$s</string>
@@ -166,4 +159,11 @@
     <string name="onb_coach_review_rate">Tarifa: %1$s € / h</string>
     <string name="onb_coach_review_payouts">Pagos: %1$s</string>
     <string name="onb_coach_finish">Entrar en Coach OS</string>
+    <string name="auth_forgot_body">Si esta cuenta existe, enviaremos un correo para restablecer la contraseña. En el modo de demostración el envío es simulado.</string>
+    <string name="onb_wearables_body_demo">Conecta dispositivos más tarde en Perfil › Telemetría. El modo de demostración no usa servicios de producción.</string>
+    <string name="onb_plan_name_demo">Athlete Pro (demostración)</string>
+    <string name="onb_coach_docs_demo">En el modo de demostración, la subida de la certificación y del seguro de responsabilidad es simulada.</string>
+    <string name="onb_coach_doc_uploaded_demo">Subido (demostración)</string>
+    <string name="onb_coach_stripe_demo">Los pagos de Stripe Connect en producción siguen pendientes de configuración. Este paso solo guarda el estado de demostración.</string>
+    <string name="onb_coach_stripe_pending_demo">Conexión pendiente (demostración)</string>
 </resources>

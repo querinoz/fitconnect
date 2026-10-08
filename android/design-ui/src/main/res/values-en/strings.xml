@@ -102,4 +102,14 @@
     <string name="eos_ai_helpful">Helpful</string>
     <string name="eos_ai_not_helpful">Not helpful</string>
     <string name="eos_ai_insight_cd">AI insight: %1$s, confidence %2$s</string>
+    <string name="eos_accounts_title">CONNECTED ACCOUNTS</string>
+    <string name="eos_accounts_body">Identity providers linked to this session. Accounts are never merged silently.</string>
+    <string name="eos_accounts_connected">CONNECTED</string>
+    <string name="eos_accounts_not_connected">NOT CONNECTED</string>
+    <string name="eos_accounts_connect">Connect %1$s</string>
+    <string name="eos_accounts_disconnect">Disconnect %1$s</string>
+    <string name="eos_sample_readiness_cd">Sample. No data connected. This layout is not a live measurement.</string>
+    <string name="eos_sample_readiness_badge">// SAMPLE · NOT A LIVE MEASUREMENT</string>
+    <string name="eos_sample_readiness_title">READINESS · NO DATA CONNECTED</string>
+    <string name="eos_sample_readiness_line">HRV · LOAD · SLEEP: no data connected</string>
 </resources>

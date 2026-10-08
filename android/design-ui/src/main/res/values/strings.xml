@@ -102,4 +102,14 @@
     <string name="eos_ai_helpful">Útil</string>
     <string name="eos_ai_not_helpful">Pouco útil</string>
     <string name="eos_ai_insight_cd">Insight de IA: %1$s, confiança %2$s</string>
+    <string name="eos_accounts_title">CONTAS LIGADAS</string>
+    <string name="eos_accounts_body">Fornecedores de identidade ligados a esta sessão. As contas nunca são fundidas sem aviso.</string>
+    <string name="eos_accounts_connected">LIGADA</string>
+    <string name="eos_accounts_not_connected">NÃO LIGADA</string>
+    <string name="eos_accounts_connect">Ligar %1$s</string>
+    <string name="eos_accounts_disconnect">Desligar %1$s</string>
+    <string name="eos_sample_readiness_cd">Exemplo. Sem dados ligados. Esta disposição não é uma medição real.</string>
+    <string name="eos_sample_readiness_badge">// EXEMPLO · NÃO É UMA MEDIÇÃO REAL</string>
+    <string name="eos_sample_readiness_title">PRONTIDÃO · SEM DADOS LIGADOS</string>
+    <string name="eos_sample_readiness_line">VFC · CARGA · SONO: sem dados ligados</string>
 </resources>

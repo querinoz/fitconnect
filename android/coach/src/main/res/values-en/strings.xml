@@ -134,7 +134,6 @@
     <string name="coach_coach_os_prefs">COACH OS · PREFS</string>
     <string name="coach_settings_command">SETTINGS COMMAND</string>
     <string name="coach_appearance_language_and_connected_account_controls">Appearance, language, and connected account controls for Coach OS.</string>
-    <string name="coach_pending_human_for_fcm_prod">PENDING_HUMAN for FCM prod</string>
     <string name="coach_cache_unavailable">CACHE UNAVAILABLE</string>
     <string name="coach_open_sessions">Open sessions</string>
     <string name="coach_sessions_2">Sessions</string>
@@ -205,7 +204,6 @@
     <string name="coach_ov_target">TARGET  %1$s KM</string>
     <string name="coach_ov_team_progress">TEAM PROGRESS  %1$s / %2$s KM</string>
     <string name="coach_ov_contribution">%1$s · %2$s km contribution</string>
-    <string name="coach_ov_squad_note">Recovery distribution is protected. This is participation, not a humiliation ranking. LOCAL_DEMO.</string>
     <string name="coach_ov_live_note">Connection is never faked. CONNECTED requires a reachable FitConnect Wear node.</string>
     <string name="coach_ov_athlete_session">ATHLETE · %1$s · session %2$s</string>
     <string name="coach_ov_hr">HR %1$s</string>
@@ -227,7 +225,6 @@
     <string name="coach_sheet_help">Help</string>
     <string name="coach_sheet_help_sub">Support and guides</string>
     <string name="coach_unavailable">Unavailable</string>
-    <string name="coach_not_connected">NOT_CONNECTED</string>
     <string name="coach_none_on_file">None on file</string>
     <string name="coach_no_telemetry">No telemetry shared with you. The athlete controls sharing from their Telemetry Center.</string>
     <string name="coach_unfavorite">Unfavorite</string>
@@ -272,7 +269,6 @@
     <string name="coach_ses_timezone">Timezone: %1$s</string>
     <string name="coach_ses_present">Present</string>
     <string name="coach_ses_absent">Absent</string>
-    <string name="coach_settings_fcm">FCM production remains PENDING_HUMAN. This surface stores preferences on-device.</string>
     <string name="coach_ai_confidence">Confidence %1$s · %2$s</string>
     <!-- Coach overview counts (increment 7) -->
     <plurals name="coach_ov_attention">
@@ -325,4 +321,8 @@
     <string name="coach_quick_open_roster">Open roster</string>
     <string name="coach_quick_open_sessions">Open sessions</string>
     <string name="coach_quick_open_bookings">Open bookings</string>
+    <string name="coach_pending_human_for_fcm_prod">Production push: awaiting setup</string>
+    <string name="coach_settings_fcm">Production push notifications are still awaiting setup. For now, preferences are stored on this device.</string>
+    <string name="coach_not_connected">Not connected</string>
+    <string name="coach_ov_squad_note">Recovery distribution is protected. This is participation, not a humiliation ranking. Demo data.</string>
 </resources>

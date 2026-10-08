@@ -15,6 +15,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.fitconnect.android.designui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -251,19 +253,19 @@ private fun SampleReadinessCard(
     modifier: Modifier = Modifier,
     athleteLabel: String? = null,
 ) {
+    val sampleCd = stringResource(R.string.eos_sample_readiness_cd)
     Column(
         modifier = modifier
             .fillMaxWidth()
             .background(EosNeumorphicColors.Floor)
             .padding(EliteSpace.Lg)
             .semantics {
-                contentDescription =
-                    "SAMPLE. NOT_CONNECTED. This layout is not a live measurement."
+                contentDescription = sampleCd
             },
         verticalArrangement = Arrangement.spacedBy(EliteSpace.Md),
     ) {
         Text(
-            text = "// SAMPLE · NOT A LIVE MEASUREMENT",
+            text = stringResource(R.string.eos_sample_readiness_badge),
             color = EosNeumorphicColors.TextMuted,
             fontSize = 10.sp,
             fontFamily = FontFamily.Monospace,
@@ -277,14 +279,14 @@ private fun SampleReadinessCard(
             )
         }
         Text(
-            text = "READINESS NOT_CONNECTED",
+            text = stringResource(R.string.eos_sample_readiness_title),
             color = EosNeumorphicColors.TextPrimary,
             fontSize = 14.sp,
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
         )
         Text(
-            text = "HRV NOT_CONNECTED · LOAD NOT_CONNECTED · SLEEP NOT_CONNECTED",
+            text = stringResource(R.string.eos_sample_readiness_line),
             color = EosNeumorphicColors.TextMuted,
             fontSize = 12.sp,
             fontFamily = FontFamily.Monospace,
