@@ -1,8 +1,18 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { MetricAvailability } from "./zenith-metric";
 
-export type ZenithRingTone = "voltline" | "telemetry" | "iris" | "connect" | "recovery";
+export type ZenithRingTone =
+  | "voltline"
+  | "telemetry"
+  | "iris"
+  | "connect"
+  | "recovery"
+  /* Canva 01 ring roles (RING_TOKENS, owner override of ADR-011 for rings, 2026-10-08). */
+  | "ringReadiness"
+  | "ringRecovery"
+  | "ringSleep"
+  | "ringLoad";
 
 export type ZenithRingProps = {
   /** Caption under (or beside) the ring, e.g. "Readiness". */
@@ -28,7 +38,11 @@ const TONE_VAR: Record<ZenithRingTone, string> = {
   telemetry: "var(--eos-telemetry)",
   iris: "var(--eos-iris)",
   connect: "var(--eos-connect)",
-  recovery: "var(--eos-recovery)"
+  recovery: "var(--eos-recovery)",
+  ringReadiness: "var(--eos-ring-readiness)",
+  ringRecovery: "var(--eos-ring-recovery)",
+  ringSleep: "var(--eos-ring-sleep)",
+  ringLoad: "var(--eos-ring-load)"
 };
 
 function clamp01(n: number) {
@@ -100,7 +114,13 @@ export function ZenithRing({
               strokeLinecap="round"
               strokeDasharray={c}
               strokeDashoffset={c * (1 - fill)}
-              className="zenith-ring-arc"
+              className="zenith-ring-arc zn-ring-fill"
+              style={
+                {
+                  "--zn-c": `${c}`,
+                  filter: `drop-shadow(0 0 ${Math.max(3, Math.round(sw * 0.9))}px ${TONE_VAR[tone]})`
+                } as CSSProperties
+              }
             />
           ) : null}
         </svg>

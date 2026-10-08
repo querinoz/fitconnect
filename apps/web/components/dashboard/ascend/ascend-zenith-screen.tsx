@@ -159,23 +159,23 @@ export function AscendZenithScreen() {
 
       <section className="space-y-2" data-testid="ascend-glance">
         <ZenithSectionHeader label={t("zenith", "atAGlance")} />
-        <div className="zenith-card grid grid-cols-4 gap-1 px-2 py-4">
+        <div className="zenith-card zn-glow-iris zn-rise grid grid-cols-4 gap-1 px-2 py-4">
           <ZenithRing
             label={t("zenith", "readiness")}
             fraction={score != null ? score / 100 : null}
             display={score != null ? String(score) : null}
             status={readinessStatus}
-            tone="voltline"
+            tone="ringReadiness"
           />
-          <ZenithRing label={t("zenith", "recovery")} fraction={null} status="NOT_CONNECTED" tone="telemetry" />
+          <ZenithRing label={t("zenith", "recovery")} fraction={null} status="NOT_CONNECTED" tone="ringRecovery" />
           <ZenithRing
             label={t("zenith", "sleep")}
             fraction={sleep != null ? Math.min(1, sleep / 8) : null}
             display={sleep != null ? hm(sleep) : null}
             status={sleep != null ? "AVAILABLE" : readiness.status === "UNAVAILABLE" ? "UNAVAILABLE" : "MISSING"}
-            tone="iris"
+            tone="ringSleep"
           />
-          <ZenithRing label={t("zenith", "load")} fraction={null} status="MISSING" tone="connect" />
+          <ZenithRing label={t("zenith", "load")} fraction={null} status="MISSING" tone="ringLoad" />
         </div>
       </section>
 

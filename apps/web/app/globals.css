@@ -1,6 +1,7 @@
 /* ── Elite OS: single canonical design system ── */
 @import "./elite-os.css";
 @import "./zenith-canva.css";
+@import "./zenith-depth.css";
 @import "../../../packages/design-tokens/tokens.css";
 @tailwind base;
 @tailwind components;

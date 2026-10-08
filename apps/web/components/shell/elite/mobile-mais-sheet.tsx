@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { LayoutGrid, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { UserRole } from "@/lib/auth";
@@ -17,17 +17,37 @@ import { AuthenticatedNavGroups } from "./authenticated-nav-groups";
  * Mobile Mais sheet. Sits beside the dock; it does not replace it
  * and it is not a fifth parity tab.
  */
-export function MobileMaisSheet({ role }: { role: UserRole }) {
+export function MobileMaisSheet({
+  role,
+  open: controlledOpen,
+  onOpenChange,
+  hideTrigger = false
+}: {
+  role: UserRole;
+  /** Controlled mode: the Zenith bottom bar owns the "Mais" button. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Hide the floating pill (the bottom bar renders the trigger instead). */
+  hideTrigger?: boolean;
+}) {
   const pathname = usePathname() ?? "/";
   const { lang } = useLanguage();
   const groups = useMemo(() => getAuthenticatedNavGroups(lang, role), [lang, role]);
   const copy = athleteIaCopy(lang);
   const setPersonaOpen = usePersonaStore((s) => s.setOpen);
-  const [open, setOpen] = useState(false);
+  const [innerOpen, setInnerOpen] = useState(false);
+  const open = controlledOpen ?? innerOpen;
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (onOpenChange) onOpenChange(next);
+      else setInnerOpen(next);
+    },
+    [onOpenChange]
+  );
 
   useEffect(() => {
     setOpen(false);
-  }, [pathname]);
+  }, [pathname, setOpen]);
 
   useEffect(() => {
     if (!open) return;
@@ -36,10 +56,11 @@ export function MobileMaisSheet({ role }: { role: UserRole }) {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, setOpen]);
 
   return (
     <>
+      {hideTrigger ? null : (
       <button
         type="button"
         data-testid="athlete-mais-trigger"
@@ -53,6 +74,7 @@ export function MobileMaisSheet({ role }: { role: UserRole }) {
         <LayoutGrid className="h-3.5 w-3.5 text-eos-voltline" aria-hidden />
         {MAIS_TRIGGER_LABEL}
       </button>
+      )}
 
       {open ? (
         <div className="fixed inset-0 z-[70] lg:hidden">
@@ -68,8 +90,8 @@ export function MobileMaisSheet({ role }: { role: UserRole }) {
             aria-modal="true"
             aria-label={copy.sheetTitle}
             data-testid="athlete-mais-sheet"
-            className="absolute inset-x-0 flex max-h-[min(32rem,70dvh)] flex-col overflow-hidden rounded-t-[var(--eos-radius-modal)] border border-eos-outline bg-eos-carbon shadow-[0_-16px_48px_-24px_rgba(0,0,0,0.7)]"
-            style={{ bottom: "calc(4.75rem + env(safe-area-inset-bottom))" }}
+            className="zn-glass-sheet absolute inset-x-0 flex max-h-[min(32rem,70dvh)] flex-col overflow-hidden rounded-t-[var(--eos-radius-modal)] border border-white/10"
+            style={{ bottom: hideTrigger ? "calc(5.5rem + env(safe-area-inset-bottom))" : "calc(4.75rem + env(safe-area-inset-bottom))" }}
           >
             <div className="flex items-center justify-between border-b border-eos-outline px-4 py-3">
               <h2 className="text-sm font-semibold text-eos-on-surface">{copy.sheetTitle}</h2>

@@ -1,0 +1,302 @@
+/* Zenith depth system (owner decision 24, 2026-10-08): atmosphere, glass, glow, motion.
+   Tokens: packages/design-tokens DEPTH_TOKENS / MOTION_TIMING_TOKENS, vars in elite-os.css.
+   Blur budget: at most three blurred layers on screen (top chrome, bottom bar, one sheet).
+   Cards over the atmosphere use translucency without blur so scrolling stays cheap.
+   Every animation here collapses under prefers-reduced-motion and html[data-motion="reduced"]. */
+
+/* ── Layer 1: atmosphere ─────────────────────────────────────────────────────────────── */
+.zn-shell {
+  isolation: isolate;
+}
+.zn-atmosphere-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 42% at 8% -6%, var(--eos-atmosphere-iris), transparent 70%),
+    radial-gradient(55% 38% at 108% 26%, var(--eos-atmosphere-telemetry), transparent 72%),
+    radial-gradient(80% 46% at 50% 112%, var(--eos-atmosphere-volt), transparent 70%);
+}
+
+/* ── Layer 2: glass ──────────────────────────────────────────────────────────────────── */
+.zn-glass,
+.zenith-card,
+.eos-bento-card,
+.eos-glass {
+  position: relative;
+  border-radius: var(--eos-radius-card);
+  background:
+    linear-gradient(180deg, var(--eos-glass-fill-strong) 0%, var(--eos-glass-fill) 40%, rgba(255, 255, 255, 0.02) 100%),
+    color-mix(in srgb, var(--eos-floor) 64%, transparent);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 var(--eos-glass-highlight),
+    0 12px 32px -14px var(--eos-shadow-deep),
+    0 2px 6px -2px rgba(0, 0, 0, 0.35);
+}
+.zn-glass {
+  border: 0;
+}
+.eos-bento-card[data-elevation="2"] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, var(--eos-glass-fill-strong) 45%, rgba(255, 255, 255, 0.03) 100%),
+    color-mix(in srgb, var(--eos-floor) 60%, transparent);
+}
+.zenith-glass {
+  box-shadow:
+    inset 0 1px 0 var(--eos-glass-highlight),
+    0 0 0 1px color-mix(in srgb, var(--eos-voltline) 10%, transparent),
+    0 16px 44px -18px rgba(0, 0, 0, 0.7);
+}
+.zn-glass::before,
+.zenith-card::before,
+.eos-bento-card::before,
+.eos-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--eos-glass-stroke), var(--eos-glass-stroke-faint) 55%, rgba(255, 255, 255, 0.07));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.eos-bento-card[data-elevation="glass"],
+.zn-glass--blur {
+  backdrop-filter: blur(var(--eos-blur-card)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--eos-blur-card)) saturate(150%);
+}
+.zn-glass-sheet {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)),
+    var(--eos-glass-scrim);
+  backdrop-filter: blur(var(--eos-blur-sheet)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--eos-blur-sheet)) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--eos-glass-highlight), 0 -24px 64px -28px rgba(0, 0, 0, 0.85);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .zn-glass--blur,
+  .zn-glass-sheet,
+  .zn-bottom-bar__glass {
+    background: var(--eos-glass-scrim);
+  }
+}
+
+/* ── Layer 3: glow ───────────────────────────────────────────────────────────────────── */
+.zn-glow-volt {
+  box-shadow:
+    inset 0 1px 0 var(--eos-glass-highlight),
+    0 0 0 1px color-mix(in srgb, var(--eos-voltline) 22%, transparent),
+    0 18px 48px -22px var(--eos-glow-volt);
+}
+.zn-glow-iris {
+  box-shadow:
+    inset 0 1px 0 var(--eos-glass-highlight),
+    0 0 0 1px color-mix(in srgb, var(--eos-iris) 26%, transparent),
+    0 18px 48px -22px var(--eos-glow-iris);
+}
+.zn-glow-telemetry {
+  box-shadow:
+    inset 0 1px 0 var(--eos-glass-highlight),
+    0 0 0 1px color-mix(in srgb, var(--eos-telemetry) 24%, transparent),
+    0 18px 48px -22px var(--eos-glow-telemetry);
+}
+
+/* ── Motion: entrance, press ─────────────────────────────────────────────────────────── */
+@keyframes zn-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.zn-rise {
+  animation: zn-rise 400ms var(--fc-ease-kinetic) both;
+  animation-delay: calc(var(--zn-i, 0) * 45ms);
+}
+.zn-pressable {
+  transition: transform 150ms var(--fc-ease-kinetic), box-shadow 250ms var(--fc-ease-kinetic);
+  -webkit-tap-highlight-color: transparent;
+}
+.zn-pressable:active {
+  transform: scale(0.96);
+}
+
+/* ── Persona orb (code-built, no Rive) ───────────────────────────────────────────────── */
+.zn-orb {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+}
+.zn-orb > span {
+  position: absolute;
+  border-radius: 9999px;
+}
+.zn-orb__glow {
+  inset: -12px;
+  background: radial-gradient(circle, var(--eos-glow-iris) 0%, var(--eos-glow-telemetry) 38%, transparent 70%);
+  filter: blur(6px);
+}
+.zn-orb__ring {
+  inset: 0;
+  background: conic-gradient(from 0deg, var(--eos-voltline), var(--eos-telemetry), var(--eos-iris), var(--eos-voltline));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+}
+.zn-orb__core {
+  inset: 5px;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.9) 0 5%, var(--eos-telemetry) 20%, var(--eos-iris) 56%, #15123f 100%);
+  box-shadow: inset 0 -6px 14px rgba(7, 11, 20, 0.55), 0 0 18px var(--eos-glow-iris);
+}
+.zn-orb__spec {
+  inset: 5px;
+  background: radial-gradient(60% 38% at 50% 10%, rgba(255, 255, 255, 0.38), transparent 70%);
+}
+.zn-orb[data-state="listening"] .zn-orb__glow {
+  background: radial-gradient(circle, var(--eos-glow-telemetry) 0%, transparent 70%);
+}
+
+/* ── Canva 02 bottom bar ─────────────────────────────────────────────────────────────── */
+.zn-bottom-bar {
+  padding: 0 12px calc(10px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.zn-bottom-bar__glass {
+  pointer-events: auto;
+  position: relative;
+  height: 68px;
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)),
+    var(--eos-glass-chrome);
+  backdrop-filter: blur(var(--eos-blur-chrome)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--eos-blur-chrome)) saturate(170%);
+  box-shadow: inset 0 1px 0 var(--eos-glass-highlight), 0 22px 48px -18px rgba(0, 0, 0, 0.85);
+}
+.zn-bottom-bar__glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--eos-glass-stroke), var(--eos-glass-stroke-faint));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.zn-bottom-bar__orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  transform: translateY(-20px);
+}
+.zn-bottom-bar__orb:active {
+  transform: translateY(-20px) scale(0.96);
+}
+.zn-bottom-bar__orb:focus-visible,
+.zn-bar-tab:focus-visible {
+  outline: 2px solid var(--eos-voltline);
+  outline-offset: 3px;
+}
+.zn-bar-tab {
+  position: relative;
+  display: flex;
+  min-height: 48px;
+  min-width: 56px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(228, 225, 238, 0.62);
+}
+.zn-bar-tab.is-active {
+  color: var(--eos-voltline);
+  font-weight: 600;
+}
+.zn-bar-tab > svg,
+.zn-bar-tab > span:not(.zn-bar-tab__glow) {
+  position: relative;
+  z-index: 1;
+}
+.zn-bar-tab__glow {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 40px;
+  height: 28px;
+  margin-left: -20px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--eos-voltline) 30%, transparent), transparent);
+  filter: blur(2px);
+}
+
+/* ── Reduced motion: everything settles instantly ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .zn-rise {
+    animation: none;
+  }
+  .zn-pressable,
+  .zn-pressable:active,
+  .zn-bottom-bar__orb:active {
+    transition: none;
+  }
+}
+html[data-motion="reduced"] .zn-rise {
+  animation: none;
+}
+html[data-motion="reduced"] .zn-pressable {
+  transition: none;
+}
+
+/* ── Existing Zenith primitives upgraded to the depth system ─────────────────────────── */
+.zenith-chip {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
+  box-shadow: inset 0 1px 0 var(--eos-glass-highlight);
+  transition: transform 150ms var(--fc-ease-kinetic), background-color 250ms var(--fc-ease-kinetic);
+}
+.zenith-chip:active {
+  transform: scale(0.96);
+}
+.zenith-chip[aria-pressed="true"],
+.zenith-chip[data-active="true"] {
+  box-shadow: 0 0 18px -4px var(--eos-glow-volt);
+}
+.zenith-btn-primary {
+  box-shadow: 0 10px 28px -10px var(--eos-glow-volt), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 150ms var(--fc-ease-kinetic), box-shadow 250ms var(--fc-ease-kinetic);
+}
+.zenith-btn-primary:active {
+  transform: scale(0.96);
+}
+@keyframes zn-ring-fill {
+  from {
+    stroke-dashoffset: var(--zn-c);
+  }
+}
+.zn-ring-fill {
+  animation: zn-ring-fill 900ms var(--fc-ease-kinetic) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zn-ring-fill,
+  .zenith-chip,
+  .zenith-btn-primary {
+    animation: none;
+    transition: none;
+  }
+}
+html[data-motion="reduced"] .zn-ring-fill {
+  animation: none;
+}

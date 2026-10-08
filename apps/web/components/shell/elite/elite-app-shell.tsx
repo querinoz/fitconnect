@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import type { UserRole } from "@/lib/auth";
-import { useLocale } from "@/lib/i18n-provider";
+import { useLanguage, useLocale } from "@/lib/i18n-provider";
 import {
   getShellNavItems,
   resolveActiveNavItem,
@@ -20,6 +20,10 @@ import { ShellMain, ShellWorkspace } from "./elite-shell-layout";
 import { StitchMobileChrome } from "@/components/mobile/stitch-mobile-chrome";
 import { getEffectiveMotionDataset } from "@/lib/motion/should-reduce-motion";
 import { PersonaFloatingButton, PersonaSheet, PersonaVideoOverlay } from "@/components/persona";
+import { usePersonaStore } from "@/lib/persona/store";
+import { ZenithAtmosphere } from "@/components/zenith/zenith-atmosphere";
+import { ZenithBottomBar } from "@/components/zenith/zenith-bottom-bar";
+import { zenithBarLabels } from "@/components/zenith/bar-labels";
 
 const FALLBACK_AVATAR = "/brand/fitconnect-logo-192.png";
 
@@ -40,6 +44,10 @@ export function EliteAppShell({
 }) {
   const pathname = usePathname() ?? "/";
   const { mobileApp, dashboard } = useLocale();
+  const { lang } = useLanguage();
+  const setPersonaOpen = usePersonaStore((s) => s.setOpen);
+  const [maisOpen, setMaisOpen] = useState(false);
+  const athlete = role === "athlete";
 
   const items = useMemo(
     () => getShellNavItems(role, mobileApp.nav),
@@ -67,7 +75,8 @@ export function EliteAppShell({
   }, []);
 
   return (
-    <div className="eos-app-shell relative flex min-h-dvh w-full max-w-full overflow-x-clip bg-eos-floor text-eos-on-surface pb-[calc(6.75rem+env(safe-area-inset-bottom))] lg:bg-eos-floor lg:pb-0">
+    <div className="eos-app-shell zn-shell relative flex min-h-dvh w-full max-w-full overflow-x-clip bg-eos-floor text-eos-on-surface pb-[calc(6.75rem+env(safe-area-inset-bottom))] lg:bg-eos-floor lg:pb-0">
+      <ZenithAtmosphere />
       <AuthenticatedSideRail role={role} roleHome={roleHome} />
 
       <div className="eos-app-shell__workspace relative flex min-w-0 flex-1 flex-col lg:min-h-dvh">
@@ -99,16 +108,29 @@ export function EliteAppShell({
           </ShellWorkspace>
         </ShellMain>
 
-        <EliteMobileDock
-          items={items}
-          active={pathname}
-          trainHref={role === "athlete" ? "/train" : undefined}
-          trainLabel={mobileApp.nav.train}
-        />
-        <MobileMaisSheet role={role} />
+        {athlete ? (
+          <>
+            {/* Canva 02 bar (owner decision 1): Feed, Treino, Persona orb, Perfil, Mais. */}
+            <ZenithBottomBar
+              active={pathname}
+              labels={zenithBarLabels(lang)}
+              onOrb={() => setPersonaOpen(true)}
+              onMore={() => setMaisOpen(true)}
+              moreOpen={maisOpen}
+            />
+            <MobileMaisSheet role={role} open={maisOpen} onOpenChange={setMaisOpen} hideTrigger />
+          </>
+        ) : (
+          <>
+            <EliteMobileDock items={items} active={pathname} />
+            <MobileMaisSheet role={role} />
+          </>
+        )}
 
-        {/* Multimodal Persona AI Companion (Leo / Maya) */}
-        <PersonaFloatingButton />
+        {/* Multimodal Persona AI Companion (Leo / Maya). On athlete mobile the bar orb opens it. */}
+        <div className={athlete ? "hidden lg:block" : undefined}>
+          <PersonaFloatingButton />
+        </div>
         <PersonaSheet />
         <PersonaVideoOverlay />
       </div>

@@ -23,6 +23,7 @@ const nextConfig = {
     reactCompiler: true,
     optimizePackageImports: [
       "lucide-react",
+      "@phosphor-icons/react",
       "motion",
       "recharts",
       "@radix-ui/react-tabs",
