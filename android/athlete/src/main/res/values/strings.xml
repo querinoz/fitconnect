@@ -1130,4 +1130,9 @@ FC: %5$s</string>
     <string name="athlete_ascend_resting_hr">FC repouso</string>
     <string name="athlete_ascend_spo2">SpO2</string>
     <string name="athlete_ascend_skin_temp">Temp. pele</string>
+    <string name="athlete_map_filters">Limpar filtros</string>
+    <string name="athlete_map_empty_title">Sem spots nesta zona</string>
+    <string name="athlete_map_empty_body">Ainda não há spots publicados perto de ti.</string>
+    <string name="athlete_map_secret_rule">Os spots secretos mostram apenas a localização aproximada.</string>
+    <string name="athlete_map_explore_routes">Explorar rotas</string>
 </resources>

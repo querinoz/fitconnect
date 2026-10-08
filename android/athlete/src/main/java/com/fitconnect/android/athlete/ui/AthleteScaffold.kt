@@ -191,6 +191,7 @@ fun AthleteOsApp(
         current == AthleteDest.COMMUNITY.route
     val showHeader = onBottomTab && !hideNav &&
         current != AthleteDest.FEED.route &&
+        current != AthleteDest.MAP.route &&
         current != AthleteDest.COMMUNITY.route &&
         current != AthleteDest.DASHBOARD.route &&
         current != AthleteDest.HOME.route &&

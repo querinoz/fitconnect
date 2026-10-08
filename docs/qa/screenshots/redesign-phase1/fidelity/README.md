@@ -94,3 +94,21 @@ Honesty rules (no fake values):
 
 Remaining differences: the Canva rings card and tiles are ~10% denser, because the frame is 390pt
 against our 411dp emulator plus a taller status bar. The hexagon badges use a trophy icon instead of illustrated art.
+
+## Canva 01 — MAP (Android)
+
+Matched:
+- the map is a full-bleed screen without the old FITCONNECT premium header.
+- glass search pill ("Pesquisar spots, cidades, percursos") + round sliders button (clears the filters).
+- sport icon chips: "Todos os desportos" (Voltline selected) + Corrida, Ciclismo, Natação, Caminhada, Força.
+- level chips: Todos (Voltline), Mestre, Secreto, Iniciante, Amador, Pro (pt-PT labels; the API ids stay English).
+- dark map canvas under a top gradient, plus a bottom spot sheet (drag handle, 24dp glass, Voltline navigate FAB → routes).
+
+Remaining differences (data reality, no invented spots):
+- there are no star pins, no user dot and no photo spot card, because the app has no spot data source and no location fix
+  on this screen. The sheet is an honest empty state: "Sem spots nesta zona", plus the secret-spot rule
+  ("Os spots secretos mostram apenas a localização aproximada"). SpotBottomSheet still never shows exact coordinates
+  for secret spots.
+- the map canvas is a neutral dark grid, not terrain. The previous route-map empty state ("A tua primeira sessão desenha
+  este mapa") was route copy and is not used here.
+- there is no re-centre button, because the screen has no location.

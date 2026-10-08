@@ -180,7 +180,7 @@ fun AthleteNavHost(
                 navDeepLink { uriPattern = "fitconnect://app/map" },
             ),
         ) {
-            SportsIntelligenceMapScreen()
+            SportsIntelligenceMapScreen(onOpenRoutes = { navController.navigate(AthleteDest.ROUTES.route) })
         }
         composable(
             AthleteDest.ASCEND.route,

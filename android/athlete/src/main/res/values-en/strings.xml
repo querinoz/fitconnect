@@ -1130,4 +1130,9 @@ HR: %5$s</string>
     <string name="athlete_ascend_resting_hr">Resting HR</string>
     <string name="athlete_ascend_spo2">SpO2</string>
     <string name="athlete_ascend_skin_temp">Skin temp</string>
+    <string name="athlete_map_filters">Clear filters</string>
+    <string name="athlete_map_empty_title">No spots in this area</string>
+    <string name="athlete_map_empty_body">No spots have been published near you yet.</string>
+    <string name="athlete_map_secret_rule">Secret spots only show an approximate location.</string>
+    <string name="athlete_map_explore_routes">Explore routes</string>
 </resources>
