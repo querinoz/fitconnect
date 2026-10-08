@@ -30,7 +30,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GeoEngineTest {
-    private val geo = DefaultGeoContainer()
+    // Exercises the LOCAL_DEMO fixture explicitly; production wiring keeps it off.
+    private val geo = DefaultGeoContainer(seedDemoPlaces = true)
 
     @Test
     fun discoveryFiltersVerifiedCoachesByRadius() {
@@ -176,6 +177,19 @@ class GeoEngineTest {
         val hits = geo.discovery.search(DiscoveryQuery(sportId = SportId.PADEL))
         assertTrue(hits.all { SportId.PADEL in it.place.sportIds })
         assertFalse(hits.isEmpty())
+    }
+
+    @Test
+    fun releaseGeoContainerNeverSeedsDemoPlaces() {
+        val release = DefaultGeoContainer(allowMockLocation = false, seedDemoBookings = false)
+        val center = PlacesCatalog.defaultDevAnchor()
+        assertTrue(release.discovery.search(DiscoveryQuery()).isEmpty())
+        assertTrue(release.discovery.search(DiscoveryQuery(kinds = setOf(PlaceKind.COACH), center = center)).isEmpty())
+        assertTrue(release.nearby.nearby(NearbyQuery(center, radiusKm = 50.0, kinds = PlaceKind.entries.toSet())).isEmpty())
+        PlacesCatalog.places().forEach { fixture ->
+            assertNull(release.discovery.get(fixture.id))
+            assertTrue(release.discovery.search(DiscoveryQuery(text = fixture.name)).isEmpty())
+        }
     }
 
     @Test

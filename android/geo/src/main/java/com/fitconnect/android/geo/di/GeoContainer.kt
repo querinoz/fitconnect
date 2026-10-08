@@ -52,6 +52,8 @@ class DefaultGeoContainer(
     connectivity: ConnectivityMonitor? = null,
     seedDemoBookings: Boolean = true,
     api: (() -> ApiClient)? = null,
+    /** LOCAL_DEMO place fixture ([PlacesCatalog]). Fail-closed: only debug local-auth builds pass true. */
+    seedDemoPlaces: Boolean = false,
 ) : GeoContainer {
     override val offline: GeoOfflineStore = DefaultGeoOfflineStore()
     override val bookingStore: BookingStore = bookingStore
@@ -65,7 +67,10 @@ class DefaultGeoContainer(
         }
     }
     override val maps: MapsEngine = DefaultMapsEngine()
-    override val discovery: DiscoveryEngine = DefaultDiscoveryEngine(offline)
+    override val discovery: DiscoveryEngine = DefaultDiscoveryEngine(
+        offline = offline,
+        seed = if (seedDemoPlaces) PlacesCatalog.places() else emptyList(),
+    )
     override val availability: AvailabilityEngine = DefaultAvailabilityEngine()
     private val resolvedRemote: BookingRemote? = bookingRemote
         ?: api?.let { HttpBookingRemote(it) }

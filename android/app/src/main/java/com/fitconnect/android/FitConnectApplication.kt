@@ -152,6 +152,8 @@ class FitConnectApplication : Application() {
                 connectivity = container.connectivity,
                 // Demo seeds only for local-auth debug builds; never invent remote bookings.
                 seedDemoBookings = BuildConfig.DEBUG && BuildConfig.ALLOW_LOCAL_AUTH,
+                // Named demo coaches/places only for the same debug LOCAL_DEMO builds.
+                seedDemoPlaces = BuildConfig.DEBUG && BuildConfig.ALLOW_LOCAL_AUTH,
             ).also {
                 geoContainerRef = it
                 startupTracer.mark("geo_ready")

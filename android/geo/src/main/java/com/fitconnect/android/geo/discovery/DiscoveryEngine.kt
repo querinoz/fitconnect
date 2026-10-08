@@ -1,6 +1,5 @@
 package com.fitconnect.android.geo.discovery
 
-import com.fitconnect.android.geo.catalog.PlacesCatalog
 import com.fitconnect.android.geo.domain.DiscoveryHit
 import com.fitconnect.android.geo.domain.DiscoveryQuery
 import com.fitconnect.android.geo.domain.Place
@@ -14,9 +13,14 @@ interface DiscoveryEngine {
     fun allKinds(): Set<PlaceKind>
 }
 
+/**
+ * In-memory discovery over [seed]. The bundled [PlacesCatalog] fixture (named coaches,
+ * gyms, athletes) is LOCAL_DEMO data: it is only passed in by debug local-auth builds
+ * (see DefaultGeoContainer.seedDemoPlaces), never by default and never in release.
+ */
 class DefaultDiscoveryEngine(
     private val offline: GeoOfflineStore,
-    seed: List<Place> = PlacesCatalog.places(),
+    seed: List<Place> = emptyList(),
 ) : DiscoveryEngine {
     private val places = seed.associateBy { it.id }.toMutableMap()
 

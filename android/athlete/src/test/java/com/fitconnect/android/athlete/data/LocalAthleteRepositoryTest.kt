@@ -44,7 +44,8 @@ class LocalAthleteRepositoryTest {
         logger = logger,
     )
     private val sports = DefaultSportsContainer()
-    private val geo = DefaultGeoContainer()
+    // LocalAthleteRepository is the LOCAL_DEMO path, so it gets the demo place fixture.
+    private val geo = DefaultGeoContainer(seedDemoPlaces = true)
     private val telemetry = DefaultTelemetryContainer(connectivity)
     private val repo = LocalAthleteRepository(connectivity, offline, sports, geo, telemetry.athleteFacade)
 
