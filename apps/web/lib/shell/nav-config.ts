@@ -40,7 +40,7 @@ export function getShellNavItems(
  * Zenith core screens render their own Canva header (FEED · search capsule · TRAIN ·
  * ASCEND INTELLIGENCE). The global mobile brand header must not stack on top of them.
  */
-export const ZENITH_SCREEN_ROUTES = ["/feed", "/map", "/train", "/dashboard"] as const;
+export const ZENITH_SCREEN_ROUTES = ["/feed", "/map", "/train", "/dashboard", "/ascend"] as const;
 
 export function routeOwnsScreenHeader(pathname: string): boolean {
   return ZENITH_SCREEN_ROUTES.some(

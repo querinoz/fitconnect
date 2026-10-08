@@ -91,6 +91,11 @@ function L(
  */
 export const MENU_ROUTE_EXCLUSIONS: readonly { route: string; reason: string }[] = [
   {
+    route: "/ascend",
+    reason:
+      "Canva ASCEND on every viewport. The menu's Ascend item (/dashboard) shows the same screen on small screens; the Persona radial (Insights) opens /ascend."
+  },
+  {
     route: "/sessions/[id]/room",
     reason: "Live room for one session, opened from /sessions or /coach/sessions."
   },

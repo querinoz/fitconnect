@@ -1779,7 +1779,7 @@ export const pt = {
     logged: "registado",
     estimateTarget: "meta estimada",
     todayOverline: "Hoje",
-    todayContext: "Como você está · o que fazer · o que mudou",
+    todayContext: "Como estás · o que fazer · o que mudou",
     discoverMenu: "Descobrir",
     openDiscovery: "Abrir menu de descoberta",
     closeDiscovery: "Fechar menu",

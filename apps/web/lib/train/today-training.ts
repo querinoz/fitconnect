@@ -1,5 +1,7 @@
 import type { HonestyState, TodayTrainingCard } from "@/lib/sport-intelligence/adaptation-engine";
 import { getSport } from "@/lib/sport-intelligence/sport-registry";
+import type { Lang } from "@/lib/i18n/types";
+import { engineIntensityLabel, engineSportLabel, localizeEngineText } from "@/lib/i18n/engine-text";
 
 /** Shape of GET /api/v1/training/today consumed by Feed / TRAIN surfaces. */
 export type TodayTrainingResponse = {
@@ -21,25 +23,20 @@ export type NextActionView = {
   bars: number[];
 };
 
-const INTENSITY_LABEL: Record<string, string> = {
-  restore: "Restore",
-  recover: "Recover",
-  moderate: "Moderate",
-  high: "Quality",
-  peak: "Peak"
-};
-
 /**
  * Map today's composed session to the Feed "Your next action" card.
  * Returns null when there is no real session — callers show the empty state instead of inventing one.
  */
-export function nextActionFromToday(res: TodayTrainingResponse | null | undefined): NextActionView | null {
+export function nextActionFromToday(
+  res: TodayTrainingResponse | null | undefined,
+  lang: Lang = "en"
+): NextActionView | null {
   const session = res?.today?.session;
   if (!session || !session.title) return null;
 
   let sportLabel: string = session.sportId;
   try {
-    sportLabel = getSport(session.sportId).label;
+    sportLabel = engineSportLabel(session.sportId, lang) ?? getSport(session.sportId).label;
   } catch {
     /* unknown sport id — keep the raw id */
   }
@@ -48,7 +45,7 @@ export function nextActionFromToday(res: TodayTrainingResponse | null | undefine
   if (Number.isFinite(session.durationMin) && session.durationMin > 0) {
     parts.push(`${Math.round(session.durationMin)} min`);
   }
-  const intensity = INTENSITY_LABEL[session.plannedIntensity];
+  const intensity = engineIntensityLabel(session.plannedIntensity, lang);
   if (intensity) parts.push(intensity);
 
   const durations = session.blocks
@@ -63,7 +60,7 @@ export function nextActionFromToday(res: TodayTrainingResponse | null | undefine
   return {
     title,
     meta: parts.join(" · "),
-    insight: why ? why : null,
+    insight: why ? localizeEngineText(why, lang) : null,
     bars
   };
 }

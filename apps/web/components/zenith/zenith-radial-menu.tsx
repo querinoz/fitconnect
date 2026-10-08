@@ -24,7 +24,7 @@ export const ZENITH_RADIAL_ITEMS: ZenithRadialItem[] = [
   { key: "nutrition", href: "/nutrition", icon: ForkKnife },
   { key: "sleep", href: "/recovery", icon: Moon },
   { key: "settings", href: "/settings", icon: Gear },
-  { key: "insights", href: "/insights", icon: ChartBar },
+  { key: "insights", href: "/ascend", icon: ChartBar },
   { key: "recovery", href: "/recovery", icon: Heart }
 ];
 

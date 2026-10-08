@@ -61,3 +61,28 @@ describe("nextActionFromToday", () => {
     expect(view?.bars).toEqual([]);
   });
 });
+
+describe("nextActionFromToday localization", () => {
+  it("localizes sport, intensity and the engine explanation (pt)", async () => {
+    const { nextActionFromToday: build } = await import("./today-training");
+    const view = build(
+      {
+        today: {
+          session: {
+            title: "x",
+            sportId: "GENERAL_FITNESS",
+            durationMin: 16,
+            plannedIntensity: "recover",
+            blocks: [],
+            explanation: { why: "No reliable recovery signal. Showing a catalog session — not an adapted prescription." }
+          }
+        }
+      } as never,
+      "pt"
+    );
+    expect(view?.meta).toBe("Fitness geral · 16 min · Recuperar");
+    expect(view?.insight).toBe(
+      "Sem sinal de recuperação fiável. A mostrar uma sessão do catálogo — não é uma prescrição adaptada."
+    );
+  });
+});

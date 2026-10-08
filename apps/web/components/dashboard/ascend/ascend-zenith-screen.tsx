@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Award, Bell, Brain, Watch } from "lucide-react";
+import { ArrowRight, Brain, Medal, Sparkle, Watch } from "@phosphor-icons/react";
 import { ZenithRing } from "@/components/elite-os/zenith-ring";
 import { ZenithSectionHeader } from "@/components/elite-os/zenith-section";
 import type { MetricAvailability } from "@/components/elite-os/zenith-metric";
-import { useLocale, useT } from "@/lib/i18n-provider";
-import { shellGreeting } from "@/lib/shell/nav-config";
+import { useLanguage, useT } from "@/lib/i18n-provider";
+import { localizeEngineText } from "@/lib/i18n/engine-text";
+import { ascendCopy, type AscendCopy } from "./ascend-copy";
 import { dailyIntake, type IntakeLogEntry } from "@/lib/nutrition/daily-intake";
 import { useTodayTraining } from "@/lib/train/use-today-training";
 import { cn } from "@/lib/utils";
@@ -65,7 +66,19 @@ function humanize(id: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-function Vital({ label, value, unit, status }: { label: string; value: string | null; unit?: string; status: MetricAvailability }) {
+function Vital({
+  label,
+  value,
+  unit,
+  status,
+  copy
+}: {
+  label: string;
+  value: string | null;
+  unit?: string;
+  status: MetricAvailability;
+  copy: AscendCopy;
+}) {
   return (
     <div className="zenith-card min-w-0 px-2.5 py-3 text-center" data-zenith-metric={status}>
       <p className="truncate text-[10px] text-white/50">{label}</p>
@@ -75,8 +88,8 @@ function Vital({ label, value, unit, status }: { label: string; value: string | 
           {unit ? <span className="ml-0.5 text-[10px] font-medium text-white/50">{unit}</span> : null}
         </p>
       ) : (
-        <p className="mt-1.5 truncate text-[9px] font-semibold uppercase tracking-wide text-white/35">
-          {status === "NOT_CONNECTED" ? "Not connected" : status.toLowerCase()}
+        <p className="mt-1.5 line-clamp-2 text-[9px] font-semibold uppercase leading-tight tracking-wide text-white/35">
+          {status === "NOT_CONNECTED" ? copy.notConnected : status === "UNAVAILABLE" ? copy.unavailable : copy.noData}
         </p>
       )}
     </div>
@@ -108,7 +121,8 @@ function MacroRow({ label, logged, target, tone }: { label: string; logged: numb
  */
 export function AscendZenithScreen() {
   const t = useT();
-  const { mobileApp, dashboard, nav } = useLocale();
+  const { lang } = useLanguage();
+  const copy = ascendCopy(lang);
   const readiness = useJson<ReadinessPayload>("/api/v1/readiness");
   const today = useTodayTraining();
   const sport = today.status === "AVAILABLE" ? today.data.today.sportId : null;
@@ -130,7 +144,9 @@ export function AscendZenithScreen() {
   const kcalTarget = tg?.kcal ?? null;
 
   const insight =
-    today.status === "AVAILABLE" ? today.data.today.session.explanation?.why?.trim() || null : null;
+    today.status === "AVAILABLE"
+      ? localizeEngineText(today.data.today.session.explanation?.why?.trim() || "", lang) || null
+      : null;
   const confidence = today.status === "AVAILABLE" ? today.data.today.session.explanation?.confidence : null;
 
   const badges = progression.status === "AVAILABLE" ? progression.data.progression?.badges ?? [] : [];
@@ -139,22 +155,23 @@ export function AscendZenithScreen() {
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-10 pt-3" data-zenith-screen="ascend">
-      <header className="space-y-1" data-testid="today_editorial_header">
-        <div className="flex min-h-11 items-center justify-between gap-3">
-          <p className="zenith-section-label">{t("zenith", "todayOverline")}</p>
-          <Link
-            href="/notifications"
-            aria-label={t("zenith", "notifications")}
-            className="flex size-11 items-center justify-center rounded-full text-white/70 hover:text-white"
-          >
-            <Bell className="h-5 w-5" aria-hidden />
-          </Link>
+      {/* Canva 01 ASCEND · INTELLIGENCE header. */}
+      <header className="flex items-start justify-between gap-3" data-testid="ascend_header">
+        <div>
+          <h1 className="font-display text-[1.375rem] font-bold uppercase leading-none tracking-[0.04em] text-white">
+            {t("zenith", "ascendTitle")}
+          </h1>
+          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55">
+            {t("zenith", "ascendSubtitle")}
+          </p>
         </div>
-        <h1 className="font-display text-[1.375rem] font-bold leading-tight text-white">
-          {mobileApp.header.athleteEyebrow}
-        </h1>
-        <p className="text-base text-white/90">{shellGreeting(dashboard.os)}</p>
-        <p className="text-sm text-eos-voltline">{t("zenith", "todayContext")}</p>
+        <Link
+          href="/insights"
+          aria-label={copy.openInsights}
+          className="-mr-2 -mt-1 flex size-11 items-center justify-center rounded-full text-white/85 hover:text-eos-voltline"
+        >
+          <Sparkle size={22} weight="fill" aria-hidden />
+        </Link>
       </header>
 
       <section className="space-y-2" data-testid="ascend-glance">
@@ -179,24 +196,12 @@ export function AscendZenithScreen() {
         </div>
       </section>
 
-      <div className="grid grid-cols-2 gap-2" data-testid="ascend-actions">
-        <Link href="/train" className="zenith-btn-primary">
-          {t("zenith", "trainTitle")}
-        </Link>
-        <Link href="/nutrition" className="zenith-chip min-h-12 justify-center text-sm">
-          {t("zenith", "nutrition")}
-        </Link>
-        <Link href="/programs" className="zenith-chip col-span-2 min-h-12 justify-center text-sm">
-          {nav.programs}
-        </Link>
-      </div>
-
       <section className="space-y-2" data-testid="ascend-insight">
         <ZenithSectionHeader label={t("zenith", "aiInsight")} />
         <div className="zenith-card space-y-3 p-4">
           <div className="flex items-start gap-3">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-eos-telemetry">
-              <Brain className="h-5 w-5" aria-hidden />
+              <Brain size={20} aria-hidden />
             </span>
             <p className="text-sm leading-relaxed text-white/85">
               {today.status === "LOADING" ? "…" : insight ?? t("zenith", "insightEmpty")}
@@ -205,11 +210,11 @@ export function AscendZenithScreen() {
           <div className="flex items-center justify-between gap-3">
             <Link href="/train" className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-white/70 hover:text-eos-voltline">
               {t("zenith", "viewRecommendation")}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              <ArrowRight size={14} aria-hidden />
             </Link>
             {confidence ? (
               <span className="text-[10px] font-semibold uppercase tracking-wide text-white/40">
-                Confidence · {confidence}
+                {copy.confidence(confidence)}
               </span>
             ) : null}
           </div>
@@ -254,7 +259,7 @@ export function AscendZenithScreen() {
             {badges.slice(0, 4).map((b) => (
               <li key={b} className="zenith-card flex flex-col items-center gap-1.5 px-1.5 py-3 text-center">
                 <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-eos-voltline/30 to-eos-iris/30 text-eos-voltline">
-                  <Award className="h-5 w-5" aria-hidden />
+                  <Medal size={20} aria-hidden />
                 </span>
                 <span className="line-clamp-2 text-[10px] leading-tight text-white/75">{humanize(b)}</span>
               </li>
@@ -262,7 +267,7 @@ export function AscendZenithScreen() {
           </ul>
         ) : (
           <p className="zenith-card p-4 text-sm text-white/55">
-            {progression.status === "UNAVAILABLE" ? "Progression is unavailable right now." : t("zenith", "achievementsEmpty")}
+            {progression.status === "UNAVAILABLE" ? copy.progressionUnavailable : t("zenith", "achievementsEmpty")}
           </p>
         )}
       </section>
@@ -274,7 +279,7 @@ export function AscendZenithScreen() {
         />
         <div className="zenith-card flex items-center gap-3 p-4">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white/70">
-            <Watch className="h-5 w-5" aria-hidden />
+            <Watch size={20} aria-hidden />
           </span>
           {liveDevices.length > 0 ? (
             <div className="min-w-0">
@@ -285,7 +290,7 @@ export function AscendZenithScreen() {
             </div>
           ) : (
             <p className="text-sm text-white/55">
-              {devices.status === "UNAVAILABLE" ? "Device status unavailable." : t("zenith", "noDevices")}
+              {devices.status === "UNAVAILABLE" ? copy.devicesUnavailable : t("zenith", "noDevices")}
             </p>
           )}
         </div>
@@ -295,15 +300,17 @@ export function AscendZenithScreen() {
             value={r?.hrvMs != null ? String(Math.round(r.hrvMs)) : null}
             unit="ms"
             status={r?.hrvMs != null ? "AVAILABLE" : liveDevices.length ? "MISSING" : "NOT_CONNECTED"}
+            copy={copy}
           />
           <Vital
             label={t("zenith", "restingHr")}
             value={r?.restingHrBpm != null ? String(Math.round(r.restingHrBpm)) : null}
             unit="bpm"
             status={r?.restingHrBpm != null ? "AVAILABLE" : liveDevices.length ? "MISSING" : "NOT_CONNECTED"}
+            copy={copy}
           />
-          <Vital label={t("zenith", "spo2")} value={null} status="NOT_CONNECTED" />
-          <Vital label={t("zenith", "skinTemp")} value={null} status="NOT_CONNECTED" />
+          <Vital label={t("zenith", "spo2")} value={null} status="NOT_CONNECTED" copy={copy} />
+          <Vital label={t("zenith", "skinTemp")} value={null} status="NOT_CONNECTED" copy={copy} />
         </div>
       </section>
     </div>

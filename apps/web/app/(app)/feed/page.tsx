@@ -24,7 +24,7 @@ function FeedScreen() {
   const { lang } = useLanguage();
   const user = useAuthStore((s) => s.user);
   const today = useTodayTraining();
-  const action = today.status === "AVAILABLE" ? nextActionFromToday(today.data) : null;
+  const action = today.status === "AVAILABLE" ? nextActionFromToday(today.data, lang) : null;
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (

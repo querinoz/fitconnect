@@ -3,6 +3,7 @@
 export const ATHLETE_APP_PREFIXES = [
   "/dashboard",
   "/insights",
+  "/ascend",
   "/achievements",
   "/feed",
   "/sessions",

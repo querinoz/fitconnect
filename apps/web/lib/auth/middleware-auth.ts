@@ -8,6 +8,7 @@ export const PROTECTED_PREFIXES = [
   "/settings",
   "/admin",
   "/insights",
+  "/ascend",
   "/achievements",
   "/feed",
   "/map",
