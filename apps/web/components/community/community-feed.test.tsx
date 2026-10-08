@@ -5,6 +5,7 @@ import { en } from "@/lib/i18n/locales/en";
 import { CommunityFeed } from "./community-feed";
 
 vi.mock("@/lib/i18n-provider", () => ({
+  useLanguage: () => ({ lang: "en", setLang: vi.fn() }),
   useT: () => (group: string, key: string) =>
     (en as unknown as Record<string, Record<string, string>>)[group]?.[key] ?? `${group}.${key}`
 }));

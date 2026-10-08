@@ -2,65 +2,73 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Bell, Search } from "lucide-react";
+import { Bell, UsersThree } from "@phosphor-icons/react";
 import { AuthGate } from "@/components/auth-gate";
-import { BrandLockup } from "@/components/brand/brand-lockup";
+import { feedCopy } from "@/components/community/feed-copy";
 import { COMPOSE_EVENT, CommunityFeed } from "@/components/community/community-feed";
 import { FeedDiscoverySheet } from "@/components/community/feed-discovery-sheet";
 import { FeedNextAction } from "@/components/community/feed-next-action";
 import { FeedStoriesRow } from "@/components/community/feed-stories-row";
 import { useAuthStore } from "@/lib/auth-store";
-import { useT } from "@/lib/i18n-provider";
+import { useLanguage, useT } from "@/lib/i18n-provider";
 import { nextActionFromToday } from "@/lib/train/today-training";
 import { useTodayTraining } from "@/lib/train/use-today-training";
 
+function initials(name?: string | null) {
+  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  return parts.slice(0, 2).map((p) => p[0]!.toUpperCase()).join("") || "FC";
+}
+
 function FeedScreen() {
   const t = useT();
+  const { lang } = useLanguage();
   const user = useAuthStore((s) => s.user);
   const today = useTodayTraining();
   const action = today.status === "AVAILABLE" ? nextActionFromToday(today.data) : null;
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="relative mx-auto w-full max-w-2xl pb-8" data-zenith-screen="feed">
-      <header
-        className="flex min-h-12 items-center justify-between gap-2 px-3 py-1"
-        data-testid="feed_masthead"
-      >
-        <Link href="/profile" aria-label="FitConnect" className="min-w-0">
-          <BrandLockup layout="inline" logoSize={26} textSize={18} />
+    <div className="relative mx-auto w-full max-w-2xl pb-6" data-zenith-screen="feed">
+      {/* Canva 01 FEED header: avatar, FEED, discover, notifications. */}
+      <header className="flex h-12 items-center gap-2.5 px-4" data-testid="feed_masthead">
+        <Link
+          href="/profile"
+          aria-label={user?.name ?? t("zenith", "you")}
+          className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-[#1a2232] text-[12px] font-bold text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+          data-testid="feed_avatar"
+        >
+          {initials(user?.name)}
         </Link>
-        <h1 className="sr-only">{t("zenith", "feedTitle")}</h1>
-        <div className="flex items-center">
-          <Link
-            href="/coaches"
-            aria-label={t("discover", "search")}
-            data-testid="feed_search"
-            className="flex size-11 items-center justify-center rounded-full text-white/70 hover:text-white"
-          >
-            <Search className="h-5 w-5" aria-hidden />
-          </Link>
-          <Link
-            href="/notifications"
-            aria-label={t("zenith", "notifications")}
-            className="flex size-11 items-center justify-center rounded-full text-white/70 hover:text-white"
-          >
-            <Bell className="h-5 w-5" aria-hidden />
-          </Link>
-        </div>
+        <h1 className="flex-1 text-[15px] font-bold uppercase tracking-[0.08em] text-white">{t("zenith", "feedTitle")}</h1>
+        <Link
+          href="/coaches"
+          aria-label={feedCopy(lang).discover}
+          data-testid="feed_search"
+          className="-mr-1 flex size-10 items-center justify-center rounded-full text-white/80 hover:text-white"
+        >
+          <UsersThree size={22} aria-hidden />
+        </Link>
+        <Link
+          href="/notifications"
+          aria-label={t("zenith", "notifications")}
+          className="-mr-2 flex size-10 items-center justify-center rounded-full text-white/80 hover:text-white"
+        >
+          <Bell size={22} aria-hidden />
+        </Link>
       </header>
 
-      <div className="px-4">
+      <div className="px-4 pt-1">
         <FeedStoriesRow
           viewerName={user?.name}
           onAddStory={() => window.dispatchEvent(new Event(COMPOSE_EVENT))}
         />
       </div>
-      <div className="mx-4 mt-2 border-t border-white/15" />
 
-      <div className="space-y-4 px-4 pt-3">
-        <CommunityFeed filteredIds={null} />
-        <FeedNextAction action={action} loading={today.status === "LOADING"} />
+      <div className="px-4 pt-3">
+        <CommunityFeed
+          filteredIds={null}
+          afterFirst={<FeedNextAction action={action} loading={today.status === "LOADING"} />}
+        />
       </div>
 
       <button

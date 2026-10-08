@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Plus } from "@phosphor-icons/react";
 import { ZenithSectionHeader } from "@/components/elite-os/zenith-section";
 import { useT } from "@/lib/i18n-provider";
 import { cn } from "@/lib/utils";
@@ -60,7 +60,7 @@ export function FeedStoriesRow({
         action={{ label: t("zenith", "viewAll"), href: "/community" }}
       />
       <ul className="-mx-4 flex gap-3.5 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <li className="flex w-[3.75rem] shrink-0 flex-col items-center gap-1.5">
+        <li className="flex w-16 shrink-0 flex-col items-center gap-1.5">
           <button
             type="button"
             onClick={onAddStory}
@@ -68,9 +68,9 @@ export function FeedStoriesRow({
             aria-label={t("zenith", "addStory")}
             data-testid="feed-story-add"
           >
-            <Plus className="h-5 w-5" aria-hidden />
+            <Plus size={20} aria-hidden />
           </button>
-          <span className="w-full truncate text-center text-[11px] text-white/55">{t("zenith", "addStory")}</span>
+          <span className="line-clamp-2 w-full text-center text-[11px] leading-tight text-white/55">{t("zenith", "addStory")}</span>
         </li>
         {items.map((s) => {
           const avatar = (
@@ -95,7 +95,7 @@ export function FeedStoriesRow({
             </span>
           );
           return (
-            <li key={s.id} className="flex w-[3.75rem] shrink-0 flex-col items-center gap-1.5">
+            <li key={s.id} className="flex w-16 shrink-0 flex-col items-center gap-1.5">
               {s.href ? (
                 <Link href={s.href} className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eos-voltline">
                   {avatar}
@@ -103,7 +103,7 @@ export function FeedStoriesRow({
               ) : (
                 avatar
               )}
-              <span className="w-full truncate text-center text-[11px] text-white/55">{s.label}</span>
+              <span className="line-clamp-2 w-full text-center text-[11px] leading-tight text-white/55">{s.label}</span>
             </li>
           );
         })}

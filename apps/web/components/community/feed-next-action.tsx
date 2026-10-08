@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Play, Target } from "lucide-react";
+import { Play, Target } from "@phosphor-icons/react";
 import { ZenithSectionHeader } from "@/components/elite-os/zenith-section";
 import { useT } from "@/lib/i18n-provider";
 import type { NextActionView } from "@/lib/train/today-training";
@@ -40,11 +40,11 @@ export function FeedNextAction({ action = null, loading = false, href = "/train"
       ) : available && action ? (
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1">
-            <h3 className="truncate text-lg font-bold text-white">{action.title}</h3>
-            <p className="text-sm text-white/55">{action.meta}</p>
+            <h3 className="truncate text-[17px] font-bold leading-tight text-white">{action.title}</h3>
+            <p className="text-[12px] text-white/60">{action.meta}</p>
             {action.insight ? (
-              <p className="flex items-start gap-1.5 pt-1 text-xs text-white/70">
-                <Target className="mt-px h-3.5 w-3.5 shrink-0 text-eos-voltline" aria-hidden />
+              <p className="flex items-start gap-1.5 pt-1.5 text-[12px] text-white/75">
+                <Target size={14} weight="bold" className="mt-px shrink-0 text-eos-voltline" aria-hidden />
                 <span className="line-clamp-2">{action.insight}</span>
               </p>
             ) : null}
@@ -70,7 +70,7 @@ export function FeedNextAction({ action = null, loading = false, href = "/train"
         className="zenith-btn-primary w-full gap-2"
         data-testid="feed-next-action-cta"
       >
-        {available ? <Play className="h-4 w-4 fill-current" aria-hidden /> : null}
+        {available ? <Play size={16} weight="fill" aria-hidden /> : null}
         {available ? t("zenith", "startWorkout") : t("zenith", "openTrain")}
       </Link>
     </section>

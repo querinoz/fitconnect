@@ -4,6 +4,7 @@ import { en } from "@/lib/i18n/locales/en";
 import CommunityPage from "@/app/(marketing)/community/page";
 
 vi.mock("@/lib/i18n-provider", () => ({
+  useLanguage: () => ({ lang: "en", setLang: vi.fn() }),
   useLocale: () => en,
   useT: () => (group: string, key: string) => {
     const table = (en as unknown as Record<string, Record<string, unknown>>)[group];

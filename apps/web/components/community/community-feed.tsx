@@ -1,12 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { CommunityPost, Sport } from "@/lib/data";
 import { publicCommunityAuthorName, publicCommunityAvatar } from "@/lib/community/public-author";
 import { useChannel } from "@/lib/realtime/use-channel";
 import { Button } from "@/components/ui/button";
-import { useT } from "@/lib/i18n-provider";
-import { MessageCircle, Share2, Flag, PenLine } from "lucide-react";
+import { useLanguage, useT } from "@/lib/i18n-provider";
+import { PenLine } from "lucide-react";
+import { ChatCircle, DotsThreeVertical, Flag, ShareNetwork } from "@phosphor-icons/react";
+import { SportIcon } from "@/components/zenith/sport-icon";
+import { feedCopy, localizeAgo, localizePostKind, localizeSport } from "./feed-copy";
 
 /** Dispatch on window to open the Feed composer (e.g. from the Stories "Add" button). */
 export const COMPOSE_EVENT = "fitconnect:community-compose";
@@ -44,8 +47,11 @@ export function CommunityFeed({
   filteredIds: _sampleIds = null,
   textQuery = "",
   kindFilter = "all",
-  sportFilter = "All"
+  sportFilter = "All",
+  afterFirst
 }: {
+  /** Rendered after the first post (Canva FEED: one activity, then YOUR NEXT ACTION). */
+  afterFirst?: ReactNode;
   /**
    * Accepted so existing callers keep compiling. Sample-id allowlists used to
    * hide real database posts; they are ignored.
@@ -56,6 +62,9 @@ export function CommunityFeed({
   sportFilter?: string;
 }) {
   void _sampleIds;
+  const { lang } = useLanguage();
+  const copy = feedCopy(lang);
+  const [menuFor, setMenuFor] = useState<string | null>(null);
   const [posts, setPosts] = useState<FeedPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -271,10 +280,10 @@ export function CommunityFeed({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {offline ? (
         <p role="status" className="text-sm text-eos-recovery">
-          Offline — new posts, comments, and reactions will not publish.
+          {copy.offline}
         </p>
       ) : null}
       {composerOpen ? (
@@ -288,7 +297,7 @@ export function CommunityFeed({
                 aria-pressed={kind === k}
                 className="zenith-chip min-h-8 px-3 text-[11px] uppercase"
               >
-                {k}
+                {localizePostKind(k, lang)}
               </button>
             ))}
           </div>
@@ -306,7 +315,7 @@ export function CommunityFeed({
               Strava activities never appear here. Failed posts are not shown as published.
             </p>
             <Button type="button" size="sm" onClick={() => void publish()} disabled={!draft.trim() || offline}>
-              Post to feed
+              {copy.postToFeed}
             </Button>
           </div>
           {postError ? (
@@ -323,22 +332,20 @@ export function CommunityFeed({
       ) : null}
 
       {loading ? (
-        <p className="text-sm text-white/45" role="status">Loading community feed…</p>
+        <p className="text-sm text-white/45" role="status">{copy.loading}</p>
       ) : null}
 
       {error ? (
         <section className="zenith-card space-y-1.5 p-4" data-testid="feed-state" data-state="UNAVAILABLE">
-          <p className="font-semibold text-white">Feed unavailable</p>
+          <p className="font-semibold text-white">{copy.unavailableTitle}</p>
           <p className="text-sm text-white/55">{error}</p>
         </section>
       ) : null}
 
       {!loading && !error && visible.length === 0 ? (
         <section className="zenith-card space-y-1.5 p-4" data-testid="feed-state" data-state="EMPTY">
-          <p className="font-semibold text-white">Your squad is quiet</p>
-          <p className="text-sm text-white/55">
-            Post a check-in to start the Feed. Training metrics live on Dashboard — never here.
-          </p>
+          <p className="font-semibold text-white">{copy.emptyTitle}</p>
+          <p className="text-sm text-white/55">{copy.emptyBody}</p>
           {!composerOpen ? (
             <button
               type="button"
@@ -356,20 +363,20 @@ export function CommunityFeed({
         </section>
       ) : null}
 
-      {visible.map((post) => {
+      {visible.length === 0 && !loading ? afterFirst : null}
+      {visible.map((post, index) => {
         const total = Object.values(post.reactions).reduce((acc, n) => acc + n, 0);
         const authorName = publicCommunityAuthorName({ requestedName: post.author.name });
         const avatar = publicCommunityAvatar(post.author.avatar);
+        const menuOpen = menuFor === post.id;
         return (
-          <article key={post.id} className="zenith-card space-y-2.5 overflow-hidden p-4 pb-1" data-testid="feed-post">
-            <header className="flex items-center gap-3">
+          <Fragment key={post.id}>
+          {/* Canva 01 activity card: author row, title, stats, full-bleed media, kudos footer. */}
+          <article className="zenith-card overflow-hidden" data-testid="feed-post">
+            <header className="flex items-center gap-3 px-4 pt-3.5">
               {avatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={avatar}
-                  alt=""
-                  className="h-10 w-10 rounded-full object-cover ring-2 ring-white/15"
-                />
+                <img src={avatar} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />
               ) : (
                 <span
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-semibold text-white/70"
@@ -379,25 +386,73 @@ export function CommunityFeed({
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[15px] font-semibold text-white">{authorName}</p>
-                <p className="truncate text-xs text-white/50">
-                  {post.author.sport} · {post.ago}
+                <p className="truncate text-[14px] font-semibold leading-tight text-white">{authorName}</p>
+                <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-white/55">
+                  <SportIcon sport={post.author.sport} size={12} className="shrink-0 text-eos-voltline" />
+                  <span className="truncate">
+                    {localizeSport(post.author.sport, lang)} · {localizeAgo(post.ago, lang)} · {localizePostKind(post.kind, lang)}
+                  </span>
                 </p>
               </div>
-              <span className="zenith-chip min-h-6 px-2.5 text-[10px] uppercase tracking-wide">{post.kind}</span>
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-label={copy.moreOptions}
+                  aria-haspopup="menu"
+                  aria-expanded={menuOpen}
+                  data-testid="feed-post-menu"
+                  onClick={() => setMenuFor(menuOpen ? null : post.id)}
+                  className="-mr-2 flex size-10 items-center justify-center rounded-full text-white/70 hover:text-white"
+                >
+                  <DotsThreeVertical size={20} weight="bold" aria-hidden />
+                </button>
+                {menuOpen ? (
+                  <div
+                    role="menu"
+                    className="absolute right-0 top-10 z-20 min-w-40 overflow-hidden rounded-2xl bg-[#121826] py-1 shadow-xl ring-1 ring-white/10"
+                  >
+                    <button
+                      type="button"
+                      role="menuitem"
+                      aria-label={copy.share}
+                      className="flex min-h-11 w-full items-center gap-2.5 px-4 text-left text-[13px] text-white/85 hover:bg-white/5"
+                      onClick={() => {
+                        setMenuFor(null);
+                        void share(post);
+                      }}
+                    >
+                      <ShareNetwork size={16} aria-hidden />
+                      {copy.share}
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      aria-label={copy.report}
+                      className="flex min-h-11 w-full items-center gap-2.5 px-4 text-left text-[13px] text-white/85 hover:bg-white/5 hover:text-eos-alert"
+                      onClick={() => {
+                        setMenuFor(null);
+                        void report(post.id);
+                      }}
+                    >
+                      <Flag size={16} aria-hidden />
+                      {copy.report}
+                    </button>
+                  </div>
+                ) : null}
+              </div>
             </header>
-            <p className="line-clamp-3 text-base font-semibold leading-snug text-white">{post.text}</p>
-            {post.highlight && !post.imageUrl ? (
-              <div className="flex items-baseline gap-2">
-                <span className="font-display text-[1.375rem] font-bold tabular-nums text-white">
+            <p className="line-clamp-2 px-4 pt-2.5 text-[15px] font-bold leading-snug text-white">{post.text}</p>
+            {post.highlight ? (
+              <div className="flex items-baseline gap-1.5 px-4 pt-2" data-testid="feed-post-stat">
+                <span className="font-display text-[18px] font-bold tabular-nums leading-none text-white">
                   {post.highlight.value}
                 </span>
-                <span className="text-xs text-white/50">{post.highlight.label}</span>
+                <span className="text-[11px] text-white/55">{post.highlight.label}</span>
               </div>
             ) : null}
             {post.imageUrl ? (
-              // Canva activity media slot: full-bleed inside the card, 16:10, cover crop, floor gradients.
-              <div className="relative -mx-4 aspect-[19/10] overflow-hidden" data-testid="feed-post-media">
+              // Canva activity media slot: full-bleed inside the card, cover crop, floor gradient.
+              <div className="relative mt-3 h-[204px] overflow-hidden" data-testid="feed-post-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={post.imageUrl}
@@ -407,64 +462,52 @@ export function CommunityFeed({
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-eos-carbon/80 via-transparent to-eos-carbon/80"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0F141F]"
                   aria-hidden
                 />
-                {post.highlight ? (
-                  <div className="absolute left-4 top-3 flex flex-col">
-                    <span className="font-display text-[1.375rem] font-bold tabular-nums leading-tight text-white">
-                      {post.highlight.value}
-                    </span>
-                    <span className="text-[11px] text-white/60">{post.highlight.label}</span>
-                  </div>
-                ) : null}
               </div>
             ) : null}
-            <footer className="flex items-center gap-1.5 text-xs text-white/60">
-              {["🔥", "💪", "👏"].map((emoji) => (
-                <button
-                  key={emoji}
-                  type="button"
-                  onClick={() => void react(post.id, emoji)}
-                  aria-label={`React ${emoji}, ${post.reactions[emoji] ?? 0}`}
-                  className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 hover:text-white"
-                >
-                  <span aria-hidden>{emoji}</span>
-                  <span className="tabular-nums">{post.reactions[emoji] ?? 0}</span>
-                </button>
-              ))}
-              <span className="sr-only">{total} reactions</span>
+            <footer className="flex items-center gap-2 px-3 pb-1 pt-1.5 text-[12px] text-white/65">
+              <div className="flex items-center -space-x-1.5" role="group" aria-label={copy.kudos(total)}>
+                {["🔥", "💪", "👏"].map((emoji) => (
+                  <button
+                    key={emoji}
+                    type="button"
+                    onClick={() => void react(post.id, emoji)}
+                    aria-label={copy.react(emoji, post.reactions[emoji] ?? 0)}
+                    className="relative grid size-11 place-items-center"
+                  >
+                    <span
+                      aria-hidden
+                      className="grid size-7 place-items-center rounded-full bg-[#1A2131] text-[13px] ring-2 ring-[#0F141F]"
+                    >
+                      {emoji}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <span className="tabular-nums" aria-hidden>
+                {copy.kudos(total)}
+              </span>
               <span className="flex-1" />
               <button
                 type="button"
                 aria-expanded={Boolean(openComments[post.id])}
                 aria-controls={`comments-${post.id}`}
-                aria-label={`Comments (${post.comments})`}
+                aria-label={copy.comments(post.comments)}
                 onClick={() => setOpenComments((prev) => ({ ...prev, [post.id]: !prev[post.id] }))}
-                className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 hover:text-white"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 hover:text-white"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden />
+                <ChatCircle size={18} aria-hidden />
                 <span className="tabular-nums">{post.comments}</span>
               </button>
-              <button
-                type="button"
-                aria-label="Share"
-                className="flex size-11 items-center justify-center rounded-full hover:text-white"
-                onClick={() => void share(post)}
-              >
-                <Share2 className="h-4 w-4" aria-hidden />
-              </button>
-              <button
-                type="button"
-                aria-label="Report"
-                className="flex size-11 items-center justify-center rounded-full hover:text-eos-alert"
-                onClick={() => void report(post.id)}
-              >
-                <Flag className="h-4 w-4" aria-hidden />
-              </button>
             </footer>
-            <CommentsThread postId={post.id} open={Boolean(openComments[post.id])} />
+            <div className="px-4">
+              <CommentsThread postId={post.id} open={Boolean(openComments[post.id])} />
+            </div>
           </article>
+          {index === 0 ? afterFirst : null}
+          </Fragment>
         );
       })}
     </div>
