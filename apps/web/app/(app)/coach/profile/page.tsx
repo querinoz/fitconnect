@@ -45,7 +45,6 @@ export default function CoachProfilePlaceholderPage() {
         <ProfileTabPanel
           isCoach
           name={user?.name ?? "Coach"}
-          subtitle="Verified specialist"
           streakDays={0}
           readinessScore={null}
           extra={

@@ -559,11 +559,14 @@ export type StitchProfileScreenProps = {
   isCoach?: boolean;
   showSettings?: boolean;
   preview?: boolean;
+  /** Real sport · city from the user's profile. Empty shows an empty state, never a sample. */
+  identityLine?: string | null;
 };
 
 export function StitchProfileScreen({
   name,
   subtitle,
+  identityLine,
   streakDays,
   readinessScore,
   isCoach = false,
@@ -574,7 +577,13 @@ export function StitchProfileScreen({
   const scoreValue =
     readinessScore != null && Number.isFinite(readinessScore)
       ? String(readinessScore)
-      : "NOT_CONNECTED";
+      : p.scoreUnavailable;
+  // The sample role ("Hybrid athlete · Lisbon") is only for the marketing preview.
+  const identity = preview
+    ? isCoach
+      ? p.coachRole
+      : p.athleteRole
+    : identityLine?.trim() || null;
 
   return (
     <StitchScreenMotion>
@@ -596,8 +605,16 @@ export function StitchProfileScreen({
               <UserRound className="h-10 w-10" aria-hidden />
             </span>
             <p className="mt-3 font-display text-xl font-bold text-white">{name}</p>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-eos-voltline">
-              {isCoach ? p.coachRole : p.athleteRole}
+            <p
+              className={
+                identity
+                  ? "text-[11px] font-semibold uppercase tracking-[0.14em] text-eos-voltline"
+                  : "text-xs text-white/60"
+              }
+              data-testid="profile_identity"
+              data-empty={identity ? "false" : "true"}
+            >
+              {identity ?? p.identityEmpty}
             </p>
             {subtitle ? <p className="mt-1 text-center text-xs text-white/55">{subtitle}</p> : null}
           </div>

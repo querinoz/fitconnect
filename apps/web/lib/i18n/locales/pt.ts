@@ -447,6 +447,8 @@ export const pt = {
       coachKicker: "Perfil de coach",
       athleteName: "Inês Martins",
       coachName: "Diego Alvarez",
+      identityEmpty: "Desporto e cidade por definir",
+      fallbackName: "Tu",
       athleteRole: "Atleta híbrido · Lisboa",
       coachRole: "Coach de força · Madrid",
       streak: "Série",

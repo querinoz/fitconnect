@@ -448,6 +448,8 @@ export const en: Dict = {
       coachKicker: "Coach profile",
       athleteName: "Inês Martins",
       coachName: "Diego Alvarez",
+      identityEmpty: "Sport and city not set yet",
+      fallbackName: "You",
       athleteRole: "Hybrid athlete · Lisbon",
       coachRole: "Strength coach · Madrid",
       streak: "Streak",

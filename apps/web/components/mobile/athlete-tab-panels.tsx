@@ -116,10 +116,12 @@ export function ProfileTabPanel({
   readinessScore = null,
   isCoach = false,
   showSettings = true,
+  identityLine,
   extra
 }: {
   name: string;
   subtitle?: string;
+  identityLine?: string | null;
   streakDays?: number;
   readinessScore?: number | null;
   isCoach?: boolean;
@@ -135,6 +137,7 @@ export function ProfileTabPanel({
         readinessScore={readinessScore}
         isCoach={isCoach}
         showSettings={showSettings}
+        identityLine={identityLine}
       />
       {extra}
     </div>

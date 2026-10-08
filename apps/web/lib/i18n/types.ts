@@ -455,6 +455,8 @@ export type Dict = {
       streak: string;
       score: string;
       scoreUnavailable: string;
+      identityEmpty: string;
+      fallbackName: string;
     };
     appearance: {
       title: string;

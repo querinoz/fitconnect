@@ -11,19 +11,22 @@ import { useAuthStore } from "@/lib/auth-store";
 import { resolveDashboardAthleteId } from "@/lib/dashboard/resolve-scope";
 import { selectAthlete, useDashboardStore } from "@/lib/dashboard-store";
 import { useStitchMobile } from "@/lib/hooks/use-media-query";
+import { useLocale } from "@/lib/i18n-provider";
 
 export default function AthleteProfilePage() {
   const user = useAuthStore((s) => s.user);
   const athleteId = resolveDashboardAthleteId(user);
   const athlete = useDashboardStore((s) => selectAthlete(s, athleteId));
   const stitchMobile = useStitchMobile();
+  const copy = useLocale().mobileApp.profile;
+  const sports = athlete?.sports?.filter(Boolean) ?? [];
 
   return (
     <AuthGate roles={["athlete", "admin"]}>
       <div className="mx-auto w-full max-w-2xl px-4 pb-8 pt-3">
       <ProfileTabPanel
-        name={user?.name ?? athlete?.name ?? "You"}
-        subtitle={athlete ? athlete.sports.join(" · ") : "Athlete profile"}
+        name={user?.name ?? athlete?.name ?? copy.fallbackName}
+        identityLine={sports.length ? sports.join(" · ") : null}
         streakDays={(athlete?.streakWeeks ?? 0) * 7}
         readinessScore={athlete?.readiness ?? null}
         extra={
