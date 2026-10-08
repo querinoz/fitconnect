@@ -137,6 +137,13 @@ class LocalAuthRepository(
 
     override suspend fun restoreSession(): AppResult<SessionSnapshot> {
         val snap = sessionStore.snapshot()
+        if (isLegacyIdentitylessSession(snap)) {
+            // Created before the demo email was stored: the app cannot know who this is, so screens fell
+            // back to placeholder names ("Coach"). Ask for a fresh sign-in instead of guessing an identity.
+            logger.i("AuthRepository", "local demo session without stored identity; signing out")
+            logout()
+            return AuthErrorMapper.err(AppError.AuthKind.UNAUTHENTICATED)
+        }
         return if (snap.tokens != null || snap.isAnonymous) {
             authState.value = snap.toAuthUser()
             AppResult.Ok(snap)
@@ -256,6 +263,14 @@ class LocalAuthRepository(
             }
             is AppResult.Err -> result
         }
+    }
+
+    private suspend fun isLegacyIdentitylessSession(snap: SessionSnapshot): Boolean {
+        val kv = keyValueStore ?: return false
+        val uid = snap.userId ?: return false
+        if (!snap.isLocalDemo || snap.isAnonymous || snap.tokens == null) return false
+        val providers = parseProviders(kv.get(PreferenceKeys.identityProviders(uid)).orEmpty())
+        return AuthProviderKind.EMAIL_PASSWORD in providers && kv.get(PreferenceKeys.localDemoEmail(uid)).isNullOrBlank()
     }
 
     private suspend fun SessionSnapshot.toAuthUser(): AuthUser {

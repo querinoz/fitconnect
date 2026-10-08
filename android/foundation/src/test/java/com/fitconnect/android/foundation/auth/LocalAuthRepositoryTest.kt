@@ -61,6 +61,30 @@ class LocalAuthRepositoryTest {
     }
 
     @Test
+    fun signedInDemoIdentitySurvivesRestore() = runBlocking {
+        val session = SecureSessionStore(InMemorySecureStore())
+        val kv = MemKv()
+        val auth = LocalAuthRepository(session, logger, allowLocalAuth = true, keyValueStore = kv)
+        auth.signIn(AuthProviderKind.EMAIL_PASSWORD, AuthCredentials(email = "tomas@fitconnect.demo", password = "password1"))
+        assertTrue(auth.restoreSession() is AppResult.Ok)
+        val email = (auth.currentUser() as AppResult.Ok).value.email
+        assertEquals("tomas@fitconnect.demo", email)
+        assertEquals(DemoPersona.TOMAS.displayName, DemoPersona.displayNameFor(email))
+    }
+
+    @Test
+    fun legacySessionWithoutStoredEmailAsksForSignInInsteadOfPlaceholderName() = runBlocking {
+        val session = SecureSessionStore(InMemorySecureStore())
+        val kv = MemKv()
+        val auth = LocalAuthRepository(session, logger, allowLocalAuth = true, keyValueStore = kv)
+        auth.signIn(AuthProviderKind.EMAIL_PASSWORD, AuthCredentials(email = "tomas@fitconnect.demo", password = "password1"))
+        val uid = session.snapshot().userId!!
+        kv.remove(com.fitconnect.android.foundation.storage.PreferenceKeys.localDemoEmail(uid)) // pre-a8b1ee92 session
+        assertTrue(auth.restoreSession() is AppResult.Err)
+        assertFalse(session.isLoggedIn())
+    }
+
+    @Test
     fun guestAndAnonymousModes() = runBlocking {
         val session = SecureSessionStore(InMemorySecureStore())
         val auth = LocalAuthRepository(session, logger, allowLocalAuth = true)
