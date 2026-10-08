@@ -10,55 +10,58 @@ import { BentoGrid, EliteChip } from "@/components/elite-os";
 import { loadAdminKpis } from "@/lib/admin/kpis";
 import { formatPrice } from "@/lib/utils";
 import { EliteAppPage } from "@/components/shell/elite";
+import { ADMIN_COPY } from "@/lib/i18n/admin-copy";
+import { getServerLang } from "@/lib/i18n/server";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminOverviewPage() {
   const kpis = await loadAdminKpis();
+  const c = ADMIN_COPY[await getServerLang()];
 
   return (
     <EliteAppPage
-      eyebrow="Admin"
-      title="Overview"
+      eyebrow={c.eyebrow}
+      title={c.overviewTitle}
       subtitle={
         kpis.source === "database"
-          ? "Live database counts — never seeded"
-          : "Database unavailable — showing zeros, not demo KPIs"
+          ? c.overviewLive
+          : c.overviewUnavailable
       }
       action={
         <EliteChip as="span" tone="telemetry">
-          {kpis.source}
+          {kpis.source === "database" ? c.sourceDatabase : c.sourceUnavailable}
         </EliteChip>
       }
     >
       <BentoGrid cols={3}>
-        <EliteStatTile icon={Users} label="Paid athletes" value={String(kpis.paidAthletes)} />
+        <EliteStatTile icon={Users} label={c.tilePaidAthletes} value={String(kpis.paidAthletes)} />
         <EliteStatTile
           icon={BadgeCheck}
-          label="Coach capabilities"
+          label={c.tileCoachCapabilities}
           value={String(kpis.verifiedCoaches)}
           tone="performance"
         />
         <EliteStatTile
           icon={CreditCard}
-          label="Recorded subscription volume"
+          label={c.tileSubscriptionVolume}
           value={formatPrice(kpis.mrrEur)}
           tone="volt"
         />
         <EliteStatTile
           icon={Calendar}
-          label="Paid sessions (7d)"
+          label={c.tilePaidSessions}
           value={String(kpis.sessionsThisWeek)}
         />
         <EliteStatTile
           icon={Activity}
-          label="Goal completion"
+          label={c.tileGoalCompletion}
           value={`${Math.round(kpis.goalCompletionRate * 100)}%`}
           tone="telemetry"
         />
         <EliteStatTile
           icon={Users}
-          label="Pending verifications"
+          label={c.tilePendingVerifications}
           value={String(kpis.pendingVerifications)}
           tone="iris"
         />

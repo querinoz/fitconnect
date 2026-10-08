@@ -2,6 +2,8 @@ import { BentoCard } from "@/components/elite-os";
 import { loadAdminPayments } from "@/lib/admin/kpis";
 import { formatPrice } from "@/lib/utils";
 import { EliteAppPage } from "@/components/shell/elite";
+import { ADMIN_COPY, adminStatus, fill } from "@/lib/i18n/admin-copy";
+import { getServerLang } from "@/lib/i18n/server";
 
 export const dynamic = "force-dynamic";
 
@@ -10,22 +12,23 @@ export default async function AdminPaymentsPage() {
   const paid = payments.filter((p) => p.status === "succeeded" || p.status === "paid");
   const pending = payments.filter((p) => p.status === "pending");
   const revenue = paid.reduce((sum, p) => sum + p.amountEur, 0);
+  const c = ADMIN_COPY[await getServerLang()];
 
   return (
     <EliteAppPage
-      eyebrow="Admin"
-      title="Payments"
+      eyebrow={c.eyebrow}
+      title={c.paymentsTitle}
       subtitle={
         payments.length === 0
-          ? "No payment_transactions rows yet"
-          : `Recorded volume ${formatPrice(revenue)} · ${pending.length} pending`
+          ? c.paymentsEmptySubtitle
+          : fill(c.paymentsSubtitle, { amount: formatPrice(revenue), n: pending.length })
       }
     >
       <div className="space-y-3">
         {payments.length === 0 ? (
           <BentoCard elevation="1">
             <p className="text-sm text-eos-on-surface-muted">
-              Live checkout events appear here after Stripe webhooks persist.
+              {c.paymentsEmptyBody}
             </p>
           </BentoCard>
         ) : (
@@ -43,7 +46,7 @@ export default async function AdminPaymentsPage() {
               </div>
               <div className="text-right">
                 <p className="font-bold text-ink-50">{formatPrice(row.amountEur)}</p>
-                <p className="text-xs capitalize text-eos-on-surface-muted">{row.status}</p>
+                <p className="text-xs capitalize text-eos-on-surface-muted">{adminStatus(c, row.status)}</p>
               </div>
             </BentoCard>
           ))
