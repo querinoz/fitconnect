@@ -83,4 +83,8 @@
     <string name="eos_home_a11y">Início FitConnect</string>
     <!-- Hold to confirm (increment 6b) -->
     <string name="eos_hold_to_a11y">Mantém premido para %1$s</string>
+    <!-- Shared error view (EliteErrorView) -->
+    <string name="eos_error_retry">Tentar de novo</string>
+    <string name="eos_error_icon">Erro</string>
+    <string name="eos_error_state">ESTADO · ERRO</string>
 </resources>

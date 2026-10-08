@@ -32,7 +32,7 @@ import com.fitconnect.android.athlete.ui.i18n.GuidedPlanCopy
 @Composable
 fun TrainPlanScreen(
     onOpenGuided: () -> Unit = {},
-    onOpenSession: (String) -> Unit = {},
+    onOpenPlan: (String) -> Unit = {},
 ) {
     val container = LocalAthleteContainer.current
     val plans = remember { GuidedPlanCatalog.cards() }
@@ -68,7 +68,7 @@ fun TrainPlanScreen(
         }
         items(plans, key = { it.plan.workoutId }) { card ->
             EosPremiumCard(
-                onClick = { onOpenSession(card.plan.workoutId) },
+                onClick = { onOpenPlan(card.plan.workoutId) },
                 modifier = Modifier.testTag("train_plan_card_${card.plan.workoutId}"),
             ) {
                 Text(GuidedPlanCopy.name(card.plan.workoutId, card.plan.name), style = MaterialTheme.typography.titleMedium)

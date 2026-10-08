@@ -40,6 +40,8 @@ import com.fitconnect.android.designui.theme.EliteMonoTextStyle
 import com.fitconnect.android.designui.theme.EliteNavChrome
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 import com.fitconnect.android.foundation.navigation.identityBadgeLabel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -176,13 +178,13 @@ fun <T> AthleteLoad(
     when {
         result is AppResult.Ok -> content(result.value)
         result is AppResult.Err -> EliteErrorView(
-            title = "Couldn't load",
-            body = "Check your connection or retry. Offline cache may be incomplete.",
+            title = stringResource(R.string.athlete_load_error_title),
+            body = stringResource(R.string.athlete_load_error_body),
             onRetry = retry,
         )
         timedOut -> EliteErrorView(
-            title = "Taking too long",
-            body = "The request did not finish. Try again — this is not live telemetry.",
+            title = stringResource(R.string.athlete_load_timeout_title),
+            body = stringResource(R.string.athlete_load_timeout_body),
             onRetry = retry,
         )
         else -> EliteLoading(modifier = Modifier.padding(EliteSpace.Xl))

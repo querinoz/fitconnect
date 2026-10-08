@@ -95,9 +95,10 @@ fun EliteErrorView(
     title: String,
     body: String,
     modifier: Modifier = Modifier,
-    retryLabel: String = "Try again",
+    retryLabel: String = stringResource(R.string.eos_error_retry),
     onRetry: (() -> Unit)? = null,
 ) {
+    val errorIconDescription = stringResource(R.string.eos_error_icon)
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -108,11 +109,11 @@ fun EliteErrorView(
     ) {
         Icon(
             imageVector = Icons.Outlined.Sensors,
-            contentDescription = "Error",
+            contentDescription = errorIconDescription,
             tint = EliteSurfaceColors.TELEMETRY.toColor(),
             modifier = Modifier.size(36.dp),
         )
-        EliteSysLabel("STATE · ERROR")
+        EliteSysLabel(stringResource(R.string.eos_error_state))
         Text(title, style = MaterialTheme.typography.headlineMedium)
         Text(
             body,

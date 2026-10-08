@@ -894,4 +894,9 @@ FC: %5$s</string>
     <string name="athlete_sport_sumo">Sumo</string>
     <string name="athlete_sport_catch_wrestling">Catch wrestling</string>
     <string name="athlete_sport_luta_livre">Luta livre</string>
+    <!-- Shared load error and timeout states (AthleteLoad) -->
+    <string name="athlete_load_error_title">Não foi possível carregar</string>
+    <string name="athlete_load_error_body">Verifica a ligação ou tenta de novo. A cache offline pode estar incompleta.</string>
+    <string name="athlete_load_timeout_title">Está a demorar demasiado</string>
+    <string name="athlete_load_timeout_body">O pedido não terminou. Tenta de novo; isto não é telemetria em tempo real.</string>
 </resources>

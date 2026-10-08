@@ -83,4 +83,8 @@
     <string name="eos_home_a11y">FitConnect home</string>
     <!-- Hold to confirm (increment 6b) -->
     <string name="eos_hold_to_a11y">Hold to %1$s</string>
+    <!-- Shared error view (EliteErrorView) -->
+    <string name="eos_error_retry">Try again</string>
+    <string name="eos_error_icon">Error</string>
+    <string name="eos_error_state">STATE · ERROR</string>
 </resources>

@@ -724,7 +724,6 @@ private fun LocalMapPreview(
             EliteErrorView(
                 title = copy.title,
                 body = copy.body,
-                retryLabel = "Try again",
                 onRetry = onRetry,
                 modifier = Modifier
                     .fillMaxWidth()

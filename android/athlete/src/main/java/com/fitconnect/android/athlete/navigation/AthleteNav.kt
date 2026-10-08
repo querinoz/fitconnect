@@ -259,8 +259,14 @@ fun AthleteNavHost(
         ) {
             TrainPlanScreen(
                 onOpenGuided = { navController.navigate(AthleteDest.WORKOUT.route) },
-                onOpenSession = { id -> navController.navigate("athlete/training/$id") },
+                onOpenPlan = { id -> navController.navigate(GuidedPlanLaunch.route(id)) },
             )
+        }
+        composable(
+            route = GuidedPlanLaunch.ROUTE,
+            arguments = listOf(navArgument(GuidedPlanLaunch.ARG) { type = NavType.StringType }),
+        ) { entry ->
+            StrengthWorkoutScreen(planId = entry.arguments?.getString(GuidedPlanLaunch.ARG))
         }
         composable(
             AthleteDest.ROUTES.route,

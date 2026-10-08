@@ -71,6 +71,7 @@ import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.foundation.a11y.Accessibility
 import com.fitconnect.android.foundation.common.AppResult
+import com.fitconnect.android.athlete.navigation.GuidedPlanLaunch
 import com.fitconnect.android.sports.guided.catalog.GuidedPlanCatalog
 import com.fitconnect.android.sports.guided.domain.GuidedSessionSnapshot
 import com.fitconnect.android.sports.guided.domain.SetLogInput
@@ -95,7 +96,7 @@ import com.fitconnect.android.athlete.ui.i18n.GuidedPlanCopy
 import androidx.compose.ui.platform.LocalResources
 
 @Composable
-fun StrengthWorkoutScreen() {
+fun StrengthWorkoutScreen(planId: String? = null) {
     val container = LocalAthleteContainer.current
     val runtime = container.guidedWorkout
     val snap by runtime.snapshot.collectAsState()
@@ -109,7 +110,14 @@ fun StrengthWorkoutScreen() {
     LaunchedEffect(Unit) {
         when (val result = runtime.prepare()) {
             is AppResult.Err -> error = resources.getString(R.string.athlete_workout_sign_in_required)
-            is AppResult.Ok -> error = null
+            is AppResult.Ok -> {
+                error = null
+                val prepared = result.value
+                val known = GuidedPlanCatalog.cards().map { it.plan.workoutId }.toSet()
+                if (GuidedPlanLaunch.shouldSelect(planId, prepared.plan.workoutId, prepared.phase, known)) {
+                    runtime.selectPlan(planId!!)
+                }
+            }
         }
     }
 
