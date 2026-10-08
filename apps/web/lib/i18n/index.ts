@@ -2,6 +2,7 @@ import type { Dict, Lang } from "./types";
 import { DEFAULT_LANG, LANGS, SUPPORTED_LANGS } from "./types";
 import { en } from "./locales/en";
 import { pt } from "./locales/pt";
+import { humanizeDict } from "./humanize-status";
 
 export type { Dict, Lang };
 export { DEFAULT_LANG, LANGS, SUPPORTED_LANGS };
@@ -31,26 +32,28 @@ function deepMerge<T extends Record<string, unknown>>(base: T, overlay: T): T {
 }
 
 /** Locale files ship partial keys; English fills any gaps. */
-function locale(overlay: Record<string, unknown>): Dict {
-  return deepMerge(
-    structuredClone(en) as Record<string, unknown>,
-    overlay
-  ) as Dict;
+function locale(overlay: Record<string, unknown>, lang: Lang): Dict {
+  return humanizeDict(
+    deepMerge(structuredClone(en) as Record<string, unknown>, overlay) as Dict,
+    lang
+  );
 }
 
-const ptMerged = locale(pt as unknown as Record<string, unknown>);
+/** English with raw status enums (NOT_VERIFIED, DATA REQUIRED) turned into human labels. */
+const enHuman: Dict = humanizeDict(en, "en");
+const ptMerged = locale(pt as unknown as Record<string, unknown>, "pt");
 
 /**
  * Eager languages are the SSR default (pt) plus English fallback.
  * es/fr/de/it overlays load on demand so `/` does not parse six full dictionaries.
  */
 const cache: Record<Lang, Dict> = {
-  en,
+  en: enHuman,
   pt: ptMerged,
-  es: en,
-  fr: en,
-  de: en,
-  it: en
+  es: enHuman,
+  fr: enHuman,
+  de: enHuman,
+  it: enHuman
 };
 
 export const dict: Record<Lang, Dict> = cache;
@@ -64,11 +67,11 @@ const overlayLoaders: Record<Exclude<Lang, "en">, () => Promise<Record<string, u
 };
 
 export async function loadLocale(lang: Lang): Promise<Dict> {
-  if (lang === "en") return en;
+  if (lang === "en") return enHuman;
   if (lang === "pt") return ptMerged;
-  if (cache[lang] !== en) return cache[lang];
+  if (cache[lang] !== enHuman) return cache[lang];
   const overlay = await overlayLoaders[lang]();
-  const merged = locale(overlay);
+  const merged = locale(overlay, lang);
   cache[lang] = merged;
   return merged;
 }
