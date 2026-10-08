@@ -10,6 +10,7 @@ import { dashboardPathForRole, validateCredentials } from "@/lib/auth";
 import { persistClientAuthSession } from "@/lib/auth/complete-login";
 import { demoRoleForPath, isAthleteAppPath, isCoachAppPath } from "@/lib/auth/demo-path";
 import { isDemoModeEnv } from "@/lib/auth/middleware-auth";
+import { nextWithSearch } from "@/lib/auth/next-path";
 import { LiquidLoader } from "@/components/ui-glass/liquid-loader";
 import { VoltButton } from "@/components/ui-glass/volt-button";
 
@@ -95,7 +96,9 @@ export function AuthGate({ children, roles }: AuthGateProps) {
       // LOCAL_DEMO deep links: the auto-login effect above signs the demo user in during this
       // same commit. Redirecting now would race it and bounce first-time visitors to /signin.
       if (isDemoMode && hydrated && !timedOut && demoAutoLoginApplies(pathname, demoParam)) return;
-      const next = encodeURIComponent(pathname);
+      const next = encodeURIComponent(
+        nextWithSearch(pathname, typeof window === "undefined" ? "" : window.location.search)
+      );
       const demoSuffix = isDemoMode
         ? isCoachAppPath(pathname)
           ? "&demo=coach"

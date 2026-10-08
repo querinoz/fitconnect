@@ -102,4 +102,18 @@ describe("TrainExperience", () => {
     await user.click(screen.getByTestId("combat-finish"));
     expect(await screen.findByTestId("train-complete")).toBeInTheDocument();
   });
+
+  it("acts on ?fc_action=start|pause from the desktop app and strips the param", async () => {
+    window.history.pushState({}, "", "/train?fc_action=start");
+    const first = render(<TrainExperience />);
+    expect(await screen.findByTestId("train-live")).toBeInTheDocument();
+    expect(window.location.search).not.toContain("fc_action");
+    first.unmount();
+
+    window.history.pushState({}, "", "/train?fc_action=pause&sport=strength");
+    render(<TrainExperience />);
+    expect(await screen.findByRole("button", { name: /^resume$/i })).toBeInTheDocument();
+    expect(window.location.search).toBe("?sport=strength");
+    window.history.pushState({}, "", "/train");
+  });
 });

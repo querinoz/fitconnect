@@ -44,6 +44,7 @@ import {
   setsForHistory
 } from "@/lib/train/persistence";
 import { readinessFromApi } from "@/lib/train/readiness";
+import { fcActionCommands, parseFcAction, stripFcAction } from "@/lib/train/fc-action";
 import type { ReadinessView, TrainPlan, TrainSnapshot } from "@/lib/train/types";
 import { TRAIN_PHASE_LABEL } from "@/lib/train/types";
 import { CombatBriefing, CombatLiveBlock } from "@/components/train/combat-session";
@@ -142,6 +143,28 @@ export function TrainExperience() {
     }
   }, [dispatch]);
 
+  const fcHandled = useRef(false);
+  const fallbackPlanRef = useRef<string | null>(null);
+
+  // Desktop app / extension: /train?fc_action=start|pause acts once on the current session
+  // (after the saved snapshot is restored above), then the param is removed from the URL.
+  useEffect(() => {
+    if (fcHandled.current || typeof window === "undefined") return;
+    fcHandled.current = true;
+    const action = parseFcAction(window.location.search);
+    if (!action) return;
+    const nowMs = Date.now();
+    const sessionId = newId();
+    setSnapshot((current) =>
+      fcActionCommands(action, current, {
+        nowMs,
+        sessionId,
+        fallbackPlanId: fallbackPlanRef.current
+      }).reduce(reduceTrain, current)
+    );
+    window.history.replaceState(window.history.state, "", stripFcAction(window.location.href));
+  }, []);
+
   useEffect(() => {
     persistTrainSnapshot(snapshot);
   }, [snapshot]);
@@ -208,6 +231,7 @@ export function TrainExperience() {
       }),
     [sport, difficulty, location, equipment, trainingType, maxDuration]
   );
+  fallbackPlanRef.current = recommendedPlanId ?? plans[0]?.id ?? null;
   const plan = snapshot.planId ? getTrainPlan(snapshot.planId) : undefined;
   const progress = sessionProgress(snapshot);
   const cues = zenithCues(snapshot, readiness);

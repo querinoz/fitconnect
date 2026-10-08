@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { nextWithSearch } from "@/lib/auth/next-path";
 import { resolveLang, STORAGE_KEY } from "@/lib/i18n/server";
 import { SUPPORTED_LANGS, type Lang } from "@/lib/i18n";
 import { LANDING_ROUTE_PREFIX } from "@/lib/landing/landing-path";
@@ -65,7 +66,7 @@ export async function middleware(request: NextRequest) {
 
   if (gate === "auth_unavailable") {
     const signIn = new URL("/signin", request.url);
-    signIn.searchParams.set("next", pathname);
+    signIn.searchParams.set("next", nextWithSearch(pathname, request.nextUrl.search));
     signIn.searchParams.set("error", "auth_not_configured");
     return NextResponse.redirect(signIn);
   }
@@ -77,7 +78,7 @@ export async function middleware(request: NextRequest) {
 
   // SECURITY: demo-session cookie is NOT an auth factor when Firebase gate is on.
   const signIn = new URL("/signin", request.url);
-  signIn.searchParams.set("next", pathname);
+  signIn.searchParams.set("next", nextWithSearch(pathname, request.nextUrl.search));
   return NextResponse.redirect(signIn);
 }
 
