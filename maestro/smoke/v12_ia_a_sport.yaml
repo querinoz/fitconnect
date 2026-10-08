@@ -43,11 +43,11 @@ appId: com.fitconnect.android
 - tapOn:
     id: "athlete_train_fab"
 - extendedWaitUntil:
-    visible: "ACTIVE TRAINING SPORT"
+    visible: "ACTIVE TRAINING SPORT|DESPORTO DE TREINO ATIVO"
     timeout: 25000
 - assertVisible:
     id: "train_change_sport"
-- tapOn: "CHANGE SPORT"
+- tapOn: "CHANGE SPORT|MUDAR DE DESPORTO"
 - extendedWaitUntil:
     visible:
       id: "athlete_sport_selector"
@@ -55,7 +55,7 @@ appId: com.fitconnect.android
 - assertVisible:
     id: "sport_selector_groups"
 - takeScreenshot: docs/qa/v12-ia/A-sport-groups
-- tapOn: "Endurance"
+- tapOn: "Endurance|Resistência"
 - extendedWaitUntil:
     visible:
       id: "sport_selector_level2"
@@ -79,7 +79,7 @@ appId: com.fitconnect.android
 - tapOn:
     id: "sport_selector_confirm"
 - extendedWaitUntil:
-    visible: "ACTIVE TRAINING SPORT"
+    visible: "ACTIVE TRAINING SPORT|DESPORTO DE TREINO ATIVO"
     timeout: 20000
 - assertVisible: "Running"
 - takeScreenshot: docs/qa/v12-ia/A-sport-confirmed

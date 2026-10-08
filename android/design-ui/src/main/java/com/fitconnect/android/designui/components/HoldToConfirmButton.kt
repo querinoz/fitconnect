@@ -26,6 +26,8 @@ import com.fitconnect.android.foundation.a11y.Accessibility
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 
 @Composable
 fun HoldToConfirmButton(
@@ -38,6 +40,7 @@ fun HoldToConfirmButton(
     var holding by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     var job by remember { mutableStateOf<Job?>(null) }
+    val holdA11y = stringResource(R.string.eos_hold_to_a11y, label)
     Box(
         modifier = modifier
             .defaultMinSize(
@@ -45,7 +48,7 @@ fun HoldToConfirmButton(
                 minHeight = Accessibility.PREFERRED_TOUCH_TARGET_DP.dp,
             )
             .semantics {
-                contentDescription = "Hold to $label"
+                contentDescription = holdA11y
                 // TalkBack / instrumentation activate — hold remains the primary visual gesture.
                 onClick(label = label) {
                     onConfirmed()

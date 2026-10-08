@@ -36,10 +36,13 @@ import com.fitconnect.android.foundation.storage.PreferenceKeys
 import com.fitconnect.android.sports.domain.SportCategory
 import com.fitconnect.android.sports.domain.SportDefinition
 import com.fitconnect.android.sports.domain.SportId
-import com.fitconnect.android.sports.domain.displayLabel
 import com.fitconnect.android.sports.domain.gpsSupported
 import com.fitconnect.android.sports.intelligence.SportWireIds
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
+import androidx.compose.ui.platform.LocalResources
 
 /**
  * Two-level Active Training Sport selector — groups from registry categories, then sports + search.
@@ -61,6 +64,7 @@ fun SportSelectorScreen(
     var selected by remember { mutableStateOf<SportDefinition?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     var currentPrimary by remember { mutableStateOf<SportId?>(null) }
+    val resources = LocalResources.current
 
     LaunchedEffect(Unit) {
         container.platform.analytics.screen("athlete_sport_selector")
@@ -80,26 +84,26 @@ fun SportSelectorScreen(
     }
 
     AthleteScreenScaffold(
-        title = if (level == 1) "Sport groups" else "Select sport",
+        title = stringResource(if (level == 1) R.string.athlete_sport_selector_groups else R.string.athlete_sport_selector_select),
         subtitle = currentPrimary?.let {
-            "Active · ${registry.get(it)?.displayName ?: it.value}"
-        } ?: "Choose Active Training Sport",
+            stringResource(R.string.athlete_sport_selector_active, AthleteCopy.sportOr(it.value, registry.get(it)?.displayName ?: it.value))
+        } ?: stringResource(R.string.athlete_sport_selector_choose),
         testTag = "athlete_sport_selector",
     ) {
         if (level == 1) {
             item {
                 EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("sport_selector_groups")) {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                        EliteSysLabel("LEVEL 1 · GROUPS")
+                        EliteSysLabel(stringResource(R.string.athlete_sport_selector_level1))
                         Text(
-                            "FitConnect registry categories — not a Strava clone.",
+                            stringResource(R.string.athlete_sport_selector_registry),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         EliteFlowRow {
                             categories.forEach { cat ->
                                 EliteChip(
-                                    label = cat.displayLabel(),
+                                    label = AthleteCopy.category(cat),
                                     selected = group == cat,
                                     onClick = {
                                         group = cat
@@ -118,10 +122,10 @@ fun SportSelectorScreen(
                 EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("sport_selector_level2")) {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                         EliteSysLabel(
-                            "LEVEL 2 · ${group?.displayLabel() ?: "Search"}",
+                            stringResource(R.string.athlete_sport_selector_level2, group?.let { AthleteCopy.category(it) } ?: stringResource(R.string.athlete_sport_selector_search_label)),
                         )
                         EliteButton(
-                            label = "BACK TO GROUPS",
+                            label = stringResource(R.string.athlete_sport_selector_back),
                             onClick = {
                                 level = 1
                                 selected = null
@@ -134,7 +138,7 @@ fun SportSelectorScreen(
                             value = query,
                             onValueChange = { query = it },
                             modifier = Modifier.fillMaxWidth().testTag("sport_selector_search"),
-                            label = { Text("Search sports") },
+                            label = { Text(stringResource(R.string.athlete_sport_selector_search)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                             keyboardActions = KeyboardActions(onSearch = { }),
@@ -147,13 +151,12 @@ fun SportSelectorScreen(
                     onClick = { selected = sport },
                     modifier = Modifier.testTag("sport_selector_item_${sport.id.value}"),
                 ) {
-                    Text(sport.displayName, style = MaterialTheme.typography.titleMedium)
+                    Text(AthleteCopy.sportOr(sport.id.value, sport.displayName), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        buildString {
-                            append(sport.category.displayLabel())
-                            if (sport.gpsSupported()) append(" · GPS")
-                            else append(" · no GPS")
-                        },
+                        stringResource(
+                            if (sport.gpsSupported()) R.string.athlete_sport_selector_gps else R.string.athlete_sport_selector_no_gps,
+                            AthleteCopy.category(sport.category),
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -165,19 +168,19 @@ fun SportSelectorScreen(
                         modifier = Modifier.fillMaxWidth().testTag("sport_selector_confirm_card"),
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                            EliteSysLabel("CONFIRM ACTIVE TRAINING SPORT")
-                            Text(sport.displayName, style = MaterialTheme.typography.titleLarge)
+                            EliteSysLabel(stringResource(R.string.athlete_sport_selector_confirm_title))
+                            Text(AthleteCopy.sportOr(sport.id.value, sport.displayName), style = MaterialTheme.typography.titleLarge)
                             Text(
                                 if (sport.gpsSupported()) {
-                                    "GPS metrics available for this sport."
+                                    stringResource(R.string.athlete_sport_selector_gps_ok)
                                 } else {
-                                    "No GPS chrome — strength/indoor metrics only."
+                                    stringResource(R.string.athlete_sport_selector_gps_none)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             EliteButton(
-                                label = "CONFIRM SPORT",
+                                label = stringResource(R.string.athlete_sport_selector_confirm),
                                 onClick = {
                                     scope.launch {
                                         val wire = SportWireIds.toWire(sport.id)
@@ -193,12 +196,12 @@ fun SportSelectorScreen(
                                             )
                                         ) {
                                             is AppResult.Ok -> {
-                                                message = "Active sport · ${sport.displayName}"
+                                                message = resources.getString(R.string.athlete_sport_selector_saved, sport.displayName)
                                                 onConfirmed()
                                             }
                                             is AppResult.Err -> {
                                                 message =
-                                                    "Saved locally · ${sport.displayName} (server unreachable)"
+                                                    resources.getString(R.string.athlete_sport_selector_saved_local, sport.displayName)
                                                 onConfirmed()
                                             }
                                         }

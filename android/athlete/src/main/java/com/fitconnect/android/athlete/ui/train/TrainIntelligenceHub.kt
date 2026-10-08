@@ -47,6 +47,10 @@ import com.fitconnect.android.sports.intelligence.SportWireIds
 import com.fitconnect.android.sports.intelligence.TrainingLoadLabel
 import com.fitconnect.android.sports.intelligence.TrainingLoadView
 import com.fitconnect.android.sports.intelligence.TodaySessionRecommendation
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
+import androidx.compose.ui.platform.LocalResources
 
 /**
  * TRAIN hub — training-only. Nutrition / GPS / full plan catalog are contextual CTAs
@@ -74,6 +78,7 @@ fun TrainIntelligenceHub(
     var nutritionHint by remember { mutableStateOf<String?>(null) }
     var adaptationConfirmed by remember { mutableStateOf(false) }
     var gpsOk by remember { mutableStateOf(false) }
+    val resources = LocalResources.current
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -120,8 +125,8 @@ fun TrainIntelligenceHub(
                 nutritionHint = when {
                     n == null -> null
                     n.kcal != null ->
-                        "Fuel ESTIMATE ${n.kcal} kcal · ${n.confidence}"
-                    else -> "Fuel ${n.estimateKind} · ${n.confidence}"
+                        resources.getString(R.string.athlete_train_fuel_estimate, n.kcal.toString(), n.confidence.toString())
+                    else -> resources.getString(R.string.athlete_train_fuel_kind, n.estimateKind.toString(), n.confidence.toString())
                 }
                 today.value.identity?.primarySport?.let { selectedSport = it }
                 gpsOk = container.sportsEngine.registry().get(selectedSport)?.gpsSupported() == true
@@ -166,9 +171,10 @@ fun TrainIntelligenceHub(
     }
 
     val planCount = remember { GuidedPlanCatalog.cards().size }
+    val guidedPlanFallback = stringResource(R.string.athlete_train_guided_plan)
     val featuredName = remember {
-        GuidedPlanCatalog.cards().firstOrNull()?.plan?.name ?: "Guided plan"
-    }
+        GuidedPlanCatalog.cards().firstOrNull()?.plan?.name
+    } ?: guidedPlanFallback
 
     Column(
         modifier = modifier
@@ -178,18 +184,19 @@ fun TrainIntelligenceHub(
     ) {
         EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("train_sport_identity")) {
             Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                EliteSysLabel("ACTIVE TRAINING SPORT")
+                EliteSysLabel(stringResource(R.string.athlete_train_active_sport))
                 Text(
-                    identityLabel ?: "Sport not set",
+                    identityLabel?.let { label -> AthleteCopy.sportRes(selectedSport.value)?.let { stringResource(it) } ?: label }
+                        ?: stringResource(R.string.athlete_train_sport_not_set),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
-                    "Backend ${identityBackend ?: "—"} · change via sport groups",
+                    stringResource(R.string.athlete_train_backend_line, identityBackend ?: "—"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 EliteButton(
-                    label = "CHANGE SPORT",
+                    label = stringResource(R.string.athlete_train_change_sport),
                     onClick = onOpenSportSelector,
                     variant = EliteButtonVariant.Secondary,
                     modifier = Modifier
@@ -217,7 +224,7 @@ fun TrainIntelligenceHub(
 
         serverTodayName?.let {
             Text(
-                "Server today · $it",
+                stringResource(R.string.athlete_train_server_today, it),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.testTag("train_server_today"),
@@ -226,18 +233,18 @@ fun TrainIntelligenceHub(
 
         EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("train_plan_summary")) {
             Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                EliteSysLabel("PLAN SUMMARY")
+                EliteSysLabel(stringResource(R.string.athlete_train_plan_summary))
                 Text(
-                    "$featuredName · $planCount sessions in catalog",
+                    stringResource(R.string.athlete_train_plan_count, featuredName, planCount),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
-                    "Full plan lives on Train Plan — not inside this hub.",
+                    stringResource(R.string.athlete_train_plan_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 EliteButton(
-                    label = "OPEN PLAN",
+                    label = stringResource(R.string.athlete_train_open_plan),
                     onClick = onOpenTrainPlan,
                     variant = EliteButtonVariant.Secondary,
                     modifier = Modifier
@@ -250,21 +257,31 @@ fun TrainIntelligenceHub(
 
         EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("train_adaptation_card")) {
             Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                EliteSysLabel("ADAPTATION · CONFIRM ONLY")
-                Text("WHAT · ${adaptation.what}", style = MaterialTheme.typography.bodyMedium)
-                Text("WHY · ${adaptation.why}", style = MaterialTheme.typography.bodyMedium)
+                EliteSysLabel(stringResource(R.string.athlete_train_adaptation))
+                Text(stringResource(R.string.athlete_train_what, AthleteCopy.adaptation(adaptation.what)), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.athlete_train_why, AthleteCopy.adaptation(adaptation.why)), style = MaterialTheme.typography.bodyMedium)
                 Text(
-                    "DATA · ${adaptation.data.joinToString(" · ")}",
+                    stringResource(R.string.athlete_train_data, adaptation.data.joinToString(" · ")),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    "CONFIDENCE · ${adaptation.confidence.name}",
+                    stringResource(
+                        R.string.athlete_train_confidence,
+                        stringResource(
+                            when (adaptation.confidence) {
+                                AdaptationConfidence.HIGH -> R.string.athlete_train_confidence_high
+                                AdaptationConfidence.MEDIUM -> R.string.athlete_train_confidence_medium
+                                AdaptationConfidence.LOW -> R.string.athlete_train_confidence_low
+                                AdaptationConfidence.NOT_AVAILABLE -> R.string.athlete_train_confidence_na
+                            },
+                        ),
+                    ),
                     style = MaterialTheme.typography.labelLarge,
                 )
                 if (adaptation.action != AdaptationAction.KEEP) {
                     EliteButton(
-                        label = if (adaptationConfirmed) "CONFIRMED" else "CONFIRM ADAPTATION",
+                        label = stringResource(if (adaptationConfirmed) R.string.athlete_train_confirmed else R.string.athlete_train_confirm_adaptation),
                         onClick = { adaptationConfirmed = true },
                         variant = if (adaptationConfirmed) {
                             EliteButtonVariant.Secondary
@@ -282,13 +299,13 @@ fun TrainIntelligenceHub(
 
         EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("train_nutrition_cta")) {
             Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                EliteSysLabel("NUTRITION · CTA")
+                EliteSysLabel(stringResource(R.string.athlete_train_nutrition_cta))
                 Text(
-                    nutritionHint ?: "Sport-aware fuel estimates live in Nutrition.",
+                    nutritionHint ?: stringResource(R.string.athlete_train_nutrition_hint),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 EliteButton(
-                    label = "OPEN NUTRITION",
+                    label = stringResource(R.string.athlete_train_open_nutrition),
                     onClick = onOpenNutrition,
                     variant = EliteButtonVariant.Secondary,
                     modifier = Modifier
@@ -301,13 +318,13 @@ fun TrainIntelligenceHub(
         if (gpsOk) {
             EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("train_gps_cta")) {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteSysLabel("ROUTES · CTA")
+                    EliteSysLabel(stringResource(R.string.athlete_train_routes_cta))
                     Text(
-                        "GPS supported for this sport — open Routes hub.",
+                        stringResource(R.string.athlete_train_routes_hint),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     EliteButton(
-                        label = "OPEN ROUTES",
+                        label = stringResource(R.string.athlete_train_open_routes),
                         onClick = onOpenRoutes,
                         variant = EliteButtonVariant.Secondary,
                         modifier = Modifier
@@ -320,13 +337,13 @@ fun TrainIntelligenceHub(
 
         Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
             EliteButton(
-                label = "FREE SESSION",
+                label = stringResource(R.string.athlete_train_free_session),
                 onClick = onStartFreeSession,
                 variant = EliteButtonVariant.Primary,
                 modifier = Modifier.weight(1f).testTag("train_start_free"),
             )
             EliteButton(
-                label = "FIGHT",
+                label = stringResource(R.string.athlete_train_fight),
                 onClick = onOpenFight,
                 variant = EliteButtonVariant.Secondary,
                 modifier = Modifier.weight(1f).testTag("train_open_fight"),

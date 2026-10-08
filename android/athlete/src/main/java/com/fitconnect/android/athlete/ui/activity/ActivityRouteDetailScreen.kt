@@ -15,7 +15,6 @@ import androidx.compose.ui.platform.testTag
 import com.fitconnect.android.athlete.ui.LocalAthleteContainer
 import com.fitconnect.android.athlete.ui.components.AthleteScreenScaffold
 import com.fitconnect.android.capture.route.CanonicalRouteRepository
-import com.fitconnect.android.capture.route.GpsQualityResolver
 import com.fitconnect.android.capture.route.GpsQualityUi
 import com.fitconnect.android.designui.components.EliteStack
 import com.fitconnect.android.designui.maps.EliteMapMode
@@ -23,6 +22,8 @@ import com.fitconnect.android.designui.maps.EliteMapPhase
 import com.fitconnect.android.designui.maps.FitConnectRouteMap
 import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.shared.geo.RouteMath
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 @Composable
 fun ActivityRouteDetailScreen(activityId: String) {
@@ -58,16 +59,16 @@ fun ActivityRouteDetailScreen(activityId: String) {
     }
 
     AthleteScreenScaffold(
-        title = "Route",
-        subtitle = "Persisted GPS · offline capable",
-        overline = "ATHLETE OS · MAP",
+        title = stringResource(R.string.athlete_route_title),
+        subtitle = stringResource(R.string.athlete_route_subtitle),
+        overline = stringResource(R.string.athlete_route_overline),
         testTag = "athlete_activity_route_detail",
     ) {
         item {
             EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
                 EliteStack {
                     Text(
-                        "Activity $activityId · $sessionPhase",
+                        stringResource(R.string.athlete_route_activity, activityId, sessionPhase),
                         style = MaterialTheme.typography.labelMedium,
                         modifier = Modifier.testTag("route_detail_session"),
                     )
@@ -77,7 +78,7 @@ fun ActivityRouteDetailScreen(activityId: String) {
                         phase = phase,
                         completed = true,
                         followEnabled = false,
-                        qualityLabel = GpsQualityResolver.label(GpsQualityUi.GOOD),
+                        qualityLabel = gpsQualityLabel(GpsQualityUi.GOOD),
                         distanceM = distanceM ?: points.takeIf { it.size >= 2 }?.let {
                             RouteMath.polylineDistanceM(it)
                         },

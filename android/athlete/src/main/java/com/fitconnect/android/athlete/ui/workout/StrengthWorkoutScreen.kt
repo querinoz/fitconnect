@@ -89,6 +89,9 @@ import com.fitconnect.android.sports.progression.ExerciseMode
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import android.view.WindowManager
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.platform.LocalResources
 
 @Composable
 fun StrengthWorkoutScreen() {
@@ -98,11 +101,13 @@ fun StrengthWorkoutScreen() {
     val scope = rememberCoroutineScope()
     val view = LocalView.current
     var error by remember { mutableStateOf<String?>(null) }
+    val resources = LocalResources.current
+    val guidedTitle = stringResource(R.string.athlete_workout_guided)
     var pausedElapsed by remember { mutableStateOf(0L) }
 
     LaunchedEffect(Unit) {
         when (val result = runtime.prepare()) {
-            is AppResult.Err -> error = "Sign in required to start a workout."
+            is AppResult.Err -> error = resources.getString(R.string.athlete_workout_sign_in_required)
             is AppResult.Ok -> error = null
         }
     }
@@ -149,9 +154,9 @@ fun StrengthWorkoutScreen() {
     }
 
     AthleteScreenScaffold(
-        title = snap.plan.name.ifBlank { "Guided workout" },
+        title = snap.plan.name.ifBlank { guidedTitle },
         testTag = "athlete_guided_workout",
-        overline = "TRAIN",
+        overline = stringResource(R.string.athlete_workout_overline),
         subtitle = syncLabel(snap.syncStatus),
         showTitle = false,
     ) {
@@ -182,10 +187,11 @@ fun StrengthWorkoutScreen() {
         }
         if (error != null || snap.lastError != null) {
             item {
+                val errorA11y = stringResource(R.string.athlete_workout_error_a11y)
                 Text(
                     text = error ?: snap.lastError.orEmpty(),
                     color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.semantics { contentDescription = "Workout error" },
+                    modifier = Modifier.semantics { contentDescription = errorA11y },
                 )
             }
         }
@@ -218,18 +224,18 @@ fun StrengthWorkoutScreen() {
                 item {
                     EosPremiumCard {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
-                            EliteSysLabel(text = if (snap.phase == WorkoutPhase.INTERRUPTED) "INTERRUPTED" else "PAUSED")
+                            EliteSysLabel(text = if (snap.phase == WorkoutPhase.INTERRUPTED) stringResource(R.string.athlete_workout_interrupted) else stringResource(R.string.athlete_workout_paused))
                             EliteButton(
-                                label = "Resume",
+                                label = stringResource(R.string.athlete_workout_resume),
                                 onClick = { scope.launch { runtime.resume() } },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = Accessibility.PREFERRED_TOUCH_TARGET_DP.dp)
                                     .testTag("workout_resume"),
-                                contentDescription = "Resume workout",
+                                contentDescription = stringResource(R.string.athlete_workout_resume_a11y),
                             )
                             EliteButton(
-                                label = "Finish workout",
+                                label = stringResource(R.string.athlete_workout_finish_workout),
                                 onClick = { scope.launch { runtime.finish() } },
                                 variant = EliteButtonVariant.Secondary,
                                 modifier = Modifier.fillMaxWidth().testTag("workout_finish"),
@@ -254,7 +260,7 @@ fun StrengthWorkoutScreen() {
             WorkoutPhase.FAILED -> {
                 item {
                     EliteButton(
-                        label = "Start new workout",
+                        label = stringResource(R.string.athlete_workout_start_new),
                         onClick = { scope.launch { runtime.startNew() } },
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -270,34 +276,35 @@ private fun WorkoutHeroSection(
     syncLabel: String,
     onPrimaryAction: (() -> Unit)?,
 ) {
+    val guidedTitle = stringResource(R.string.athlete_workout_guided)
     EosPremiumCard(modifier = Modifier.testTag("workout_command_hero")) {
         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
             EliteZenithHeader(
-                sysLabel = "WORKOUT HERO",
-                title = snap.plan.name.ifBlank { "Guided workout" },
+                sysLabel = stringResource(R.string.athlete_workout_hero),
+                title = snap.plan.name.ifBlank { guidedTitle },
                 subtitle = workoutPhaseSubtitle(snap),
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
             ) {
-                HexStatus("PHASE ${snap.phase.name}")
+                HexStatus(stringResource(R.string.athlete_workout_phase, snap.phase.name))
                 HexStatus(syncLabel)
             }
             Text(
-                text = "~${snap.plan.estimatedDurationMin} min · ${snap.plan.exercises.size} exercises",
+                text = stringResource(R.string.athlete_workout_summary, snap.plan.estimatedDurationMin, snap.plan.exercises.size),
                 style = MaterialTheme.typography.bodyLarge,
             )
             snap.currentSlot?.let { slot ->
                 Text(
-                    text = "Current block · ${slot.exercise.name} · set ${slot.setNumber}",
+                    text = stringResource(R.string.athlete_workout_current_block, slot.exercise.name, slot.setNumber),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             if (onPrimaryAction != null) {
                 EliteButton(
-                    label = if (snap.phase == WorkoutPhase.PAUSED) "Resume workout" else "Start workout",
+                    label = if (snap.phase == WorkoutPhase.PAUSED) stringResource(R.string.athlete_workout_resume_a11y) else stringResource(R.string.athlete_workout_start_workout),
                     onClick = onPrimaryAction,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -307,9 +314,9 @@ private fun WorkoutHeroSection(
                             else "workout_hero_start",
                         ),
                     contentDescription = if (snap.phase == WorkoutPhase.PAUSED) {
-                        "Resume workout from command hero"
+                        stringResource(R.string.athlete_workout_resume_hero_a11y)
                     } else {
-                        "Start workout from command hero"
+                        stringResource(R.string.athlete_workout_start_hero_a11y)
                     },
                 )
             }
@@ -326,43 +333,46 @@ private fun SyncChip(status: SyncUiStatus) {
         SyncUiStatus.SYNC_ERROR -> 5
         SyncUiStatus.LOCAL -> 1
     }
+    val syncA11y = stringResource(R.string.athlete_workout_sync_a11y, label)
     EliteChip(
         label = label,
         selected = true,
         onClick = {},
         modifier = Modifier
             .testTag("workout_sync_status")
-            .semantics { contentDescription = "Sync status $label" },
+            .semantics { contentDescription = syncA11y },
     )
     Text(
-        text = "Effort zones stay semantic — brand accent is not intensity.",
+        text = stringResource(R.string.athlete_workout_effort_note),
         style = MaterialTheme.typography.bodySmall,
         color = EliteChartPalette.zone(zone),
     )
 }
 
+@Composable
 private fun syncLabel(status: SyncUiStatus): String = when (status) {
-    SyncUiStatus.LOCAL -> "LOCAL"
-    SyncUiStatus.SYNCING -> "SYNCING"
-    SyncUiStatus.SYNCED -> "SYNCED"
-    SyncUiStatus.SYNC_ERROR -> "SYNC ERROR"
+    SyncUiStatus.LOCAL -> stringResource(R.string.athlete_workout_sync_local)
+    SyncUiStatus.SYNCING -> stringResource(R.string.athlete_workout_sync_syncing)
+    SyncUiStatus.SYNCED -> stringResource(R.string.athlete_workout_sync_synced)
+    SyncUiStatus.SYNC_ERROR -> stringResource(R.string.athlete_workout_sync_error)
 }
 
+@Composable
 private fun workoutPhaseSubtitle(snap: GuidedSessionSnapshot): String = when (snap.phase) {
     WorkoutPhase.IDLE,
     WorkoutPhase.PREP,
     WorkoutPhase.RECOVERING,
     -> GuidedPlanCatalog.card(snap.plan.workoutId.ifBlank { GuidedPlanCatalog.featuredId }).purpose
-    WorkoutPhase.ACTIVE, WorkoutPhase.WARMUP, WorkoutPhase.SUBSTITUTING -> "Live set logging preserves progression, timer, and sync state."
-    WorkoutPhase.REST -> "Rest timer is active. Extend or skip without leaving the session."
-    WorkoutPhase.PAUSED -> "Session paused locally. Resume when ready to continue."
-    WorkoutPhase.INTERRUPTED -> "Session interrupted. Resume to continue — completed sets are kept."
+    WorkoutPhase.ACTIVE, WorkoutPhase.WARMUP, WorkoutPhase.SUBSTITUTING -> stringResource(R.string.athlete_workout_sub_active)
+    WorkoutPhase.REST -> stringResource(R.string.athlete_workout_sub_rest)
+    WorkoutPhase.PAUSED -> stringResource(R.string.athlete_workout_sub_paused)
+    WorkoutPhase.INTERRUPTED -> stringResource(R.string.athlete_workout_sub_interrupted)
     WorkoutPhase.COMPLETING,
     WorkoutPhase.COMPLETED,
     WorkoutPhase.SYNC_PENDING,
     WorkoutPhase.SYNCED,
-    -> "Workout complete. Review the summary and retry sync if needed."
-    WorkoutPhase.FAILED -> "Recovery failed. Start a fresh session without fabricating workout state."
+    -> stringResource(R.string.athlete_workout_sub_complete)
+    WorkoutPhase.FAILED -> stringResource(R.string.athlete_workout_sub_failed)
 }
 
 @Composable
@@ -396,7 +406,7 @@ private fun PrepPhase(
         )
         EosFitConnectLockup(markSize = 28.dp, wordmarkSize = 16.sp)
         Text(
-            text = "TRAIN",
+            text = stringResource(R.string.athlete_workout_prep_title),
             style = EliteMetricHeroTextStyle.copy(
                 fontStyle = FontStyle.Italic,
                 fontWeight = FontWeight.Black,
@@ -404,7 +414,7 @@ private fun PrepPhase(
             color = volt,
         )
         Text(
-            text = "YOUR SESSION IS ABOUT TO BEGIN.",
+            text = stringResource(R.string.athlete_workout_prep_headline),
             style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 2.sp),
             color = Color.White.copy(alpha = 0.92f),
         )
@@ -425,7 +435,7 @@ private fun PrepPhase(
                         "fc_feed_post_1",
                         "fc_feed_post_2",
                     ),
-                    contentDescription = "Multi-sport training",
+                    contentDescription = stringResource(R.string.athlete_workout_prep_image_a11y),
                     modifier = Modifier.fillMaxSize(),
                     dwellMs = 4800L,
                 )
@@ -469,7 +479,7 @@ private fun PrepPhase(
                         modifier = Modifier.size(14.dp),
                     )
                     Text(
-                        "BRIEFING",
+                        stringResource(R.string.athlete_workout_briefing),
                         style = MaterialTheme.typography.labelSmall,
                         color = volt,
                     )
@@ -505,38 +515,38 @@ private fun PrepPhase(
                 ) {
                     PrepMetric(
                         icon = Icons.Outlined.Schedule,
-                        value = "$minutes MIN",
-                        label = "DURATION",
+                        value = stringResource(R.string.athlete_workout_minutes, minutes),
+                        label = stringResource(R.string.athlete_workout_duration),
                     )
                     PrepMetric(
                         icon = Icons.Outlined.BarChart,
                         value = card.plannedIntensity.uppercase(),
-                        label = "PLANNED",
+                        label = stringResource(R.string.athlete_workout_planned),
                     )
                     PrepMetric(
                         icon = Icons.Outlined.Bolt,
                         value = "${snap.plan.exercises.size}",
-                        label = "MOVES",
+                        label = stringResource(R.string.athlete_workout_moves),
                     )
                 }
             }
         }
         Text(
-            text = "Heart rate, HRV and calories stay blank unless a connected source provides them.",
+            text = stringResource(R.string.athlete_workout_blank_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         EliteButton(
-            label = "START SESSION",
+            label = stringResource(R.string.athlete_workout_start_session),
             onClick = onStart,
             leadingIcon = Icons.Outlined.Bolt,
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = Accessibility.PREFERRED_TOUCH_TARGET_DP.dp)
                 .testTag("workout_start"),
-            contentDescription = "Start guided workout",
+            contentDescription = stringResource(R.string.athlete_workout_start_guided_a11y),
         )
-        EliteSysLabel(text = "CATALOG")
+        EliteSysLabel(text = stringResource(R.string.athlete_workout_catalog))
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -555,7 +565,7 @@ private fun PrepPhase(
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("workout_plan_${item.plan.workoutId}"),
-                    contentDescription = "Select ${item.plan.name}",
+                    contentDescription = stringResource(R.string.athlete_workout_select_a11y, item.plan.name),
                 )
             }
         }
@@ -607,26 +617,27 @@ private fun ActivePhase(
 
     EosPremiumCard(modifier = Modifier.testTag("workout_active")) {
         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
-            EliteSysLabel(text = "ACTIVE · SET ${slot.setNumber}")
+            EliteSysLabel(text = stringResource(R.string.athlete_workout_active_set, slot.setNumber))
             Text(
-                text = "${snap.sets.size} logged · ${snap.plan.name}",
+                text = stringResource(R.string.athlete_workout_logged, snap.sets.size, snap.plan.name),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(text = exercise.name, style = EliteMetricHeroTextStyle)
             Text(
                 text = when (slot.side) {
-                    SetSide.LEFT -> "Left"
-                    SetSide.RIGHT -> "Right"
-                    else -> "Both"
+                    SetSide.LEFT -> stringResource(R.string.athlete_workout_side_left)
+                    SetSide.RIGHT -> stringResource(R.string.athlete_workout_side_right)
+                    else -> stringResource(R.string.athlete_workout_side_both)
                 },
             )
             if (timedLeft != null) {
+                val timerA11y = stringResource(R.string.athlete_workout_exercise_timer_a11y, formatMs(timedLeft))
                 Text(
                     text = formatMs(timedLeft),
                     style = EliteMetricHeroTextStyle,
                     color = EliteChartPalette.zone(4),
-                    modifier = Modifier.semantics { contentDescription = "Exercise timer ${formatMs(timedLeft)}" },
+                    modifier = Modifier.semantics { contentDescription = timerA11y },
                 )
             }
             val needsReps = exercise.mode == ExerciseMode.REPS ||
@@ -636,7 +647,7 @@ private fun ActivePhase(
                 OutlinedTextField(
                     value = reps,
                     onValueChange = { reps = it.filter { ch -> ch.isDigit() } },
-                    label = { Text("Reps") },
+                    label = { Text(stringResource(R.string.athlete_workout_reps)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth().testTag("workout_reps_input"),
                 )
@@ -645,7 +656,7 @@ private fun ActivePhase(
                 OutlinedTextField(
                     value = load,
                     onValueChange = { load = it.filter { ch -> ch.isDigit() || ch == '.' } },
-                    label = { Text("Load (kg)") },
+                    label = { Text(stringResource(R.string.athlete_workout_load)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.fillMaxWidth().testTag("workout_load_input"),
                 )
@@ -654,12 +665,12 @@ private fun ActivePhase(
                 OutlinedTextField(
                     value = timeSec,
                     onValueChange = { timeSec = it.filter { ch -> ch.isDigit() } },
-                    label = { Text("Time (sec)") },
+                    label = { Text(stringResource(R.string.athlete_workout_time_sec)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth().testTag("workout_time_input"),
                 )
             }
-            Text(text = "RPE (optional, 1–10)", style = MaterialTheme.typography.labelMedium)
+            Text(text = stringResource(R.string.athlete_workout_rpe), style = MaterialTheme.typography.labelMedium)
             EliteFlowRow {
                 (1..10).forEach { value ->
                     EliteChip(
@@ -670,7 +681,7 @@ private fun ActivePhase(
                     )
                 }
             }
-            Text(text = "RIR (optional, 0–5)", style = MaterialTheme.typography.labelMedium)
+            Text(text = stringResource(R.string.athlete_workout_rir), style = MaterialTheme.typography.labelMedium)
             EliteFlowRow {
                 (0..5).forEach { value ->
                     EliteChip(
@@ -682,10 +693,10 @@ private fun ActivePhase(
                 }
             }
             snap.nextSlot?.let {
-                Text(text = "Next: ${it.exercise.name}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = stringResource(R.string.athlete_workout_next, it.exercise.name), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             EliteButton(
-                label = "Log set",
+                label = stringResource(R.string.athlete_workout_log_set),
                 onClick = {
                     onLog(
                         SetLogInput(
@@ -703,30 +714,30 @@ private fun ActivePhase(
                     .fillMaxWidth()
                     .heightIn(min = Accessibility.PREFERRED_TOUCH_TARGET_DP.dp)
                     .testTag("workout_log_set"),
-                contentDescription = "Log set",
+                contentDescription = stringResource(R.string.athlete_workout_log_set),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm), modifier = Modifier.fillMaxWidth()) {
                 EliteButton(
-                    label = "Pause",
+                    label = stringResource(R.string.athlete_workout_pause),
                     onClick = onPause,
                     variant = EliteButtonVariant.Secondary,
                     modifier = Modifier.weight(1f).testTag("workout_pause"),
                 )
                 EliteButton(
-                    label = "Skip",
+                    label = stringResource(R.string.athlete_workout_skip),
                     onClick = onSkip,
                     variant = EliteButtonVariant.Ghost,
                     modifier = Modifier.weight(1f).testTag("workout_skip"),
                 )
             }
             EliteButton(
-                label = "Finish",
+                label = stringResource(R.string.athlete_workout_finish),
                 onClick = onFinish,
                 variant = EliteButtonVariant.Destructive,
                 modifier = Modifier.fillMaxWidth().testTag("workout_finish"),
             )
             if (snap.sets.isNotEmpty()) {
-                EliteSysLabel(text = "COMPLETED SETS")
+                EliteSysLabel(text = stringResource(R.string.athlete_workout_completed_sets))
                 snap.sets.takeLast(5).forEach {
                     Text(text = "${it.exerciseId} · ${it.actualReps ?: it.actualTimeSec}${it.loadKg?.let { kg -> " @ ${kg}kg" } ?: ""}")
                 }
@@ -751,23 +762,24 @@ private fun RestPhase(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            EliteSysLabel(text = "REST")
+            EliteSysLabel(text = stringResource(R.string.athlete_workout_rest))
+            val restA11y = stringResource(R.string.athlete_workout_rest_timer_a11y, formatMs(remaining))
             Text(
                 text = formatMs(remaining),
                 style = EliteMetricHeroTextStyle,
                 color = EliteChartPalette.zone(1),
-                modifier = Modifier.semantics { contentDescription = "Rest timer ${formatMs(remaining)}" },
+                modifier = Modifier.semantics { contentDescription = restA11y },
             )
             snap.currentSlot?.let {
-                Text(text = "Next: ${it.exercise.name} · set ${it.setNumber}")
+                Text(text = stringResource(R.string.athlete_workout_next_set, it.exercise.name, it.setNumber))
             }
             Text(
-                text = "Optional: inhale 4 · hold 4 · exhale 6. Not a measured recovery signal.",
+                text = stringResource(R.string.athlete_workout_breathing),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             EliteButton(
-                label = "Skip rest",
+                label = stringResource(R.string.athlete_workout_skip_rest),
                 onClick = onSkip,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -775,19 +787,19 @@ private fun RestPhase(
                     .testTag("workout_skip_rest"),
             )
             EliteButton(
-                label = "Extend +15s",
+                label = stringResource(R.string.athlete_workout_extend_15),
                 onClick = { onExtend(15) },
                 variant = EliteButtonVariant.Secondary,
                 modifier = Modifier.fillMaxWidth().testTag("workout_extend_rest"),
             )
             EliteButton(
-                label = "Extend +30s",
+                label = stringResource(R.string.athlete_workout_extend_30),
                 onClick = { onExtend(30) },
                 variant = EliteButtonVariant.Secondary,
                 modifier = Modifier.fillMaxWidth().testTag("workout_extend_rest_30"),
             )
             EliteButton(
-                label = "Pause",
+                label = stringResource(R.string.athlete_workout_pause),
                 onClick = onPause,
                 variant = EliteButtonVariant.Ghost,
                 modifier = Modifier.fillMaxWidth().testTag("workout_pause"),
@@ -805,26 +817,29 @@ private fun CompletionPhase(
     val summary = snap.summary()
     EosPremiumCard(modifier = Modifier.testTag("workout_complete")) {
         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
-            EliteSysLabel(text = "COMPLETE")
+            EliteSysLabel(text = stringResource(R.string.athlete_workout_complete))
             Text(text = formatMs(summary.durationMs), style = EliteMetricHeroTextStyle)
-            Text(text = "${summary.totalSets} sets · ${summary.exercisesCompleted} exercises")
-            Text(text = "Volume ${"%.1f".format(summary.volumeKg)} kg")
+            Text(text = stringResource(R.string.athlete_workout_totals, summary.totalSets, summary.exercisesCompleted))
+            Text(text = stringResource(R.string.athlete_workout_volume, "%.1f".format(summary.volumeKg)))
             snap.progressionRationale?.let {
                 Text(text = it, color = EliteChartPalette.zone(3))
             }
             Text(
-                text = when {
-                    snap.xpEarned != null -> "XP ${snap.xpEarned}${if (snap.xpDuplicatePrevented) " (deduped)" else ""}"
-                    else -> "XP syncs when online — not fabricated locally."
-                },
+                text = snap.xpEarned?.let { xp ->
+                    if (snap.xpDuplicatePrevented) {
+                        stringResource(R.string.athlete_workout_xp_deduped, xp)
+                    } else {
+                        stringResource(R.string.athlete_workout_xp, xp)
+                    }
+                } ?: stringResource(R.string.athlete_workout_xp_offline),
             )
             EliteButton(
-                label = "Retry sync",
+                label = stringResource(R.string.athlete_workout_retry_sync),
                 onClick = onSync,
                 modifier = Modifier.fillMaxWidth().testTag("workout_retry_sync"),
             )
             EliteButton(
-                label = "New workout",
+                label = stringResource(R.string.athlete_workout_new),
                 onClick = onNew,
                 variant = EliteButtonVariant.Secondary,
                 modifier = Modifier.fillMaxWidth().testTag("workout_new"),

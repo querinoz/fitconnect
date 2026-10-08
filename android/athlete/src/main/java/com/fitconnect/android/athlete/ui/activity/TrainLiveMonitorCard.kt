@@ -20,6 +20,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteMetricTextStyle
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.isCompactAthleteWidth
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 @Composable
 fun TrainLiveMonitorCard(
@@ -36,12 +38,12 @@ fun TrainLiveMonitorCard(
 ) {
     val compact = isCompactAthleteWidth()
     val statusLabel = when (phase) {
-        LiveActivityPhase.RUNNING, LiveActivityPhase.RESUMING -> "LIVE TELEMETRY"
-        LiveActivityPhase.COUNTDOWN -> "SYS.COUNTDOWN"
-        LiveActivityPhase.PAUSED -> "PAUSED"
-        LiveActivityPhase.FINISHING -> "SYS.FINISH"
-        LiveActivityPhase.ENDED -> "COMPLETE"
-        else -> "IDLE"
+        LiveActivityPhase.RUNNING, LiveActivityPhase.RESUMING -> stringResource(R.string.athlete_monitor_live)
+        LiveActivityPhase.COUNTDOWN -> stringResource(R.string.athlete_monitor_countdown)
+        LiveActivityPhase.PAUSED -> stringResource(R.string.athlete_monitor_paused)
+        LiveActivityPhase.FINISHING -> stringResource(R.string.athlete_monitor_finish)
+        LiveActivityPhase.ENDED -> stringResource(R.string.athlete_monitor_complete)
+        else -> stringResource(R.string.athlete_monitor_idle)
     }
     EosPremiumCard(
         modifier = modifier
@@ -93,10 +95,10 @@ fun TrainLiveMonitorCard(
                     }
                 }
             }
-            EliteSysLabel("LIVE MONITOR · ${sport.uppercase()}")
+            EliteSysLabel(stringResource(R.string.athlete_monitor_title, workoutSportLabel(sport).uppercase()))
             if (sessionId.isNotBlank()) {
                 Text(
-                    "session $sessionId",
+                    stringResource(R.string.athlete_monitor_session, sessionId),
                     style = MaterialTheme.typography.labelSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

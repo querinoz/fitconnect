@@ -14,10 +14,14 @@ import com.fitconnect.android.designui.neumorphic.EosNeumorphicColors
 import com.fitconnect.android.designui.neumorphic.EosPremiumWell
 import com.fitconnect.android.designui.theme.EliteMetricTextStyle
 import com.fitconnect.android.designui.theme.EliteSpace
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 @Composable
 fun TrainTelemetryPanel(
     cells: List<Pair<String, String>>,
+    /** Stable, untranslated cell keys (ZONE, GPS, ENERGY...) used for colour semantics; defaults to the labels. */
+    keys: List<String> = cells.map { it.first },
     modifier: Modifier = Modifier,
 ) {
     EosPremiumWell(
@@ -26,13 +30,14 @@ fun TrainTelemetryPanel(
             .testTag("activity_telemetry_panel"),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-            EliteSysLabel("LIVE METRICS")
-            cells.chunked(3).forEach { row ->
+            EliteSysLabel(stringResource(R.string.athlete_telemetry_live_metrics))
+            cells.zip(keys + List((cells.size - keys.size).coerceAtLeast(0)) { "" }).chunked(3).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
                 ) {
-                    row.forEach { (label, value) ->
+                    row.forEach { (cell, key) ->
+                        val (label, value) = cell
                         Column(
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(EliteSpace.Xxs),
@@ -41,7 +46,7 @@ fun TrainTelemetryPanel(
                             Text(
                                 text = value,
                                 style = EliteMetricTextStyle,
-                                color = telemetryValueColor(label),
+                                color = telemetryValueColor(key.ifBlank { label }),
                             )
                         }
                     }

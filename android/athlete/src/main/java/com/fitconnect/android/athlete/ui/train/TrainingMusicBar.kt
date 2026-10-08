@@ -17,6 +17,8 @@ import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 /** In-session music context — metadata/link only (no audio sync). */
 @Composable
@@ -47,7 +49,7 @@ fun TrainingMusicBar(
                 Text(nowPlaying.artist, style = MaterialTheme.typography.bodySmall)
             }
             TextButton(onClick = { uriHandler.openUri(nowPlaying.spotifyUrl) }) {
-                Text("Open Spotify")
+                Text(stringResource(R.string.athlete_music_open_spotify))
             }
         }
     }

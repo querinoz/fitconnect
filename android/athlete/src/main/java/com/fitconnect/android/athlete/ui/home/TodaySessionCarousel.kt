@@ -29,6 +29,7 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumWell
 import com.fitconnect.android.designui.theme.EliteSpace
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
 
 @Composable
 fun TodayCompactAiCta(
@@ -133,13 +134,13 @@ private fun TodaySessionCarouselCard(
         cornerRadius = 16.dp,
     ) {
         Text(
-            text = session.title,
+            text = localizedSessionTitle(session),
             style = MaterialTheme.typography.titleSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = session.subtitle,
+            text = localizedSessionSubtitle(session.subtitle),
             style = MaterialTheme.typography.bodySmall,
             color = EosNeumorphicColors.TextMuted,
             maxLines = 1,
@@ -165,4 +166,24 @@ private fun TodaySessionCarouselCard(
             )
         }
     }
+}
+
+/**
+ * Display-time translation of [TodaySessionResolver] cards. The resolver keeps its stable ids and
+ * English fixture text (unit tests); demo cards are matched by id, real cards by their sport prefix.
+ */
+@Composable
+private fun localizedSessionTitle(session: TodaySessionCardUi): String = when (session.id) {
+    "demo:run-1" -> stringResource(R.string.athlete_home_demo_morning_run)
+    "demo:ride-1" -> stringResource(R.string.athlete_home_demo_lunch_ride)
+    "demo:strength-1" -> stringResource(R.string.athlete_home_demo_strength)
+    else -> AthleteCopy.sportOr(session.title.trim().lowercase().replace(' ', '_'), session.title)
+}
+
+@Composable
+private fun localizedSessionSubtitle(subtitle: String): String {
+    val sport = subtitle.substringBefore(" · ", missingDelimiterValue = "")
+    if (sport.isEmpty() || sport.any { it.isLowerCase() }) return subtitle
+    val label = AthleteCopy.sportOr(sport.lowercase(), sport).uppercase()
+    return label + subtitle.removePrefix(sport)
 }

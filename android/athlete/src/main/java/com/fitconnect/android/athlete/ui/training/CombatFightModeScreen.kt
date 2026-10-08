@@ -30,6 +30,9 @@ import com.fitconnect.android.sports.combat.CombatRoundPhase
 import com.fitconnect.android.sports.combat.CombatRoundPrescription
 import com.fitconnect.android.sports.combat.CombatRoundSnapshot
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
 
 @Composable
 fun CombatFightModeScreen(
@@ -64,8 +67,8 @@ fun CombatFightModeScreen(
     }
 
     AthleteScreenScaffold(
-        title = "Fight Mode",
-        subtitle = "${snap.disciplineId.replace('_', ' ')} · no invented force",
+        title = stringResource(R.string.athlete_fight_title),
+        subtitle = stringResource(R.string.athlete_fight_subtitle, AthleteCopy.sportOr(snap.disciplineId, snap.disciplineId.replace('_', ' '))),
         testTag = "athlete_fight_mode",
     ) {
         item {
@@ -77,25 +80,26 @@ fun CombatFightModeScreen(
                 ) {
                     Text(
                         when (snap.phase) {
-                            CombatRoundPhase.REST -> "REST"
-                            CombatRoundPhase.WARNING -> "WARNING"
-                            CombatRoundPhase.COUNTDOWN -> "COUNTDOWN"
-                            CombatRoundPhase.COMPLETE -> "COMPLETE"
-                            CombatRoundPhase.PAUSED -> "PAUSED"
-                            CombatRoundPhase.IDLE -> "FIGHT MODE"
-                            else -> "ROUND ${snap.currentRound}"
+                            CombatRoundPhase.REST -> stringResource(R.string.athlete_fight_rest)
+                            CombatRoundPhase.WARNING -> stringResource(R.string.athlete_fight_warning)
+                            CombatRoundPhase.COUNTDOWN -> stringResource(R.string.athlete_fight_countdown)
+                            CombatRoundPhase.COMPLETE -> stringResource(R.string.athlete_fight_complete)
+                            CombatRoundPhase.PAUSED -> stringResource(R.string.athlete_fight_paused)
+                            CombatRoundPhase.IDLE -> stringResource(R.string.athlete_fight_mode)
+                            else -> stringResource(R.string.athlete_fight_round, snap.currentRound)
                         },
                         style = MaterialTheme.typography.labelLarge,
                     )
+                    val clockA11y = stringResource(R.string.athlete_fight_round_remaining, CombatRoundEngine.formatClock(snap.remainingSec))
                     Text(
                         CombatRoundEngine.formatClock(snap.remainingSec),
                         style = EliteMetricHeroTextStyle,
                         modifier = Modifier.semantics {
-                            contentDescription = "Round remaining ${CombatRoundEngine.formatClock(snap.remainingSec)}"
+                            contentDescription = clockA11y
                         }.testTag("fight_clock"),
                     )
                     Text(
-                        "Force from watch IMU is invalid: ${CombatHonesty.watchImuCannotMeasureForce()}",
+                        if (CombatHonesty.watchImuCannotMeasureForce()) stringResource(R.string.athlete_fight_imu_invalid) else "",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -105,7 +109,7 @@ fun CombatFightModeScreen(
         if (snap.phase == CombatRoundPhase.IDLE || snap.phase == CombatRoundPhase.COMPLETE) {
             item {
                 EliteButton(
-                    label = "Start session",
+                    label = stringResource(R.string.athlete_fight_start),
                     onClick = {
                         snap = CombatRoundEngine.reduce(snap, CombatRoundCommand.Start)
                     },
@@ -114,7 +118,7 @@ fun CombatFightModeScreen(
         } else if (snap.phase != CombatRoundPhase.PAUSED) {
             item {
                 EliteButton(
-                    label = "Pause",
+                    label = stringResource(R.string.athlete_activity_pause),
                     onClick = {
                         snap = CombatRoundEngine.reduce(snap, CombatRoundCommand.Pause)
                     },
@@ -123,21 +127,21 @@ fun CombatFightModeScreen(
         }
         if (snap.phase == CombatRoundPhase.PAUSED) {
             item {
-                EliteButton(label = "Resume", variant = EliteButtonVariant.Secondary, onClick = {
+                EliteButton(label = stringResource(R.string.athlete_activity_resume), variant = EliteButtonVariant.Secondary, onClick = {
                     snap = CombatRoundEngine.reduce(snap, CombatRoundCommand.Resume)
                 })
             }
         }
         if (snap.phase == CombatRoundPhase.REST) {
             item {
-                EliteButton(label = "Skip rest", variant = EliteButtonVariant.Secondary, onClick = {
+                EliteButton(label = stringResource(R.string.athlete_fight_skip_rest), variant = EliteButtonVariant.Secondary, onClick = {
                     snap = CombatRoundEngine.reduce(snap, CombatRoundCommand.SkipRest)
                 })
             }
         }
         if (snap.phase != CombatRoundPhase.IDLE) {
             item {
-                EliteButton(label = "Finish", variant = EliteButtonVariant.Ghost, onClick = {
+                EliteButton(label = stringResource(R.string.athlete_activity_finish), variant = EliteButtonVariant.Ghost, onClick = {
                     snap = CombatRoundEngine.reduce(snap, CombatRoundCommand.Finish)
                     onFinished()
                 })

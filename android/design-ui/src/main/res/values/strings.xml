@@ -81,4 +81,6 @@
     <string name="eos_session_hero_label">HOJE · SESSÃO</string>
     <string name="eos_empty_label">VAZIO</string>
     <string name="eos_home_a11y">Início FitConnect</string>
+    <!-- Hold to confirm (increment 6b) -->
+    <string name="eos_hold_to_a11y">Mantém premido para %1$s</string>
 </resources>

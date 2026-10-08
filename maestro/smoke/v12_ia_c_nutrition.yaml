@@ -8,7 +8,7 @@ appId: com.fitconnect.android
 - tapOn:
     id: "athlete_train_fab"
 - extendedWaitUntil:
-    visible: "ACTIVE TRAINING SPORT"
+    visible: "ACTIVE TRAINING SPORT|DESPORTO DE TREINO ATIVO"
     timeout: 25000
 - scrollUntilVisible:
     element:
@@ -18,8 +18,8 @@ appId: com.fitconnect.android
 - assertVisible:
     id: "train_nutrition_cta"
 - assertNotVisible: "NUTRITION INTELLIGENCE"
-- assertVisible: "OPEN NUTRITION"
-- tapOn: "OPEN NUTRITION"
+- assertVisible: "OPEN NUTRITION|ABRIR NUTRIÇÃO"
+- tapOn: "OPEN NUTRITION|ABRIR NUTRIÇÃO"
 - extendedWaitUntil:
     visible:
       id: "athlete_nutrition"

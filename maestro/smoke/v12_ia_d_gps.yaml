@@ -8,14 +8,14 @@ appId: com.fitconnect.android
 - tapOn:
     id: "athlete_train_fab"
 - extendedWaitUntil:
-    visible: "ACTIVE TRAINING SPORT"
+    visible: "ACTIVE TRAINING SPORT|DESPORTO DE TREINO ATIVO"
     timeout: 25000
-- tapOn: "CHANGE SPORT"
+- tapOn: "CHANGE SPORT|MUDAR DE DESPORTO"
 - extendedWaitUntil:
     visible:
       id: "sport_selector_groups"
     timeout: 15000
-- tapOn: "Endurance"
+- tapOn: "Endurance|Resistência"
 - scrollUntilVisible:
     element:
       id: "sport_selector_item_running"
@@ -31,21 +31,21 @@ appId: com.fitconnect.android
 - tapOn:
     id: "sport_selector_confirm"
 - extendedWaitUntil:
-    visible: "ACTIVE TRAINING SPORT"
+    visible: "ACTIVE TRAINING SPORT|DESPORTO DE TREINO ATIVO"
     timeout: 20000
 - scrollUntilVisible:
     element:
       id: "train_open_routes"
     direction: DOWN
     timeout: 20000
-- assertVisible: "OPEN ROUTES"
+- assertVisible: "OPEN ROUTES|ABRIR PERCURSOS"
 - takeScreenshot: docs/qa/v12-ia/D-gps-cta
-- tapOn: "OPEN ROUTES"
+- tapOn: "OPEN ROUTES|ABRIR PERCURSOS"
 - extendedWaitUntil:
     visible:
       id: "athlete_routes"
     timeout: 15000
-- assertVisible: "GPS CAPABILITY"
+- assertVisible: "GPS CAPABILITY|CAPACIDADE GPS"
 - takeScreenshot: docs/qa/v12-ia/D-routes-hub
 - back
 - scrollUntilVisible:
@@ -75,7 +75,7 @@ appId: com.fitconnect.android
 - tapOn:
     id: "sport_selector_confirm"
 - extendedWaitUntil:
-    visible: "ACTIVE TRAINING SPORT"
+    visible: "ACTIVE TRAINING SPORT|DESPORTO DE TREINO ATIVO"
     timeout: 20000
 - assertNotVisible:
     id: "train_open_routes"

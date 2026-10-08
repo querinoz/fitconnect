@@ -87,6 +87,10 @@ import com.fitconnect.shared.workout.WorkoutSport
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.platform.LocalResources
+import com.fitconnect.android.capture.route.GpsQualityUi
 
 @Composable
 fun ActivityScreen(
@@ -111,6 +115,7 @@ fun ActivityScreen(
     var processedSession by remember { mutableStateOf<String?>(null) }
     val locale by container.platform.localeManager.observe().collectAsState(initial = com.fitconnect.android.foundation.i18n.DEFAULT_APP_LOCALE)
     val context = LocalContext.current
+    val resources = LocalResources.current
     var hubReadiness by remember { mutableStateOf<Provenanced<Int>?>(null) }
 
     LaunchedEffect(Unit) {
@@ -148,7 +153,7 @@ fun ActivityScreen(
         val hrLabel = if (snap.sourceKind == DataSourceKind.REAL_SENSOR && snap.hrBpm != null) {
             "${snap.hrBpm} bpm"
         } else {
-            "DATA UNAVAILABLE"
+            resources.getString(R.string.athlete_activity_hr_unavailable)
         }
         GlancePrefs.save(
             context,
@@ -174,7 +179,7 @@ fun ActivityScreen(
             TrainSessionService.stop(context)
         }
     }
-    val qualityLabel = GpsQualityResolver.label(
+    val qualityLabel = gpsQualityLabel(
         GpsQualityResolver.resolve(
             phase = outdoorState.phase,
             acceptedPoints = outdoorState.acceptedPoints.coerceAtLeast(mapPoints.size),
@@ -194,7 +199,7 @@ fun ActivityScreen(
                         container.telemetry.wearWorkout.startWorkout(sport.wireKey)
                     }
                     is AppResult.Err -> {
-                        startError = "START FAILED — outdoor prepare unavailable. Check GPS permission and try again."
+                        startError = resources.getString(R.string.athlete_activity_start_failed)
                     }
                 }
             }
@@ -278,9 +283,9 @@ fun ActivityScreen(
     val trainUi = remember(snap.sourceLabel) { AthleteContentResolver.trainSurface(snap.sourceLabel) }
 
     AthleteScreenScaffold(
-        title = "Activity",
-        subtitle = "Live cockpit · ${trainUi.sourceLabel}",
-        overline = "ATHLETE OS · CAPTURE",
+        title = stringResource(R.string.athlete_activity_title),
+        subtitle = stringResource(R.string.athlete_activity_subtitle, trainUi.sourceLabel),
+        overline = stringResource(R.string.athlete_activity_overline),
         testTag = "athlete_activity",
         floatingAlignment = Alignment.BottomCenter,
         floating = {
@@ -293,7 +298,11 @@ fun ActivityScreen(
             ) {
                 if (outdoorState.phase != com.fitconnect.android.capture.runtime.OutdoorTrackingPhase.IDLE) {
                     val statusLine =
-                        "Outdoor ${outdoorState.phase.name} · pts ${outdoorState.acceptedPoints}"
+                        stringResource(
+                            R.string.athlete_activity_outdoor_status,
+                            outdoorPhaseLabel(outdoorState.phase),
+                            outdoorState.acceptedPoints,
+                        )
                     Column(modifier = Modifier.testTag("outdoor_status")) {
                         Text(
                             statusLine,
@@ -319,12 +328,12 @@ fun ActivityScreen(
                                 },
                         )
                         Text(
-                            "dist ${"%.0f".format(snap.distanceM)} m",
+                            stringResource(R.string.athlete_activity_dist, "%.0f".format(snap.distanceM)),
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.testTag("route_distance"),
                         )
                         Text(
-                            "sync ${outdoorState.phase.name}",
+                            stringResource(R.string.athlete_activity_sync, outdoorPhaseLabel(outdoorState.phase)),
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.testTag("route_sync"),
                         )
@@ -332,7 +341,7 @@ fun ActivityScreen(
                 }
                 if (outdoorState.error == "permission_denied") {
                     Text(
-                        "Location permission is required to record outdoor GPS. FitConnect does not invent coordinates.",
+                        stringResource(R.string.athlete_activity_location_required),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.testTag("activity_gps_permission_rationale"),
                     )
@@ -352,7 +361,7 @@ fun ActivityScreen(
                             }
                             Box(modifier = Modifier.testTag("outdoor_start")) {
                                 EliteButton(
-                                    label = "Start",
+                                    label = stringResource(R.string.athlete_activity_start),
                                     onClick = {
                                         if (!container.liveCoordinator.claimLocalStart(sport.wireKey)) return@EliteButton
                                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -369,7 +378,7 @@ fun ActivityScreen(
                                                             container.telemetry.wearWorkout.startWorkout(sport.wireKey)
                                                         }
                                                         is AppResult.Err -> {
-                                                            startError = "START FAILED — outdoor prepare unavailable. Check GPS permission and try again."
+                                                            startError = resources.getString(R.string.athlete_activity_start_failed)
                                                         }
                                                     }
                                                 }
@@ -387,7 +396,7 @@ fun ActivityScreen(
                             }
                             if (snap.phase == LiveActivityPhase.ENDED) {
                                 EliteButton(
-                                    label = "Discard",
+                                    label = stringResource(R.string.athlete_activity_discard),
                                     variant = EliteButtonVariant.Ghost,
                                     onClick = engine::discard,
                                     modifier = Modifier.testTag("activity_discard"),
@@ -396,7 +405,7 @@ fun ActivityScreen(
                         }
                         LiveActivityPhase.READY, LiveActivityPhase.COUNTDOWN -> {
                             EliteButton(
-                                label = "Skip countdown",
+                                label = stringResource(R.string.athlete_activity_skip_countdown),
                                 onClick = {
                                     if (container.liveCoordinator.claimLocalStart(sport.wireKey)) {
                                         engine.start(sport.wireKey)
@@ -407,7 +416,7 @@ fun ActivityScreen(
                         LiveActivityPhase.RUNNING, LiveActivityPhase.RESUMING -> {
                             Box(modifier = Modifier.testTag("outdoor_pause")) {
                                 EliteButton(
-                                    label = "Pause",
+                                    label = stringResource(R.string.athlete_activity_pause),
                                     variant = EliteButtonVariant.Secondary,
                                     onClick = {
                                         if (sport.outdoorGps) outdoor.pause() else engine.pause()
@@ -417,13 +426,13 @@ fun ActivityScreen(
                                 )
                             }
                             EliteButton(
-                                label = "Lap",
+                                label = stringResource(R.string.athlete_activity_lap),
                                 variant = EliteButtonVariant.Ghost,
                                 onClick = engine::addLap,
                             )
                             Box(modifier = Modifier.testTag("outdoor_finish")) {
                                 HoldToConfirmButton(
-                                    label = "Finish",
+                                    label = stringResource(R.string.athlete_activity_finish),
                                     onConfirmed = {
                                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                         scope.launch {
@@ -449,7 +458,7 @@ fun ActivityScreen(
                         LiveActivityPhase.PAUSED -> {
                             Box(modifier = Modifier.testTag("outdoor_resume")) {
                                 EliteButton(
-                                    label = "Resume",
+                                    label = stringResource(R.string.athlete_activity_resume),
                                     onClick = {
                                         if (sport.outdoorGps) outdoor.resume() else engine.resume()
                                         scope.launch { container.telemetry.wearWorkout.resumeWorkout() }
@@ -459,7 +468,7 @@ fun ActivityScreen(
                             }
                             Box(modifier = Modifier.testTag("outdoor_finish")) {
                                 HoldToConfirmButton(
-                                    label = "Finish",
+                                    label = stringResource(R.string.athlete_activity_finish),
                                     onConfirmed = {
                                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                         scope.launch {
@@ -483,7 +492,7 @@ fun ActivityScreen(
                             }
                         }
                         LiveActivityPhase.FINISHING -> {
-                            Text("Finishing…", style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.athlete_activity_finishing), style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }
@@ -515,10 +524,10 @@ fun ActivityScreen(
                 EliteStack {
                     EliteSysLabel(
                         when (mapPhase) {
-                            EliteMapPhase.Success -> "ROUTE · ${mapMode.name}"
-                            EliteMapPhase.Loading -> "ROUTE · WAITING"
-                            EliteMapPhase.Error -> "ROUTE · ERROR"
-                            EliteMapPhase.Empty -> "ROUTE · NO TRACE"
+                            EliteMapPhase.Success -> stringResource(R.string.athlete_activity_route_mode, mapModeLabel(mapMode))
+                            EliteMapPhase.Loading -> stringResource(R.string.athlete_activity_route_waiting)
+                            EliteMapPhase.Error -> stringResource(R.string.athlete_activity_route_error)
+                            EliteMapPhase.Empty -> stringResource(R.string.athlete_activity_route_empty)
                         },
                     )
                     if (liveSession) {
@@ -529,8 +538,8 @@ fun ActivityScreen(
                             },
                             diameter = EliteRingHero,
                             contentDescription = when (snap.phase) {
-                                LiveActivityPhase.ENDED -> "Session complete"
-                                else -> "Elapsed ${LiveActivityEngine.formatElapsed(snap.elapsedMs)}"
+                                LiveActivityPhase.ENDED -> stringResource(R.string.athlete_activity_session_complete)
+                                else -> stringResource(R.string.athlete_activity_elapsed, LiveActivityEngine.formatElapsed(snap.elapsedMs))
                             },
                             trackColor = EliteChartPalette.Hero,
                             modifier = Modifier.testTag("activity_instrument_ring"),
@@ -543,9 +552,9 @@ fun ActivityScreen(
                                         tint = EliteChartPalette.Success,
                                         modifier = Modifier,
                                     )
-                                    EliteSysLabel("COMPLETE")
+                                    EliteSysLabel(stringResource(R.string.athlete_activity_complete))
                                 } else {
-                                    EliteSysLabel(snap.sport.uppercase())
+                                    EliteSysLabel(workoutSportLabel(snap.sport).uppercase())
                                     Text(
                                         if (snap.phase == LiveActivityPhase.COUNTDOWN) {
                                             "${snap.countdownRemainingSec}"
@@ -563,7 +572,7 @@ fun ActivityScreen(
                     if (mapPhase != EliteMapPhase.Empty) {
                         EliteFlowRow {
                             EliteMapMode.entries.forEach { mode ->
-                                EliteChip(label = mode.name, selected = mapMode == mode, onClick = { mapMode = mode })
+                                EliteChip(label = mapModeLabel(mode), selected = mapMode == mode, onClick = { mapMode = mode })
                             }
                         }
                     }
@@ -609,7 +618,7 @@ fun ActivityScreen(
                 liveSession = liveSession,
                 phaseCopy = phaseCopy(snap.phase, snap.sessionState.name),
                 gpsCopy = gpsCopy(snap.gps),
-                hrLine = "HR ${snap.hrBpm ?: "—"} is ${snap.sourceKind.name} — not a medical reading.",
+                hrLine = stringResource(R.string.athlete_activity_hr_line, snap.hrBpm?.toString() ?: "—", snap.sourceKind.name),
             )
         }
         if (snap.phase == LiveActivityPhase.IDLE || snap.phase == LiveActivityPhase.ENDED) {
@@ -617,7 +626,7 @@ fun ActivityScreen(
                 EliteFlowRow {
                     WorkoutSport.entries.forEach { option ->
                         EliteChip(
-                            label = option.wireKey,
+                            label = workoutSportLabel(option.wireKey),
                             selected = sport == option,
                             onClick = { sport = option },
                         )
@@ -628,21 +637,22 @@ fun ActivityScreen(
         if (liveSession) {
             item {
                 TrainTelemetryPanel(
+                    keys = listOf("DISTANCE", "PACE", "HR", "ZONE", "ENERGY", "ELEV +", "BEST", "LOAD", "GPS"),
                     cells = listOf(
-                        "DISTANCE" to "%.2f km".format(snap.distanceM / 1000.0),
-                        "PACE" to LiveActivityEngine.formatPace(snap.paceSecPerKm),
-                        "HR" to (snap.hrBpm?.let { "$it" } ?: "—"),
-                        "ZONE" to (snap.zone?.let { "Z$it" } ?: "—"),
-                        "ENERGY" to "${snap.caloriesKcal} kcal",
-                        "ELEV +" to "+${snap.elevationGainM.toInt()} m",
-                        "BEST" to LiveActivityEngine.formatPace(snap.bestPaceSecPerKm),
-                        "LOAD" to snap.sessionState.name,
-                        "GPS" to when (snap.gps) {
-                            GpsFeedStatus.LIVE -> "LIVE"
-                            GpsFeedStatus.EMULATOR_INJECTED -> "EMULATOR"
-                            GpsFeedStatus.PERMISSION_DENIED -> "DENIED"
-                            GpsFeedStatus.UNAVAILABLE -> "WAITING"
-                            GpsFeedStatus.SIMULATED -> "DEMO"
+                        stringResource(R.string.athlete_activity_cell_distance) to "%.2f km".format(snap.distanceM / 1000.0),
+                        stringResource(R.string.athlete_activity_cell_pace) to LiveActivityEngine.formatPace(snap.paceSecPerKm),
+                        stringResource(R.string.athlete_activity_cell_hr) to (snap.hrBpm?.let { "$it" } ?: "—"),
+                        stringResource(R.string.athlete_activity_cell_zone) to (snap.zone?.let { "Z$it" } ?: "—"),
+                        stringResource(R.string.athlete_activity_cell_energy) to "${snap.caloriesKcal} kcal",
+                        stringResource(R.string.athlete_activity_cell_elev) to "+${snap.elevationGainM.toInt()} m",
+                        stringResource(R.string.athlete_activity_cell_best) to LiveActivityEngine.formatPace(snap.bestPaceSecPerKm),
+                        stringResource(R.string.athlete_activity_cell_load) to snap.sessionState.name,
+                        stringResource(R.string.athlete_activity_cell_gps) to when (snap.gps) {
+                            GpsFeedStatus.LIVE -> stringResource(R.string.athlete_activity_gps_live)
+                            GpsFeedStatus.EMULATOR_INJECTED -> stringResource(R.string.athlete_activity_gps_emulator)
+                            GpsFeedStatus.PERMISSION_DENIED -> stringResource(R.string.athlete_activity_gps_denied)
+                            GpsFeedStatus.UNAVAILABLE -> stringResource(R.string.athlete_activity_gps_waiting)
+                            GpsFeedStatus.SIMULATED -> stringResource(R.string.athlete_activity_gps_demo)
                         },
                     ),
                 )
@@ -654,7 +664,7 @@ fun ActivityScreen(
                 item {
                     val lang = locale.bcp47
                     val why = result.explanations.firstOrNull()?.let { AscendCopy.t(lang, it.reasonKey) }
-                        ?: "Your performance profile evolved."
+                        ?: stringResource(R.string.athlete_activity_profile_evolved)
                     val achievement = result.newAchievementIds.firstOrNull()?.let { id ->
                         result.snapshot.achievements.firstOrNull { it.definition.id == id }
                             ?.let { AscendCopy.t(lang, it.definition.nameKey) }
@@ -662,10 +672,14 @@ fun ActivityScreen(
                     PerformanceCompleteOverlay(
                         distanceLabel = "%.2f KM".format(snap.distanceM / 1000.0),
                         xpLabel = "+${result.awardedXp} XP",
-                        why = "WHY: $why",
-                        result = "RESULT: level ${result.snapshot.level.level} · ${AscendCopy.t(lang, result.snapshot.level.rank.nameKey)}",
-                        next = result.snapshot.level.nextUnlock?.let { "NEXT: ${AscendCopy.t(lang, it.nameKey)}" }
-                            ?: "There is another level of your performance waiting.",
+                        why = stringResource(R.string.athlete_activity_why, why),
+                        result = stringResource(
+                            R.string.athlete_activity_result,
+                            result.snapshot.level.level,
+                            AscendCopy.t(lang, result.snapshot.level.rank.nameKey),
+                        ),
+                        next = result.snapshot.level.nextUnlock?.let { stringResource(R.string.athlete_activity_next, AscendCopy.t(lang, it.nameKey)) }
+                            ?: stringResource(R.string.athlete_activity_next_default),
                         energyLabel = result.snapshot.energy?.let {
                             "${it.kcal} kcal · ${AscendCopy.t(lang, it.equivalentKey, mapOf("n" to it.equivalentAmount.toString()))}"
                         },
@@ -681,17 +695,22 @@ fun ActivityScreen(
             item {
                 EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
                     EliteStack {
-                        EliteSysLabel("PERFORMANCE TRACE")
+                        EliteSysLabel(stringResource(R.string.athlete_activity_trace))
                         Slider(
                             value = snap.replayFraction,
                             onValueChange = engine::setReplayFraction,
                             modifier = Modifier.testTag("activity_replay_scrub"),
                         )
                         val cursorPt = snap.replayCursor
+                        val unavailableLabel = stringResource(R.string.athlete_activity_unavailable)
+                        val shareSportLabel = workoutSportLabel(snap.sport)
                         Text(
-                            "t=${"%.0f".format(snap.replayFraction * 100)}% · " +
-                                "alt ${cursorPt?.altitudeM?.toInt() ?: "—"} m · " +
-                                "HR ${cursorPt?.heartRateBpm ?: snap.hrBpm ?: "—"}",
+                            stringResource(
+                                R.string.athlete_activity_replay_cursor,
+                                "%.0f".format(snap.replayFraction * 100),
+                                cursorPt?.altitudeM?.toInt()?.toString() ?: "—",
+                                (cursorPt?.heartRateBpm ?: snap.hrBpm)?.toString() ?: "—",
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                         )
                         EliteShareCard(
@@ -699,7 +718,7 @@ fun ActivityScreen(
                             distanceKm = "%.2f km".format(snap.distanceM / 1000.0),
                             elapsed = LiveActivityEngine.formatElapsed(snap.elapsedMs),
                             pace = LiveActivityEngine.formatPace(snap.paceSecPerKm),
-                            hr = snap.avgHrBpm?.let { "$it bpm" } ?: "UNAVAILABLE",
+                            hr = snap.avgHrBpm?.let { "$it bpm" } ?: unavailableLabel,
                             score = snap.performanceScore?.toString() ?: "—",
                             points = vertices.map {
                                 com.fitconnect.android.designui.maps.EliteRouteVertex(
@@ -711,22 +730,24 @@ fun ActivityScreen(
                                 )
                             },
                             onShare = {
-                                val summary =
-                                    "FitConnect · ${snap.sport}\n" +
-                                        "Distance: ${"%.2f km".format(snap.distanceM / 1000.0)}\n" +
-                                        "Time: ${LiveActivityEngine.formatElapsed(snap.elapsedMs)}\n" +
-                                        "Pace: ${LiveActivityEngine.formatPace(snap.paceSecPerKm)}\n" +
-                                        "HR: ${snap.avgHrBpm?.let { "$it bpm" } ?: "UNAVAILABLE"}"
+                                val summary = resources.getString(
+                                    R.string.athlete_activity_share_summary,
+                                    shareSportLabel,
+                                    "%.2f km".format(snap.distanceM / 1000.0),
+                                    LiveActivityEngine.formatElapsed(snap.elapsedMs),
+                                    LiveActivityEngine.formatPace(snap.paceSecPerKm),
+                                    snap.avgHrBpm?.let { "$it bpm" } ?: unavailableLabel,
+                                )
                                 val intent = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
                                     putExtra(Intent.EXTRA_TEXT, summary)
                                 }
-                                context.startActivity(Intent.createChooser(intent, "Share session"))
+                                context.startActivity(Intent.createChooser(intent, resources.getString(R.string.athlete_activity_share_title)))
                             },
                         )
                         EliteChartZoneStrip(secondsInZone = snap.timeInZoneSec)
                         Text(
-                            "AI INSIGHT · RECOMMENDED: review pace vs zone 3. Not medical advice.",
+                            stringResource(R.string.athlete_activity_ai_insight),
                             style = MaterialTheme.typography.bodySmall,
                         )
                         complete?.snapshot?.energy?.let { energy ->
@@ -761,10 +782,9 @@ fun ActivityScreen(
         item {
             EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
                 EliteStack(spacing = EliteSpace.Md) {
-                    EliteSysLabel("PRODUCTION")
+                    EliteSysLabel(stringResource(R.string.athlete_activity_production))
                     Text(
-                        "FusedLocation LIVE GPS is not claimed in LOCAL_DEMO. " +
-                            "Emulator geo inject is GPS.EMULATOR. Health Services HR is UNAVAILABLE on this host unless probed AVAILABLE.",
+                        stringResource(R.string.athlete_activity_production_body),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -778,10 +798,10 @@ fun ActivityScreen(
 private fun WatchFeedCard(envelope: TelemetryEnvelope?) {
     EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("watch_feed")) {
         EliteStack(spacing = EliteSpace.Md) {
-            EliteSysLabel("WATCH FEED")
+            EliteSysLabel(stringResource(R.string.athlete_activity_watch_feed))
             if (envelope == null) {
                 Text(
-                    "No Data Layer packets. Pairing requires a reachable FitConnect Wear node.",
+                    stringResource(R.string.athlete_activity_watch_none),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             } else {
@@ -791,7 +811,7 @@ private fun WatchFeedCard(envelope: TelemetryEnvelope?) {
                 ) {
                     com.fitconnect.android.designui.neumorphic.EosGlassBadge(text = envelope.source.name)
                 }
-                Text("seq ${envelope.sequenceNumber} · ${envelope.schemaVersion} · ${envelope.sessionId}")
+                Text(stringResource(R.string.athlete_activity_watch_seq, envelope.sequenceNumber.toString(), envelope.schemaVersion.toString(), envelope.sessionId.toString()))
                 envelope.samples.forEach { sample ->
                     EosPremiumWell(modifier = Modifier.fillMaxWidth()) {
                         Column {
@@ -817,21 +837,78 @@ private fun WatchFeedCard(envelope: TelemetryEnvelope?) {
     }
 }
 
+@Composable
 private fun gpsCopy(status: GpsFeedStatus): String = when (status) {
-    GpsFeedStatus.SIMULATED -> "GPS: simulated QA route (not hardware)"
-    GpsFeedStatus.EMULATOR_INJECTED -> "GPS: emulator inject (TEST_FIXTURE)"
-    GpsFeedStatus.LIVE -> "GPS: live device"
-    GpsFeedStatus.UNAVAILABLE -> "GPS unavailable"
-    GpsFeedStatus.PERMISSION_DENIED -> "GPS permission denied"
+    GpsFeedStatus.SIMULATED -> stringResource(R.string.athlete_activity_gps_simulated_copy)
+    GpsFeedStatus.EMULATOR_INJECTED -> stringResource(R.string.athlete_activity_gps_emulator_copy)
+    GpsFeedStatus.LIVE -> stringResource(R.string.athlete_activity_gps_live_copy)
+    GpsFeedStatus.UNAVAILABLE -> stringResource(R.string.athlete_activity_gps_unavailable_copy)
+    GpsFeedStatus.PERMISSION_DENIED -> stringResource(R.string.athlete_activity_gps_denied_copy)
 }
 
+@Composable
 private fun phaseCopy(phase: LiveActivityPhase, session: String): String = when (phase) {
-    LiveActivityPhase.IDLE -> "Idle — sensors not bound · $session"
-    LiveActivityPhase.READY -> "Ready · $session"
-    LiveActivityPhase.COUNTDOWN -> "Countdown · $session"
-    LiveActivityPhase.RUNNING -> "Recording · $session"
-    LiveActivityPhase.PAUSED -> "Paused · $session"
-    LiveActivityPhase.RESUMING -> "Resuming · $session"
-    LiveActivityPhase.FINISHING -> "Finishing · $session"
-    LiveActivityPhase.ENDED -> "Performance complete · $session"
+    LiveActivityPhase.IDLE -> stringResource(R.string.athlete_activity_phase_idle, session)
+    LiveActivityPhase.READY -> stringResource(R.string.athlete_activity_phase_ready, session)
+    LiveActivityPhase.COUNTDOWN -> stringResource(R.string.athlete_activity_phase_countdown, session)
+    LiveActivityPhase.RUNNING -> stringResource(R.string.athlete_activity_phase_running, session)
+    LiveActivityPhase.PAUSED -> stringResource(R.string.athlete_activity_phase_paused, session)
+    LiveActivityPhase.RESUMING -> stringResource(R.string.athlete_activity_phase_resuming, session)
+    LiveActivityPhase.FINISHING -> stringResource(R.string.athlete_activity_phase_finishing, session)
+    LiveActivityPhase.ENDED -> stringResource(R.string.athlete_activity_phase_ended, session)
+}
+
+@Composable
+private fun outdoorPhaseLabel(phase: com.fitconnect.android.capture.runtime.OutdoorTrackingPhase): String = when (phase.name) {
+    "IDLE" -> stringResource(R.string.athlete_outdoor_phase_idle)
+    "PREPARING" -> stringResource(R.string.athlete_outdoor_phase_preparing)
+    "TRACKING" -> stringResource(R.string.athlete_outdoor_phase_tracking)
+    "PAUSED" -> stringResource(R.string.athlete_outdoor_phase_paused)
+    "GPS_DEGRADED" -> stringResource(R.string.athlete_outdoor_phase_gps_degraded)
+    "RESUMING" -> stringResource(R.string.athlete_outdoor_phase_resuming)
+    "FINISHING" -> stringResource(R.string.athlete_outdoor_phase_finishing)
+    "COMPLETED" -> stringResource(R.string.athlete_outdoor_phase_completed)
+    "SYNC_PENDING" -> stringResource(R.string.athlete_outdoor_phase_sync_pending)
+    "SYNCED" -> stringResource(R.string.athlete_outdoor_phase_synced)
+    else -> phase.name
+}
+
+/** Display label for a workout sport wire key (Run, IndoorRun, ...); the wire key itself stays the API value. */
+@Composable
+internal fun workoutSportLabel(wireKey: String): String {
+    val res = WorkoutSport.entries.firstOrNull { it.wireKey.equals(wireKey, ignoreCase = true) }?.let { workoutSportRes(it) }
+    return res?.let { stringResource(it) } ?: wireKey
+}
+
+private fun workoutSportRes(sport: WorkoutSport): Int = when (sport) {
+    WorkoutSport.RUN -> R.string.athlete_workout_sport_run
+    WorkoutSport.WALK -> R.string.athlete_workout_sport_walk
+    WorkoutSport.CYCLING -> R.string.athlete_workout_sport_cycling
+    WorkoutSport.HIKE -> R.string.athlete_workout_sport_hike
+    WorkoutSport.INDOOR_RUN -> R.string.athlete_workout_sport_indoor_run
+    WorkoutSport.INDOOR_CYCLING -> R.string.athlete_workout_sport_indoor_cycling
+    WorkoutSport.STRENGTH -> R.string.athlete_workout_sport_strength
+    WorkoutSport.MOBILITY -> R.string.athlete_workout_sport_mobility
+    WorkoutSport.RECOVERY -> R.string.athlete_workout_sport_recovery
+    WorkoutSport.MARTIAL_ARTS -> R.string.athlete_workout_sport_martial_arts
+    WorkoutSport.CUSTOM -> R.string.athlete_workout_sport_custom
+}
+
+/** Localized GPS quality chip; [GpsQualityResolver.label] keeps the English machine label for tests. */
+@Composable
+internal fun gpsQualityLabel(quality: GpsQualityUi): String = when (quality) {
+    GpsQualityUi.GOOD -> stringResource(R.string.athlete_gps_quality_good)
+    GpsQualityUi.DEGRADED -> stringResource(R.string.athlete_gps_quality_degraded)
+    GpsQualityUi.LOST -> stringResource(R.string.athlete_gps_quality_lost)
+    GpsQualityUi.RECOVERING -> stringResource(R.string.athlete_gps_quality_recovering)
+}
+
+@Composable
+private fun mapModeLabel(mode: EliteMapMode): String = when (mode) {
+    EliteMapMode.LIVE -> stringResource(R.string.athlete_map_mode_live)
+    EliteMapMode.ROUTE -> stringResource(R.string.athlete_map_mode_route)
+    EliteMapMode.HEATMAP -> stringResource(R.string.athlete_map_mode_heatmap)
+    EliteMapMode.PACE -> stringResource(R.string.athlete_map_mode_pace)
+    EliteMapMode.HEART_RATE -> stringResource(R.string.athlete_map_mode_heart_rate)
+    EliteMapMode.ELEVATION -> stringResource(R.string.athlete_map_mode_elevation)
 }

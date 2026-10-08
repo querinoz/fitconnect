@@ -46,6 +46,10 @@ import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppError
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.platform.LocalResources
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
 
 @Composable
 fun TrainingScreen(
@@ -65,26 +69,26 @@ fun TrainingScreen(
         val upcoming = sessions.filter { it.status == SessionStatus.UPCOMING }
         val completed = sessions.filter { it.status == SessionStatus.COMPLETED }
         AthleteScreenScaffold(
-            title = "Training Center",
-            subtitle = "Upcoming · live session · completed",
+            title = stringResource(R.string.athlete_training_title),
+            subtitle = stringResource(R.string.athlete_training_subtitle),
             testTag = "athlete_training",
         ) {
             item {
                 EliteCard(onClick = onOpenFight) {
-                    EliteTag("FIGHT MODE")
-                    Text("Martial Arts", style = MaterialTheme.typography.titleLarge)
+                    EliteTag(stringResource(R.string.athlete_training_fight_tag))
+                    Text(stringResource(R.string.athlete_training_fight_title), style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "Round timer · no invented punch force",
+                        stringResource(R.string.athlete_training_fight_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
-            item { Text("Upcoming", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.athlete_training_upcoming), style = MaterialTheme.typography.titleMedium) }
             items(upcoming, key = { it.id }) { session ->
                 SessionRow(session) { onOpenSession(session.id) }
             }
-            item { Text("Completed", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.athlete_training_completed), style = MaterialTheme.typography.titleMedium) }
             items(completed, key = { it.id }) { session ->
                 SessionRow(session) { onOpenSession(session.id) }
             }
@@ -95,10 +99,16 @@ fun TrainingScreen(
 @Composable
 private fun SessionRow(session: TrainingSession, onClick: () -> Unit) {
     EliteCard(onClick = onClick) {
-        EliteTag(session.status.name)
+        EliteTag(
+            when (session.status) {
+                SessionStatus.UPCOMING -> stringResource(R.string.athlete_training_status_upcoming)
+                SessionStatus.COMPLETED -> stringResource(R.string.athlete_training_status_completed)
+                SessionStatus.CANCELLED -> stringResource(R.string.athlete_training_status_cancelled)
+            },
+        )
         Text(session.title, style = MaterialTheme.typography.titleLarge)
         Text(
-            "${session.sport.value} · ${session.durationMin} min",
+            stringResource(R.string.athlete_training_session_meta, AthleteCopy.sportOr(session.sport.value, session.sport.value), session.durationMin),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -109,6 +119,7 @@ private fun SessionRow(session: TrainingSession, onClick: () -> Unit) {
 fun SessionDetailScreen(sessionId: String) {
     val container = LocalAthleteContainer.current
     val scope = rememberCoroutineScope()
+    val resources = LocalResources.current
     var result by remember { mutableStateOf<AppResult<TrainingSession>?>(null) }
     var live by remember { mutableStateOf(LiveSessionUiState()) }
 
@@ -131,7 +142,7 @@ fun SessionDetailScreen(sessionId: String) {
     AthleteLoad(result, ::reload) { session ->
         AthleteScreenScaffold(
             title = session.title,
-            subtitle = "${session.sport.value} · ${session.durationMin} min",
+            subtitle = stringResource(R.string.athlete_training_session_meta, AthleteCopy.sportOr(session.sport.value, session.sport.value), session.durationMin),
             testTag = "athlete_session_detail",
         ) {
             item {
@@ -147,11 +158,11 @@ fun SessionDetailScreen(sessionId: String) {
                     EliteInstrumentRing(
                         progress = liveProgress,
                         diameter = EliteRingHero,
-                        contentDescription = "Session ${live.phase.name}",
+                        contentDescription = stringResource(R.string.athlete_training_session_a11y, live.phase.name.replace('_', ' ')),
                         modifier = Modifier.testTag("session_instrument_ring"),
                     ) {
                         Text(
-                            if (live.phase == LiveSessionPhase.ENDED) "DONE" else live.phase.name.replace('_', ' '),
+                            if (live.phase == LiveSessionPhase.ENDED) stringResource(R.string.athlete_training_done) else live.phase.name.replace('_', ' '),
                             style = if (live.phase == LiveSessionPhase.ENDED) {
                                 EliteMetricHeroTextStyle
                             } else {
@@ -161,7 +172,7 @@ fun SessionDetailScreen(sessionId: String) {
                         )
                     }
                     EliteSysLabel(
-                        if (container.liveSession.isJoined) "LIVEKIT · CONNECTED" else "LIVEKIT · FAIL-CLOSED",
+                        if (container.liveSession.isJoined) stringResource(R.string.athlete_training_livekit_connected) else stringResource(R.string.athlete_training_livekit_fail_closed),
                     )
                 }
             }
@@ -177,7 +188,7 @@ fun SessionDetailScreen(sessionId: String) {
                             if (uid.isNullOrBlank()) {
                                 live = LiveSessionMachine.onError(
                                     live,
-                                    "EXTERNAL: authenticated participantId required for LiveKit token",
+                                    resources.getString(R.string.athlete_training_participant_required),
                                 )
                                 return@launch
                             }
@@ -192,7 +203,7 @@ fun SessionDetailScreen(sessionId: String) {
                                 is AppResult.Ok -> LiveSessionMachine.onConnected(live)
                                 is AppResult.Err -> LiveSessionMachine.onError(
                                     live,
-                                    joinErrorMessage(join.error),
+                                    joinErrorMessage(join.error, resources),
                                 )
                             }
                         }
@@ -205,7 +216,7 @@ fun SessionDetailScreen(sessionId: String) {
                                 is AppResult.Ok -> Unit
                                 is AppResult.Err -> live = LiveSessionMachine.onError(
                                     live,
-                                    joinErrorMessage(r.error),
+                                    joinErrorMessage(r.error, resources),
                                 )
                             }
                         }
@@ -218,7 +229,7 @@ fun SessionDetailScreen(sessionId: String) {
                                 is AppResult.Ok -> Unit
                                 is AppResult.Err -> live = LiveSessionMachine.onError(
                                     live,
-                                    joinErrorMessage(r.error),
+                                    joinErrorMessage(r.error, resources),
                                 )
                             }
                         }
@@ -227,7 +238,7 @@ fun SessionDetailScreen(sessionId: String) {
                     onReset = { live = LiveSessionMachine.onReset(live) },
                 )
             }
-            item { Text("Exercises", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.athlete_training_exercises), style = MaterialTheme.typography.titleMedium) }
             items(session.exercises) { ex ->
                 EliteCard {
                     Text(ex.name, style = MaterialTheme.typography.titleMedium)
@@ -237,7 +248,7 @@ fun SessionDetailScreen(sessionId: String) {
             session.notes?.let {
                 item {
                     EliteCard {
-                        Text("Session notes", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.athlete_training_notes), style = MaterialTheme.typography.titleMedium)
                         Text(it)
                     }
                 }
@@ -245,7 +256,7 @@ fun SessionDetailScreen(sessionId: String) {
             session.coachFeedback?.let {
                 item {
                     EliteCard {
-                        Text("Coach feedback", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.athlete_training_coach_feedback), style = MaterialTheme.typography.titleMedium)
                         Text(it)
                     }
                 }
@@ -253,7 +264,7 @@ fun SessionDetailScreen(sessionId: String) {
             if (session.mediaUrls.isNotEmpty()) {
                 item {
                     EliteCard {
-                        Text("Attachments", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.athlete_training_attachments), style = MaterialTheme.typography.titleMedium)
                         session.mediaUrls.forEach { url ->
                             Text(url, style = MaterialTheme.typography.bodySmall)
                         }
@@ -264,11 +275,11 @@ fun SessionDetailScreen(sessionId: String) {
     }
 }
 
-private fun joinErrorMessage(error: AppError): String = when (error) {
+private fun joinErrorMessage(error: AppError, resources: android.content.res.Resources): String = when (error) {
     is AppError.Unexpected -> error.message
     is AppError.Api -> error.message ?: LiveKitExternalKeys.MESSAGE
-    is AppError.Auth -> "EXTERNAL: auth required for LiveKit token (${error.kind.name})"
-    is AppError.Network -> "Network unavailable (${error.kind.name})"
+    is AppError.Auth -> resources.getString(R.string.athlete_training_auth_required, error.kind.name)
+    is AppError.Network -> resources.getString(R.string.athlete_training_network_unavailable, error.kind.name)
     is AppError.Storage -> error.message
 }
 
@@ -284,11 +295,10 @@ private fun LiveSessionPanel(
 ) {
     val panel = MaterialTheme.colorScheme.surfaceVariant
     EliteCard(modifier = Modifier.testTag("live_session_preview")) {
-        EliteBadge(text = if (joined) "LIVE" else "FAIL-CLOSED")
-        Text("Live session", style = MaterialTheme.typography.titleLarge)
+        EliteBadge(text = if (joined) stringResource(R.string.athlete_training_badge_live) else stringResource(R.string.athlete_training_badge_fail_closed))
+        Text(stringResource(R.string.athlete_training_live_session), style = MaterialTheme.typography.titleLarge)
         Text(
-            "Joins LiveKit only after POST /api/v1/video/token returns a real URL + JWT. " +
-                "Missing LIVEKIT_* server keys fail closed — no fake connected room.",
+            stringResource(R.string.athlete_training_live_body),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -303,10 +313,11 @@ private fun LiveSessionPanel(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(state.phase.name.replace('_', ' '), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    buildString {
-                        append(if (state.muted) "Mic muted · " else "Mic on · ")
-                        append(if (state.cameraOff) "Camera off" else "Camera on")
-                    },
+                    stringResource(
+                        R.string.athlete_training_media_state,
+                        if (state.muted) stringResource(R.string.athlete_training_mic_muted) else stringResource(R.string.athlete_training_mic_on),
+                        if (state.cameraOff) stringResource(R.string.athlete_training_camera_off) else stringResource(R.string.athlete_training_camera_on),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 if (state.phase == LiveSessionPhase.ERROR) {
@@ -316,35 +327,35 @@ private fun LiveSessionPanel(
                         color = MaterialTheme.colorScheme.error,
                     )
                 } else if (joined) {
-                    Text("Connected to LiveKit room", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.athlete_training_connected), style = MaterialTheme.typography.bodySmall)
                 } else {
-                    Text("Not connected", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.athlete_training_not_connected), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
         com.fitconnect.android.designui.components.EliteFlowRow {
             when (state.phase) {
                 LiveSessionPhase.IDLE, LiveSessionPhase.ENDED, LiveSessionPhase.ERROR -> {
-                    EliteButton(label = "Join live", onClick = onJoin)
+                    EliteButton(label = stringResource(R.string.athlete_training_join), onClick = onJoin)
                     if (state.phase == LiveSessionPhase.ERROR || state.phase == LiveSessionPhase.ENDED) {
-                        EliteButton(label = "Reset", variant = EliteButtonVariant.Ghost, onClick = onReset)
+                        EliteButton(label = stringResource(R.string.athlete_training_reset), variant = EliteButtonVariant.Ghost, onClick = onReset)
                     }
                 }
                 LiveSessionPhase.CONNECTING, LiveSessionPhase.ENDING -> {
-                    Text("Please wait…", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.athlete_training_wait), style = MaterialTheme.typography.bodyMedium)
                 }
                 LiveSessionPhase.CONNECTED, LiveSessionPhase.MUTED, LiveSessionPhase.CAMERA_OFF -> {
                     EliteButton(
-                        label = if (state.muted) "Unmute" else "Mute",
+                        label = if (state.muted) stringResource(R.string.athlete_training_unmute) else stringResource(R.string.athlete_training_mute),
                         variant = EliteButtonVariant.Secondary,
                         onClick = onMute,
                     )
                     EliteButton(
-                        label = if (state.cameraOff) "Camera on" else "Camera off",
+                        label = if (state.cameraOff) stringResource(R.string.athlete_training_camera_on) else stringResource(R.string.athlete_training_camera_off),
                         variant = EliteButtonVariant.Secondary,
                         onClick = onCamera,
                     )
-                    EliteButton(label = "End", onClick = onEnd)
+                    EliteButton(label = stringResource(R.string.athlete_training_end), onClick = onEnd)
                 }
             }
         }

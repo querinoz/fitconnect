@@ -25,6 +25,8 @@ import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.common.AppResult
 import com.fitconnect.android.sports.domain.gpsSupported
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 /**
  * Dedicated GPS / Routes hub — TRAIN may deep-link here; not embedded in the training mega-scroll.
@@ -39,6 +41,7 @@ fun RoutesHubScreen(
     var gpsOk by remember { mutableStateOf(false) }
     var activeId by remember { mutableStateOf<String?>(null) }
     var hint by remember { mutableStateOf<String?>(null) }
+    val noGpsHint = stringResource(R.string.athlete_routes_no_gps_hint)
 
     fun reload() {
         scope.launch {
@@ -57,7 +60,7 @@ fun RoutesHubScreen(
             val userId = container.platform.sessionStore.canonicalAthleteId().ifBlank { "local" }
             activeId = container.gpsRouteStore.activeSession(userId)?.activityId
             hint = if (!gpsOk) {
-                "Active sport has no GPS capability — open TRAIN and pick an endurance sport to capture routes."
+                noGpsHint
             } else {
                 null
             }
@@ -70,19 +73,20 @@ fun RoutesHubScreen(
     }
 
     AthleteScreenScaffold(
-        title = "Routes",
-        subtitle = sportLabel?.let { "GPS profile · $it" } ?: "GPS / routes",
+        title = stringResource(R.string.athlete_routes_title),
+        subtitle = sportLabel?.let { stringResource(R.string.athlete_routes_subtitle_sport, it) }
+            ?: stringResource(R.string.athlete_routes_subtitle),
         testTag = "athlete_routes",
     ) {
         item {
             EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("routes_hub_status")) {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteSysLabel("GPS CAPABILITY")
+                    EliteSysLabel(stringResource(R.string.athlete_routes_capability))
                     Text(
                         if (gpsOk) {
-                            "GPS supported for active sport — capture during TRAIN sessions."
+                            stringResource(R.string.athlete_routes_gps_ok)
                         } else {
-                            "No GPS for current Active Training Sport."
+                            stringResource(R.string.athlete_routes_gps_none)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -94,9 +98,9 @@ fun RoutesHubScreen(
                         )
                     }
                     activeId?.let { id ->
-                        Text("Active session · $id", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.athlete_routes_active_session, id), style = MaterialTheme.typography.bodySmall)
                         EliteButton(
-                            label = "OPEN ROUTE",
+                            label = stringResource(R.string.athlete_routes_open),
                             onClick = { onOpenRoute(id) },
                             variant = EliteButtonVariant.Primary,
                             modifier = Modifier
@@ -106,7 +110,7 @@ fun RoutesHubScreen(
                     }
                     if (activeId == null) {
                         Text(
-                            "No stored route session yet. Start a GPS-capable TRAIN session to create one.",
+                            stringResource(R.string.athlete_routes_empty),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.testTag("routes_empty"),

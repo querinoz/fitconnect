@@ -91,6 +91,10 @@ fun MapLibreRouteMap(
         AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
+                // AndroidView factories run while composition changes are applied, before
+                // DisposableEffect, so MapLibre must be initialised here as well or MapView throws
+                // MapLibreConfigurationException the first time a route map appears mid-session.
+                runCatching { MapLibre.getInstance(ctx.applicationContext) }
                 MapView(ctx).also { view ->
                     mapView = view
                     view.onCreate(null)

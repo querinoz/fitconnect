@@ -59,6 +59,10 @@ class StringResourcesParityTest {
         assertEquals("PRONTIDÃO", athlete["athlete_home_readiness_label"])
         assertEquals("Pesquisar spots, cidades, percursos", athlete["athlete_map_search"])
         assertEquals("Vídeo", athlete["athlete_post_kind_video"])
+        assertEquals("DESPORTO DE TREINO ATIVO", athlete["athlete_train_active_sport"])
+        assertEquals("Iniciar", athlete["athlete_activity_start"])
+        assertEquals("Registar série", athlete["athlete_workout_log_set"])
+        assertEquals("Centro de treino", athlete["athlete_training_title"])
     }
 
     /**
@@ -92,6 +96,19 @@ class StringResourcesParityTest {
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/map/SpotBottomSheet.kt",
             "design-ui/src/main/java/com/fitconnect/android/designui/maps/FitConnectRouteMap.kt",
             "design-ui/src/main/java/com/fitconnect/android/designui/components/ElitePatent.kt",
+            // Increment 6b: training.
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/train/TrainIntelligenceHub.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/train/SportSelectorScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/train/TrainPlanScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/train/TrainingMusicBar.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/training/TrainingScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/training/CombatFightModeScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/workout/StrengthWorkoutScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/RoutesHubScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityRouteDetailScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/TrainLiveMonitorCard.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/TrainTelemetryPanel.kt",
         )
         val copy = Regex(
             """(?:Text\(\s*|(?:text|label|title|subtitle|actionLabel|sysLabel|contentDescription) = |EliteSysLabel\()"([A-Za-z][^"$]*)"""",

@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.athlete.R
 import com.fitconnect.android.community.domain.PostKind
+import com.fitconnect.android.sports.domain.SportCategory
 import com.fitconnect.android.sports.intelligence.HonestMetric
 import com.fitconnect.android.sports.intelligence.HonestyStatus
 
@@ -109,6 +110,22 @@ object AthleteCopy {
     @Composable
     fun postKind(kind: PostKind): String = stringResource(postKindRes(kind))
 
+    @Composable
+    fun category(category: SportCategory): String = stringResource(
+        when (category) {
+            SportCategory.ENDURANCE -> R.string.athlete_sport_category_endurance
+            SportCategory.TEAM -> R.string.athlete_sport_category_team
+            SportCategory.RACKET -> R.string.athlete_sport_category_racket
+            SportCategory.STRENGTH -> R.string.athlete_sport_category_strength
+            SportCategory.HYBRID -> R.string.athlete_sport_category_hybrid
+            SportCategory.WATER -> R.string.athlete_sport_category_water
+            SportCategory.WINTER -> R.string.athlete_sport_category_winter
+            SportCategory.MIND_BODY -> R.string.athlete_sport_category_mind_body
+            SportCategory.COMBAT -> R.string.athlete_sport_category_combat
+            SportCategory.OTHER -> R.string.athlete_sport_category_other
+        },
+    )
+
     /** Sport name for a registry entry: localized when known, else the registry display name. */
     @Composable
     fun sportOr(id: String, fallback: String): String = sportRes(id)?.let { stringResource(it) } ?: fallback
@@ -155,4 +172,23 @@ object AthleteCopy {
             else -> stringResource(R.string.athlete_greeting_hello, name)
         }
     }
+
+    /** AdaptiveTraining what/why sentences (English in the engine for its tests) to localized copy. */
+    @StringRes
+    fun adaptationRes(line: String): Int? = when (line.trim()) {
+        "Reduce planned volume by ~20–30% or swap to recovery session" -> R.string.athlete_adapt_what_spike
+        "Acute:chronic workload ratio in SPIKE band" -> R.string.athlete_adapt_why_spike
+        "Prefer recovery / technique session over high intensity" -> R.string.athlete_adapt_what_readiness
+        "Readiness score below caution threshold" -> R.string.athlete_adapt_why_readiness
+        "Shorten session to fit available time" -> R.string.athlete_adapt_what_time
+        "Available time materially below planned duration" -> R.string.athlete_adapt_why_time
+        "Extend rest intervals; keep intensity unless athlete confirms cut" -> R.string.athlete_adapt_what_load
+        "Elevated training load without SPIKE" -> R.string.athlete_adapt_why_load
+        "Keep planned session" -> R.string.athlete_adapt_what_keep
+        "No rule-bound adaptation triggers" -> R.string.athlete_adapt_why_keep
+        else -> null
+    }
+
+    @Composable
+    fun adaptation(line: String): String = adaptationRes(line)?.let { stringResource(it) } ?: line
 }

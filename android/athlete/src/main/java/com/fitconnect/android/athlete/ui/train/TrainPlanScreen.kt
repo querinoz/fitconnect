@@ -22,6 +22,8 @@ import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.a11y.Accessibility
 import com.fitconnect.android.sports.guided.catalog.GuidedPlanCatalog
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 
 /**
  * Dedicated TRAIN PLAN surface — not a wall inside the training hub.
@@ -39,20 +41,20 @@ fun TrainPlanScreen(
     }
 
     AthleteScreenScaffold(
-        title = "Train plan",
-        subtitle = "Guided blocks · completions are MANUAL — not fabricated biometrics",
+        title = stringResource(R.string.athlete_plan_title),
+        subtitle = stringResource(R.string.athlete_plan_subtitle),
         testTag = "athlete_train_plan",
     ) {
         item {
             EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("train_plan_header")) {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteSysLabel("ACTIVE CATALOG")
+                    EliteSysLabel(stringResource(R.string.athlete_plan_catalog))
                     Text(
-                        "${plans.size} executable sessions · open a block to train",
+                        stringResource(R.string.athlete_plan_count, plans.size),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     EliteButton(
-                        label = "START GUIDED WORKOUT",
+                        label = stringResource(R.string.athlete_plan_start_guided),
                         onClick = onOpenGuided,
                         variant = EliteButtonVariant.Primary,
                         modifier = Modifier
@@ -79,7 +81,7 @@ fun TrainPlanScreen(
         if (plans.isEmpty()) {
             item {
                 Text(
-                    "No guided plans registered.",
+                    stringResource(R.string.athlete_plan_empty),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.testTag("train_plan_empty"),
                 )
