@@ -202,6 +202,7 @@ fun CoachOsApp(
                             },
                             trainSelected = current == CoachDest.SESSIONS.route,
                             trainTestTag = "coach_train_fab",
+                            trainLabel = stringResource(R.string.coach_train_fab),
                             trainContentDescription = stringResource(R.string.coach_open_sessions),
                         )
                     }

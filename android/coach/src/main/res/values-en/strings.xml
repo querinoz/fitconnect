@@ -295,4 +295,18 @@
     <string name="coach_greeting_morning">Good morning, %1$s</string>
     <string name="coach_greeting_afternoon">Good afternoon, %1$s</string>
     <string name="coach_greeting_evening">Good evening, %1$s</string>
+    <!-- Wire code display labels (inbox kinds, realtime link) and TRAIN action -->
+    <string name="coach_inbox_kind_message">MESSAGE</string>
+    <string name="coach_inbox_kind_announcement">ANNOUNCEMENT</string>
+    <string name="coach_inbox_kind_file">FILE</string>
+    <string name="coach_inbox_kind_voice">VOICE</string>
+    <string name="coach_inbox_kind_image">IMAGE</string>
+    <string name="coach_inbox_kind_mention">MENTION</string>
+    <string name="coach_link_disconnected">DISCONNECTED</string>
+    <string name="coach_link_connecting">CONNECTING</string>
+    <string name="coach_link_connected">CONNECTED</string>
+    <string name="coach_link_reconnecting">RECONNECTING</string>
+    <string name="coach_link_unauthorized">UNAUTHORIZED</string>
+    <string name="coach_link_unavailable">UNAVAILABLE</string>
+    <string name="coach_train_fab">TRAIN</string>
 </resources>

@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.collectAsState
 import com.fitconnect.android.coach.domain.CoachOverview
+import com.fitconnect.android.coach.ui.CoachCopy
 import com.fitconnect.android.coach.ui.LocalCoachContainer
 import com.fitconnect.android.coach.ui.components.CoachLoad
 import com.fitconnect.android.coach.ui.components.CoachScreenScaffold
@@ -92,7 +93,7 @@ fun OverviewScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
                         ) {
-                            HexStatus(stringResource(R.string.coach_ov_realtime, link.name))
+                            HexStatus(stringResource(R.string.coach_ov_realtime, CoachCopy.linkState(link)))
                             HexStatus(pluralStringResource(R.plurals.coach_ov_upcoming_count, home.upcomingSessions.size, home.upcomingSessions.size))
                         }
                     }

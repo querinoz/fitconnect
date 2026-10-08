@@ -4,9 +4,14 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.coach.R
+import com.fitconnect.android.coach.domain.InboxKind
 import com.fitconnect.android.coach.navigation.CoachDest
+import com.fitconnect.android.foundation.realtime.ProductRealtimeLinkState
 
-/** Display labels for coach destinations; [CoachDest.label] stays the stable English id used by tests. */
+/**
+ * Display labels for coach destinations and wire codes. [CoachDest.label], [InboxKind] and
+ * [ProductRealtimeLinkState] names stay the stable English ids; only the UI text is localized.
+ */
 object CoachCopy {
     @StringRes
     fun destLabelRes(dest: CoachDest): Int = when (dest) {
@@ -33,4 +38,30 @@ object CoachCopy {
 
     @Composable
     fun destLabel(dest: CoachDest): String = stringResource(destLabelRes(dest))
+
+    @StringRes
+    fun inboxKindRes(kind: InboxKind): Int = when (kind) {
+        InboxKind.MESSAGE -> R.string.coach_inbox_kind_message
+        InboxKind.ANNOUNCEMENT -> R.string.coach_inbox_kind_announcement
+        InboxKind.FILE -> R.string.coach_inbox_kind_file
+        InboxKind.VOICE -> R.string.coach_inbox_kind_voice
+        InboxKind.IMAGE -> R.string.coach_inbox_kind_image
+        InboxKind.MENTION -> R.string.coach_inbox_kind_mention
+    }
+
+    @Composable
+    fun inboxKind(kind: InboxKind): String = stringResource(inboxKindRes(kind))
+
+    @StringRes
+    fun linkStateRes(state: ProductRealtimeLinkState): Int = when (state) {
+        ProductRealtimeLinkState.DISCONNECTED -> R.string.coach_link_disconnected
+        ProductRealtimeLinkState.CONNECTING -> R.string.coach_link_connecting
+        ProductRealtimeLinkState.CONNECTED -> R.string.coach_link_connected
+        ProductRealtimeLinkState.RECONNECTING -> R.string.coach_link_reconnecting
+        ProductRealtimeLinkState.UNAUTHORIZED -> R.string.coach_link_unauthorized
+        ProductRealtimeLinkState.UNAVAILABLE -> R.string.coach_link_unavailable
+    }
+
+    @Composable
+    fun linkState(state: ProductRealtimeLinkState): String = stringResource(linkStateRes(state))
 }

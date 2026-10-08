@@ -300,4 +300,18 @@
     <string name="coach_greeting_morning">Bom dia, %1$s</string>
     <string name="coach_greeting_afternoon">Boa tarde, %1$s</string>
     <string name="coach_greeting_evening">Boa noite, %1$s</string>
+    <!-- Wire code display labels (inbox kinds, realtime link) and TRAIN action -->
+    <string name="coach_inbox_kind_message">MENSAGEM</string>
+    <string name="coach_inbox_kind_announcement">ANÚNCIO</string>
+    <string name="coach_inbox_kind_file">FICHEIRO</string>
+    <string name="coach_inbox_kind_voice">VOZ</string>
+    <string name="coach_inbox_kind_image">IMAGEM</string>
+    <string name="coach_inbox_kind_mention">MENÇÃO</string>
+    <string name="coach_link_disconnected">DESLIGADO</string>
+    <string name="coach_link_connecting">A LIGAR</string>
+    <string name="coach_link_connected">LIGADO</string>
+    <string name="coach_link_reconnecting">A RELIGAR</string>
+    <string name="coach_link_unauthorized">SEM AUTORIZAÇÃO</string>
+    <string name="coach_link_unavailable">INDISPONÍVEL</string>
+    <string name="coach_train_fab">TREINAR</string>
 </resources>

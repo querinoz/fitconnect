@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.fitconnect.android.coach.domain.InboxItem
+import com.fitconnect.android.coach.ui.CoachCopy
 import com.fitconnect.android.coach.ui.LocalCoachContainer
 import com.fitconnect.android.coach.ui.components.CoachLoad
 import com.fitconnect.android.coach.ui.components.CoachScreenScaffold
@@ -74,11 +75,11 @@ fun InboxScreen() {
                     }
                 }) {
                     Text(
-                        "${item.kind} · ${item.from}",
+                        "${CoachCopy.inboxKind(item.kind)} · ${item.from}",
                         style = MaterialTheme.typography.labelLarge,
                     )
                     Text(item.preview, style = MaterialTheme.typography.titleMedium)
-                    HexStatus(if (item.unread) "UNREAD" else stringResource(R.string.coach_inbox_read))
+                    HexStatus(if (item.unread) stringResource(R.string.coach_unread) else stringResource(R.string.coach_inbox_read))
                     if (item.unread) EliteBadge(stringResource(R.string.coach_unread))
                     if (item.mentioned) EliteBadge(stringResource(R.string.coach_mention))
                     if (item.hasAttachment) EliteBadge(stringResource(R.string.coach_file))
