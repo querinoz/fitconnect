@@ -3,8 +3,8 @@
 import { AuthGate } from "@/components/auth-gate";
 import { SportsIntelligenceMap } from "@/components/map/sports-intelligence-map";
 
-/** Map fills the viewport above the dock (shell reserves 6.75rem + safe area for it). */
-const MAP_HEIGHT = "calc(100dvh - 6.75rem - env(safe-area-inset-bottom))";
+/** Map fills the viewport above the bar v2 (shell reserves 4.5rem + safe area on /map). */
+const MAP_HEIGHT = "calc(100dvh - 4.5rem - env(safe-area-inset-bottom))";
 
 /**
  * Canva Zenith — Sports Intelligence Map™ as a full-bleed product surface.

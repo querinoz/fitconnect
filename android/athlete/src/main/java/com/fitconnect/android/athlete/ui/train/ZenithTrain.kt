@@ -72,6 +72,7 @@ import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.designui.zenith.ZenithCard
 import com.fitconnect.android.designui.zenith.ZenithIconButton
 import com.fitconnect.android.designui.zenith.ZenithOnSurface
+import com.fitconnect.android.designui.zenith.ZenithPersonaClearance
 import com.fitconnect.android.designui.zenith.ZenithPill
 import com.fitconnect.android.designui.zenith.ZenithPrimaryButton
 import com.fitconnect.android.designui.zenith.ZenithSpec
@@ -187,7 +188,7 @@ fun ZenithTrainScreen(
 
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("train_intelligence_hub"),
-        contentPadding = PaddingValues(start = ZenithSpec.Gutter - 8.dp, end = ZenithSpec.Gutter - 8.dp, bottom = 24.dp),
+        contentPadding = PaddingValues(start = ZenithSpec.Gutter - 8.dp, end = ZenithSpec.Gutter - 8.dp, bottom = ZenithPersonaClearance),
         verticalArrangement = Arrangement.spacedBy(ZenithSpec.CardGap),
     ) {
         item { TrainHeader(onFilter = onOpenTrainPlan) }

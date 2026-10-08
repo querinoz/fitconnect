@@ -112,3 +112,10 @@ Remaining differences (data reality, no invented spots):
 - the map canvas is a neutral dark grid, not terrain. The previous route-map empty state ("A tua primeira sessão desenha
   este mapa") was route copy and is not used here.
 - there is no re-centre button, because the screen has no location.
+
+## Superseded: Canva 02 bar centre orb (owner decision 28, 18:40 PT)
+
+The bar/orb comparison above documents the Canva 02 bar as it was rebuilt at 4a940626 (Android)
+and 7f91d854 (web). Owner decision 28 replaced it with bar v2 (glass pill, no centre orb,
+48dp floating Persona). Evidence for bar v2: `../bar-v2/`. The orb itself and the radial menu
+still follow Canva 02.

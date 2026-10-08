@@ -330,4 +330,6 @@
     <string name="coach_settings_fcm">As notificações push em produção ainda aguardam configuração. Por agora, as preferências ficam guardadas neste dispositivo.</string>
     <string name="coach_not_connected">Sem ligação</string>
     <string name="coach_ov_squad_note">A distribuição da recuperação está protegida. Isto é participação, não um ranking para humilhar. Dados de demonstração.</string>
+    <string name="coach_persona_a11y">Abrir Persona</string>
+    <string name="coach_persona_long_press">Conversar com a Persona</string>
 </resources>

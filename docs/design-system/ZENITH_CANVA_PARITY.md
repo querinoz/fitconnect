@@ -56,3 +56,15 @@ node scripts/visual-compare.mjs design/reference/screens/01_FEED.png <impl.png> 
 ```
 
 Tool: `scripts/visual-compare.mjs` (requires `pngjs`).
+
+## Owner decision 28 (2026-10-08 18:40 PT): bar v2 overrides Canva 02's centre orb
+
+The Canva 02 bottom bar with the 56dp Persona orb in the centre is superseded. Spec now:
+floating frosted-glass pill (64dp, 24dp corners, 12dp/8dp margins) with soft neumorphic depth
+(dark outer shadow, top inner highlight), raised/embossed active item with a Voltline accent,
+items Feed, Treino, Mapa, Perfil, Mais (athlete). The Persona is a 48dp floating orb button at
+the bottom-right, 8dp above the bar; it hides on MAP and TRAIN where it would cover a CTA.
+Implementation: Android `design-ui/.../zenith/ZenithBottomBar.kt` (`ZenithBottomBar`,
+`ZenithBarV2`, `ZenithPersonaButton`), web `apps/web/components/zenith/zenith-bottom-bar.tsx`,
+`zenith-persona-button.tsx`, CSS in `apps/web/app/zenith-depth.css`. Full table in
+`docs/design-parity.md` section 7.

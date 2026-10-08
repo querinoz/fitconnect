@@ -1135,4 +1135,7 @@ FC: %5$s</string>
     <string name="athlete_map_empty_body">Ainda não há spots publicados perto de ti.</string>
     <string name="athlete_map_secret_rule">Os spots secretos mostram apenas a localização aproximada.</string>
     <string name="athlete_map_explore_routes">Explorar rotas</string>
+    <string name="zenith_bar_map">Mapa</string>
+    <string name="zenith_persona_a11y">Persona: abrir atalhos</string>
+    <string name="zenith_persona_long_press">Conversar com a Persona</string>
 </resources>

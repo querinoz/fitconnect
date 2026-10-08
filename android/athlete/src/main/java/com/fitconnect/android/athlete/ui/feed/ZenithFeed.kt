@@ -68,6 +68,7 @@ import com.fitconnect.android.designui.zenith.ZenithCard
 import com.fitconnect.android.designui.zenith.ZenithIconButton
 import com.fitconnect.android.designui.zenith.ZenithMetaLine
 import com.fitconnect.android.designui.zenith.ZenithOnSurface
+import com.fitconnect.android.designui.zenith.ZenithPersonaClearance
 import com.fitconnect.android.designui.zenith.ZenithPrimaryButton
 import com.fitconnect.android.designui.zenith.ZenithSectionHeader
 import com.fitconnect.android.designui.zenith.ZenithSpec
@@ -539,7 +540,7 @@ internal fun ZenithFeedBody(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().testTag("feed_list"),
-        contentPadding = PaddingValues(top = 10.dp, bottom = 24.dp),
+        contentPadding = PaddingValues(top = 10.dp, bottom = ZenithPersonaClearance),
         verticalArrangement = Arrangement.spacedBy(ZenithSpec.CardGap),
     ) {
         item(key = "stories") {

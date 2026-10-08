@@ -219,39 +219,49 @@ html[data-motion="reduced"] .zn-orb__wave > span {
   transform: scaleY(0.6);
 }
 
-/* ── Canva 02 bottom bar: full-width dark bar, 1px top hairline, 56px orb slightly raised ── */
+/* ── Bar v2 (owner decision 28): floating frosted pill + soft neumorphic depth, no centre orb ── */
 .zn-bottom-bar {
   pointer-events: none;
+  padding: 0 12px calc(8px + env(safe-area-inset-bottom));
 }
 .zn-bottom-bar__glass {
   pointer-events: auto;
   position: relative;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: color-mix(in srgb, var(--eos-floor) 92%, transparent);
-  backdrop-filter: blur(var(--eos-blur-chrome)) saturate(140%);
-  -webkit-backdrop-filter: blur(var(--eos-blur-chrome)) saturate(140%);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02)),
+    color-mix(in srgb, var(--eos-floor) 92%, transparent);
+  backdrop-filter: blur(var(--eos-blur-chrome)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--eos-blur-chrome)) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 18px 40px -12px rgba(0, 0, 0, 0.85),
+    0 4px 12px -4px rgba(0, 0, 0, 0.6);
+}
+.zn-bottom-bar__glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .zn-bottom-bar__glass {
+    background: #0e131e;
+  }
 }
 .zn-bottom-bar__grid {
   display: grid;
   height: 64px;
-  grid-template-columns: 1fr 1fr 1.1fr 1fr 1fr;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  padding: 0 8px;
-}
-.zn-bottom-bar__orb {
-  position: absolute;
-  top: -2px;
-  left: 50%;
-  width: 56px;
-  height: 56px;
-  margin-left: -28px;
-  display: grid;
-  place-items: center;
-  border-radius: 9999px;
-  touch-action: manipulation;
-  -webkit-touch-callout: none;
-  user-select: none;
+  padding: 0 6px;
 }
 .zn-bottom-bar__orb:focus-visible,
 .zn-bar-tab:focus-visible {
@@ -261,12 +271,13 @@ html[data-motion="reduced"] .zn-orb__wave > span {
 .zn-bar-tab {
   position: relative;
   display: flex;
-  min-height: 48px;
+  height: 50px;
+  width: 100%;
   min-width: 48px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   border-radius: 16px;
   font-size: 10px;
   font-weight: 500;
@@ -277,19 +288,56 @@ html[data-motion="reduced"] .zn-orb__wave > span {
   font-weight: 600;
 }
 .zn-bar-tab > svg,
-.zn-bar-tab > span:not(.zn-bar-tab__glow) {
+.zn-bar-tab > span:not(.zn-bar-tab__raised) {
   position: relative;
   z-index: 1;
 }
-.zn-bar-tab__glow {
+/* Raised / embossed active pill: lit top edge, dark drop, faint Voltline tint and accent. */
+.zn-bar-tab__raised {
   position: absolute;
-  top: 4px;
+  inset: 0 2px;
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--eos-voltline) 9%, transparent), color-mix(in srgb, var(--eos-voltline) 4%, transparent)),
+    #151b29;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 3px 6px -1px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.zn-bar-tab__raised::after {
+  content: "";
+  position: absolute;
   left: 50%;
-  width: 36px;
-  height: 24px;
-  margin-left: -18px;
+  bottom: 3px;
+  width: 16px;
+  height: 2px;
+  margin-left: -8px;
+  border-radius: 1px;
+  background: var(--eos-voltline);
+}
+
+/* ── Floating Persona (owner decision 28): 48px orb, bottom-right, 8px above the bar ── */
+.zn-persona-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(8px + 64px + 8px + env(safe-area-inset-bottom));
+  z-index: 51;
+}
+.zn-persona-fab__button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
   border-radius: 9999px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--eos-voltline) 22%, transparent), transparent);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.85);
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.zn-persona-fab__button:focus-visible {
+  outline: 2px solid var(--eos-voltline);
+  outline-offset: 3px;
 }
 
 /* ── Canva 02 radial shortcuts ───────────────────────────────────────────────────────── */

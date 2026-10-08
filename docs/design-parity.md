@@ -85,3 +85,22 @@ Open findings from the increment 9 screenshot pass, all fixed in increment 10:
 - 10d (e22c94c): coach onboarding prefilled a fixture person name for every account. It now starts empty and only takes the signed-in account's identity profile name (never the saved onboarding payload, which older builds filled with the fixture name). `CoachOnboardingPrefillTest`. Not re-screenshotted: the demo coach account has already finished coach onboarding and resetting it would mean clearing app data and signing in again.
 
 Still English after increment 10: the "ATHLETE OS" system label on training screens, LOCAL_DEMO fixture content (feed posts, coach messages, the coach profile name in the local coach fixture), the legacy Sports Intelligence screen, the "selected" suffix in bottom bar accessibility labels.
+
+## 7. Owner decision 28: bar v2 (deviation from Canva 02)
+
+Recorded 2026-10-08 18:40 PT. Eduardo: "o bottom bar nao precisa ter essa esfera giggante no meio para o persona, e algo mais glassmorphista neomorphism"; chosen option: "Persona sai da barra e fica como um botão pequeno flutuante acima dela, no canto". This supersedes the orb-in-centre part of owner decision 1 and the Canva 02 bar. Canva 02 stays the reference for the orb itself and the radial menu.
+
+| Item | Canva 02 | Implemented (Android athlete + coach, web small screens) |
+| --- | --- | --- |
+| Bar shape | Full-width dark bar, 56dp orb in the centre slot | Floating pill: 64dp tall, 12dp side and 8dp bottom margins (inside the navigation/safe-area inset), 24dp corners |
+| Material | Dark bar, hairline | Frosted translucent glass (Android: Haze blur on API 31+, tinted scrim below; web: `backdrop-filter` with a solid `#0E131E` fallback) plus soft neumorphic depth: dark outer shadow, 1px top inner highlight, faint gradient rim |
+| Active item | Voltline icon and label | Raised, embossed 16dp pill (lit top edge, dark drop, faint Voltline tint) with a Voltline icon, label and 16x2 accent |
+| Items (athlete) | Feed, Treino, orb, Perfil, Mais | Feed, Treino, Mapa, Perfil, Mais. Ascend/Insights stay reachable from Mais and from the Persona radial (Insights) |
+| Items (coach) | Painel, Plantel, orb, Perfil, Mais (web); Android had a centre TREINAR FAB | Web: Painel, Plantel, Sessões, Perfil, Mais. Android: Feed, Painel, Sessões, Ascend, Perfil (Sessions was the centre FAB; Android coach has no Mais sheet) |
+| Persona | 56dp orb in the bar | 48dp floating button, bottom-right, 8dp above the bar, inside the safe area. Same code-built orb (Leo/Maya face, Iris ring, idle 2.4 s 1.00-1.06, listening waveform, thinking orbit 1.8 s, speaking glow 1.00-1.12, static under reduced motion) |
+| Persona gestures | Tap = Persona, long press = radial | Athlete: tap = radial shortcuts (its centre orb opens the Persona chat), long press / Shift+F10 = Persona chat. Coach: tap and long press = Persona (no radial for coach) |
+| Where Persona hides | n/a | Athlete MAP (spot sheet and Voltline routes FAB own the bottom-right) and TRAIN (start/more and best-spot routes buttons); also while the radial or the Mais sheet is open. It stays reachable from Mais there. Scrolling Canva screens (Feed, Ascend, TRAIN on Android) end with a 64dp clearance so the last content scrolls clear of it |
+
+Known limits: content does not scroll underneath the bar on Android (the scaffold keeps a reserve), so the blur mostly shows the plain Floor; on web, pages scroll under the bar. The web glass tint is 92% Floor so labels stay legible where `backdrop-filter` is not rendered: in the headless Chromium used for the evidence captures, even a test element with `backdrop-filter: blur(24px)` injected on these pages showed no blur (a minimal page in the same browser did blur), so the captures show the tint, not the blur. Real-device blur was not verified. The Mais sheet and its menu-coverage test are unchanged.
+
+Evidence: `docs/qa/screenshots/redesign-phase1/bar-v2/` (Android athlete feed, radial open, TRAIN and MAP without Persona, coach; web mobile 390x844 signed in as admin@fitconnect.com).

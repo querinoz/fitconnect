@@ -6,9 +6,12 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -34,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
@@ -49,9 +53,15 @@ import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.android.designui.components.EliteNavItem
 import com.fitconnect.android.designui.components.EliteNavRail
 import com.fitconnect.android.designui.components.EliteOfflineBanner
-import com.fitconnect.android.designui.neumorphic.EosPremiumBottomNavigation
 import com.fitconnect.android.designui.neumorphic.EosTrainActionFab
 import com.fitconnect.android.designui.theme.toColor
+import com.fitconnect.android.designui.zenith.ZenithBarItem
+import com.fitconnect.android.designui.zenith.ZenithBottomBar
+import com.fitconnect.android.designui.zenith.ZenithBottomBarReserve
+import com.fitconnect.android.designui.zenith.ZenithPersonaButton
+import com.fitconnect.android.designui.zenith.rememberZenithBackdrop
+import com.fitconnect.android.designui.zenith.zenithBackdropSource
+import com.fitconnect.android.designui.R as DesignR
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.coach.R
@@ -165,6 +175,61 @@ fun CoachOsApp(
         )
     }
 
+    fun navigateTab(route: String) {
+        navController.navigate(route) {
+            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+    fun tabSelected(dest: CoachDest) = navItems.firstOrNull { it.testTag == "coach_tab_${dest.name.lowercase()}" }?.selected == true
+    val backdrop = rememberZenithBackdrop()
+    val personaA11y = stringResource(R.string.coach_persona_a11y)
+    val personaLongPress = stringResource(R.string.coach_persona_long_press)
+    // Bar v2 (owner decision 28): no centre TREINAR FAB; Sessions is a regular bar item.
+    val barItems = listOf(
+        ZenithBarItem(
+            label = CoachCopy.destLabel(CoachDest.FEED),
+            icon = DesignR.drawable.ph_newspaper,
+            iconSelected = DesignR.drawable.ph_newspaper_fill,
+            selected = tabSelected(CoachDest.FEED),
+            testTag = "coach_tab_feed",
+            onClick = { navigateTab(CoachDest.FEED.route) },
+        ),
+        ZenithBarItem(
+            label = CoachCopy.destLabel(CoachDest.DASHBOARD),
+            icon = DesignR.drawable.ph_house,
+            iconSelected = DesignR.drawable.ph_house_fill,
+            selected = tabSelected(CoachDest.DASHBOARD),
+            testTag = "coach_tab_dashboard",
+            onClick = { navigateTab(CoachDest.DASHBOARD.route) },
+        ),
+        ZenithBarItem(
+            label = CoachCopy.destLabel(CoachDest.SESSIONS),
+            icon = DesignR.drawable.ph_barbell,
+            iconSelected = DesignR.drawable.ph_barbell_fill,
+            selected = current == CoachDest.SESSIONS.route,
+            testTag = "coach_train_fab",
+            onClick = { navController.navigate(CoachDest.SESSIONS.route) },
+        ),
+        ZenithBarItem(
+            label = CoachCopy.destLabel(CoachDest.ASCEND),
+            icon = DesignR.drawable.ph_chart_line_up,
+            iconSelected = DesignR.drawable.ph_chart_line_up_fill,
+            selected = tabSelected(CoachDest.ASCEND),
+            testTag = "coach_tab_ascend",
+            onClick = { navigateTab(CoachDest.ASCEND.route) },
+        ),
+        ZenithBarItem(
+            label = CoachCopy.destLabel(CoachDest.PROFILE),
+            icon = DesignR.drawable.ph_user,
+            iconSelected = DesignR.drawable.ph_user_fill,
+            selected = tabSelected(CoachDest.PROFILE),
+            testTag = "coach_tab_profile",
+            onClick = { navigateTab(CoachDest.PROFILE.route) },
+        ),
+    )
+
     CompositionLocalProvider(
         LocalCoachContainer provides container,
         LocalCoachSignOut provides onSignedOut,
@@ -178,6 +243,7 @@ fun CoachOsApp(
             Scaffold(
                 modifier = Modifier
                     .fillMaxSize()
+                    .zenithBackdropSource(backdrop)
                     .testTag("coach_os"),
                 containerColor = Color.Transparent,
                 contentWindowInsets = WindowInsets.safeDrawing.only(
@@ -194,16 +260,12 @@ fun CoachOsApp(
                 },
                 bottomBar = {
                     if (onBottomTab && !useRail) {
-                        EosPremiumBottomNavigation(
-                            modifier = Modifier.testTag("coach_bottom_nav"),
-                            items = navItems,
-                            onTrainClick = {
-                                navController.navigate(CoachDest.SESSIONS.route)
-                            },
-                            trainSelected = current == CoachDest.SESSIONS.route,
-                            trainTestTag = "coach_train_fab",
-                            trainLabel = stringResource(R.string.coach_train_fab),
-                            trainContentDescription = stringResource(R.string.coach_open_sessions),
+                        // Room for the floating bar v2 drawn above the scaffold.
+                        Spacer(
+                            modifier = Modifier
+                                .navigationBarsPadding()
+                                .height(ZenithBottomBarReserve)
+                                .testTag("coach_bottom_nav"),
                         )
                     }
                 },
@@ -240,6 +302,16 @@ fun CoachOsApp(
                     }
                 },
             )
+            if (onBottomTab && !useRail) {
+                ZenithBottomBar(items = barItems, backdrop = backdrop, modifier = Modifier.align(Alignment.BottomCenter))
+                ZenithPersonaButton(
+                    contentDescription = personaA11y,
+                    longPressLabel = personaLongPress,
+                    onClick = { navController.navigate(CoachDest.AI.route) { launchSingleTop = true } },
+                    onLongPress = { navController.navigate(CoachDest.AI.route) { launchSingleTop = true } },
+                    modifier = Modifier.align(Alignment.BottomEnd),
+                )
+            }
         }
     }
 }

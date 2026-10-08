@@ -325,4 +325,6 @@
     <string name="coach_settings_fcm">Production push notifications are still awaiting setup. For now, preferences are stored on this device.</string>
     <string name="coach_not_connected">Not connected</string>
     <string name="coach_ov_squad_note">Recovery distribution is protected. This is participation, not a humiliation ranking. Demo data.</string>
+    <string name="coach_persona_a11y">Open Persona</string>
+    <string name="coach_persona_long_press">Chat with Persona</string>
 </resources>

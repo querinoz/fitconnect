@@ -25,6 +25,7 @@ import { ZenithBottomBar } from "@/components/zenith/zenith-bottom-bar";
 import { zenithBarLabels, zenithRadialLabels } from "@/components/zenith/bar-labels";
 import { ZenithRadialMenu } from "@/components/zenith/zenith-radial-menu";
 import { toZenithOrbState } from "@/components/zenith/zenith-orb";
+import { ZenithPersonaButton, personaHiddenOn } from "@/components/zenith/zenith-persona-button";
 
 const FALLBACK_AVATAR = "/brand/fitconnect-logo-192.png";
 
@@ -80,7 +81,7 @@ export function EliteAppShell({
   }, []);
 
   return (
-    <div className="eos-app-shell zn-shell relative flex min-h-dvh w-full max-w-full overflow-x-clip bg-eos-floor text-eos-on-surface pb-[calc(6.75rem+env(safe-area-inset-bottom))] lg:bg-eos-floor lg:pb-0">
+    <div className={`eos-app-shell zn-shell relative flex min-h-dvh w-full max-w-full overflow-x-clip bg-eos-floor text-eos-on-surface ${pathname.startsWith("/map") ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : "pb-[calc(8.5rem+env(safe-area-inset-bottom))]"} lg:bg-eos-floor lg:pb-0`}>
       <ZenithAtmosphere />
       <AuthenticatedSideRail role={role} roleHome={roleHome} />
 
@@ -113,21 +114,28 @@ export function EliteAppShell({
           </ShellWorkspace>
         </ShellMain>
 
-        {/* Canva 02 bar (owner decision 1) for both roles on small screens: the floating Mais
-            pill and Persona button used to sit on top of the last cards. Athlete: Feed, Treino,
-            orb, Perfil, Mais. Coach: Painel, Plantel, orb, Perfil, Mais. */}
+        {/* Bar v2 (owner decision 28, supersedes the Canva 02 centre orb) on small screens.
+            Athlete: Feed, Treino, Mapa, Perfil, Mais. Coach: Painel, Plantel, Sessões, Perfil, Mais. */}
         <ZenithBottomBar
           active={pathname}
           labels={zenithBarLabels(lang)}
-          onOrb={() => setPersonaOpen(true)}
-          onOrbLongPress={athlete ? () => setRadialOpen(true) : undefined}
           onMore={() => setMaisOpen(true)}
           moreOpen={maisOpen}
           variant={athlete ? "athlete" : "coach"}
-          face={persona}
-          orbState={toZenithOrbState(orbState)}
         />
-        {/* Canva 02 radial shortcuts: long-press the orb (or Shift+F10 on it). */}
+        {/* Floating Persona above the bar, bottom-right. Hidden where it would cover a primary
+            CTA (/map spot sheet, /train start buttons) and while a sheet is open. */}
+        {!(athlete && personaHiddenOn(pathname)) && !maisOpen && !radialOpen ? (
+          <ZenithPersonaButton
+            label={athlete ? zenithBarLabels(lang).orb : zenithRadialLabels(lang).orb}
+            hint={zenithBarLabels(lang).orbHint}
+            onPress={athlete ? () => setRadialOpen(true) : () => setPersonaOpen(true)}
+            onLongPress={() => setPersonaOpen(true)}
+            face={persona}
+            state={toZenithOrbState(orbState)}
+          />
+        ) : null}
+        {/* Persona radial shortcuts (athlete): tap the floating Persona. */}
         <ZenithRadialMenu
           open={radialOpen}
           labels={zenithRadialLabels(lang)}

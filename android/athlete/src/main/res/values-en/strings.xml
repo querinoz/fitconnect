@@ -1135,4 +1135,7 @@ HR: %5$s</string>
     <string name="athlete_map_empty_body">No spots have been published near you yet.</string>
     <string name="athlete_map_secret_rule">Secret spots only show an approximate location.</string>
     <string name="athlete_map_explore_routes">Explore routes</string>
+    <string name="zenith_bar_map">Map</string>
+    <string name="zenith_persona_a11y">Persona: open shortcuts</string>
+    <string name="zenith_persona_long_press">Chat with Persona</string>
 </resources>

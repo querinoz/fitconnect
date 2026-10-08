@@ -55,6 +55,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import android.content.Intent
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.core.util.Consumer
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -86,6 +87,7 @@ import com.fitconnect.android.designui.zenith.ZenithAtmosphere
 import com.fitconnect.android.designui.zenith.ZenithBarItem
 import com.fitconnect.android.designui.zenith.ZenithBottomBar
 import com.fitconnect.android.designui.zenith.ZenithBottomBarReserve
+import com.fitconnect.android.designui.zenith.ZenithPersonaButton
 import com.fitconnect.android.designui.zenith.ZenithRadialItem
 import com.fitconnect.android.designui.zenith.ZenithRadialMenu
 import com.fitconnect.android.designui.zenith.rememberZenithBackdrop
@@ -317,8 +319,9 @@ fun AthleteOsApp(
     }
     val barTrainLabel = stringResource(R.string.zenith_bar_train)
     val maisLabel = stringResource(R.string.athlete_menu_trigger)
-    val orbA11y = stringResource(R.string.zenith_orb_a11y)
-    val orbLongPressLabel = stringResource(R.string.zenith_orb_long_press)
+    val barMapLabel = stringResource(R.string.zenith_bar_map)
+    val personaA11y = stringResource(R.string.zenith_persona_a11y)
+    val personaLongPressLabel = stringResource(R.string.zenith_persona_long_press)
     val radialDismiss = stringResource(R.string.zenith_radial_dismiss)
     val trainSelected = current == AthleteDest.ACTIVITY.route ||
         current == AthleteDest.WORKOUT.route ||
@@ -482,9 +485,10 @@ fun AthleteOsApp(
             )
           }
             if (!hideNav && !useRail && !overlayState.sideSheetOpen) {
-                // Canva 02 bar (owner decision 1): Feed, Treino, Persona orb, Perfil, Mais.
+                // Bar v2 (owner decision 28, supersedes the Canva 02 centre orb): Feed, Treino, Mapa,
+                // Perfil, Mais. Ascend/Insights stay reachable from Mais and the Persona radial.
                 ZenithBottomBar(
-                    left = listOf(
+                    items = listOf(
                         ZenithBarItem(
                             label = tabLabels.getValue(AthleteDest.FEED),
                             icon = DesignR.drawable.ph_newspaper,
@@ -501,8 +505,14 @@ fun AthleteOsApp(
                             testTag = "athlete_tab_train",
                             onClick = { navController.navigate(AthleteDest.ACTIVITY.route) { launchSingleTop = true } },
                         ),
-                    ),
-                    right = listOf(
+                        ZenithBarItem(
+                            label = barMapLabel,
+                            icon = DesignR.drawable.ph_map_trifold,
+                            iconSelected = DesignR.drawable.ph_map_trifold_fill,
+                            selected = current == AthleteDest.MAP.route,
+                            testTag = "athlete_tab_map",
+                            onClick = { navigateTab(AthleteDest.MAP.route) },
+                        ),
                         ZenithBarItem(
                             label = tabLabels.getValue(AthleteDest.PROFILE),
                             icon = DesignR.drawable.ph_user,
@@ -520,14 +530,25 @@ fun AthleteOsApp(
                             onClick = { maisOpen = true },
                         ),
                     ),
-                    orbContentDescription = orbA11y,
-                    orbLongPressLabel = orbLongPressLabel,
-                    onOrbClick = { navController.navigate(AthleteDest.AI.route) { launchSingleTop = true } },
-                    onOrbLongPress = { radialOpen = true },
                     backdrop = backdrop,
                     modifier = Modifier.align(Alignment.BottomCenter),
                 )
+                // Persona floats above the bar, bottom-right. Hidden where it would cover a screen
+                // CTA: MAP (spot sheet + Voltline routes FAB) and TRAIN (best-spot routes button,
+                // start/more buttons while scrolling). Persona stays reachable from Mais there.
+                val personaCoversCta = current == AthleteDest.MAP.route || trainSelected
+                if (!personaCoversCta && !radialOpen && !maisOpen) {
+                    ZenithPersonaButton(
+                        contentDescription = personaA11y,
+                        longPressLabel = personaLongPressLabel,
+                        onClick = { radialOpen = true },
+                        onLongPress = { navController.navigate(AthleteDest.AI.route) { launchSingleTop = true } },
+                        modifier = Modifier.align(Alignment.BottomEnd),
+                    )
+                }
             }
+            // System back closes the radial instead of leaving the app.
+            BackHandler(enabled = radialOpen) { radialOpen = false }
             if (radialOpen) {
                 ZenithRadialMenu(
                     items = radialItems,

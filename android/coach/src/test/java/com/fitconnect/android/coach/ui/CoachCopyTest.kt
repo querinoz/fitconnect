@@ -37,8 +37,11 @@ class CoachCopyTest {
         val overview = source("ui/overview/OverviewScreen.kt")
         assertFalse(overview.contains("link.name"))
         assertTrue(overview.contains("CoachCopy.linkState(link)"))
+        // Bar v2 (owner decision 28): Sessions is a localized bar item, no centre FAB.
         val scaffold = source("ui/CoachScaffold.kt")
-        assertTrue(scaffold.contains("trainLabel = stringResource(R.string.coach_train_fab)"))
+        assertTrue(scaffold.contains("label = CoachCopy.destLabel(CoachDest.SESSIONS)"))
+        assertTrue(scaffold.contains("ZenithBottomBar(items = barItems"))
+        assertFalse(scaffold.contains("EosPremiumBottomNavigation("))
     }
 
     @Test
@@ -49,6 +52,7 @@ class CoachCopyTest {
             "coach_link_connected\">LIGADO<",
             "coach_train_fab\">TREINAR<",
             "coach_unread\">POR LER<",
+            "coach_persona_a11y\">Abrir Persona<",
         ).forEach { assertTrue(it, pt.contains(it)) }
     }
 }
