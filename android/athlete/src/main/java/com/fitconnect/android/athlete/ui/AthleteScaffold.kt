@@ -65,6 +65,7 @@ import com.fitconnect.android.athlete.di.AthleteContainer
 import com.fitconnect.android.athlete.domain.resolvePatentStatus
 import com.fitconnect.android.athlete.navigation.AthleteDest
 import com.fitconnect.android.athlete.navigation.AthleteNavHost
+import com.fitconnect.android.athlete.ui.menu.AthleteMaisMenu
 import com.fitconnect.android.capture.LiveActivityPhase
 import com.fitconnect.android.design.EliteSurfaceAtmosphere
 import com.fitconnect.android.design.EliteSurfaceColors
@@ -420,6 +421,16 @@ fun AthleteOsApp(
                     }
                 },
             )
+            if (!hideNav && !useRail) {
+                // Full athlete menu, same list and groups as the web "Mais" sheet.
+                AthleteMaisMenu(
+                    currentRoute = current,
+                    onNavigate = { route ->
+                        navController.navigate(route) { launchSingleTop = true }
+                    },
+                    modifier = Modifier.align(Alignment.BottomStart),
+                )
+            }
         }
     }
 }

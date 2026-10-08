@@ -42,7 +42,7 @@ Note: the web keeps honouring `Accept-Language`; Android now ignores the system 
 | Item | Web | Android | Parity |
 | --- | --- | --- | --- |
 | Primary dock | `getShellNavItems`: Feed, Mapa, [Treinar FAB], Ascend, Perfil | `AthleteDest.bottomTabs`: Feed, Map, [TRAIN FAB], Ascend, Profile | Same destinations and order. Labels were English on Android; pt-PT after increment 1. |
-| Full menu | `lib/shell/authenticated-ia.ts` FEATURES: one list for the desktop side rail and the mobile `Mais` sheet, with a route-coverage test | No full menu. A left "Discover" sheet on Feed lists a different, partly unimplemented set (Find a Specialist, Following, Saved, Records, Goals, Help) with English copy | Mismatch. Planned: one Android menu list mirroring the web FEATURES ids and groups, opened from a `Mais` entry, with a parity test against the web list. |
+| Full menu | `lib/shell/authenticated-ia.ts` FEATURES: one list for the desktop side rail and the mobile `Mais` sheet, with a route-coverage test | No full menu. A left "Discover" sheet on Feed lists a different, partly unimplemented set (Find a Specialist, Following, Saved, Records, Goals, Help) with English copy | Aligned in increment 2. `AthleteMenu.items` (android/athlete/.../navigation/AthleteMenu.kt) is the single Android list, with the web group order (Hoje, Nutrição, Treino, Pessoas, Conta) and the web labels. It opens from the same bottom-left `Mais` pill as the web, into a `Mais destinos` bottom sheet. Web entries with no Android screen are listed in `WEB_ONLY` with a reason; Android-only entries (Diário, Sono, Percursos, Treino guiado, Plano de treino) in `ANDROID_ONLY`. `apps/web/lib/shell/menu-parity.test.ts` fails when ids, groups or pt/en labels drift; `AthleteMenuTest` fails when a destination is neither in the menu nor excluded. The old Feed "Discover" sheet still exists and is still English (remaining). |
 | Drawer rule | n/a | `AGENTS.md` section 6 forbids a navigation drawer (Material 3 Expressive) | The Android `Mais` entry must be a bottom sheet, not a drawer. |
 | Guest path | n/a | `Continuar sem conta` returns to the sign-in screen when local auth is off (release-like config) | Dead end; flagged, not changed. |
 
@@ -59,8 +59,8 @@ Note: the web keeps honouring `Accept-Language`; Android now ignores the system 
 
 ## 6. Plan and status
 
-1. Android pt-PT default with string resources and a parity test. Done in increment 1.
-2. Android `Mais` menu built from one list that mirrors the web FEATURES ids, plus a cross-platform parity test.
+1. Android pt-PT default with string resources and a parity test. Done in increment 1 (ab783c6).
+2. Android `Mais` menu built from one list that mirrors the web FEATURES ids, plus a cross-platform parity test. Done in increment 2. Remaining: retire or translate the Feed "Discover" sheet.
 3. Token drift: check every `COLOR_TOKENS` entry that has a `--eos-*` variable, and move web radii into `packages/design-tokens` so Android gets them through the generator.
 4. Web mobile marketing header overlap on sign-in and community.
 5. Capture web authenticated screens once a demo-mode server or a test session is available, then align dashboard, map and profile layouts.
