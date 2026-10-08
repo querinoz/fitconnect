@@ -18,6 +18,7 @@ import com.fitconnect.android.athlete.ui.daily.DailyActivityScreen
 import com.fitconnect.android.athlete.ui.discover.DiscoverScreen
 import com.fitconnect.android.athlete.ui.feed.FeedScreen
 import com.fitconnect.android.athlete.ui.home.HomeScreen
+import com.fitconnect.android.athlete.ui.ascend.AscendIntelligenceScreen
 import com.fitconnect.android.athlete.ui.map.SportsIntelligenceMapScreen
 import com.fitconnect.android.athlete.ui.notifications.NotificationsScreen
 import com.fitconnect.android.athlete.ui.nutrition.NutritionScreen
@@ -194,22 +195,14 @@ fun AthleteNavHost(
                 navDeepLink { uriPattern = "fitconnect://app/athlete/home" },
             ),
         ) {
-            HomeScreen(
-                onOpenRecovery = { navController.navigate(AthleteDest.RECOVERY.route) },
-                onOpenTraining = { navController.navigate(AthleteDest.TRAINING.route) },
-                onOpenSession = { id -> navController.navigate("athlete/training/$id") },
-                onOpenNotifications = { navController.navigate(AthleteDest.NOTIFICATIONS.route) },
-                onOpenPrograms = { navController.navigate(AthleteDest.PROGRAMS.route) },
-                onOpenSports = { navController.navigate(AthleteDest.SPORTS.route) },
+            AscendIntelligenceScreen(
                 onOpenAi = { navController.navigate(AthleteDest.AI.route) },
-                onOpenCommunity = { navController.navigate(AthleteDest.FEED.route) },
-                onOpenProfile = { navController.navigate(AthleteDest.PROFILE.route) },
-                onOpenDiscover = { navController.navigate(AthleteDest.DISCOVER.route) },
-                onOpenActivity = { navController.navigate(AthleteDest.ACTIVITY.route) },
-                onOpenSleep = { navController.navigate(AthleteDest.SLEEP.route) },
-                onOpenDaily = { navController.navigate(AthleteDest.DAILY.route) },
-                onOpenVault = { navController.navigate(AthleteDest.ASCEND.route) },
                 onOpenNutrition = { navController.navigate(AthleteDest.NUTRITION.route) },
+                onOpenProgress = { navController.navigate(AthleteDest.ASCEND.route) },
+                onOpenDevices = { navController.navigate(AthleteDest.TELEMETRY.route) },
+                onOpenRecovery = { navController.navigate(AthleteDest.RECOVERY.route) },
+                onOpenSleep = { navController.navigate(AthleteDest.SLEEP.route) },
+                onEdit = { navController.navigate(AthleteDest.SETTINGS.route) },
             )
         }
         // Legacy aliases

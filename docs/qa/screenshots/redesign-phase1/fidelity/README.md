@@ -68,3 +68,29 @@ Remaining differences (data reality):
 - the demo user has no primary sport, so it shows "Desporto não definido" (the engine falls back to Força).
 - Maestro flows that use the old `train_nutrition_cta` / `train_adaptation_card` tags are stale
   (they also target the removed `athlete_train_fab`).
+
+## Canva 01 — ASCEND / INTELLIGENCE (Android)
+
+Ascend is its own screen on the DASHBOARD route. You reach it from the radial "Insights" item
+and the `fitconnect://app/athlete/dashboard` deep link. The old Hoje HomeScreen stays on the legacy HOME route.
+
+Matched:
+- "ASCEND" + "INTELLIGENCE" + sparkle (opens the Persona/AI).
+- "EM RESUMO" + "Editar" (opens Definições). Four rings: Prontidão #3DBC62, Recuperação #1EC0C8,
+  Sono #9975DE, Carga #40ADDF, each with its value, icon and label.
+- "AI INSIGHT" + "Novo": a recommendation derived from readiness/load bands, plus "Ver recomendação →" to the AI.
+- "NUTRIÇÃO" + "Ver nutrição": kcal ring + Proteína / Hidratos / Gordura bars.
+- "CONQUISTAS" + "Ver tudo": hexagon badges (locked ones are greyed out).
+- "DISPOSITIVOS LIGADOS" + "Gerir": the device row with a battery slot.
+- four tiles: VFC, FC repouso, SpO2, Temp. pele (see `android-01-ascend-scrolled.png`).
+
+Honesty rules (no fake values):
+- LOCAL_DEMO values only show inside a LOCAL_DEMO session, tagged DEMO. Anything else shows "Sem dados".
+- nutrition shows the backend's targets (objetivo kcal, macros in grams). Consumption is "—", because logs carry no kcal.
+  Offline, everything shows "Sem dados".
+- no provider exposes battery, so the battery slot shows "Sem dados". SpO2 and skin temperature come only from
+  telemetry samples (SPO2 / BODY_TEMPERATURE).
+- the demo achievement titles (a1–a3) are localized; other titles come from the backend as they are.
+
+Remaining differences: the Canva rings card and tiles are ~10% denser, because the frame is 390pt
+against our 411dp emulator plus a taller status bar. The hexagon badges use a trophy icon instead of illustrated art.
