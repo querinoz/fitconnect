@@ -32,6 +32,41 @@ object AthleteCopy {
         "triathlon" -> R.string.athlete_sport_triathlon
         "hike", "hiking" -> R.string.athlete_sport_hiking
         "other" -> R.string.athlete_sport_other
+        "yoga" -> R.string.athlete_sport_yoga
+        "rowing" -> R.string.athlete_sport_rowing
+        "boxing" -> R.string.athlete_sport_boxing
+        "muay_thai" -> R.string.athlete_sport_muay_thai
+        "kickboxing" -> R.string.athlete_sport_kickboxing
+        "mma" -> R.string.athlete_sport_mma
+        "bjj" -> R.string.athlete_sport_bjj
+        "judo" -> R.string.athlete_sport_judo
+        "karate" -> R.string.athlete_sport_karate
+        "taekwondo" -> R.string.athlete_sport_taekwondo
+        "wrestling" -> R.string.athlete_sport_wrestling
+        "sambo" -> R.string.athlete_sport_sambo
+        "sanda" -> R.string.athlete_sport_sanda
+        "wushu" -> R.string.athlete_sport_wushu
+        "savate" -> R.string.athlete_sport_savate
+        "capoeira" -> R.string.athlete_sport_capoeira
+        "silat" -> R.string.athlete_sport_silat
+        "pencak_silat" -> R.string.athlete_sport_pencak_silat
+        "lethwei" -> R.string.athlete_sport_lethwei
+        "hapkido" -> R.string.athlete_sport_hapkido
+        "aikido" -> R.string.athlete_sport_aikido
+        "kung_fu" -> R.string.athlete_sport_kung_fu
+        "taijiquan" -> R.string.athlete_sport_taijiquan
+        "kendo" -> R.string.athlete_sport_kendo
+        "iaido" -> R.string.athlete_sport_iaido
+        "taekkyeon" -> R.string.athlete_sport_taekkyeon
+        "kun_lbokator" -> R.string.athlete_sport_kun_lbokator
+        "chidaoba" -> R.string.athlete_sport_chidaoba
+        "kalaripayattu" -> R.string.athlete_sport_kalaripayattu
+        "krav_maga" -> R.string.athlete_sport_krav_maga
+        "wing_chun" -> R.string.athlete_sport_wing_chun
+        "jeet_kune_do" -> R.string.athlete_sport_jeet_kune_do
+        "sumo" -> R.string.athlete_sport_sumo
+        "catch_wrestling" -> R.string.athlete_sport_catch_wrestling
+        "luta_livre" -> R.string.athlete_sport_luta_livre
         "trail_run" -> R.string.athlete_sport_trail_run
         "walk" -> R.string.athlete_sport_walk
         "virtual_run" -> R.string.athlete_sport_virtual_run

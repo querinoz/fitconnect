@@ -50,8 +50,13 @@ class StringResourcesParityTest {
     fun everyRegistryDisciplineHasLocalizedName() {
         // Sport ids stay stable in :sports; the athlete UI maps each one to a pt-PT/en label.
         val catalog = File(androidRoot, "sports/src/main/java/com/fitconnect/android/sports/registry/DefaultSportsCatalog.kt").readText()
-        val ids = Regex("""Spec\("([a-z_0-9]+)"""").findAll(catalog).map { it.groupValues[1] }.toList()
-        assertTrue(ids.size > 30)
+        val combat = File(androidRoot, "sports/src/main/java/com/fitconnect/android/sports/combat/CombatCatalog.kt").readText()
+        val combatIds = Regex("""requiredIds[^(]*\(([^)]*)\)""").find(combat)!!.groupValues[1]
+            .let { list -> Regex(""""([a-z_0-9]+)"""").findAll(list).map { it.groupValues[1] }.toList() }
+        val ids = Regex("""Spec\("([a-z_0-9]+)"""").findAll(catalog).map { it.groupValues[1] }.toList() +
+            Regex("""SportId\.of\("([a-z_0-9]+)"\)""").findAll(catalog).map { it.groupValues[1] }.toList() +
+            combatIds
+        assertTrue(ids.size > 70)
         val athlete = keys("athlete", "values")
         val copy = File(androidRoot, "athlete/src/main/java/com/fitconnect/android/athlete/ui/i18n/AthleteCopy.kt").readText()
         for (id in ids) {
@@ -60,6 +65,8 @@ class StringResourcesParityTest {
         }
         assertEquals("Bicicleta elétrica", athlete["athlete_sport_e_bike_ride"])
         assertEquals("Elíptica", athlete["athlete_sport_elliptical"])
+        assertEquals("Remo", athlete["athlete_sport_rowing"])
+        assertEquals("Boxe", athlete["athlete_sport_boxing"])
     }
 
     @Test

@@ -27,6 +27,7 @@ import com.fitconnect.android.sports.domain.gpsSupported
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.athlete.R
+import com.fitconnect.android.athlete.ui.i18n.AthleteCopy
 
 /**
  * Dedicated GPS / Routes hub — TRAIN may deep-link here; not embedded in the training mega-scroll.
@@ -38,6 +39,7 @@ fun RoutesHubScreen(
     val container = LocalAthleteContainer.current
     val scope = rememberCoroutineScope()
     var sportLabel by remember { mutableStateOf<String?>(null) }
+    var sportKey by remember { mutableStateOf<String?>(null) }
     var gpsOk by remember { mutableStateOf(false) }
     var activeId by remember { mutableStateOf<String?>(null) }
     var hint by remember { mutableStateOf<String?>(null) }
@@ -50,6 +52,7 @@ fun RoutesHubScreen(
                     val sport = id.value.primarySport
                     val def = sport?.let { container.sportsEngine.profile(it) }
                     sportLabel = def?.displayName
+                    sportKey = sport?.value
                     gpsOk = def?.gpsSupported() == true
                 }
                 is AppResult.Err -> {
@@ -74,7 +77,9 @@ fun RoutesHubScreen(
 
     AthleteScreenScaffold(
         title = stringResource(R.string.athlete_routes_title),
-        subtitle = sportLabel?.let { stringResource(R.string.athlete_routes_subtitle_sport, it) }
+        subtitle = sportLabel?.let { label ->
+            stringResource(R.string.athlete_routes_subtitle_sport, sportKey?.let { AthleteCopy.sportOr(it, label) } ?: label)
+        }
             ?: stringResource(R.string.athlete_routes_subtitle),
         testTag = "athlete_routes",
     ) {
