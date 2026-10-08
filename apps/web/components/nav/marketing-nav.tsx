@@ -39,13 +39,16 @@ export function MarketingNav({ minimal = false }: MarketingNavProps) {
         )}
         aria-label={localeNav.homeAria}
       >
-        <BrandLockup
-          href="/"
-          layout="inline"
-          logoSize={28}
-          textSize={13}
-          className="shrink-0 scale-90 sm:scale-100"
-        />
+        {/* The lockup's Link may shrink; keep its full width so it never slides under the language pill. */}
+        <div className="shrink-0">
+          <BrandLockup
+            href="/"
+            layout="inline"
+            logoSize={28}
+            textSize={13}
+            className="shrink-0 origin-left scale-90 sm:scale-100"
+          />
+        </div>
 
         {!minimal && (
           <div className="hidden items-center gap-5 md:flex">
@@ -72,7 +75,7 @@ export function MarketingNav({ minimal = false }: MarketingNavProps) {
             <Link
               href={appHref}
               data-testid="marketing-app-entry"
-              className="inline-flex items-center gap-2 rounded-full bg-volt-500 px-3 py-1.5 text-xs font-semibold text-ink-950 transition hover:bg-volt-400 sm:px-4"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-volt-500 px-3 py-1.5 text-xs font-semibold text-ink-950 transition hover:bg-volt-400 sm:px-4"
             >
               <span
                 aria-hidden
@@ -100,7 +103,7 @@ export function MarketingNav({ minimal = false }: MarketingNavProps) {
               </Link>
               <Link
                 href="/signup"
-                className="rounded-full bg-volt-500 px-3 py-1.5 text-xs font-semibold text-ink-950 transition hover:bg-volt-400 sm:px-4"
+                className="whitespace-nowrap rounded-full bg-volt-500 px-3 py-1.5 text-xs font-semibold text-ink-950 transition hover:bg-volt-400 sm:px-4"
               >
                 {nav.start}
               </Link>

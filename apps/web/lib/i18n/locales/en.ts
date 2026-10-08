@@ -966,6 +966,11 @@ export const en: Dict = {
   },
   auth: {
     signInHeading: "Welcome back, athlete.",
+    fullNameLabel: "Full name",
+    magicLinkSwitch: "Send magic link instead",
+    passwordSwitch: "Use password instead",
+    magicLinkSend: "Send magic link",
+    magicLinkSending: "Sending link…",
     signUpHeading: "Start training with a real specialist.",
     signInSubtitle:
       "Sign in to pick up your plan, message your coach, and check today's readiness.",
@@ -1280,6 +1285,14 @@ export const en: Dict = {
       postsToday: "Posts today",
       prsWeek: "PRs logged this week",
       activeClubs: "Active clubs"
+    },
+    status: {
+      unavailable: "Unavailable",
+      notConnected: "Not connected",
+      clubsMissing: "No club source is connected yet.",
+      meetupsMissing: "No meet-up source is connected yet.",
+      celebrationsMissing: "No live celebration source yet.",
+      mapLiveMissing: "OpenFreeMap · live positions not connected"
     }
   },
   programsPage: {

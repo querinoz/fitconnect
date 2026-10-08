@@ -278,7 +278,8 @@ export function AuthShell({
       className={cn(
         embedded
           ? "relative w-full"
-          : "relative flex min-h-[80dvh] flex-1 items-center overflow-hidden pb-16 eos-floor"
+          : // Clear the fixed pill nav on every viewport, same offset as fc-marketing-hero.
+          "relative flex min-h-[80dvh] flex-1 items-center overflow-hidden pb-16 pt-[calc(var(--fc-marketing-nav-offset)+1.5rem)] eos-floor"
       )}
     >
       {!embedded ? (
@@ -412,7 +413,7 @@ export function AuthShell({
                 <>
                   <EliteAuthField
                     id="name"
-                    label="Full name"
+                    label={t("auth", "fullNameLabel")}
                     icon={User}
                     type="text"
                     required
@@ -430,7 +431,7 @@ export function AuthShell({
                 <div>
                   <EliteAuthField
                     id="identifier"
-                    label={magicLink ? "Email" : t("auth", "usernameLabel")}
+                    label={magicLink ? t("auth", "emailLabel") : t("auth", "usernameLabel")}
                     icon={magicLink ? Mail : User}
                     type={magicLink ? "email" : "text"}
                     required
@@ -446,7 +447,7 @@ export function AuthShell({
                     onClick={() => setMagicLink((v) => !v)}
                     className="mt-2 text-xs text-eos-iris-soft hover:text-eos-iris"
                   >
-                    {magicLink ? "Use password instead" : "Send magic link instead"}
+                    {magicLink ? t("auth", "passwordSwitch") : t("auth", "magicLinkSwitch")}
                   </button>
                 </div>
               ) : (
@@ -498,11 +499,11 @@ export function AuthShell({
                 {submitted ? (
                   <span className="inline-flex items-center gap-2">
                     <span className="h-3 w-3 animate-spin rounded-full border-2 border-eos-floor/40 border-t-eos-floor" />
-                    {magicLink && mode === "signin" ? "Sending link…" : submitLabel}
+                    {magicLink && mode === "signin" ? t("auth", "magicLinkSending") : submitLabel}
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-2">
-                    {magicLink && mode === "signin" ? "Send magic link" : submitLabel}
+                    {magicLink && mode === "signin" ? t("auth", "magicLinkSend") : submitLabel}
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 )}

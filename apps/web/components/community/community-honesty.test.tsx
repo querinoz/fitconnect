@@ -48,10 +48,30 @@ describe("community page honesty", () => {
     expect(screen.getByTestId("community-connection")).toHaveAttribute("data-state", "NOT_CONNECTED");
     expect(screen.getByTestId("community-clubs")).toHaveAttribute("data-state", "NOT_CONNECTED");
     expect(screen.getByTestId("community-meetups")).toHaveAttribute("data-state", "NOT_CONNECTED");
+    // Machine states stay in data-state; visible copy is localized, never the raw enum.
+    expect(screen.queryByText("NOT_CONNECTED")).not.toBeInTheDocument();
+    expect(screen.queryByText("UNAVAILABLE")).not.toBeInTheDocument();
+    expect(screen.queryByText(/is MISSING/)).not.toBeInTheDocument();
+    expect(screen.getAllByText(en.communityFeed.status.notConnected).length).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByText(en.communityFeed.status.unavailable).length).toBeGreaterThanOrEqual(4);
+    expect(screen.getByText(en.communityFeed.status.celebrationsMissing)).toBeInTheDocument();
     expect(screen.queryByText("2,184")).not.toBeInTheDocument();
     expect(screen.queryByText("12,604")).not.toBeInTheDocument();
     expect(screen.queryByText("Community live")).not.toBeInTheDocument();
     expect(screen.queryByText(/Inês P\.|Aoife C\.|Daniel R\.|Luca M\.|Hana Okafor/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Sub-3 marathon|Yoga moms of Lisbon|Spring strength meet/)).not.toBeInTheDocument();
+  });
+});
+
+describe("community status copy", () => {
+  it("has pt-PT and English copy for every honest empty state", async () => {
+    const { pt } = await import("@/lib/i18n/locales/pt");
+    const keys = Object.keys(en.communityFeed.status).sort();
+    expect(Object.keys(pt.communityFeed.status).sort()).toEqual(keys);
+    for (const key of keys) {
+      const value = pt.communityFeed.status[key as keyof typeof pt.communityFeed.status];
+      expect(value).not.toMatch(/NOT_CONNECTED|UNAVAILABLE|MISSING|\u2014/);
+      expect(value).not.toEqual(en.communityFeed.status[key as keyof typeof en.communityFeed.status]);
+    }
   });
 });

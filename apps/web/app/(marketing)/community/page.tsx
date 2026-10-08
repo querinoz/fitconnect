@@ -28,10 +28,11 @@ export default function CommunityPage() {
   const [createOpen, setCreateOpen] = useState(false);
 
   const kindKeys = Object.keys(cf.kinds) as FeedKind[];
+  // Honest empty aggregates: data-state keeps the machine value, the label is localized.
   const sidebarStats = [
-    { label: cf.stats.postsToday, value: "UNAVAILABLE" },
-    { label: cf.stats.prsWeek, value: "UNAVAILABLE" },
-    { label: cf.stats.activeClubs, value: "UNAVAILABLE" }
+    { label: cf.stats.postsToday, value: cf.status.unavailable },
+    { label: cf.stats.prsWeek, value: cf.status.unavailable },
+    { label: cf.stats.activeClubs, value: cf.status.unavailable }
   ];
 
   return (
@@ -49,7 +50,7 @@ export default function CommunityPage() {
                 data-state="NOT_CONNECTED"
                 className="inline-flex h-7 items-center rounded-full border border-ink-700 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-ink-300"
               >
-                NOT_CONNECTED
+                {cf.status.notConnected}
               </span>
             }
           />
@@ -190,8 +191,8 @@ export default function CommunityPage() {
               <p className="text-xs uppercase tracking-widest text-ink-500 mb-3">
                 {cf.trendingClubs}
               </p>
-              <p className="font-display font-semibold text-ink-50">NOT_CONNECTED</p>
-              <p className="mt-1 text-sm text-ink-400">Club lists are MISSING.</p>
+              <p className="font-display font-semibold text-ink-50">{cf.status.notConnected}</p>
+              <p className="mt-1 text-sm text-ink-400">{cf.status.clubsMissing}</p>
             </div>
 
             <div
@@ -202,8 +203,8 @@ export default function CommunityPage() {
               <p className="text-xs uppercase tracking-widest text-ink-500 mb-3">
                 {cf.upcomingMeetups}
               </p>
-              <p className="font-display font-semibold text-ink-50">NOT_CONNECTED</p>
-              <p className="mt-1 text-sm text-ink-400">Meetup lists are MISSING.</p>
+              <p className="font-display font-semibold text-ink-50">{cf.status.notConnected}</p>
+              <p className="mt-1 text-sm text-ink-400">{cf.status.meetupsMissing}</p>
             </div>
           </aside>
         </div>

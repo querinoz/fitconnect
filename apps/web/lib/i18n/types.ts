@@ -812,6 +812,11 @@ export type Dict = {
   };
   auth: {
     signInHeading: string;
+    fullNameLabel: string;
+    magicLinkSwitch: string;
+    passwordSwitch: string;
+    magicLinkSend: string;
+    magicLinkSending: string;
     signUpHeading: string;
     signInSubtitle: string;
     signUpSubtitle: string;
@@ -998,6 +1003,14 @@ export type Dict = {
       question: string;
     };
     stats: { postsToday: string; prsWeek: string; activeClubs: string };
+    status: {
+      unavailable: string;
+      notConnected: string;
+      clubsMissing: string;
+      meetupsMissing: string;
+      celebrationsMissing: string;
+      mapLiveMissing: string;
+    };
   };
   programsPage: {
     eyebrow: string;

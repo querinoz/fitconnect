@@ -30,7 +30,7 @@ Evidence lives in `docs/qa/screenshots/design-parity/` with a `MANIFEST.md` (pla
 
 | Platform | Before (2026-10-08) | After increment 1 |
 | --- | --- | --- |
-| Web | Default dictionary `pt`, but `Accept-Language` wins, so English browsers get English. Some pt pages still show English status strings (community: `UNAVAILABLE`, `NOT_CONNECTED`, `A live celebration source is MISSING.`). | Unchanged in increment 1. |
+| Web | Default dictionary `pt`, but `Accept-Language` wins, so English browsers get English. Community status strings (`UNAVAILABLE`, `NOT_CONNECTED`, `A live celebration source is MISSING.`) and the sign-in magic-link and full-name labels were English under pt. | Fixed in increment 5: `communityFeed.status` and new `auth` keys in pt/en. The machine states stay in `data-state` for tests; only the visible copy changed. Sign-in bullets no longer use em-dashes. |
 | Android | `values/strings.xml` was English. `LocaleManager` defaulted to `AppLocale.EN` and `AppTheme` forced the app locale to English on first run, so the app showed English (`Get Started`, `Welcome`, `Continue anonymously`, `YOUR TRAINING. CONNECTED.`) even though pt-PT strings existed. | pt-PT is the default: `values/` holds pt-PT, English moved to `values-en/`, `DEFAULT_APP_LOCALE = PT_PT`. The athlete dock, TRAIN caption, auth, guest, splash and onboarding render in pt-PT. `StringResourcesParityTest` fails if the two locales drift. |
 
 Hard-coded English on Android, by screen:
@@ -57,10 +57,10 @@ Note: the web keeps honouring `Accept-Language`; Android now ignores the system 
 
 | Screen | Web (desktop / mobile) | Android | Main gaps |
 | --- | --- | --- | --- |
-| Welcome / sign-in | Two-column marketing layout on desktop; on mobile the fixed marketing header overlaps the hero headline and the "Começar" pill wraps to two lines. Social buttons Google, LinkedIn, Microsoft, Apple | Full-bleed cinematic splash with one lime pill CTA, then a centred auth card (email, password, Google, Apple) | Different structure. Mobile web header overlap is a layout bug. Provider sets differ (web has LinkedIn and Microsoft). |
+| Welcome / sign-in | Two-column marketing layout on desktop. Mobile header overlap, "Começar" wrap and logo under the language pill fixed in increment 5 (auth shell now uses the same nav offset as `fc-marketing-hero`). Social buttons Google, LinkedIn, Microsoft, Apple | Full-bleed cinematic splash with one lime pill CTA, then a centred auth card (email, password, Google, Apple) | Different structure (web marketing page vs Android splash). Provider sets differ (web has LinkedIn and Microsoft). |
 | Home / dashboard | Not captured (needs session) | Ascend: readiness and load rings, readiness card, sport session card | Pending web capture. |
 | Map | Not captured (needs session) | MapLibre map with spot sheet | Pending web capture. |
-| Community | Signed-out page with marketing header; status values in English | Embedded in Feed (stories, chips, posts) | Different IA: web has a standalone community page, Android merges it into Feed. |
+| Community | Signed-out page with marketing header; honest empty states now localized (increment 5) | Embedded in Feed (stories, chips, posts) | Different IA: web has a standalone community page, Android merges it into Feed. |
 | Pricing | Public page | No pricing screen (Coach upsell lives in Profile) | Web only by design. |
 | Profile / settings | Not captured (needs session) | Profile command surface, experience switcher, Coach upsell | Pending web capture. |
 
@@ -69,6 +69,6 @@ Note: the web keeps honouring `Accept-Language`; Android now ignores the system 
 1. Android pt-PT default with string resources and a parity test. Done in increment 1 (ab783c6).
 2. Android `Mais` menu built from one list that mirrors the web FEATURES ids, plus a cross-platform parity test. Done in increment 2 (b69b5f0). The Feed "Descobrir" sheet is a separate feature that the web also has; it is kept and translated in increment 4a.
 3. Token drift: check every `COLOR_TOKENS` entry that has a `--eos-*` variable, and move web radii into `packages/design-tokens` so Android gets them through the generator. Done in increment 3 (33c073f).
-4. Android hard-coded English: feed, community and Discover sheet in 4a (80b18c8); settings and profile in 4b.
-5. Web mobile marketing header overlap on sign-in and community.
+4. Android hard-coded English: feed, community and Discover sheet in 4a (80b18c8); settings, profile and shared design-ui pickers in 4b (068da6d). Still English: map, dashboard, training, tier progress, post-type chips, coach screens.
+5. Web mobile marketing header overlap on sign-in, nav pill wrap, and English status copy on community and sign-in. Done in increment 5.
 6. Capture web authenticated screens once a demo-mode server or a test session is available, then align dashboard, map and profile layouts.

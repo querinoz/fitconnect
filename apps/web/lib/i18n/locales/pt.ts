@@ -967,6 +967,11 @@ export const pt = {
   },
   auth: {
     signInHeading: "Bem-vindo de volta, atleta.",
+    fullNameLabel: "Nome completo",
+    magicLinkSwitch: "Enviar link mágico",
+    passwordSwitch: "Usar palavra-passe",
+    magicLinkSend: "Enviar link mágico",
+    magicLinkSending: "A enviar link…",
     signUpHeading: "Começa a treinar com um especialista a sério.",
     signInSubtitle:
       "Entra para retomares o teu plano, falares com o teu coach e veres a prontidão de hoje.",
@@ -995,8 +1000,8 @@ export const pt = {
     continueToDashboard: "Ir para o painel",
     signOut: "Terminar sessão",
     bullets: [
-      "Uma conta — todos começam como Atleta; Coach é um upgrade opcional no Perfil",
-      "Feed, Ascend, TRAIN, Dashboard, Perfil — um sistema operativo",
+      "Uma conta: todos começam como Atleta; Coach é um upgrade opcional no Perfil",
+      "Feed, Ascend, TRAIN, Dashboard, Perfil: um sistema operativo",
       "Recuperação só com os teus dados. Nunca inventamos HRV nem sono"
     ],
     demoBullets: [
@@ -1284,6 +1289,14 @@ export const pt = {
       postsToday: "Publicações hoje",
       prsWeek: "PRs esta semana",
       activeClubs: "Clubes ativos"
+    },
+    status: {
+      unavailable: "Indisponível",
+      notConnected: "Sem ligação",
+      clubsMissing: "Ainda não há uma fonte de clubes ligada.",
+      meetupsMissing: "Ainda não há uma fonte de encontros ligada.",
+      celebrationsMissing: "Ainda não há uma fonte de celebrações em direto.",
+      mapLiveMissing: "OpenFreeMap · posições em direto sem ligação"
     }
   },
   programsPage: {

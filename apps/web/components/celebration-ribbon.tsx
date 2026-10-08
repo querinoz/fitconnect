@@ -1,6 +1,6 @@
 "use client";
 
-import { useT } from "@/lib/i18n-provider";
+import { useLocale, useT } from "@/lib/i18n-provider";
 
 /**
  * Honest empty state. There is no live celebration source, so this ribbon
@@ -8,6 +8,7 @@ import { useT } from "@/lib/i18n-provider";
  */
 export function CelebrationRibbon() {
   const t = useT();
+  const status = useLocale().communityFeed.status;
 
   return (
     <section
@@ -17,9 +18,9 @@ export function CelebrationRibbon() {
       className="mb-8 rounded-3xl border border-ink-800 bg-ink-950/60 p-5 md:p-6"
     >
       <p className="eyebrow">{t("community", "celebrationsHeading")}</p>
-      <p className="mt-2 font-display text-lg font-semibold text-ink-50">UNAVAILABLE</p>
+      <p className="mt-2 font-display text-lg font-semibold text-ink-50">{status.unavailable}</p>
       <p className="mt-1 max-w-xl text-sm text-ink-400">
-        A live celebration source is MISSING.
+        {status.celebrationsMissing}
       </p>
     </section>
   );
