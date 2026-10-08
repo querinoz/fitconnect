@@ -91,4 +91,6 @@ class ModeRoutedReactionEngine(
     ): ReactionType? = resolve().of(actorId, targetKind, targetId)
     override suspend fun total(targetKind: ReactionTargetKind, targetId: String): Int =
         resolve().total(targetKind, targetId)
+    override suspend fun actors(targetKind: ReactionTargetKind, targetId: String, limit: Int): List<String> =
+        resolve().actors(targetKind, targetId, limit)
 }

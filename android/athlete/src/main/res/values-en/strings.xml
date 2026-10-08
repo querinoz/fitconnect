@@ -1038,6 +1038,28 @@ HR: %5$s</string>
         <item quantity="other">%d data sources missing</item>
     </plurals>
     <string name="athlete_home_readiness_demo">Readiness %1$d · demo</string>
+    <string name="athlete_feed_title">FEED</string>
+    <string name="athlete_feed_people">People</string>
+    <string name="athlete_feed_stories">Stories</string>
+    <string name="athlete_feed_view_all">VIEW ALL</string>
+    <string name="athlete_feed_story_you">You</string>
+    <string name="athlete_feed_save">Save post</string>
+    <string name="athlete_feed_unsave">Remove from saved</string>
+    <string name="athlete_feed_give_kudos">Give kudos</string>
+    <string name="athlete_feed_next_action">Your next action</string>
+    <string name="athlete_feed_start_workout">Start workout</string>
+    <string name="athlete_feed_stat_distance">Distance</string>
+    <string name="athlete_feed_stat_time">Time</string>
+    <string name="athlete_feed_stat_hr">Avg HR</string>
+    <string name="athlete_feed_stat_kcal">Calories</string>
+    <string name="athlete_feed_ago_now">now</string>
+    <string name="athlete_feed_ago_minutes">%1$d min ago</string>
+    <string name="athlete_feed_ago_hours">%1$dh ago</string>
+    <string name="athlete_feed_ago_days">%1$dd ago</string>
+    <plurals name="athlete_feed_kudos">
+        <item quantity="one">%1$d gave kudos</item>
+        <item quantity="other">%1$d gave kudos</item>
+    </plurals>
     <string name="athlete_offline_cache">CACHE %1$s</string>
     <string name="athlete_offline_cache_unavailable">CACHE UNAVAILABLE</string>
 </resources>

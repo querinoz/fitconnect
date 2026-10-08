@@ -68,7 +68,7 @@
     <string name="athlete_feed_search">Pesquisar</string>
     <string name="athlete_feed_open_discovery">Abrir menu de descoberta</string>
     <string name="athlete_feed_close_discovery">Fechar menu</string>
-    <string name="athlete_feed_story_add">Adicionar</string>
+    <string name="athlete_feed_story_add">Adicionar story</string>
     <string name="athlete_discovery_title">Descobrir</string>
     <string name="athlete_discovery_section_profile">Perfil / identidade</string>
     <string name="athlete_discovery_section_discover">Descobrir</string>
@@ -1038,6 +1038,28 @@ FC: %5$s</string>
     </plurals>
     <string name="zenith_radial_settings">Definições</string>
     <string name="athlete_home_readiness_demo">Prontidão %1$d · demonstração</string>
+    <string name="athlete_feed_title">FEED</string>
+    <string name="athlete_feed_people">Pessoas</string>
+    <string name="athlete_feed_stories">Stories</string>
+    <string name="athlete_feed_view_all">VER TUDO</string>
+    <string name="athlete_feed_story_you">Tu</string>
+    <string name="athlete_feed_save">Guardar publicação</string>
+    <string name="athlete_feed_unsave">Remover dos guardados</string>
+    <string name="athlete_feed_give_kudos">Dar kudos</string>
+    <string name="athlete_feed_next_action">A tua próxima ação</string>
+    <string name="athlete_feed_start_workout">Iniciar treino</string>
+    <string name="athlete_feed_stat_distance">Distância</string>
+    <string name="athlete_feed_stat_time">Tempo</string>
+    <string name="athlete_feed_stat_hr">FC média</string>
+    <string name="athlete_feed_stat_kcal">Calorias</string>
+    <string name="athlete_feed_ago_now">agora</string>
+    <string name="athlete_feed_ago_minutes">há %1$d min</string>
+    <string name="athlete_feed_ago_hours">há %1$d h</string>
+    <string name="athlete_feed_ago_days">há %1$d d</string>
+    <plurals name="athlete_feed_kudos">
+        <item quantity="one">%1$d deu kudos</item>
+        <item quantity="other">%1$d deram kudos</item>
+    </plurals>
     <string name="athlete_offline_cache">CACHE %1$s</string>
     <string name="athlete_offline_cache_unavailable">CACHE INDISPONÍVEL</string>
 </resources>

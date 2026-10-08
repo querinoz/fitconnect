@@ -17,6 +17,9 @@ interface ReactionEngine {
     suspend fun counts(targetKind: ReactionTargetKind, targetId: String): Map<ReactionType, Int>
     suspend fun of(actorId: String, targetKind: ReactionTargetKind, targetId: String): ReactionType?
     suspend fun total(targetKind: ReactionTargetKind, targetId: String): Int
+
+    /** Most recent reactor ids (newest first). Engines that cannot list reactors return none. */
+    suspend fun actors(targetKind: ReactionTargetKind, targetId: String, limit: Int = 3): List<String> = emptyList()
 }
 
 class InMemoryReactionEngine : ReactionEngine {
@@ -55,4 +58,12 @@ class InMemoryReactionEngine : ReactionEngine {
 
     override suspend fun total(targetKind: ReactionTargetKind, targetId: String): Int =
         mutex.withLock { byTarget[key(targetKind, targetId)]?.size ?: 0 }
+
+    override suspend fun actors(targetKind: ReactionTargetKind, targetId: String, limit: Int): List<String> =
+        mutex.withLock {
+            byTarget[key(targetKind, targetId)].orEmpty().values
+                .sortedByDescending { it.atEpochMs }
+                .take(limit.coerceAtLeast(0))
+                .map { it.actorId }
+        }
 }

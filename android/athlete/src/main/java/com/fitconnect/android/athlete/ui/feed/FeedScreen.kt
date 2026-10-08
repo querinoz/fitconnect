@@ -32,7 +32,6 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -65,14 +64,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.fitconnect.android.athlete.R
 import com.fitconnect.android.athlete.ui.LocalAthleteOverlayState
-import com.fitconnect.android.athlete.ui.community.CommunityScreen
+import com.fitconnect.android.athlete.ui.LocalAthleteContainer
+import com.fitconnect.android.athlete.data.canonicalAthleteId
+import com.fitconnect.android.foundation.common.AppResult
+import androidx.compose.runtime.mutableStateOf
 import com.fitconnect.android.design.EliteSurfaceColors
-import com.fitconnect.android.designui.brand.EosFitConnectLockup
 import com.fitconnect.android.designui.components.EliteHexatar
 import com.fitconnect.android.designui.components.EliteLocalImage
 import com.fitconnect.android.designui.components.EliteLocalImageExists
-import com.fitconnect.android.designui.components.EosStoryRing
-import com.fitconnect.android.designui.components.EosStoryState
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.foundation.a11y.Accessibility
@@ -85,13 +84,6 @@ import kotlinx.coroutines.launch
 private val FeedSidebarWidth = 304.dp
 /** In-app edge (not system nav edge) so Android Back gesture is not stolen. */
 private val FeedEdgeZoneWidth = 48.dp
-
-private data class FeedStorySpec(
-    val label: String,
-    val imageName: String?,
-    val isAdd: Boolean = false,
-    val onClick: () -> Unit,
-)
 
 /**
  * Social-first Feed — true home.
@@ -111,7 +103,19 @@ fun FeedScreen(
     onOpenCommunityLegacy: () -> Unit = {},
     onOpenActivity: () -> Unit = onOpenDashboard,
     onOpenMap: () -> Unit = onOpenDiscover,
+    onOpenSession: (String) -> Unit = { onOpenActivity() },
 ) {
+    val container = LocalAthleteContainer.current
+    var viewerName by remember { mutableStateOf("") }
+    var viewerAvatar by remember { mutableStateOf<String?>(null) }
+    var notificationCount by remember { mutableStateOf(0) }
+    LaunchedEffect(Unit) {
+        val profile = (container.athleteRepository.profile() as? AppResult.Ok)?.value
+        val viewerId = container.platform.sessionStore.canonicalAthleteId()
+        viewerName = profile?.displayName.orEmpty()
+        viewerAvatar = container.community.profiles.get(viewerId)?.avatarUri
+        notificationCount = (container.athleteRepository.notifications() as? AppResult.Ok)?.value?.size ?: 0
+    }
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val drawerWidthPx = with(density) { FeedSidebarWidth.toPx() }
@@ -148,51 +152,24 @@ fun FeedScreen(
             .testTag("athlete_feed"),
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-                    .padding(horizontal = EliteSpace.Md, vertical = EliteSpace.Sm),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                EosFitConnectLockup(
-                    markSize = 26.dp,
-                    wordmarkSize = 18.sp,
-                    modifier = Modifier
-                        .weight(1f)
-                        .clickable(onClick = onOpenProfile)
-                        .semantics { contentDescription = "FitConnect" },
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xxs)) {
-                    IconButton(
-                        onClick = onOpenDiscover,
-                        modifier = Modifier
-                            .size(Accessibility.MIN_TOUCH_TARGET_DP.dp)
-                            .semantics { contentDescription = searchLabel }
-                            .testTag("feed_search"),
-                    ) {
-                        Icon(Icons.Outlined.Search, contentDescription = null)
-                    }
-                    IconButton(
-                        onClick = onOpenNotifications,
-                        modifier = Modifier
-                            .size(Accessibility.MIN_TOUCH_TARGET_DP.dp)
-                            .semantics { contentDescription = notificationsLabel },
-                    ) {
-                        Icon(Icons.Outlined.Notifications, contentDescription = null)
-                    }
-                }
-            }
-            StoryStrip(
-                onOpenAscend = onOpenAscend,
-                onOpenDiscover = onOpenDiscover,
-                onOpenProfile = onOpenProfile,
+            // Canva 01 Feed: avatar + FEED + people + bell; stories; activity cards; next action.
+            ZenithFeedHeader(
+                viewerName = viewerName,
+                viewerAvatar = viewerAvatar,
+                notificationCount = notificationCount,
+                onAvatar = onOpenProfile,
+                onPeople = onOpenDiscover,
+                onBell = onOpenNotifications,
             )
-            Spacer(Modifier.height(EliteSpace.Sm))
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
             Box(modifier = Modifier.weight(1f)) {
-                CommunityScreen(embeddedInFeed = true)
+                ZenithFeedBody(
+                    viewerName = viewerName,
+                    viewerAvatar = viewerAvatar,
+                    onAddStory = onOpenCommunityLegacy,
+                    onOpenPeople = onOpenDiscover,
+                    onOpenComments = onOpenCommunityLegacy,
+                    onStartWorkout = { id -> if (id != null) onOpenSession(id) else onOpenActivity() },
+                )
             }
         }
 
@@ -333,44 +310,6 @@ fun FeedScreen(
                     },
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun StoryStrip(
-    onOpenAscend: () -> Unit,
-    onOpenDiscover: () -> Unit,
-    onOpenProfile: () -> Unit,
-) {
-    val items = listOf(
-        FeedStorySpec(stringResource(R.string.athlete_feed_story_add), null, isAdd = true, onClick = onOpenProfile),
-        FeedStorySpec("alex.fit", "fc_story_alex", onClick = onOpenDiscover),
-        FeedStorySpec("king_kai", "fc_story_kai", onClick = onOpenAscend),
-        FeedStorySpec("train.with.em", "fc_story_em", onClick = onOpenDiscover),
-        FeedStorySpec("lucas.mvmt", "fc_story_lucas", onClick = onOpenAscend),
-    )
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = EliteSpace.Md)
-            .testTag("feed_story_strip"),
-        horizontalArrangement = Arrangement.spacedBy(EliteSpace.Md),
-    ) {
-        items.forEachIndexed { index, story ->
-            EosStoryRing(
-                label = story.label,
-                onClick = story.onClick,
-                imageName = story.imageName,
-                isAdd = story.isAdd,
-                state = when {
-                    story.isAdd -> EosStoryState.Active
-                    index == 1 -> EosStoryState.Unseen
-                    index % 2 == 0 -> EosStoryState.Unseen
-                    else -> EosStoryState.Seen
-                },
-            )
         }
     }
 }

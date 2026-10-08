@@ -169,6 +169,7 @@ fun AthleteNavHost(
                 onOpenCommunityLegacy = { navController.navigate(AthleteDest.COMMUNITY.route) },
                 onOpenActivity = { navController.navigate(AthleteDest.ACTIVITY.route) },
                 onOpenMap = { navController.navigate(AthleteDest.MAP.route) },
+                onOpenSession = { id -> navController.navigate("athlete/training/$id") },
             )
         }
         composable(
