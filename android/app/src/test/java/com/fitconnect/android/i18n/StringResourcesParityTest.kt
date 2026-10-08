@@ -114,6 +114,8 @@ class StringResourcesParityTest {
         assertEquals("Iniciar", athlete["athlete_activity_start"])
         assertEquals("Registar série", athlete["athlete_workout_log_set"])
         assertEquals("Centro de treino", athlete["athlete_training_title"])
+        assertEquals("Entrar no Coach OS", app["onb_coach_finish"])
+        assertEquals("Continuar", app["onb_coach_continue"])
         val coach = keys("coach", "values")
         assertEquals("Painel", coach["coach_dest_dashboard"])
         assertEquals("Centro de comando do plantel", coach["coach_squad_command_center"])
@@ -126,7 +128,7 @@ class StringResourcesParityTest {
      */
     @Test
     fun localizedScreensHaveNoHardCodedCopy() {
-        val allowed = setOf("FitConnect", "Health Connect", "HEALTH CONNECT", "SYS.FEED", "HRV")
+        val allowed = setOf("FitConnect", "Health Connect", "HEALTH CONNECT", "SYS.FEED", "SYS.ONBOARD", "HRV")
         val files = listOf(
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/feed/FeedScreen.kt",
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/community/CommunityScreen.kt",
@@ -164,6 +166,8 @@ class StringResourcesParityTest {
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityRouteDetailScreen.kt",
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/TrainLiveMonitorCard.kt",
             "athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/TrainTelemetryPanel.kt",
+            // Increment 9: coach onboarding (app module).
+            "app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
             // Increment 7: coach app.
             "coach/src/main/java/com/fitconnect/android/coach/ui/CoachScaffold.kt",
             "coach/src/main/java/com/fitconnect/android/coach/ui/ai/CoachAiScreen.kt",

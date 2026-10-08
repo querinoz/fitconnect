@@ -21,6 +21,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.R
 import com.fitconnect.android.designui.components.EliteBadge
 import com.fitconnect.android.designui.components.EliteButton
 import com.fitconnect.android.designui.components.EliteButtonVariant
@@ -40,13 +42,31 @@ import com.fitconnect.android.foundation.storage.setCoachOnboardingStep
 import kotlinx.coroutines.launch
 
 private val COACH_STEPS = listOf(
-    "Profile",
-    "Specialization",
-    "Documents",
-    "Pricing",
-    "Stripe Connect",
-    "Review",
+    R.string.onb_coach_step_profile,
+    R.string.onb_coach_step_specialization,
+    R.string.onb_coach_step_documents,
+    R.string.onb_coach_step_pricing,
+    R.string.onb_coach_step_stripe,
+    R.string.onb_coach_step_review,
 )
+
+/**
+ * Choice values stay as stable English keys (sent in the onboarding payload / kept in
+ * state); only the label shown to the coach is localized.
+ */
+@Composable
+private fun coachChoiceLabel(value: String): String = when (value) {
+    "Endurance" -> stringResource(R.string.onb_coach_spec_endurance)
+    "Strength" -> stringResource(R.string.onb_coach_spec_strength)
+    "Hybrid" -> stringResource(R.string.onb_coach_spec_hybrid)
+    "Recovery" -> stringResource(R.string.onb_coach_spec_recovery)
+    "Uploaded (LOCAL_DEMO)" -> stringResource(R.string.onb_coach_doc_uploaded_demo)
+    "Skip for now" -> stringResource(R.string.onb_coach_doc_skip)
+    "Connect pending (LOCAL_DEMO)" -> stringResource(R.string.onb_coach_stripe_pending_demo)
+    "Simulated connected" -> stringResource(R.string.onb_coach_stripe_simulated)
+    "Connect pending" -> stringResource(R.string.onb_coach_stripe_pending)
+    else -> value
+}
 
 @Composable
 fun CoachOnboardingScreen(
@@ -117,48 +137,48 @@ fun CoachOnboardingScreen(
             EliteBadge(text = DemoPersona.MODE_LABEL)
         }
         EliteOnboardingProgress(step = step, total = COACH_STEPS.size)
-        Text("Coach onboarding", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.onb_coach_title), style = MaterialTheme.typography.headlineSmall)
         Text(
-            "Command center init · ${COACH_STEPS[step]}",
+            stringResource(R.string.onb_coach_subtitle, stringResource(COACH_STEPS[step])),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
         when (step) {
             0 -> {
-                Text("Coach profile", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.onb_coach_profile_title), style = MaterialTheme.typography.titleMedium)
                 EliteTextField(
                     value = displayName,
                     onValueChange = { displayName = it },
-                    label = "Display name",
+                    label = stringResource(R.string.onb_coach_display_name),
                     modifier = Modifier.testTag("coach_onboarding_name"),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                     EliteButton(
-                        label = "Continue",
+                        label = stringResource(R.string.onb_coach_continue),
                         enabled = displayName.isNotBlank(),
                         onClick = { persistStep(1) },
                     )
                 }
             }
             1 -> {
-                Text("Specialization", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.onb_coach_step_specialization), style = MaterialTheme.typography.titleMedium)
                 listOf("Endurance", "Strength", "Hybrid", "Recovery").forEach { option ->
-                    EliteChip(label = option, selected = specialty == option, onClick = { specialty = option })
+                    EliteChip(label = coachChoiceLabel(option), selected = specialty == option, onClick = { specialty = option })
                 }
-                Text("Selected: $specialty", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.onb_coach_selected, coachChoiceLabel(specialty)), style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(0) })
-                    EliteButton(label = "Continue", onClick = { persistStep(2) })
+                    EliteButton(label = stringResource(R.string.onb_coach_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(0) })
+                    EliteButton(label = stringResource(R.string.onb_coach_continue), onClick = { persistStep(2) })
                 }
             }
             2 -> {
-                Text("Documents", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.onb_coach_step_documents), style = MaterialTheme.typography.titleMedium)
                 Text(
                     if (isLocalDemoSession) {
-                        "Certification / liability upload is simulated in LOCAL_DEMO."
+                        stringResource(R.string.onb_coach_docs_demo)
                     } else {
-                        "Upload certification / liability documents when available."
+                        stringResource(R.string.onb_coach_docs_live)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -168,37 +188,37 @@ fun CoachOnboardingScreen(
                     listOf("Skip for now")
                 }
                 docOptions.forEach { option ->
-                    EliteChip(label = option, selected = documentState == option, onClick = { documentState = option })
+                    EliteChip(label = coachChoiceLabel(option), selected = documentState == option, onClick = { documentState = option })
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(1) })
-                    EliteButton(label = "Continue", onClick = { persistStep(3) })
+                    EliteButton(label = stringResource(R.string.onb_coach_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(1) })
+                    EliteButton(label = stringResource(R.string.onb_coach_continue), onClick = { persistStep(3) })
                 }
             }
             3 -> {
-                Text("Pricing", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.onb_coach_step_pricing), style = MaterialTheme.typography.titleMedium)
                 EliteTextField(
                     value = hourly,
                     onValueChange = { hourly = it.filter { ch -> ch.isDigit() }.take(4) },
-                    label = "Hourly rate (EUR)",
+                    label = stringResource(R.string.onb_coach_hourly),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(2) })
+                    EliteButton(label = stringResource(R.string.onb_coach_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(2) })
                     EliteButton(
-                        label = "Continue",
+                        label = stringResource(R.string.onb_coach_continue),
                         enabled = hourly.toIntOrNull()?.let { it > 0 } == true,
                         onClick = { persistStep(4) },
                     )
                 }
             }
             4 -> {
-                Text("Stripe Connect", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.onb_coach_step_stripe), style = MaterialTheme.typography.titleMedium)
                 EliteCard {
                     Text(
                         if (isLocalDemoSession) {
-                            "Production Stripe Connect remains HUMAN_PENDING. This step only records LOCAL_DEMO state."
+                            stringResource(R.string.onb_coach_stripe_demo)
                         } else {
-                            "Stripe Connect setup continues in Profile when production billing is enabled."
+                            stringResource(R.string.onb_coach_stripe_live)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -209,26 +229,26 @@ fun CoachOnboardingScreen(
                     listOf("Connect pending")
                 }
                 stripeOptions.forEach { option ->
-                    EliteChip(label = option, selected = stripeState == option, onClick = { stripeState = option })
+                    EliteChip(label = coachChoiceLabel(option), selected = stripeState == option, onClick = { stripeState = option })
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(3) })
-                    EliteButton(label = "Continue", onClick = { persistStep(5) })
+                    EliteButton(label = stringResource(R.string.onb_coach_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(3) })
+                    EliteButton(label = stringResource(R.string.onb_coach_continue), onClick = { persistStep(5) })
                 }
             }
             else -> {
-                Text("Review", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.onb_coach_step_review), style = MaterialTheme.typography.titleLarge)
                 EliteCard {
-                    Text("Name: $displayName", style = MaterialTheme.typography.bodyLarge)
-                    Text("Specialty: $specialty", style = MaterialTheme.typography.bodyLarge)
-                    Text("Documents: $documentState", style = MaterialTheme.typography.bodyLarge)
-                    Text("Rate: €$hourly / hr", style = MaterialTheme.typography.bodyLarge)
-                    Text("Payouts: $stripeState", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.onb_coach_review_name, displayName), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.onb_coach_review_specialty, coachChoiceLabel(specialty)), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.onb_coach_review_documents, coachChoiceLabel(documentState)), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.onb_coach_review_rate, hourly), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.onb_coach_review_payouts, coachChoiceLabel(stripeState)), style = MaterialTheme.typography.bodyLarge)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(label = "Back", variant = EliteButtonVariant.Ghost, onClick = { persistStep(4) })
+                    EliteButton(label = stringResource(R.string.onb_coach_back), variant = EliteButtonVariant.Ghost, onClick = { persistStep(4) })
                     EliteButton(
-                        label = "Enter Coach OS",
+                        label = stringResource(R.string.onb_coach_finish),
                         modifier = Modifier.testTag("coach_onboarding_finish"),
                         onClick = {
                             scope.launch {
