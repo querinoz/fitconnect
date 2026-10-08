@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared design-ui copy. values = pt-PT (app default), values-en = English. -->
+<resources>
+    <!-- Appearance and language pickers (shared by athlete, coach and auth) -->
+    <string name="eos_appearance_label">Appearance</string>
+    <string name="eos_appearance_title">Dark / Light</string>
+    <string name="eos_appearance_body">Dark keeps Elite OS telemetry. Light lifts contrast for daylight.</string>
+    <string name="eos_appearance_dark">Dark</string>
+    <string name="eos_appearance_light">Light</string>
+    <string name="eos_appearance_system">System</string>
+    <string name="eos_accent_label">Accent · Volt spectrum</string>
+    <string name="eos_accent_body">Personalize Voltline. Floor, type, and semantic colors stay FitConnect.</string>
+    <string name="eos_accent_voltline">Voltline</string>
+    <string name="eos_accent_neon">Neon</string>
+    <string name="eos_accent_spring">Spring</string>
+    <string name="eos_accent_gold_green">Gold-green</string>
+    <string name="eos_language_label">Language</string>
+    <string name="eos_language_title">Interface language</string>
+    <!-- Feed post actions (accessibility) -->
+    <string name="eos_feed_like">Like %1$d</string>
+    <string name="eos_feed_comments">Comments %1$d</string>
+    <string name="eos_feed_share">Share</string>
+    <string name="eos_feed_play">Play motion</string>
+    <string name="eos_feed_pause">Pause motion</string>
+    <!-- Active experience switcher (Profile) -->
+    <string name="eos_experience_label">CURRENT EXPERIENCE</string>
+    <string name="eos_experience_body">Same account · same session · switch context only</string>
+    <string name="eos_experience_athlete">Athlete</string>
+    <string name="eos_experience_athlete_body">Training, recovery, performance &amp; health data</string>
+    <string name="eos_experience_athlete_selected">Athlete experience selected</string>
+    <string name="eos_experience_athlete_switch">Switch to Athlete experience</string>
+    <string name="eos_experience_coach">Coach</string>
+    <string name="eos_experience_coach_body">Athletes, programs, sessions &amp; analytics</string>
+    <string name="eos_experience_coach_selected">Coach experience selected</string>
+    <string name="eos_experience_coach_switch">Switch to Coach experience</string>
+    <string name="eos_experience_coach_locked">Coach not activated</string>
+    <string name="eos_experience_coach_locked_body">Coach is a paid plan on top of your Athlete account — no second login.</string>
+    <string name="eos_experience_become_coach">BECOME A COACH</string>
+    <string name="eos_experience_switching_athlete">Switching to Athlete…</string>
+    <string name="eos_experience_switching_coach">Switching to Coach…</string>
+</resources>

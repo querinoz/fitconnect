@@ -8,6 +8,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.i18n.AppLocale
 
@@ -23,9 +25,9 @@ fun EliteLanguagePicker(
             .testTag("language_picker"),
         verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
     ) {
-        EliteSysLabel("LANGUAGE")
+        EliteSysLabel(stringResource(R.string.eos_language_label).uppercase())
         Text(
-            "Interface language",
+            stringResource(R.string.eos_language_title),
             style = MaterialTheme.typography.titleMedium,
         )
         EliteFlowRow(spacing = EliteSpace.Xs) {

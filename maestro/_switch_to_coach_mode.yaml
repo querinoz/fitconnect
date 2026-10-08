@@ -13,6 +13,6 @@ appId: com.fitconnect.android
       id: "mode_option_coach"
     direction: DOWN
     timeout: 20000
-- assertVisible: "CURRENT EXPERIENCE"
+- assertVisible: "CURRENT EXPERIENCE|EXPERIÊNCIA ATUAL"
 - tapOn:
     id: "mode_option_coach"

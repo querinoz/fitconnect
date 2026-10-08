@@ -39,8 +39,8 @@ Hard-coded English on Android, by screen:
 | --- | --- |
 | Feed header, stories, community chips, composer, create-post sheet, reactions, status messages | pt-PT/en string resources (increment 4a) |
 | Feed "Descobrir" edge sheet | pt-PT/en string resources with the same copy, order and routes as the web `feed-discovery-sheet.tsx`; `feed-discovery-parity.test.ts` checks both locales. "Perto de ti" now opens the map on both platforms. The web pt copy of this sheet was Brazilian Portuguese (esportes, você, salvos) and is now pt-PT. (increment 4a) |
-| Settings, profile, appearance and language pickers | increment 4b |
-| Map, dashboard, training, coach app, design-ui cards (feed post actions "Like/Comments/Share") | Still English. |
+| Settings, profile (header, rows, connections, hero, achievements), experience switcher, appearance and language pickers, feed post action labels | pt-PT/en string resources (increment 4b). `:design-ui` now has its own `values/` (pt-PT) and `values-en/`, so the pickers are pt-PT on athlete, coach and auth. `StringResourcesParityTest` checks key parity for app, athlete and design-ui and fails if the localized screens regain hard-coded copy. |
+| Map, dashboard, training, tier progress ("8 sessions to grade II"), post-type chips (enum names), coach app screens | Still English. |
 
 Note: the web keeps honouring `Accept-Language`; Android now ignores the system language until the athlete picks one in Settings, because the owner asked for pt-PT by default.
 
@@ -69,6 +69,6 @@ Note: the web keeps honouring `Accept-Language`; Android now ignores the system 
 1. Android pt-PT default with string resources and a parity test. Done in increment 1 (ab783c6).
 2. Android `Mais` menu built from one list that mirrors the web FEATURES ids, plus a cross-platform parity test. Done in increment 2 (b69b5f0). The Feed "Descobrir" sheet is a separate feature that the web also has; it is kept and translated in increment 4a.
 3. Token drift: check every `COLOR_TOKENS` entry that has a `--eos-*` variable, and move web radii into `packages/design-tokens` so Android gets them through the generator. Done in increment 3 (33c073f).
-4. Android hard-coded English: feed, community and Discover sheet in 4a; settings and profile in 4b.
+4. Android hard-coded English: feed, community and Discover sheet in 4a (80b18c8); settings and profile in 4b.
 5. Web mobile marketing header overlap on sign-in and community.
 6. Capture web authenticated screens once a demo-mode server or a test session is available, then align dashboard, map and profile layouts.

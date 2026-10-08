@@ -41,7 +41,7 @@ appId: com.fitconnect.android
 - assertVisible: "Feed"
 - assertVisible: "Ascend"
 - assertVisible: "Dashboard"
-- assertVisible: "Profile"
+- assertVisible: "Profile|Perfil"
 - takeScreenshot: athlete_feed_home
 - swipe:
     start: 8%, 45%

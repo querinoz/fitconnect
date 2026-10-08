@@ -25,6 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 import com.fitconnect.android.athlete.data.canonicalAthleteId
 import com.fitconnect.android.athlete.demo.AthleteContentResolver
 import com.fitconnect.android.athlete.demo.AthleteDemoBanner
@@ -137,16 +139,21 @@ fun ProfileScreen(
         sessionCount = sessions?.size?.takeIf { it > 0 }
     }
 
+    val sessionsLabel = stringResource(R.string.athlete_profile_stat_sessions)
+    val streakLabel = stringResource(R.string.athlete_profile_stat_streak)
+    val recentBadgesLabel = stringResource(R.string.athlete_profile_recent_badges)
+    val bodyMetricsLabel = stringResource(R.string.athlete_profile_body_metrics)
+    val goalsLabel = stringResource(R.string.athlete_profile_goals_label)
+
     if (showCoachUpsell) {
         // No in-app payment screen: explain the paid Coach plan. Coach appears in the switcher
         // above only once the backend reports the coach entitlement as live.
         AlertDialog(
             onDismissRequest = { showCoachUpsell = false },
-            title = { Text("Become a Coach") },
+            title = { Text(stringResource(R.string.athlete_profile_coach_upsell_title)) },
             text = {
                 Text(
-                    "Coach is a paid plan on top of your Athlete account — same login, same data. " +
-                        "Once your Coach plan is active, switch to Coach right here in Profile.",
+                    stringResource(R.string.athlete_profile_coach_upsell_body),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             },
@@ -155,7 +162,7 @@ fun ProfileScreen(
                     onClick = { showCoachUpsell = false },
                     modifier = Modifier.testTag("coach_upsell_close"),
                 ) {
-                    Text("Got it")
+                    Text(stringResource(R.string.athlete_profile_got_it))
                 }
             },
             modifier = Modifier.testTag("coach_upsell_dialog"),
@@ -165,12 +172,12 @@ fun ProfileScreen(
     if (showGoalsDialog) {
         AlertDialog(
             onDismissRequest = { showGoalsDialog = false },
-            title = { Text("Goals") },
+            title = { Text(stringResource(R.string.athlete_profile_goals)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                     if (goals.isEmpty()) {
                         Text(
-                            "EMPTY — no goals on file yet. Goals appear here when the athlete repository has entries.",
+                            stringResource(R.string.athlete_profile_goals_empty),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     } else {
@@ -189,15 +196,15 @@ fun ProfileScreen(
                     onClick = { showGoalsDialog = false },
                     modifier = Modifier.testTag("profile_goals_close"),
                 ) {
-                    Text("Close")
+                    Text(stringResource(R.string.athlete_profile_close))
                 }
             },
         )
     }
 
     AthleteScreenScaffold(
-        title = profile?.displayName ?: "Profile",
-        subtitle = "Identity · appearance · goals · devices",
+        title = profile?.displayName ?: stringResource(R.string.athlete_profile_title),
+        subtitle = stringResource(R.string.athlete_profile_subtitle),
         testTag = "athlete_profile",
         showTitle = false,
     ) {
@@ -214,9 +221,9 @@ fun ProfileScreen(
             EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
                 EliteStack(spacing = EliteSpace.Md) {
                     EliteZenithHeader(
-                        sysLabel = "PROFILE COMMAND",
-                        title = profile?.displayName ?: "Athlete profile",
-                        subtitle = "Identity, devices, privacy, and progression from one command surface.",
+                        sysLabel = stringResource(R.string.athlete_profile_sys),
+                        title = profile?.displayName ?: stringResource(R.string.athlete_profile_fallback_name),
+                        subtitle = stringResource(R.string.athlete_profile_header_body),
                         badge = {
                             HexBadge(
                                 text = (sessionCount ?: 0).coerceAtMost(99).toString().padStart(2, '0'),
@@ -229,9 +236,9 @@ fun ProfileScreen(
                         horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        HexStatus("ON-DEVICE PRIVACY")
+                        HexStatus(stringResource(R.string.athlete_profile_on_device_privacy))
                         if (goals.isNotEmpty()) {
-                            HexStatus("${goals.size} goals")
+                            HexStatus(stringResource(R.string.athlete_profile_goals_count, goals.size))
                         }
                     }
                 }
@@ -327,7 +334,7 @@ fun ProfileScreen(
                         totalXp = ascend.totalXp,
                         rank = patent.rank,
                         email = sessionEmail,
-                        roleLabel = "ATHLETE",
+                        roleLabel = stringResource(R.string.athlete_profile_role_athlete),
                         avatarPath = avatarPath,
                         bannerPath = bannerPath,
                         onAvatarPathChanged = { path ->
@@ -354,8 +361,8 @@ fun ProfileScreen(
                         fill = (patent.rank?.patent ?: Patent.INICIADO).fillColor(),
                     )
                     val tiles = buildList {
-                        sessionCount?.let { add("SESSIONS" to it.toString() to false) }
-                        streak?.days?.let { add("STREAK" to it.toString() to true) }
+                        sessionCount?.let { add(sessionsLabel to it.toString() to false) }
+                        streak?.days?.let { add(streakLabel to it.toString() to true) }
                     }
                     if (tiles.isNotEmpty()) {
                         Row(
@@ -374,14 +381,14 @@ fun ProfileScreen(
                         }
                     }
                     EliteSettingsRow(
-                        title = "Devices and sensors",
+                        title = stringResource(R.string.athlete_profile_devices),
                         icon = Icons.Outlined.MonitorHeart,
                         onClick = onOpenTelemetry,
                     )
                     EliteSettingsRow(
-                        title = "Goals",
+                        title = stringResource(R.string.athlete_profile_goals),
                         icon = Icons.Outlined.Flag,
-                        trailing = goals.size.takeIf { it > 0 }?.toString() ?: "NONE",
+                        trailing = goals.size.takeIf { it > 0 }?.toString() ?: stringResource(R.string.athlete_profile_none),
                         onClick = {
                             showGoalsDialog = true
                             container.platform.analytics.track(
@@ -390,18 +397,18 @@ fun ProfileScreen(
                         },
                     )
                     EliteSettingsRow(
-                        title = "Appearance",
+                        title = stringResource(R.string.athlete_profile_appearance),
                         icon = Icons.Outlined.Palette,
                         trailing = "HONEYCOMB · ${honeycomb.name}",
                         onClick = onOpenSettings,
                     )
                     EliteSettingsRow(
-                        title = "Privacy and data",
+                        title = stringResource(R.string.athlete_profile_privacy_data),
                         icon = Icons.Outlined.Shield,
-                        trailing = "ON-DEVICE",
+                        trailing = stringResource(R.string.athlete_profile_on_device),
                         onClick = onOpenSettings,
                     )
-                    EliteSysLabel("CONNECTIONS · DEVICES & INTEGRATIONS")
+                    EliteSysLabel(stringResource(R.string.athlete_profile_connections_label))
                     ConnectionCenterCard(
                         onOpenSettings = onOpenSettings,
                         onOpenTelemetry = onOpenTelemetry,
@@ -409,7 +416,7 @@ fun ProfileScreen(
                     if (titles.isNotEmpty()) {
                         EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
                             EliteStack(spacing = EliteSpace.Sm) {
-                                EliteSysLabel("FEATURED TITLES · UNLOCKED")
+                                EliteSysLabel(stringResource(R.string.athlete_profile_featured_titles))
                                 titles.take(4).forEach { title ->
                                     Text(t(title.nameKey), style = MaterialTheme.typography.titleMedium)
                                 }
@@ -427,7 +434,7 @@ fun ProfileScreen(
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                                 EliteSysLabel(
-                                    if (chromeDiet) "RECENT BADGES" else "RECENT BADGES · ${AthleteDemoCatalog.MODE_LABEL}",
+                                    if (chromeDiet) recentBadgesLabel else "$recentBadgesLabel · ${AthleteDemoCatalog.MODE_LABEL}",
                                 )
                                 achievementTiles.chunked(4).forEach { row ->
                                     Row(
@@ -453,9 +460,9 @@ fun ProfileScreen(
             item {
                 EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
                     EliteStack(spacing = EliteSpace.Md) {
-                        ProfileField(label = "Medical", value = p.medicalNotes ?: "None on file")
-                        ProfileField(label = "Emergency", value = p.emergencyContact ?: "Not set")
-                        ProfileField(label = "Privacy", value = "On-device until sync")
+                        ProfileField(label = stringResource(R.string.athlete_profile_medical), value = p.medicalNotes ?: stringResource(R.string.athlete_profile_medical_none))
+                        ProfileField(label = stringResource(R.string.athlete_profile_emergency), value = p.emergencyContact ?: stringResource(R.string.athlete_profile_not_set))
+                        ProfileField(label = stringResource(R.string.athlete_profile_privacy), value = stringResource(R.string.athlete_profile_privacy_value))
                     }
                 }
             }
@@ -463,14 +470,14 @@ fun ProfileScreen(
         body?.let { metrics ->
             item {
                 EliteStack {
-                    EliteSysLabel(if (chromeDiet) "BODY METRICS" else "BODY METRICS · ${AthleteDemoCatalog.MODE_LABEL}")
-                    EliteMetricCard(label = "Weight", value = "${metrics.weightKg} kg")
-                    EliteMetricCard(label = "Hydration", value = "${metrics.hydrationLiters} L")
-                    EliteMetricCard(label = "Nutrition", value = "${metrics.nutritionKcal} kcal")
+                    EliteSysLabel(if (chromeDiet) bodyMetricsLabel else "$bodyMetricsLabel · ${AthleteDemoCatalog.MODE_LABEL}")
+                    EliteMetricCard(label = stringResource(R.string.athlete_profile_weight), value = "${metrics.weightKg} kg")
+                    EliteMetricCard(label = stringResource(R.string.athlete_profile_hydration), value = "${metrics.hydrationLiters} L")
+                    EliteMetricCard(label = stringResource(R.string.athlete_profile_nutrition), value = "${metrics.nutritionKcal} kcal")
                 }
             }
         }
-        item { EliteSysLabel(if (chromeDiet) "GOALS" else "GOALS · ${AthleteDemoCatalog.MODE_LABEL}") }
+        item { EliteSysLabel(if (chromeDiet) goalsLabel else "$goalsLabel · ${AthleteDemoCatalog.MODE_LABEL}") }
         items(goals, key = { it.id }) { goal ->
             EliteCard {
                 EliteStack(spacing = EliteSpace.Sm) {
@@ -479,30 +486,30 @@ fun ProfileScreen(
                 }
             }
         }
-        item { EliteSysLabel("PERFORMANCE VAULT") }
+        item { EliteSysLabel(stringResource(R.string.athlete_profile_vault_label)) }
         item {
             EliteButton(
-                label = "Open Performance Vault",
+                label = stringResource(R.string.athlete_profile_open_vault),
                 onClick = onOpenVault,
                 modifier = Modifier.testTag("profile_open_vault"),
             )
         }
-        item { EliteSysLabel("CONNECTED DEVICES / APPS") }
+        item { EliteSysLabel(stringResource(R.string.athlete_profile_connected_label)) }
         item {
             EliteStack {
                 EliteButton(
-                    label = "Settings · language",
+                    label = stringResource(R.string.athlete_profile_settings_language),
                     variant = EliteButtonVariant.Secondary,
                     onClick = onOpenSettings,
                     modifier = Modifier.testTag("athlete_open_settings"),
                 )
                 EliteButton(
-                    label = "Open Telemetry Center",
+                    label = stringResource(R.string.athlete_profile_open_telemetry),
                     variant = EliteButtonVariant.Secondary,
                     onClick = onOpenTelemetry,
                 )
                 EliteButton(
-                    label = "Open Performance AI",
+                    label = stringResource(R.string.athlete_profile_open_ai),
                     variant = EliteButtonVariant.Secondary,
                     onClick = onOpenAi,
                 )
@@ -513,13 +520,13 @@ fun ProfileScreen(
                 EliteStack(spacing = EliteSpace.Sm) {
                     Text(device.displayName, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "State: ${device.state} · ${device.readableMetricCount} metrics",
+                        stringResource(R.string.athlete_profile_device_state, device.state.name, device.readableMetricCount),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     val connected = device.state == ProviderConnectionState.CONNECTED
                     EliteButton(
-                        label = if (connected) "Sync now" else "Connect",
+                        label = if (connected) stringResource(R.string.athlete_profile_sync_now) else stringResource(R.string.athlete_profile_connect),
                         variant = EliteButtonVariant.Secondary,
                         onClick = {
                             scope.launch {
@@ -539,7 +546,7 @@ fun ProfileScreen(
         }
         item {
             ProfileDestructiveAction(
-                label = "Sign out",
+                label = stringResource(R.string.athlete_profile_sign_out),
                 onClick = onSignedOut,
                 testTag = "athlete_sign_out",
             )

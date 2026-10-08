@@ -39,7 +39,7 @@ appId: com.fitconnect.android.debug
 - tapOn: "You"
 - assertVisible:
     id: "athlete_profile"
-- tapOn: "Open Telemetry Center"
+- tapOn: "Open Telemetry Center|Abrir centro de telemetria"
 - extendedWaitUntil:
     visible:
       id: "athlete_telemetry"

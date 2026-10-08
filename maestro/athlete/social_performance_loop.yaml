@@ -8,7 +8,7 @@ appId: com.fitconnect.android
 - assertVisible: "Feed"
 - assertVisible: "Ascend"
 - assertVisible: "Dashboard"
-- assertVisible: "Profile"
+- assertVisible: "Profile|Perfil"
 - swipe:
     start: 8%, 45%
     end: 55%, 45%
@@ -32,7 +32,7 @@ appId: com.fitconnect.android
       - back
 - tapOn: "Profile|Perfil"
 - extendedWaitUntil:
-    visible: "Connection Center"
+    visible: "Connection Center|Centro de ligações"
     timeout: 10000
 - assertVisible: "Spotify"
 - assertVisible: "Zapier"

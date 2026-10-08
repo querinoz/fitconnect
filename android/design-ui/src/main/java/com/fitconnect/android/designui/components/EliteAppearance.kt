@@ -9,6 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.theme.AccentPreset
 import com.fitconnect.android.foundation.theme.ThemeMode
@@ -27,14 +29,14 @@ fun EliteAppearancePicker(
             .testTag("appearance_picker"),
         verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
     ) {
-        EliteSysLabel("APPEARANCE")
+        EliteSysLabel(stringResource(R.string.eos_appearance_label).uppercase())
         Text(
-            "Dark / Light",
+            stringResource(R.string.eos_appearance_title),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Text(
-            "Dark keeps Elite OS telemetry. Light lifts contrast for daylight.",
+            stringResource(R.string.eos_appearance_body),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -43,9 +45,9 @@ fun EliteAppearancePicker(
             spacing = EliteSpace.Xs,
         ) {
             listOf(
-                ThemeMode.DARK to "Dark",
-                ThemeMode.LIGHT to "Light",
-                ThemeMode.SYSTEM to "System",
+                ThemeMode.DARK to stringResource(R.string.eos_appearance_dark),
+                ThemeMode.LIGHT to stringResource(R.string.eos_appearance_light),
+                ThemeMode.SYSTEM to stringResource(R.string.eos_appearance_system),
             ).forEach { (value, label) ->
                 EliteChip(
                     label = label,
@@ -56,9 +58,9 @@ fun EliteAppearancePicker(
             }
         }
         if (accent != null && onAccentChange != null) {
-            EliteSysLabel("ACCENT · VOLT SPECTRUM")
+            EliteSysLabel(stringResource(R.string.eos_accent_label).uppercase())
             Text(
-                "Personalize Voltline. Floor, type, and semantic colors stay FitConnect.",
+                stringResource(R.string.eos_accent_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -67,10 +69,10 @@ fun EliteAppearancePicker(
                 spacing = EliteSpace.Xs,
             ) {
                 listOf(
-                    AccentPreset.VOLTLINE to "Voltline",
-                    AccentPreset.VOLT_400 to "Neon",
-                    AccentPreset.VOLT_300 to "Spring",
-                    AccentPreset.VOLT_600 to "Gold-green",
+                    AccentPreset.VOLTLINE to stringResource(R.string.eos_accent_voltline),
+                    AccentPreset.VOLT_400 to stringResource(R.string.eos_accent_neon),
+                    AccentPreset.VOLT_300 to stringResource(R.string.eos_accent_spring),
+                    AccentPreset.VOLT_600 to stringResource(R.string.eos_accent_gold_green),
                 ).forEach { (value, label) ->
                     EliteChip(
                         label = label,

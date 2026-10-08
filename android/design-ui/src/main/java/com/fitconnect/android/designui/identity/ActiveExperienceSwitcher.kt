@@ -16,6 +16,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.designui.R
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -49,55 +51,55 @@ fun ActiveExperienceSwitcher(
 
     EosPremiumCard(modifier = modifier.testTag("active_experience_switcher")) {
         EliteStack(spacing = EliteSpace.Md) {
-            EliteSysLabel(text = "CURRENT EXPERIENCE")
+            EliteSysLabel(text = stringResource(R.string.eos_experience_label))
             Text(
-                text = "Same account · same session · switch context only",
+                text = stringResource(R.string.eos_experience_body),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (hasAthlete) {
                 ModeOption(
-                    title = "Athlete",
-                    subtitle = "Training, recovery, performance & health data",
+                    title = stringResource(R.string.eos_experience_athlete),
+                    subtitle = stringResource(R.string.eos_experience_athlete_body),
                     selected = activeMode == UserRole.ATHLETE,
                     enabled = !switching,
                     testTag = "mode_option_athlete",
                     announcement = if (activeMode == UserRole.ATHLETE) {
-                        "Athlete experience selected"
+                        stringResource(R.string.eos_experience_athlete_selected)
                     } else {
-                        "Switch to Athlete experience"
+                        stringResource(R.string.eos_experience_athlete_switch)
                     },
                     onClick = { onSelectMode(UserRole.ATHLETE) },
                 )
             }
             if (hasCoach) {
                 ModeOption(
-                    title = "Coach",
-                    subtitle = "Athletes, programs, sessions & analytics",
+                    title = stringResource(R.string.eos_experience_coach),
+                    subtitle = stringResource(R.string.eos_experience_coach_body),
                     selected = activeMode == UserRole.COACH,
                     enabled = !switching,
                     testTag = "mode_option_coach",
                     announcement = if (activeMode == UserRole.COACH) {
-                        "Coach experience selected"
+                        stringResource(R.string.eos_experience_coach_selected)
                     } else {
-                        "Switch to Coach experience"
+                        stringResource(R.string.eos_experience_coach_switch)
                     },
                     onClick = { onSelectMode(UserRole.COACH) },
                 )
             } else if (onUnlockCoach != null) {
                 EliteStack(spacing = EliteSpace.Sm) {
                     Text(
-                        text = "Coach not activated",
+                        text = stringResource(R.string.eos_experience_coach_locked),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Coach is a paid plan on top of your Athlete account — no second login.",
+                        text = stringResource(R.string.eos_experience_coach_locked_body),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     EliteButton(
-                        label = "BECOME A COACH",
+                        label = stringResource(R.string.eos_experience_become_coach),
                         onClick = onUnlockCoach,
                         variant = EliteButtonVariant.Secondary,
                         modifier = Modifier.testTag("unlock_coach_cta"),
@@ -107,9 +109,9 @@ fun ActiveExperienceSwitcher(
             if (switching) {
                 Text(
                     text = if (activeMode == UserRole.COACH) {
-                        "Switching to Athlete…"
+                        stringResource(R.string.eos_experience_switching_athlete)
                     } else {
-                        "Switching to Coach…"
+                        stringResource(R.string.eos_experience_switching_coach)
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,

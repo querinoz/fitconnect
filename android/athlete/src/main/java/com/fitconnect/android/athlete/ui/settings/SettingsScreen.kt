@@ -14,7 +14,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.fitconnect.android.athlete.R
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.fitconnect.android.athlete.data.canonicalAthleteId
@@ -52,6 +55,7 @@ fun SettingsScreen(
     val onSignedOut = LocalAthleteSignOut.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val themeMode by container.platform.themeSettings.observe().collectAsState(initial = ThemeMode.SYSTEM)
     val accent by container.platform.themeSettings.observeAccent()
         .collectAsState(initial = AccentPreset.VOLTLINE)
@@ -63,15 +67,18 @@ fun SettingsScreen(
     var confirmDelete by remember { mutableStateOf(false) }
     var deleteMessage by remember { mutableStateOf<String?>(null) }
 
+    val honeycombLabel = stringResource(R.string.athlete_settings_honeycomb)
+    val hcLabel = stringResource(R.string.athlete_settings_hc_a11y)
+
     LaunchedEffect(Unit) {
         athleteId = container.platform.sessionStore.canonicalAthleteId()
         prefs = container.ascend.snapshot(athleteId).prefs
     }
 
     AthleteScreenScaffold(
-        title = "Settings",
-        subtitle = "Appearance · language · account",
-        overline = "ATHLETE OS · PREFS",
+        title = stringResource(R.string.athlete_settings_title),
+        subtitle = stringResource(R.string.athlete_settings_subtitle),
+        overline = stringResource(R.string.athlete_settings_overline),
         testTag = "athlete_settings",
         showTitle = false,
     ) {
@@ -79,12 +86,12 @@ fun SettingsScreen(
             EosPremiumCard {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                     EliteZenithHeader(
-                        sysLabel = "SETTINGS COMMAND",
-                        title = "Settings",
-                        subtitle = "Appearance, language, notifications, and account controls.",
+                        sysLabel = stringResource(R.string.athlete_settings_sys),
+                        title = stringResource(R.string.athlete_settings_title),
+                        subtitle = stringResource(R.string.athlete_settings_header_body),
                         badge = { HexBadge("SYS", tone = HexBadgeTone.Iris) },
                     )
-                    HexStatus("PENDING_HUMAN for FCM prod")
+                    HexStatus(stringResource(R.string.athlete_settings_fcm_status))
                 }
             }
         }
@@ -101,9 +108,9 @@ fun SettingsScreen(
                             scope.launch { container.platform.themeSettings.setAccent(next) }
                         },
                     )
-                    Text("Honeycomb atmosphere", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.athlete_settings_honeycomb), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Subtle mesh at 6% Volt on the Athlete OS floor. Off is a flat floor. No full intensity — anti-casino.",
+                        stringResource(R.string.athlete_settings_honeycomb_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -118,7 +125,7 @@ fun SettingsScreen(
                         },
                         modifier = Modifier
                             .testTag("athlete_honeycomb_toggle")
-                            .semantics { contentDescription = "Honeycomb atmosphere" },
+                            .semantics { contentDescription = honeycombLabel },
                     )
                 }
             }
@@ -146,7 +153,7 @@ fun SettingsScreen(
                 EliteStack {
                     Text("Health Connect", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "When enabled, completed guided workouts can be written to Health Connect. Off by default — FitConnect never writes silently.",
+                        stringResource(R.string.athlete_settings_hc_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -161,7 +168,7 @@ fun SettingsScreen(
                         },
                         modifier = Modifier
                             .testTag("athlete_hc_write_opt_in")
-                            .semantics { contentDescription = "Write completed workouts to Health Connect" },
+                            .semantics { contentDescription = hcLabel },
                     )
                 }
             }
@@ -169,19 +176,19 @@ fun SettingsScreen(
         item {
             EliteCard {
                 EliteStack {
-                    Text("Notifications", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.athlete_settings_notifications), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Push uses FCM when google-services.json is present. Device delivery remains PENDING_HUMAN until Firebase Console + Play credentials exist.",
+                        stringResource(R.string.athlete_settings_notifications_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     EliteButton(
-                        label = "Open alerts",
+                        label = stringResource(R.string.athlete_settings_open_alerts),
                         variant = EliteButtonVariant.Secondary,
                         onClick = onOpenNotifications,
                     )
                     HexStatus("PENDING_HUMAN")
-                    Text("ASCEND haptics", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.athlete_settings_haptics), style = MaterialTheme.typography.titleSmall)
                     EliteSwitch(
                         checked = prefs.hapticsEnabled,
                         onCheckedChange = { enabled ->
@@ -190,7 +197,7 @@ fun SettingsScreen(
                             prefs = next
                         },
                     )
-                    Text("ASCEND progression notifications", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.athlete_settings_progression), style = MaterialTheme.typography.titleSmall)
                     EliteSwitch(
                         checked = prefs.progressionNotificationsEnabled,
                         onCheckedChange = { enabled ->
@@ -205,9 +212,9 @@ fun SettingsScreen(
         item {
             EliteCard {
                 EliteStack {
-                    Text("Account deletion", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.athlete_settings_delete_title), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Removes FitConnect app identity and Strava tokens for this user. Firebase Auth user deletion remains PENDING_HUMAN. LOCAL_DEMO accounts are refused.",
+                        stringResource(R.string.athlete_settings_delete_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -215,7 +222,7 @@ fun SettingsScreen(
                         Text(deleteMessage!!, style = MaterialTheme.typography.bodySmall)
                     }
                     EliteButton(
-                        label = if (confirmDelete) "Confirm DELETE" else "Request account deletion",
+                        label = if (confirmDelete) stringResource(R.string.athlete_settings_delete_confirm) else stringResource(R.string.athlete_settings_delete_request),
                         variant = EliteButtonVariant.Destructive,
                         modifier = Modifier.testTag("athlete_delete_account"),
                         onClick = {
@@ -230,7 +237,7 @@ fun SettingsScreen(
                                         onSignedOut()
                                     }
                                     is com.fitconnect.android.foundation.common.AppResult.Err -> {
-                                        deleteMessage = "Deletion denied"
+                                        deleteMessage = resources.getString(R.string.athlete_settings_delete_denied)
                                         confirmDelete = false
                                     }
                                 }
@@ -245,8 +252,8 @@ fun SettingsScreen(
         }
         item {
             EliteStack {
-                EliteButton("Profile", onClick = onOpenProfile, variant = EliteButtonVariant.Secondary)
-                EliteButton("Telemetry", onClick = onOpenTelemetry, variant = EliteButtonVariant.Ghost)
+                EliteButton(stringResource(R.string.athlete_settings_profile), onClick = onOpenProfile, variant = EliteButtonVariant.Secondary)
+                EliteButton(stringResource(R.string.athlete_settings_telemetry), onClick = onOpenTelemetry, variant = EliteButtonVariant.Ghost)
             }
         }
     }

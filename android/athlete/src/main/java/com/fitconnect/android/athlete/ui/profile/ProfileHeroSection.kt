@@ -43,7 +43,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.fitconnect.android.athlete.R
 import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.android.designui.components.EliteLocalImage
 import com.fitconnect.android.designui.components.EliteLocalImageExists
@@ -80,6 +82,8 @@ fun ProfileHeroSection(
     val context = LocalContext.current
     val volt = EliteSurfaceColors.VOLTLINE.toColor()
     val floor = EliteSurfaceColors.FLOOR.toColor()
+    val changeBannerLabel = stringResource(R.string.athlete_profile_change_banner)
+    val changePhotoLabel = stringResource(R.string.athlete_profile_change_photo)
 
     val pickAvatar = rememberLauncherForActivityResult(
         ActivityResultContracts.PickVisualMedia(),
@@ -123,7 +127,7 @@ fun ProfileHeroSection(
                             PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                         )
                     }
-                    .semantics { contentDescription = "Change profile banner" }
+                    .semantics { contentDescription = changeBannerLabel }
                     .testTag("profile_banner"),
             ) {
                 ProfileBitmapOrDrawable(
@@ -173,7 +177,7 @@ fun ProfileHeroSection(
                             PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                         )
                     }
-                    .semantics { contentDescription = "Change profile photo" }
+                    .semantics { contentDescription = changePhotoLabel }
                     .testTag("profile_avatar"),
                 contentAlignment = Alignment.Center,
             ) {
@@ -259,7 +263,7 @@ fun ProfileHeroSection(
 
         Spacer(modifier = Modifier.height(EliteSpace.Xs))
         Text(
-            text = "LEVEL ${level.toString().padStart(2, '0')} · $totalXp XP",
+            text = stringResource(R.string.athlete_profile_level_line, level.toString().padStart(2, '0'), totalXp),
             style = MaterialTheme.typography.labelMedium,
             color = volt,
             modifier = Modifier.testTag("profile_level_line"),

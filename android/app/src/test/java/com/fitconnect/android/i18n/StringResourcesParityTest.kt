@@ -33,6 +33,11 @@ class StringResourcesParityTest {
     }
 
     @Test
+    fun designUiDefaultAndEnglishShareKeys() {
+        assertEquals(keys("design-ui", "values").keys, keys("design-ui", "values-en").keys)
+    }
+
+    @Test
     fun defaultLocaleIsEuropeanPortuguese() {
         val app = keys("app", "values")
         assertEquals("Começar", app["splash_get_started"])
@@ -43,6 +48,46 @@ class StringResourcesParityTest {
         assertEquals("Mapa", athlete["athlete_dest_map"])
         assertEquals("Perfil", athlete["athlete_dest_profile"])
         assertEquals("TREINAR", athlete["athlete_nav_train_fab"])
+        assertEquals("Definições", athlete["athlete_settings_title"])
+        assertEquals("Para ti", athlete["athlete_community_chip_for_you"])
+        assertEquals("Terminar sessão", athlete["athlete_profile_sign_out"])
+        val designUi = keys("design-ui", "values")
+        assertEquals("Idioma da interface", designUi["eos_language_title"])
+        assertEquals("Escuro", designUi["eos_appearance_dark"])
+    }
+
+    /**
+     * Screens already moved to string resources must not regain hard-coded English UI copy.
+     * Brand and product names are allowed.
+     */
+    @Test
+    fun localizedScreensHaveNoHardCodedCopy() {
+        val allowed = setOf("FitConnect", "Health Connect", "SYS.FEED")
+        val files = listOf(
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/feed/FeedScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/community/CommunityScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/community/CreatePostSheet.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/settings/SettingsScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ProfileScreen.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ConnectionCenterCard.kt",
+            "athlete/src/main/java/com/fitconnect/android/athlete/ui/menu/AthleteMaisMenu.kt",
+            "design-ui/src/main/java/com/fitconnect/android/designui/components/EliteAppearance.kt",
+            "design-ui/src/main/java/com/fitconnect/android/designui/components/EliteLanguage.kt",
+            "design-ui/src/main/java/com/fitconnect/android/designui/identity/ActiveExperienceSwitcher.kt",
+        )
+        val copy = Regex(
+            """(?:Text\(\s*|(?:text|label|title|subtitle|actionLabel|sysLabel|contentDescription) = |EliteSysLabel\()"([A-Za-z][^"$]*)"""",
+        )
+        val offenders = files.flatMap { path ->
+            val file = File(androidRoot, path)
+            assertTrue("missing $path", file.exists())
+            copy.findAll(file.readText())
+                .map { it.groupValues[1] }
+                .filterNot { it in allowed }
+                .map { "$path: \"$it\"" }
+                .toList()
+        }
+        assertEquals(emptyList<String>(), offenders)
     }
 
     @Test

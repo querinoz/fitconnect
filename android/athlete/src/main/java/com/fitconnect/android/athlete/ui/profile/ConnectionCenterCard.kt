@@ -13,6 +13,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.annotation.StringRes
+import com.fitconnect.android.athlete.R
 import com.fitconnect.android.athlete.connections.ConnectionCategory
 import com.fitconnect.android.athlete.connections.ConnectionState
 import com.fitconnect.android.athlete.connections.DefaultConnectionsCatalog
@@ -39,9 +42,9 @@ fun ConnectionCenterCard(
             .testTag("profile_connections"),
     ) {
         EliteStack(spacing = EliteSpace.Md) {
-            Text("Connection Center", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.athlete_connections_title), style = MaterialTheme.typography.titleSmall)
             Text(
-                "Wear, Health Connect, Spotify (metadata), Strava (personal only), social distribution, Zapier automation.",
+                stringResource(R.string.athlete_connections_body),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -79,7 +82,7 @@ private fun Section(
                 ConnectionCategory.AUTOMATION -> Icons.Outlined.Bolt
                 ConnectionCategory.CALENDAR -> Icons.Outlined.CalendarMonth
             },
-            trailing = row.state.label(),
+            trailing = stringResource(row.state.labelRes()),
             onClick = { onClick(row) },
         )
         row.detail?.let {
@@ -88,11 +91,12 @@ private fun Section(
     }
 }
 
-private fun ConnectionState.label(): String = when (this) {
-    ConnectionState.DISCONNECTED -> "CONNECT"
-    ConnectionState.CONNECTED -> "CONNECTED"
-    ConnectionState.SYNCING -> "SYNCING"
-    ConnectionState.EXPIRED -> "EXPIRED"
-    ConnectionState.NEEDS_ATTENTION -> "ATTENTION"
-    ConnectionState.PERMISSION_REQUIRED -> "PERMISSION"
+@StringRes
+private fun ConnectionState.labelRes(): Int = when (this) {
+    ConnectionState.DISCONNECTED -> R.string.athlete_connection_state_disconnected
+    ConnectionState.CONNECTED -> R.string.athlete_connection_state_connected
+    ConnectionState.SYNCING -> R.string.athlete_connection_state_syncing
+    ConnectionState.EXPIRED -> R.string.athlete_connection_state_expired
+    ConnectionState.NEEDS_ATTENTION -> R.string.athlete_connection_state_attention
+    ConnectionState.PERMISSION_REQUIRED -> R.string.athlete_connection_state_permission
 }

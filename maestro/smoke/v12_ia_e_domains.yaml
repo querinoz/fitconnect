@@ -8,7 +8,7 @@ appId: com.fitconnect.android
 - assertVisible: "Feed"
 - assertVisible: "Ascend"
 - assertVisible: "Dashboard"
-- assertVisible: "Profile"
+- assertVisible: "Profile|Perfil"
 - assertNotVisible: "Nutrition"
 - takeScreenshot: docs/qa/v12-ia/E-primary-nav
 - tapOn: "Feed"

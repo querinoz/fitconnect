@@ -15,7 +15,7 @@ appId: com.fitconnect.android.debug
       id: "athlete_os"
     timeout: 12000
 - tapOn: "You"
-- tapOn: "Open Telemetry Center"
+- tapOn: "Open Telemetry Center|Abrir centro de telemetria"
 - extendedWaitUntil:
     visible:
       id: "athlete_telemetry"

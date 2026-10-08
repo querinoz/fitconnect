@@ -47,7 +47,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.fitconnect.android.designui.R
 import androidx.compose.ui.viewinterop.AndroidView
 import com.fitconnect.android.design.EliteSurfaceColors
 import com.fitconnect.android.designui.neumorphic.EosPremiumCard
@@ -187,7 +189,7 @@ private fun EliteFeedActionRow(
             icon = if (liked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
             count = likeCount,
             selected = liked,
-            contentDescription = "Like $likeCount",
+            contentDescription = stringResource(R.string.eos_feed_like, likeCount),
             tint = if (liked) volt else muted,
             onClick = onLike,
         )
@@ -195,7 +197,7 @@ private fun EliteFeedActionRow(
             icon = Icons.Outlined.ChatBubbleOutline,
             count = commentCount,
             selected = false,
-            contentDescription = "Comments $commentCount",
+            contentDescription = stringResource(R.string.eos_feed_comments, commentCount),
             tint = muted,
             onClick = onComment,
         )
@@ -203,7 +205,7 @@ private fun EliteFeedActionRow(
             icon = Icons.Outlined.Share,
             count = null,
             selected = false,
-            contentDescription = "Share",
+            contentDescription = stringResource(R.string.eos_feed_share),
             tint = muted,
             onClick = onShare,
         )
@@ -332,7 +334,7 @@ private fun EliteFeedMedia(
             ) {
                 Icon(
                     imageVector = Icons.Filled.PlayArrow,
-                    contentDescription = if (playing) "Pause motion" else "Play motion",
+                    contentDescription = stringResource(if (playing) R.string.eos_feed_pause else R.string.eos_feed_play),
                     tint = EliteSurfaceColors.VOLTLINE.toColor(),
                 )
             }

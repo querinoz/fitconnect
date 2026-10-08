@@ -33,7 +33,7 @@ appId: com.fitconnect.android
     commands:
       - runFlow:
           when:
-            visible: "CURRENT EXPERIENCE"
+            visible: "CURRENT EXPERIENCE|EXPERIÊNCIA ATUAL"
           commands:
             - tapOn:
                 id: "mode_option_coach"
@@ -60,7 +60,7 @@ appId: com.fitconnect.android
 - assertVisible: "Feed"
 - assertVisible: "Ascend"
 - assertVisible: "Dashboard"
-- assertVisible: "Profile"
+- assertVisible: "Profile|Perfil"
 - takeScreenshot: coach_feed
 - tapOn: "Dashboard"
 - takeScreenshot: coach_dashboard

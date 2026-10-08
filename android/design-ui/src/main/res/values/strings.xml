@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared design-ui copy. values = pt-PT (app default), values-en = English. -->
+<resources>
+    <!-- Appearance and language pickers (shared by athlete, coach and auth) -->
+    <string name="eos_appearance_label">Aparência</string>
+    <string name="eos_appearance_title">Escuro / Claro</string>
+    <string name="eos_appearance_body">O modo escuro mantém a telemetria do Elite OS. O claro aumenta o contraste à luz do dia.</string>
+    <string name="eos_appearance_dark">Escuro</string>
+    <string name="eos_appearance_light">Claro</string>
+    <string name="eos_appearance_system">Sistema</string>
+    <string name="eos_accent_label">Cor de destaque · espetro Volt</string>
+    <string name="eos_accent_body">Personaliza o Voltline. Fundo, tipografia e cores semânticas mantêm-se FitConnect.</string>
+    <string name="eos_accent_voltline">Voltline</string>
+    <string name="eos_accent_neon">Néon</string>
+    <string name="eos_accent_spring">Primavera</string>
+    <string name="eos_accent_gold_green">Verde-dourado</string>
+    <string name="eos_language_label">Idioma</string>
+    <string name="eos_language_title">Idioma da interface</string>
+    <!-- Feed post actions (accessibility) -->
+    <string name="eos_feed_like">Gostar, %1$d</string>
+    <string name="eos_feed_comments">Comentários, %1$d</string>
+    <string name="eos_feed_share">Partilhar</string>
+    <string name="eos_feed_play">Reproduzir vídeo</string>
+    <string name="eos_feed_pause">Pausar vídeo</string>
+    <!-- Active experience switcher (Profile) -->
+    <string name="eos_experience_label">EXPERIÊNCIA ATUAL</string>
+    <string name="eos_experience_body">A mesma conta e a mesma sessão: só muda o contexto.</string>
+    <string name="eos_experience_athlete">Atleta</string>
+    <string name="eos_experience_athlete_body">Treino, recuperação, performance e dados de saúde</string>
+    <string name="eos_experience_athlete_selected">Experiência de atleta selecionada</string>
+    <string name="eos_experience_athlete_switch">Mudar para a experiência de atleta</string>
+    <string name="eos_experience_coach">Coach</string>
+    <string name="eos_experience_coach_body">Atletas, programas, sessões e análises</string>
+    <string name="eos_experience_coach_selected">Experiência de coach selecionada</string>
+    <string name="eos_experience_coach_switch">Mudar para a experiência de coach</string>
+    <string name="eos_experience_coach_locked">Coach não ativado</string>
+    <string name="eos_experience_coach_locked_body">O Coach é um plano pago por cima da tua conta de atleta, sem segundo login.</string>
+    <string name="eos_experience_become_coach">TORNAR-ME COACH</string>
+    <string name="eos_experience_switching_athlete">A mudar para atleta…</string>
+    <string name="eos_experience_switching_coach">A mudar para coach…</string>
+</resources>
