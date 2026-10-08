@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fitconnect.android.designui.theme.EliteRadius
 import com.fitconnect.android.designui.theme.EliteSpace
+import com.fitconnect.android.designui.zenith.GlassCard
 
 /**
  * Convex molded card — session, weather, coach channel.
@@ -27,20 +28,13 @@ fun EosPremiumCard(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = RoundedCornerShape(cornerRadius)
-    EosNeumorphicSurface(
+    // Zenith depth (owner decision 24): glass over the atmosphere instead of a molded plate.
+    GlassCard(
         modifier = modifier,
-        style = EosNeumorphicStyle.Convex,
         cornerRadius = cornerRadius,
         onClick = onClick,
-    ) {
-        Column(
-            modifier = Modifier
-                .border(1.dp, EosNeumorphicColors.RimConvex, shape)
-                .padding(EliteSpace.Lg),
-            content = content,
-        )
-    }
+        content = content,
+    )
 }
 
 /**

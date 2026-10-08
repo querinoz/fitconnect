@@ -904,4 +904,15 @@ HR: %5$s</string>
     <string name="athlete_os_overline_today">ATHLETE OS · TODAY</string>
     <string name="athlete_os_overline_analysis">ATHLETE OS · ANALYSIS</string>
     <string name="athlete_os_overline_sleep">ATHLETE OS · SLEEP</string>
+    <!-- Canva 02 bar and Persona orb radial menu -->
+    <string name="zenith_bar_train">Training</string>
+    <string name="zenith_orb_a11y">Open Persona</string>
+    <string name="zenith_orb_long_press">Shortcuts</string>
+    <string name="zenith_radial_dismiss">Close shortcuts</string>
+    <string name="zenith_radial_train">Training</string>
+    <string name="zenith_radial_nutrition">Nutrition</string>
+    <string name="zenith_radial_sleep">Sleep</string>
+    <string name="zenith_radial_settings">Settings</string>
+    <string name="zenith_radial_insights">Insights</string>
+    <string name="zenith_radial_recovery">Recovery</string>
 </resources>

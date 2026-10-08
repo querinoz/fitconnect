@@ -80,7 +80,18 @@ import com.fitconnect.android.designui.components.EliteNavItem
 import com.fitconnect.android.designui.components.EliteNavRail
 import com.fitconnect.android.designui.components.EliteOfflineBanner
 import com.fitconnect.android.designui.components.EliteTierBadge
-import com.fitconnect.android.designui.neumorphic.EosPremiumBottomNavigation
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.navigationBarsPadding
+import com.fitconnect.android.athlete.ui.menu.AthleteMaisSheet
+import com.fitconnect.android.designui.zenith.ZenithAtmosphere
+import com.fitconnect.android.designui.zenith.ZenithBarItem
+import com.fitconnect.android.designui.zenith.ZenithBottomBar
+import com.fitconnect.android.designui.zenith.ZenithBottomBarReserve
+import com.fitconnect.android.designui.zenith.ZenithRadialItem
+import com.fitconnect.android.designui.zenith.ZenithRadialMenu
+import com.fitconnect.android.designui.zenith.rememberZenithBackdrop
+import com.fitconnect.android.designui.zenith.zenithBackdropSource
+import com.fitconnect.android.designui.R as DesignR
 import com.fitconnect.android.designui.neumorphic.EosPremiumHeader
 import com.fitconnect.android.designui.neumorphic.EosTrainActionFab
 import com.fitconnect.android.foundation.a11y.Accessibility
@@ -297,6 +308,46 @@ fun AthleteOsApp(
         )
     }
 
+    val backdrop = rememberZenithBackdrop()
+    var maisOpen by remember { mutableStateOf(false) }
+    var radialOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(current) {
+        maisOpen = false
+        radialOpen = false
+    }
+    val barTrainLabel = stringResource(R.string.zenith_bar_train)
+    val maisLabel = stringResource(R.string.athlete_menu_trigger)
+    val orbA11y = stringResource(R.string.zenith_orb_a11y)
+    val orbLongPressLabel = stringResource(R.string.zenith_orb_long_press)
+    val radialDismiss = stringResource(R.string.zenith_radial_dismiss)
+    val trainSelected = current == AthleteDest.ACTIVITY.route ||
+        current == AthleteDest.WORKOUT.route ||
+        current == AthleteDest.FIGHT.route ||
+        current == AthleteDest.SPORT_SELECTOR.route ||
+        current == AthleteDest.TRAIN_PLAN.route
+    fun navigateTab(route: String) {
+        navController.navigate(route) {
+            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+    val radialSpecs = listOf(
+        Triple(R.string.zenith_radial_train, DesignR.drawable.ph_barbell, AthleteDest.ACTIVITY),
+        Triple(R.string.zenith_radial_nutrition, DesignR.drawable.ph_fork_knife, AthleteDest.NUTRITION),
+        Triple(R.string.zenith_radial_sleep, DesignR.drawable.ph_moon, AthleteDest.SLEEP),
+        Triple(R.string.zenith_radial_settings, DesignR.drawable.ph_gear, AthleteDest.SETTINGS),
+        Triple(R.string.zenith_radial_insights, DesignR.drawable.ph_chart_line_up, AthleteDest.DASHBOARD),
+        Triple(R.string.zenith_radial_recovery, DesignR.drawable.ph_heartbeat, AthleteDest.RECOVERY),
+    )
+    val radialItems = radialSpecs.map { (label, icon, dest) ->
+        ZenithRadialItem(
+            label = stringResource(label),
+            icon = icon,
+            testTag = "zenith_radial_${dest.name.lowercase()}",
+            onClick = { navController.navigate(dest.route) { launchSingleTop = true } },
+        )
+    }
     val overlayState = remember { AthleteOverlayState() }
     CompositionLocalProvider(
         LocalAthleteOverlayState provides overlayState,
@@ -314,6 +365,9 @@ fun AthleteOsApp(
                 .fillMaxSize()
                 .background(EliteSurfaceColors.FLOOR.toColor()),
         ) {
+          // Everything in this box is the backdrop the glass bar blurs (Zenith depth layer 1 + content).
+          Box(modifier = Modifier.fillMaxSize().zenithBackdropSource(backdrop)) {
+            ZenithAtmosphere()
             if (current == AthleteDest.DASHBOARD.route || current == AthleteDest.HOME.route) {
                 EliteCinematicBackground(videoResId = R.raw.demo_motion_clip, alpha = 0.28f)
             }
@@ -384,18 +438,12 @@ fun AthleteOsApp(
                 },
                 bottomBar = {
                     if (!hideNav && !useRail) {
-                        EosPremiumBottomNavigation(
-                            modifier = Modifier.testTag("athlete_bottom_nav"),
-                            items = navItems,
-                            trainLabel = trainFabLabel,
-                            trainContentDescription = trainA11y,
-                            onTrainClick = {
-                                navController.navigate(AthleteDest.ACTIVITY.route)
-                            },
-                            trainSelected = current == AthleteDest.ACTIVITY.route ||
-                                current == AthleteDest.WORKOUT.route ||
-                                current == AthleteDest.FIGHT.route ||
-                                current == AthleteDest.NUTRITION.route,
+                        // Room for the floating Canva 02 bar drawn above the scaffold.
+                        Spacer(
+                            modifier = Modifier
+                                .navigationBarsPadding()
+                                .height(ZenithBottomBarReserve)
+                                .testTag("athlete_bottom_nav"),
                         )
                     }
                 },
@@ -433,14 +481,70 @@ fun AthleteOsApp(
                     }
                 },
             )
+          }
             if (!hideNav && !useRail && !overlayState.sideSheetOpen) {
+                // Canva 02 bar (owner decision 1): Feed, Treino, Persona orb, Perfil, Mais.
+                ZenithBottomBar(
+                    left = listOf(
+                        ZenithBarItem(
+                            label = tabLabels.getValue(AthleteDest.FEED),
+                            icon = DesignR.drawable.ph_newspaper,
+                            iconSelected = DesignR.drawable.ph_newspaper_fill,
+                            selected = current == AthleteDest.FEED.route || current == AthleteDest.COMMUNITY.route,
+                            testTag = "athlete_tab_feed",
+                            onClick = { navigateTab(AthleteDest.FEED.route) },
+                        ),
+                        ZenithBarItem(
+                            label = barTrainLabel,
+                            icon = DesignR.drawable.ph_barbell,
+                            iconSelected = DesignR.drawable.ph_barbell_fill,
+                            selected = trainSelected,
+                            testTag = "athlete_tab_train",
+                            onClick = { navController.navigate(AthleteDest.ACTIVITY.route) { launchSingleTop = true } },
+                        ),
+                    ),
+                    right = listOf(
+                        ZenithBarItem(
+                            label = tabLabels.getValue(AthleteDest.PROFILE),
+                            icon = DesignR.drawable.ph_user,
+                            iconSelected = DesignR.drawable.ph_user_fill,
+                            selected = current == AthleteDest.PROFILE.route || current == AthleteDest.SETTINGS.route,
+                            testTag = "athlete_tab_profile",
+                            onClick = { navigateTab(AthleteDest.PROFILE.route) },
+                        ),
+                        ZenithBarItem(
+                            label = maisLabel,
+                            icon = DesignR.drawable.ph_dots_three,
+                            iconSelected = DesignR.drawable.ph_dots_three_fill,
+                            selected = maisOpen,
+                            testTag = "athlete_mais_trigger",
+                            onClick = { maisOpen = true },
+                        ),
+                    ),
+                    orbContentDescription = orbA11y,
+                    orbLongPressLabel = orbLongPressLabel,
+                    onOrbClick = { navController.navigate(AthleteDest.AI.route) { launchSingleTop = true } },
+                    onOrbLongPress = { radialOpen = true },
+                    backdrop = backdrop,
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                )
+            }
+            if (radialOpen) {
+                ZenithRadialMenu(
+                    items = radialItems,
+                    dismissLabel = radialDismiss,
+                    onDismiss = { radialOpen = false },
+                )
+            }
+            if (maisOpen) {
                 // Full athlete menu, same list and groups as the web "Mais" sheet.
-                AthleteMaisMenu(
+                AthleteMaisSheet(
                     currentRoute = current,
+                    onDismiss = { maisOpen = false },
                     onNavigate = { route ->
+                        maisOpen = false
                         navController.navigate(route) { launchSingleTop = true }
                     },
-                    modifier = Modifier.align(Alignment.BottomStart),
                 )
             }
         }

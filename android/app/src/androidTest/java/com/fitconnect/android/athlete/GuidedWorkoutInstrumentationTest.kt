@@ -24,7 +24,7 @@ class GuidedWorkoutInstrumentationTest {
     @Test
     fun trainFabOpensGuidedWorkoutPrepAndStart() {
         signInLocalDemo()
-        composeRule.onNodeWithTag("athlete_train_fab").performClick()
+        composeRule.onNodeWithTag("athlete_tab_train").performClick()
         waitForTag("athlete_guided_workout", 30_000)
         waitForTag("workout_prep", 15_000)
         composeRule.onNodeWithTag("workout_start").performClick()

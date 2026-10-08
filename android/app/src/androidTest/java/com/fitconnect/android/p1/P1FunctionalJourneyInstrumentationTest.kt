@@ -41,7 +41,7 @@ class P1FunctionalJourneyInstrumentationTest {
 
         composeRule.onNodeWithTag("athlete_tab_home").performClick()
         waitForTag("athlete_home", 15_000)
-        composeRule.onNodeWithTag("athlete_train_fab").performClick()
+        composeRule.onNodeWithTag("athlete_tab_train").performClick()
         waitForTag("athlete_guided_workout", 20_000)
 
         composeRule.activityRule.scenario.onActivity { activity ->

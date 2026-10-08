@@ -32,6 +32,26 @@ class AthleteNavContractTest {
         assertTrue(AthleteDest.bottomTabs.size == 4)
     }
 
+    /**
+     * Owner decision 1 (2026-10-08): phones use the Canva 02 bar, Feed, Treino, [orb], Perfil, Mais.
+     * Rail (tablets) keeps [AthleteDest.bottomTabs]. Every shortcut is a real destination.
+     */
+    @Test
+    fun canva02PhoneBarAndOrbShortcuts() {
+        assertEquals(listOf("FEED", "ACTIVITY", "PROFILE"), AthleteDest.zenithBarTabs.map { it.name })
+        assertEquals(AthleteDest.AI, AthleteDest.zenithOrbDestination)
+        assertEquals(
+            listOf("ACTIVITY", "NUTRITION", "SLEEP", "SETTINGS", "DASHBOARD", "RECOVERY"),
+            AthleteDest.zenithRadialShortcuts.map { it.name },
+        )
+        val scaffold = File("src/main/java/com/fitconnect/android/athlete/ui/AthleteScaffold.kt").readText()
+        AthleteDest.zenithRadialShortcuts.forEach { dest ->
+            assertTrue("radial shortcut ${dest.name} wired", scaffold.contains("AthleteDest.${dest.name})"))
+        }
+        assertTrue(scaffold.contains("ZenithBottomBar("))
+        assertTrue(scaffold.contains("\"athlete_mais_trigger\""))
+    }
+
     @Test
     fun feedIsStartDestinationContract() {
         assertEquals("athlete/feed", AthleteDest.FEED.route)

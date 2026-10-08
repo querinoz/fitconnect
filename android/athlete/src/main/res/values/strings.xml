@@ -904,4 +904,15 @@ FC: %5$s</string>
     <string name="athlete_os_overline_today">ATLETA · HOJE</string>
     <string name="athlete_os_overline_analysis">ATLETA · ANÁLISE</string>
     <string name="athlete_os_overline_sleep">ATLETA · SONO</string>
+    <!-- Canva 02 bar and Persona orb radial menu -->
+    <string name="zenith_bar_train">Treino</string>
+    <string name="zenith_orb_a11y">Abrir Persona</string>
+    <string name="zenith_orb_long_press">Atalhos</string>
+    <string name="zenith_radial_dismiss">Fechar atalhos</string>
+    <string name="zenith_radial_train">Treino</string>
+    <string name="zenith_radial_nutrition">Nutrição</string>
+    <string name="zenith_radial_sleep">Sono</string>
+    <string name="zenith_radial_settings">Configurações</string>
+    <string name="zenith_radial_insights">Insights</string>
+    <string name="zenith_radial_recovery">Recuperação</string>
 </resources>

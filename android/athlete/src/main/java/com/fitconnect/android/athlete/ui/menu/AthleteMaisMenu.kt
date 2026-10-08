@@ -140,7 +140,7 @@ fun AthleteMaisMenu(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AthleteMaisSheet(
+internal fun AthleteMaisSheet(
     currentRoute: String?,
     onDismiss: () -> Unit,
     onNavigate: (String) -> Unit,
@@ -152,7 +152,7 @@ private fun AthleteMaisSheet(
         onDismissRequest = onDismiss,
         sheetState = state,
         shape = RoundedCornerShape(topStart = EliteRadius.Modal, topEnd = EliteRadius.Modal),
-        containerColor = EliteSurfaceColors.CARBON.toColor(),
+        containerColor = EliteSurfaceColors.GLASS_SCRIM.toColor(),
         tonalElevation = EliteSpace.None,
         scrimColor = EliteSurfaceColors.FLOOR.toColor().copy(alpha = 0.7f),
         modifier = Modifier.testTag("athlete_mais_sheet"),

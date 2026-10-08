@@ -1,5 +1,8 @@
 package com.fitconnect.android.designui.neumorphic
 
+import com.fitconnect.android.designui.zenith.zenithGlass
+import com.fitconnect.android.designui.zenith.zenithSheen
+
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -61,7 +64,12 @@ fun EosGlassSurface(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val shape = RoundedCornerShape(cornerRadius)
-    val supportsBlur = enableBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    // Modifier.blur blurs this node's own children (it is not a backdrop blur), which made text
+    // and icons on glass chrome soft. Backdrop blur lives in zenith/ZenithBackdrop (Haze) for the
+    // bottom bar and sheets; this plate is translucent depth only. blurRadius/enableBlur kept for
+    // call-site compatibility.
+    @Suppress("UNUSED_VARIABLE")
+    val unusedBlur = blurRadius to enableBlur
     val clickModifier = if (onClick != null) {
         Modifier.clickable(
             interactionSource = remember { MutableInteractionSource() },
@@ -81,18 +89,8 @@ fun EosGlassSurface(
                 ambientColor = Color.Black.copy(alpha = 0.55f),
                 spotColor = EliteSurfaceColors.VOLTLINE.toColor().copy(alpha = 0.16f),
             )
-            .clip(shape)
-            .then(if (supportsBlur) Modifier.blur(blurRadius) else Modifier)
-            .background(
-                Brush.verticalGradient(
-                    listOf(
-                        Color.White.copy(alpha = 0.10f),
-                        EosGlassColors.Fill,
-                    ),
-                ),
-                shape,
-            )
-            .border(1.dp, EosGlassColors.Border, shape),
+            .zenithGlass(shape = shape, strong = true, elevation = EliteElevation.High)
+            .zenithSheen(),
         content = content,
     )
 }

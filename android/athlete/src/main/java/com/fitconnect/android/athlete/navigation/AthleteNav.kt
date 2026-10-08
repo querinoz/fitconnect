@@ -130,6 +130,15 @@ enum class AthleteDest(
     companion object {
         /** Exactly four primary destinations; Train is the center FAB. Canva: Feed·Map·Ascend·Profile */
         val bottomTabs = listOf(FEED, MAP, DASHBOARD, PROFILE)
+
+        /**
+         * Canva 02 phone bar (owner decision 1, 2026-10-08): Feed, Treino, [Persona orb], Perfil,
+         * [Mais]. The orb opens AI; Mais opens the full menu. Map and Ascend move to the menu and
+         * the orb's radial shortcuts on phones; tablets keep [bottomTabs] in the rail.
+         */
+        val zenithBarTabs = listOf(FEED, ACTIVITY, PROFILE)
+        val zenithOrbDestination = AI
+        val zenithRadialShortcuts = listOf(ACTIVITY, NUTRITION, SLEEP, SETTINGS, DASHBOARD, RECOVERY)
     }
 }
 

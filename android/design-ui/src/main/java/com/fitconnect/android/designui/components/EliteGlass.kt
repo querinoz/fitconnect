@@ -1,5 +1,8 @@
 package com.fitconnect.android.designui.components
 
+import com.fitconnect.android.designui.zenith.zenithGlass
+import com.fitconnect.android.designui.zenith.zenithSheen
+
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,45 +36,17 @@ fun EliteGlassCard(
     blurRadius: Dp = 16.dp,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val isAtLeastS = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    // Modifier.blur here used to blur the card's own text. Glass is translucent depth; backdrop
+    // blur is reserved for chrome (zenith/ZenithBackdrop). blurRadius kept for call sites.
+    @Suppress("UNUSED_VARIABLE")
+    val unusedBlur = blurRadius
     val shape = RoundedCornerShape(cornerRadius)
-    
     Box(
         modifier = modifier
-            .clip(shape)
-            .then(
-                if (isAtLeastS) {
-                    Modifier.blur(blurRadius)
-                } else {
-                    Modifier
-                }
-            )
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        Color.White.copy(alpha = 0.08f),
-                        Color.White.copy(alpha = 0.02f)
-                    )
-                )
-            )
-            .border(
-                EliteBorder.Hairline,
-                Brush.verticalGradient(
-                    colors = listOf(
-                        Color.White.copy(alpha = 0.12f),
-                        Color.White.copy(alpha = 0.04f)
-                    )
-                ),
-                shape
-            )
-            .padding(EliteSpace.Lg)
+            .zenithGlass(shape = shape)
+            .zenithSheen()
+            .padding(EliteSpace.Lg),
     ) {
-        // Overlay a slight tint to ensure readability even without blur support
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .background(Color.Black.copy(alpha = 0.2f))
-        )
         content()
     }
 }

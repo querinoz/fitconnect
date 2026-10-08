@@ -56,7 +56,7 @@ class AthleteDemoVisualTourInstrumentationTest {
 
         composeRule.onNodeWithTag("athlete_tab_home").performClick()
         waitForTag("athlete_home")
-        composeRule.onNodeWithTag("athlete_train_fab").performClick()
+        composeRule.onNodeWithTag("athlete_tab_train").performClick()
         waitForTag("athlete_guided_workout")
         pause("07_train_workout")
 

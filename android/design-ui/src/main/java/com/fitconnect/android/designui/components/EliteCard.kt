@@ -26,6 +26,8 @@ import com.fitconnect.android.designui.theme.EliteOpacity
 import com.fitconnect.android.designui.theme.EliteRadius
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.designui.theme.toColor
+import com.fitconnect.android.designui.zenith.GlassCard
+import com.fitconnect.android.designui.zenith.ZenithGlow
 
 enum class EliteCardVariant { Solid, Glass, Metric, Person, Bento }
 
@@ -37,79 +39,16 @@ fun EliteCard(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = RoundedCornerShape(
-        if (variant == EliteCardVariant.Bento || variant == EliteCardVariant.Glass) {
-            EliteRadius.Xl
-        } else {
-            EliteRadius.Lg
-        },
-    )
-    val container = when (variant) {
-        EliteCardVariant.Glass -> MaterialTheme.colorScheme.surface.copy(alpha = EliteGlass.L2)
-        EliteCardVariant.Metric -> MaterialTheme.colorScheme.surfaceVariant
-        EliteCardVariant.Person -> MaterialTheme.colorScheme.surfaceVariant
-        EliteCardVariant.Bento -> com.fitconnect.android.design.EliteSurfaceColors.CARBON.toColor()
-        EliteCardVariant.Solid -> MaterialTheme.colorScheme.surface
-    }
+    // Zenith depth (owner decision 24): every variant is glass over the atmosphere, 16dp.
     val cardModifier = if (fillMaxWidth) modifier.fillMaxWidth() else modifier
-    val border = when (variant) {
-        EliteCardVariant.Glass, EliteCardVariant.Bento -> BorderStroke(
-            EliteBorder.Hairline,
-            MaterialTheme.colorScheme.onBackground.copy(alpha = EliteOpacity.Border),
-        )
-        else -> null
-    }
-    val colors = CardDefaults.cardColors(containerColor = Color.Transparent)
-    val elevation = CardDefaults.cardElevation(defaultElevation = EliteElevation.None)
-    val glow = MaterialTheme.colorScheme.primary
-    val floating = variant == EliteCardVariant.Glass || variant == EliteCardVariant.Bento
-    val body: @Composable () -> Unit = {
-        Box {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .clip(shape)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                Color.White.copy(alpha = EliteGlass.Highlight),
-                                container,
-                            ),
-                        ),
-                    ),
-            )
-            Column(modifier = Modifier.padding(EliteSpace.Lg), content = content)
-        }
-    }
-    val floatMod = if (floating) {
-        Modifier.shadow(
-            elevation = EliteElevation.High,
-            shape = shape,
-            ambientColor = Color.Black.copy(alpha = 0.55f),
-            spotColor = glow.copy(alpha = 0.18f),
-        )
-    } else {
-        Modifier
-    }
-
-    if (onClick != null) {
-        Card(
-            onClick = onClick,
-            modifier = cardModifier.then(floatMod),
-            shape = shape,
-            colors = colors,
-            elevation = elevation,
-            border = border,
-        ) { body() }
-    } else {
-        Card(
-            modifier = cardModifier.then(floatMod),
-            shape = shape,
-            colors = colors,
-            elevation = elevation,
-            border = border,
-        ) { body() }
-    }
+    GlassCard(
+        modifier = cardModifier,
+        strong = variant == EliteCardVariant.Metric || variant == EliteCardVariant.Person,
+        glow = if (variant == EliteCardVariant.Glass) ZenithGlow.Iris else null,
+        cornerRadius = EliteRadius.Card,
+        onClick = onClick,
+        content = content,
+    )
 }
 
 @Composable
