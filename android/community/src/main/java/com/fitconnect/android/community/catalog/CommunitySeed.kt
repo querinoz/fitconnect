@@ -242,17 +242,17 @@ object CommunitySeed {
                 comments.add(post.id, null, author, text)
             }
         }
-        comment(0, "a5", "That dawn light is illegal. Legs look honest though.")
-        comment(0, "coach-1", "Keep Z2 honest tomorrow. This is the work.")
-        comment(1, "a1", "Ridge looks savage. How was the wind on the descent?")
-        comment(2, "a10", "Bar path looked locked. How many kilos off last cycle?")
-        comment(3, "a7", "Rest is a session. Proud of this.")
-        comment(4, "a8", "Track Tuesday crew is growing. I'm in Saturday.")
-        comment(5, "coach-2", "Catch looks long. Film the next 50s from the side.")
-        comment(6, "a6", "Watch data doesn't lie. Beautiful split.")
-        comment(7, "a2", "Saving this cue. Easy days fund the hard ones.")
-        comment(8, "a1", "Threshold feeling controlled is the whole block.")
-        comment(11, "ath-1", "River at 08:30. I'll bring the gel flasks.")
+        comment(0, "a5", "Aquela luz de madrugada devia ser proibida. As pernas parecem honestas.")
+        comment(0, "coach-1", "Amanhã, Z2 a sério. O trabalho é este.")
+        comment(1, "a1", "A serra parece brutal. Como estava o vento na descida?")
+        comment(2, "a10", "Trajetória da barra impecável. Quantos quilos acima do último ciclo?")
+        comment(3, "a7", "Descansar também é treino. Orgulho nisto.")
+        comment(4, "a8", "O grupo de pista de terça está a crescer. Sábado conto contigo.")
+        comment(5, "coach-2", "A entrada na água está longa. Filma os próximos 50 de lado.")
+        comment(6, "a6", "Os dados do relógio não mentem. Que parcial bonito.")
+        comment(7, "a2", "Vou guardar esta dica. Os dias fáceis pagam os difíceis.")
+        comment(8, "a1", "Limiar controlado é o bloco inteiro.")
+        comment(11, "ath-1", "Rio às 08:30. Eu levo os géis.")
     }
 
     private fun worldFeed(now: Long): List<PostDraft> {
@@ -293,7 +293,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-strava-hidden",
                 authorId = "a1",
                 kind = PostKind.WORKOUT,
-                text = "Private import. This must never reach another athlete's feed.",
+                text = "Importação privada. Isto nunca pode chegar ao feed de outro atleta.",
                 sportKey = "running",
                 workoutFacts = WorkoutFacts(
                     sportKey = "running",
@@ -312,7 +312,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-1",
                 authorId = "a1",
                 kind = PostKind.WORKOUT,
-                text = "Lisbon waterfront before the city woke up. Pace came back without forcing it. #running",
+                text = "Ribeira de Lisboa antes de a cidade acordar. O ritmo voltou sem forçar. #running",
                 sportKey = "running",
                 workoutFacts = run(12.4, 58, 148.0, 72.0),
                 shareTelemetryFacts = true,
@@ -324,7 +324,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-ride",
                 authorId = "a2",
                 kind = PostKind.WORKOUT,
-                text = "Ridge loop. Legs empty, head clear. This is why I clip in. #cycling",
+                text = "Volta à serra. Pernas vazias, cabeça limpa. É por isto que pedalo. #cycling",
                 sportKey = "cycling",
                 workoutFacts = ride(64.2, 142, 139.0, 88.0),
                 shareTelemetryFacts = true,
@@ -336,7 +336,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-iron",
                 authorId = "a4",
                 kind = PostKind.WORKOUT,
-                text = "Heavy day. Chalk, silence, one more clean pull. #strength",
+                text = "Dia pesado. Magnésio, silêncio, mais uma puxada limpa. #strength",
                 sportKey = "strength_training",
                 workoutFacts = WorkoutFacts("strength_training", 74, null, 540.0, 142.0, 95.0, personalRecord = true),
                 shareTelemetryFacts = true,
@@ -348,7 +348,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-rest",
                 authorId = "a7",
                 kind = PostKind.PHOTO,
-                text = "Nervous system night. Stretch, dim light, no apology for the rest day.",
+                text = "Noite para o sistema nervoso. Alongar, luz baixa, sem pedir desculpa pelo descanso.",
                 sportKey = "yoga",
                 media = img("m-rec-1", "demo_recovery_night"),
                 skipRateLimit = true,
@@ -358,7 +358,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-5",
                 authorId = "a5",
                 kind = PostKind.PHOTO,
-                text = "Anyone up for a Saturday long run from the river track? @you #citymiles",
+                text = "Alguém para um longo no sábado a partir da pista do rio? @you #citymiles",
                 sportKey = "running",
                 groupId = "grp-runners",
                 visibility = Visibility.GROUP,
@@ -370,7 +370,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-swim",
                 authorId = "a3",
                 kind = PostKind.WORKOUT,
-                text = "Black-water 3k. Catch is getting longer. Quiet work. #swimming",
+                text = "3 km em águas escuras. A entrada na água está mais longa. Trabalho silencioso. #swimming",
                 sportKey = "swimming",
                 workoutFacts = WorkoutFacts("swimming", 48, 3000.0, 410.0, 138.0, 61.0),
                 shareTelemetryFacts = true,
@@ -382,7 +382,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-motion",
                 authorId = "a8",
                 kind = PostKind.VIDEO,
-                text = "Split lock on the last 800. Watch doesn't lie — this is the clip. #track",
+                text = "Parcial cravado nos últimos 800. O relógio não mente — aqui está o vídeo. #track",
                 sportKey = "running",
                 workoutFacts = run(8.0, 31, 166.0, 84.0, pr = true),
                 shareTelemetryFacts = true,
@@ -394,7 +394,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-2",
                 authorId = "coach-1",
                 kind = PostKind.COACH_EDUCATION,
-                text = "Coaching tip: your easy days fund your hard days. Keep Z2 honest. Film the rest, not only the repeats.",
+                text = "Dica de coach: os dias fáceis pagam os difíceis. Z2 a sério. Filma a recuperação, não só as séries.",
                 media = img("m-coach-1", "demo_coach_track"),
                 skipRateLimit = true,
                 createdAtEpochMs = ago(9.0),
@@ -403,7 +403,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-3",
                 authorId = "a2",
                 kind = PostKind.PROGRESS,
-                text = "Week 3 of the VO2 block complete. Threshold reps finally feel controlled.",
+                text = "Semana 3 do bloco de VO2 concluída. As séries de limiar finalmente parecem controladas.",
                 programId = "cp1",
                 skipRateLimit = true,
                 createdAtEpochMs = ago(11.0),
@@ -412,7 +412,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-4",
                 authorId = FeedEngine.OFFICIAL_ACCOUNT_ID,
                 kind = PostKind.EVENT,
-                text = "LOCAL_DEMO world is live — this feed is a seeded performance city, not production users. 100K October sits in Challenges.",
+                text = "Mundo de demonstração ativo — este feed é uma cidade de performance simulada, não são utilizadores reais. O desafio 100K Outubro está em Desafios.",
                 challengeId = "ch-100k",
                 skipRateLimit = true,
                 createdAtEpochMs = ago(12.0),
@@ -421,7 +421,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-nuno",
                 authorId = "a6",
                 kind = PostKind.WORKOUT,
-                text = "Trail dust and a quiet climb. No music. Just the watch and the hill. #trail",
+                text = "Pó de trilho e uma subida tranquila. Sem música. Só o relógio e a colina. #trail",
                 sportKey = "running",
                 workoutFacts = run(16.8, 92, 151.0, 79.0),
                 shareTelemetryFacts = true,
@@ -433,7 +433,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-elena",
                 authorId = "a9",
                 kind = PostKind.WORKOUT,
-                text = "Group ride turned into a chase. I let the wheel go on purpose. Aerobic patience.",
+                text = "O treino de grupo virou perseguição. Larguei a roda de propósito. Paciência aeróbia.",
                 sportKey = "cycling",
                 workoutFacts = ride(48.0, 110, 132.0, 64.0),
                 shareTelemetryFacts = true,
@@ -445,7 +445,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-priya",
                 authorId = "a10",
                 kind = PostKind.ACHIEVEMENT,
-                text = "First bodyweight pull-up this block. Small, loud, mine.",
+                text = "Primeira elevação com o peso do corpo neste bloco. Pequena, enorme, minha.",
                 sportKey = "strength_training",
                 media = img("m-gym-2", "fc_feed_post_2"),
                 skipRateLimit = true,
@@ -455,7 +455,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-maya",
                 authorId = "coach-2",
                 kind = PostKind.COACH_EDUCATION,
-                text = "If your HRV dipped, we don't add intensity. We add sleep and a walk. Performance is not punishment.",
+                text = "Se a tua VFC desceu, não juntamos intensidade. Juntamos sono e uma caminhada. Performance não é castigo.",
                 media = img("m-rec-2", "demo_recovery_night"),
                 skipRateLimit = true,
                 createdAtEpochMs = ago(20.0),
@@ -464,7 +464,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-tom",
                 authorId = "a8",
                 kind = PostKind.TEXT,
-                text = "Repeats with the squad under the lights. Steam, spikes, no talking after rep 3.",
+                text = "Séries com o grupo debaixo dos holofotes. Vapor, bicos, ninguém fala depois da 3.ª.",
                 sportKey = "running",
                 groupId = "grp-runners",
                 media = img("m-squad-2", "demo_squad_track"),
@@ -475,7 +475,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-aisha2",
                 authorId = "a3",
                 kind = PostKind.PROGRESS,
-                text = "CSS down 2 seconds on the 100. Quiet pool, loud number.",
+                text = "CSS 2 segundos mais rápida aos 100. Piscina calma, número forte.",
                 sportKey = "swimming",
                 media = img("m-swim-2", "demo_swim_lanes"),
                 skipRateLimit = true,
@@ -485,7 +485,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-lena-txt",
                 authorId = "a1",
                 kind = PostKind.TEXT,
-                text = "Track Tuesday done — legs are toast but pace is coming back. Who's on the river Saturday?",
+                text = "Pista de terça feita — pernas desfeitas, mas o ritmo está a voltar. Quem vem ao rio no sábado?",
                 sportKey = "running",
                 skipRateLimit = true,
                 createdAtEpochMs = ago(28.0),
@@ -494,7 +494,7 @@ object CommunitySeed {
                 idempotencyKey = "seed-you",
                 authorId = "ath-1",
                 kind = PostKind.WORKOUT,
-                text = "Shakeout before the threshold set. Holding the plan.",
+                text = "Rodagem antes da série de limiar. A cumprir o plano.",
                 sportKey = "running",
                 workoutFacts = run(7.2, 38, 136.0, 41.0),
                 shareTelemetryFacts = true,
@@ -506,20 +506,20 @@ object CommunitySeed {
     }
 
     private val world = listOf(
-        UserProfile("ath-1", "Inês Costa", CommunityRole.ATHLETE, sportKeys = listOf("running", "cycling"), bio = "Lisbon. Threshold in progress.", avatarUri = "demo_avatar_ines"),
-        UserProfile("a1", "alex.fit", CommunityRole.ATHLETE, sportKeys = listOf("running"), bio = "Dawn miles. City loops.", avatarUri = "fc_story_alex"),
-        UserProfile("a2", "king_kai", CommunityRole.ATHLETE, sportKeys = listOf("cycling"), bio = "Ridges and long days.", avatarUri = "fc_story_kai"),
-        UserProfile("a3", "train.with.em", CommunityRole.ATHLETE, sportKeys = listOf("swimming"), bio = "Black-water kilometres.", avatarUri = "fc_story_em"),
-        UserProfile("a4", "lucas.mvmt", CommunityRole.ATHLETE, sportKeys = listOf("strength_training"), bio = "Iron, chalk, quiet.", avatarUri = "fc_story_lucas"),
-        UserProfile("a5", "Sofia Mendes", CommunityRole.ATHLETE, sportKeys = listOf("running"), bio = "City Runners Saturday.", avatarUri = "demo_avatar_sofia"),
-        UserProfile("a6", "Nuno Alves", CommunityRole.ATHLETE, sportKeys = listOf("running"), bio = "Trail over tarmac.", avatarUri = "demo_avatar_nuno"),
-        UserProfile("a7", "Maya Chen", CommunityRole.ATHLETE, sportKeys = listOf("yoga"), bio = "Recovery is training.", avatarUri = "demo_avatar_maya"),
-        UserProfile("a8", "Tomás Ribeiro", CommunityRole.ATHLETE, sportKeys = listOf("running"), bio = "Track nights.", avatarUri = "demo_avatar_joao"),
-        UserProfile("a9", "Elena Rossi", CommunityRole.ATHLETE, sportKeys = listOf("cycling"), bio = "Wheels and patience.", avatarUri = "demo_avatar_elena"),
-        UserProfile("a10", "Priya Shah", CommunityRole.ATHLETE, sportKeys = listOf("strength_training"), bio = "Pull-up project.", avatarUri = "demo_avatar_aisha"),
-        UserProfile("coach-1", "Coach Rivera", CommunityRole.COACH, verifiedCoach = true, sportKeys = listOf("running", "cycling"), bio = "Easy days fund hard days.", avatarUri = "demo_avatar_ines"),
-        UserProfile("coach-2", "Coach Maya", CommunityRole.COACH, verifiedCoach = true, sportKeys = listOf("running", "yoga"), bio = "Sleep first.", avatarUri = "demo_avatar_maya"),
-        UserProfile(FeedEngine.OFFICIAL_ACCOUNT_ID, "FitConnect", CommunityRole.OFFICIAL, bio = "LOCAL_DEMO signal."),
+        UserProfile("ath-1", "Inês Costa", CommunityRole.ATHLETE, sportKeys = listOf("running", "cycling"), bio = "Lisboa. Limiar em construção.", avatarUri = "demo_avatar_ines"),
+        UserProfile("a1", "alex.fit", CommunityRole.ATHLETE, sportKeys = listOf("running"), bio = "Quilómetros de madrugada. Voltas à cidade.", avatarUri = "fc_story_alex"),
+        UserProfile("a2", "king_kai", CommunityRole.ATHLETE, sportKeys = listOf("cycling"), bio = "Serras e dias longos.", avatarUri = "fc_story_kai"),
+        UserProfile("a3", "train.with.em", CommunityRole.ATHLETE, sportKeys = listOf("swimming"), bio = "Quilómetros em águas escuras.", avatarUri = "fc_story_em"),
+        UserProfile("a4", "lucas.mvmt", CommunityRole.ATHLETE, sportKeys = listOf("strength_training"), bio = "Ferro, magnésio, silêncio.", avatarUri = "fc_story_lucas"),
+        UserProfile("a5", "Sofia Mendes", CommunityRole.ATHLETE, sportKeys = listOf("running"), bio = "City Runners ao sábado.", avatarUri = "demo_avatar_sofia"),
+        UserProfile("a6", "Nuno Alves", CommunityRole.ATHLETE, sportKeys = listOf("running"), bio = "Trilho antes do alcatrão.", avatarUri = "demo_avatar_nuno"),
+        UserProfile("a7", "Maya Chen", CommunityRole.ATHLETE, sportKeys = listOf("yoga"), bio = "Recuperar é treinar.", avatarUri = "demo_avatar_maya"),
+        UserProfile("a8", "Tomás Ribeiro", CommunityRole.ATHLETE, sportKeys = listOf("running"), bio = "Noites de pista.", avatarUri = "demo_avatar_joao"),
+        UserProfile("a9", "Elena Rossi", CommunityRole.ATHLETE, sportKeys = listOf("cycling"), bio = "Rodas e paciência.", avatarUri = "demo_avatar_elena"),
+        UserProfile("a10", "Priya Shah", CommunityRole.ATHLETE, sportKeys = listOf("strength_training"), bio = "Projeto elevações.", avatarUri = "demo_avatar_aisha"),
+        UserProfile("coach-1", "Coach Rivera", CommunityRole.COACH, verifiedCoach = true, sportKeys = listOf("running", "cycling"), bio = "Os dias fáceis pagam os difíceis.", avatarUri = "demo_avatar_ines"),
+        UserProfile("coach-2", "Coach Maya", CommunityRole.COACH, verifiedCoach = true, sportKeys = listOf("running", "yoga"), bio = "Primeiro, dormir.", avatarUri = "demo_avatar_maya"),
+        UserProfile(FeedEngine.OFFICIAL_ACCOUNT_ID, "FitConnect", CommunityRole.OFFICIAL, bio = "Sinal de demonstração."),
     )
 
     private const val HOUR = 3_600_000L
