@@ -68,3 +68,11 @@ Implementation: Android `design-ui/.../zenith/ZenithBottomBar.kt` (`ZenithBottom
 `ZenithBarV2`, `ZenithPersonaButton`), web `apps/web/components/zenith/zenith-bottom-bar.tsx`,
 `zenith-persona-button.tsx`, CSS in `apps/web/app/zenith-depth.css`. Full table in
 `docs/design-parity.md` section 7.
+
+## Wear OS (phase 1)
+
+Wear follows the phone languages (pt-PT, en, es) through `WearCopy`, uses the same Inter
+family as the phone (`eliteWearTypography`), and its readiness tile centres content for round
+screens. The tile never fabricates a heart rate: without a real sample it says "SESSION · NO HR"
+(pt "SESSÃO · SEM FC", es "SESIÓN · SIN FC"). Evidence and the check results are in
+`docs/design-parity.md` section 9.

@@ -119,3 +119,14 @@ The bar/orb comparison above documents the Canva 02 bar as it was rebuilt at 4a9
 and 7f91d854 (web). Owner decision 28 replaced it with bar v2 (glass pill, no centre orb,
 48dp floating Persona). Evidence for bar v2: `../bar-v2/`. The orb itself and the radial menu
 still follow Canva 02.
+## Web (phase 1)
+
+Captured at 390x844 in headless Chromium, signed in as admin@fitconnect.com on a separate local
+server (never demo mode). Each screen has `*-side.png` (Canva crop on the left) and `*-overlay.png`.
+
+- `web-feed/` (f19d095a, next-action card 136d8112): meta line, composer chips and the "A tua proxima acao" card in pt-PT.
+- `web-train/` (f14c8d40): intensity, blocks, day letters and the honest "Sem dados" / "Sem ligacao" states.
+- `web-ascend/` (136d8112): the new /ascend route against the Canva 01 ASCEND board.
+- `web-map/` (94165692): attribution as a dark pill above the spot sheet.
+
+Known gaps: catalog session names and the deeper TRAIN flows (filters, player) stay English; free-form AI text passes through untranslated. The captures show the glass tint, not the blur, because headless Chromium does not render backdrop-filter on these pages.

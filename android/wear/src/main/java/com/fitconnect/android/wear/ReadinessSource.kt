@@ -40,40 +40,40 @@ data class ReadinessPresentation(
     val rangedValue: Float?,
 )
 
-fun ReadinessSource.toPresentation(): ReadinessPresentation = when (this) {
+fun ReadinessSource.toPresentation(copy: WearStrings = WearCopy.EN): ReadinessPresentation = when (this) {
     ReadinessSource.Unavailable -> ReadinessPresentation(
         value = "—",
-        footnote = "NO SOURCE · AWAIT PHONE SYNC",
+        footnote = copy.noSourceAwaitPhone,
         shortLabel = "WAIT",
-        contentDescription = "FitConnect readiness unavailable — no phone sync or Health Services value",
+        contentDescription = copy.a11yReadinessUnavailable,
         rangedValue = null,
     )
     is ReadinessSource.SyncedFromPhone -> ReadinessPresentation(
         value = score.coerceIn(0, 100).toString(),
-        footnote = "SYNCED · PHONE",
+        footnote = copy.syncedPhone,
         shortLabel = "SYNC",
-        contentDescription = "FitConnect readiness $score synced from phone",
+        contentDescription = copy.a11yReadinessPhone(score),
         rangedValue = score.coerceIn(0, 100).toFloat(),
     )
     is ReadinessSource.HealthServices -> {
         val display = score?.coerceIn(0, 100)?.toString() ?: "—"
         ReadinessPresentation(
             value = display,
-            footnote = if (score != null) "HEALTH SERVICES" else "HEALTH SERVICES · PENDING",
+            footnote = if (score != null) copy.healthServices else copy.healthServicesPending,
             shortLabel = "HS",
             contentDescription = if (score != null) {
-                "FitConnect readiness $score from Health Services"
+                copy.a11yReadinessHs(score)
             } else {
-                "FitConnect Health Services readiness pending — no fabricated value"
+                copy.a11yReadinessHsPending
             },
             rangedValue = score?.coerceIn(0, 100)?.toFloat(),
         )
     }
     is ReadinessSource.LocalDemo -> ReadinessPresentation(
         value = score.coerceIn(0, 100).toString(),
-        footnote = "LOCAL_DEMO · TEST ONLY",
+        footnote = copy.demoTestOnly,
         shortLabel = "DEMO",
-        contentDescription = "FitConnect readiness $score LOCAL_DEMO test fixture — not measured",
+        contentDescription = copy.a11yReadinessDemo(score),
         rangedValue = score.coerceIn(0, 100).toFloat(),
     )
 }

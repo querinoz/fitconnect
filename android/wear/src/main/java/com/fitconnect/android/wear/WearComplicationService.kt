@@ -46,26 +46,27 @@ class WearComplicationService : SuspendingComplicationDataSourceService() {
         val tap = openAppIntent()
         val phase = WearRuntime.engine?.state?.value?.phase
         val blocked = WearRuntime.lastBlockCode
-        val presentation = WearRuntime.resolveReadiness().toPresentation()
+        val copy = WearCopy.current()
+        val presentation = WearRuntime.resolveReadiness().toPresentation(copy)
 
         return when (request.complicationType) {
             ComplicationType.SHORT_TEXT -> when {
                 blocked != null -> shortText(
                     value = blocked,
-                    label = "BLOCK",
-                    description = "FitConnect ownership blocked",
+                    label = copy.complBlock,
+                    description = copy.a11yBlocked,
                     tap = tap,
                 )
                 phase == LiveActivityPhase.RUNNING -> shortText(
-                    value = "LIVE",
-                    label = "SESSION",
-                    description = "FitConnect session active",
+                    value = copy.complLive,
+                    label = copy.complSession,
+                    description = copy.a11ySessionActive,
                     tap = tap,
                 )
                 phase == LiveActivityPhase.PAUSED -> shortText(
-                    value = "HOLD",
-                    label = "SESSION",
-                    description = "FitConnect session paused",
+                    value = copy.complHold,
+                    label = copy.complSession,
+                    description = copy.a11ySessionPaused,
                     tap = tap,
                 )
                 else -> shortText(
@@ -80,8 +81,8 @@ class WearComplicationService : SuspendingComplicationDataSourceService() {
                 phase == LiveActivityPhase.RUNNING || phase == LiveActivityPhase.PAUSED ->
                     ranged(
                         value = presentation.rangedValue ?: 0f,
-                        label = "LIVE",
-                        description = "FitConnect session active",
+                        label = copy.complLive,
+                        description = copy.a11ySessionActive,
                         tap = tap,
                     )
                 else -> ranged(
@@ -121,7 +122,7 @@ class WearComplicationService : SuspendingComplicationDataSourceService() {
         contentDescription = plain(description),
     )
         .setText(plain(label))
-        .setTitle(plain("PRIME"))
+        .setTitle(plain(WearCopy.current().complReadiness))
         .apply { tap?.let { setTapAction(it) } }
         .build()
 

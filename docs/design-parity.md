@@ -104,3 +104,26 @@ Recorded 2026-10-08 18:40 PT. Eduardo: "o bottom bar nao precisa ter essa esfera
 Known limits: content does not scroll underneath the bar on Android (the scaffold keeps a reserve), so the blur mostly shows the plain Floor; on web, pages scroll under the bar. The web glass tint is 92% Floor so labels stay legible where `backdrop-filter` is not rendered: in the headless Chromium used for the evidence captures, even a test element with `backdrop-filter: blur(24px)` injected on these pages showed no blur (a minimal page in the same browser did blur), so the captures show the tint, not the blur. Real-device blur was not verified. The Mais sheet and its menu-coverage test are unchanged.
 
 Evidence: `docs/qa/screenshots/redesign-phase1/bar-v2/` (Android athlete feed, radial open, TRAIN and MAP without Persona, coach; web mobile 390x844 signed in as admin@fitconnect.com).
+
+## 8. Web Canva fidelity (phase 1)
+
+Captured at 390x844, signed in as admin@fitconnect.com on a separate local server (never demo mode), headless Chromium. Side-by-side and overlay against the Canva 01 crops: `docs/qa/screenshots/redesign-phase1/fidelity/web-{feed,train,ascend,map}/`.
+
+- **Feed** (f19d095a): meta line and composer chips localized (`feed-copy.ts`, 6 languages), story row and avatar density matched. The "A tua próxima ação" card uses the localized engine text (136d8112, `nextActionFromToday(res, lang)`), evidence `web-feed-app-next-action-pt.png`.
+- **TRAIN** (f14c8d40): `train-copy.ts` (6 languages) for intensity, blocks, band, day letters and the honest empty states "Sem dados" / "Sem ligação"; Phosphor icons.
+- **ASCEND** (136d8112): new route `app/(app)/ascend/page.tsx` (AuthGate athlete/admin) renders `AscendZenithScreen` with the Canva header (ASCEND, INTELIGÊNCIA, Sparkle link to /insights) and Phosphor icons. Engine sentences go through `lib/i18n/engine-text.ts` (`localizeEngineText`, 7 sentences x 5 languages; unknown text passes through unchanged). `/ascend` was added to `PROTECTED_PREFIXES` (still requires a session) and to `ATHLETE_APP_PREFIXES`, which only drives the AuthGate demo auto-login and only runs when `NEXT_PUBLIC_DEMO_MODE=true`. `untranslated-keys.test.ts` covers the FEED/TRAIN/ASCEND/intensity tables, the zenith group in every locale and the engine sentences.
+- **MAP** (94165692): MapLibre attribution moved above the spot sheet and restyled as a dark pill (`zenith-depth.css`, `.maplibregl-ctrl-bottom-right`).
+
+Known gaps: catalog session names (for example "Upper strength", "Mobility restore") stay English catalog content; deeper TRAIN flows (catalog filters, player) are still English; free-form AI text is passed through, not translated. Headless Chromium does not render `backdrop-filter` on these pages, so the captures show the 92% Floor tint, not the blur (see section 7).
+
+## 9. Wear OS: pt-PT / en / es, tile fix, Inter
+
+Wear copy lives in one pure-Kotlin table, `WearCopy` (`WearStrings` for pt, en, es), read by the composables, the tile, the complication and the ongoing notification through `WearCopy.current()` (device locale). Pure helpers default to English so existing tests keep their assertions. Covered: readiness and heart-rate panes, the session controls, fight-mode headlines, companion link states, metric-ring accessibility descriptions, the tile (including the honest "SESSION · NO HR" footnote instead of "SESSION · NO FAKE HR", and "SESSÃO NOUTRO DISPOSITIVO" instead of "OWNERSHIP"), and complication short text (values kept to 7 characters). Missing data stays honest: "SEM DADOS" / "SIN DATOS" / "DATA SOURCE REQUIRED", never a fabricated number.
+
+`WearCopyParityTest` (5 tests) asserts the three languages cover the same fields and that pt and es differ from English except the allowlist (ASCEND, HEALTH SERVICES).
+
+The tile layout is now a centred box with 24dp side padding and centred text, so captions sit inside the round bezel instead of the top-left corner. Inter (the same `inter_*.ttf` files as `:design-ui`) is the Wear Compose typeface through `eliteWearTypography()` in `WearTheme.kt`.
+
+Evidence: `docs/qa/screenshots/redesign-phase1/wear/` — app home, home scrolled, readiness pane, heart-rate pane and the tile, in pt-PT, en and es, plus `wear-locale-grid.png`. Captured on the round AVD `fitconnect_wear_round` (Wear OS Large Round, 454x454, `hw.lcd.circular=true`, system image android-34/android-wear). The tile previews were forced with the Wear debug surface broadcasts (`DEBUG_SURFACE add-tile`, `DEBUG_SYSUI show-tile`); the home shots show the system round bezel cropping the bottom edge button, which is the Wear shell behaviour on a round display.
+
+Checks: `:wear:testDebugUnitTest` 22/22 (0 failures), `:wear:assembleDebug` OK, `:wear:lintDebug` exit 0. iOS / watchOS: NOT_VERIFIED.

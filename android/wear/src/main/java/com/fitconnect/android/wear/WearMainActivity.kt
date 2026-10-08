@@ -54,7 +54,7 @@ class WearMainActivity : ComponentActivity() {
         val hrCapability = WearHealthServicesProbe.heartRate(this)
         setContent {
             val scheme = rememberEliteWearColorScheme(ambient = ambient)
-            MaterialTheme(colorScheme = scheme) {
+            MaterialTheme(colorScheme = scheme, typography = eliteWearTypography()) {
                 CompositionLocalProvider(LocalWearAmbient provides ambient) {
                     AppScaffold {
                         WearInstrument(
@@ -62,7 +62,7 @@ class WearMainActivity : ComponentActivity() {
                             sender = sender,
                             hrCapability = hrCapability,
                             deviceId = WearRuntime.deviceId,
-                            companionLabel = "LINK UNVERIFIED",
+                            companionLabel = WearCopy.current().linkUnverified,
                         )
                     }
                 }

@@ -32,10 +32,11 @@ object WearOngoingController {
             Intent(context, WearMainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
+        val copy = WearCopy.current()
         val title = when (phase) {
-            LiveActivityPhase.PAUSED -> "PAUSED"
-            LiveActivityPhase.COUNTDOWN -> "COUNTDOWN"
-            else -> "ACTIVE"
+            LiveActivityPhase.PAUSED -> copy.paused
+            LiveActivityPhase.COUNTDOWN -> copy.countdown
+            else -> copy.active
         }
         val text = LiveActivityEngine.formatElapsed(elapsedMs)
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
@@ -64,7 +65,7 @@ object WearOngoingController {
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (nm.getNotificationChannel(CHANNEL_ID) != null) return
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Session", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL_ID, WearCopy.current().session, NotificationManager.IMPORTANCE_LOW),
         )
     }
 }

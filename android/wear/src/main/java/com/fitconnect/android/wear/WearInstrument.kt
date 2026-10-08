@@ -148,10 +148,11 @@ fun WearInstrument(
         }
     }
 
+    val copy = WearCopy.current()
     val hrText = if (hrCapability == MetricAvailability.AVAILABLE) {
-        snap.hrBpm?.let { "HR $it · Z${snap.zone}" } ?: "HR —"
+        snap.hrBpm?.let { copy.hrWithZone(it, "${snap.zone ?: "—"}") } ?: copy.hrDash
     } else {
-        "HR UNAVAILABLE"
+        copy.hrUnavailable
     }
 
     when {
@@ -203,7 +204,8 @@ private fun WearIdlePager(
     workoutCompanion: WearWorkoutCompanionState,
 ) {
     val scope = rememberCoroutineScope()
-    val presentation = readiness.toPresentation()
+    val copy = WearCopy.current()
+    val presentation = readiness.toPresentation(copy)
     val combatGlance by WearCombatInbox.glanceFlow.collectAsState()
     BackHandler(enabled = pagerState.currentPage > 0) {
         scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
@@ -224,18 +226,18 @@ private fun WearIdlePager(
                         onOpenSettings = onOpenSettings,
                     )
                     WearIdlePane.READINESS -> WearMetricPane(
-                        title = "READINESS",
+                        title = copy.readiness,
                         value = presentation.value,
                         footnote = presentation.footnote,
                     )
                     WearIdlePane.HEART_RATE -> WearMetricPane(
-                        title = "HEART RATE",
+                        title = copy.heartRate,
                         value = if (hrCapability == MetricAvailability.AVAILABLE) {
                             "${snapHr ?: "—"}"
                         } else {
-                            "UNAVAILABLE"
+                            copy.unavailable
                         },
-                        footnote = if (hrCapability == MetricAvailability.AVAILABLE) hrText else "Health Services required",
+                        footnote = if (hrCapability == MetricAvailability.AVAILABLE) hrText else copy.healthServicesRequired,
                     )
                     WearIdlePane.WORKOUT -> WearWorkoutCompanion(
                         state = workoutCompanion.copy(
@@ -258,26 +260,27 @@ private fun WearIdlePager(
                         ),
                     )
                     WearIdlePane.FIGHT -> WearMetricPane(
-                        title = CombatWearClock.headline(combatGlance?.phase ?: "idle", combatGlance?.round ?: 0),
+                        title = CombatWearClock.headline(combatGlance?.phase ?: "idle", combatGlance?.round ?: 0, copy),
                         value = CombatWearClock.formatClock(combatGlance?.remainingSec ?: 0),
                         footnote = CombatWearClock.footnote(
                             connected = combatGlance?.connected == true,
                             disciplineId = combatGlance?.disciplineId,
+                            copy = copy,
                         ),
                     )
                     WearIdlePane.ASCEND -> {
                         val ascend = WearRuntime.ascend.snapshot(LocalDemoIdentity.ATHLETE_ID)
                         val streak = ascend.streaks.firstOrNull { it.kind == StreakKind.PERFORMANCE }?.days ?: 0
                         WearMetricPane(
-                            title = "ASCEND",
+                            title = copy.ascend,
                             value = "${ascend.level.rank.code} · ${ascend.totalXp} XP",
-                            footnote = "streak $streak · LINK UNVERIFIED · LOCAL_DEMO",
+                            footnote = "${copy.streak(streak)} · ${copy.linkUnverified} · LOCAL_DEMO",
                         )
                     }
                     WearIdlePane.SLEEP -> WearMetricPane(
-                        title = "SLEEP",
-                        value = "DATA SOURCE REQUIRED",
-                        footnote = "No Health Services sleep",
+                        title = copy.sleep,
+                        value = copy.dataSourceRequired,
+                        footnote = copy.noHealthServicesSleep,
                     )
                     WearIdlePane.RECOVERY -> {
                         val readinessScore = when (readiness) {
@@ -292,20 +295,20 @@ private fun WearIdlePager(
                             sleepAvailable = false,
                         )
                         WearMetricPane(
-                            title = "RECOVERY",
-                            value = if (body == BodyState.DATA_SOURCE_REQUIRED) "NO SOURCE" else body.name,
-                            footnote = "Performance Intelligence",
+                            title = copy.recovery,
+                            value = if (body == BodyState.DATA_SOURCE_REQUIRED) copy.noSource else body.name,
+                            footnote = copy.performanceIntelligence,
                         )
                     }
                     WearIdlePane.STEPS -> WearMetricPane(
-                        title = "STEPS",
-                        value = "DATA SOURCE REQUIRED",
-                        footnote = "Not a fabricated count",
+                        title = copy.steps,
+                        value = copy.dataSourceRequired,
+                        footnote = copy.notFabricatedCount,
                     )
                     WearIdlePane.SETTINGS -> WearMetricPane(
-                        title = "SETTINGS",
+                        title = copy.settings,
                         value = companionLabel,
-                        footnote = "queued $pendingCount",
+                        footnote = copy.queued(pendingCount),
                     )
                 }
             }
@@ -321,17 +324,18 @@ private fun WearHomePane(
     onStart: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
+    val copy = WearCopy.current()
     WearColumn(
         edgeButton = {
             EdgeButton(onClick = onStart) {
-                Text("START")
+                Text(copy.start)
             }
         },
     ) {
         item {
             ListHeader {
                 Text(
-                    "READINESS",
+                    copy.readiness,
                     color = MaterialTheme.colorScheme.secondary,
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() },
@@ -378,7 +382,7 @@ private fun WearHomePane(
         }
         item {
             Button(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
-                Text("MORE")
+                Text(copy.more)
             }
         }
     }
@@ -395,6 +399,7 @@ private fun WearActivePane(
     countdown: Int,
 ) {
     val ambient = LocalWearAmbient.current
+    val copy = WearCopy.current()
     val hrAvailable = hrCapability == MetricAvailability.AVAILABLE && snapHr != null
     val primaryValue = when {
         phase == LiveActivityPhase.COUNTDOWN -> countdown.toString()
@@ -402,23 +407,23 @@ private fun WearActivePane(
         else -> LiveActivityEngine.formatElapsed(snapElapsed)
     }
     val primaryLabel = when {
-        phase == LiveActivityPhase.COUNTDOWN -> "COUNTDOWN"
-        hrAvailable -> "HR"
-        else -> "ELAPSED"
+        phase == LiveActivityPhase.COUNTDOWN -> copy.countdown
+        hrAvailable -> copy.hr
+        else -> copy.elapsed
     }
     WearColumn(
         edgeButton = {
             when (phase) {
-                LiveActivityPhase.PAUSED -> EdgeButton(onClick = engine::resume) { Text("RESUME") }
-                LiveActivityPhase.COUNTDOWN -> EdgeButton(onClick = engine::end) { Text("CANCEL") }
-                else -> EdgeButton(onClick = engine::pause) { Text("PAUSE") }
+                LiveActivityPhase.PAUSED -> EdgeButton(onClick = engine::resume) { Text(copy.resume) }
+                LiveActivityPhase.COUNTDOWN -> EdgeButton(onClick = engine::end) { Text(copy.cancel) }
+                else -> EdgeButton(onClick = engine::pause) { Text(copy.pause) }
             }
         },
     ) {
         item {
             ListHeader {
                 Text(
-                    if (phase == LiveActivityPhase.PAUSED) "PAUSED" else primaryLabel,
+                    if (phase == LiveActivityPhase.PAUSED) copy.paused else primaryLabel,
                     color = if (phase == LiveActivityPhase.PAUSED) {
                         MaterialTheme.colorScheme.error
                     } else {
@@ -440,7 +445,7 @@ private fun WearActivePane(
         }
         if (!ambient) {
             item {
-                val zone = if (hrAvailable) "ZONE ${snapZone ?: "—"}" else "HR UNAVAILABLE"
+                val zone = if (hrAvailable) copy.zone("${snapZone ?: "—"}") else copy.hrUnavailable
                 Text(
                     zone,
                     style = MaterialTheme.typography.labelSmall,
@@ -458,7 +463,7 @@ private fun WearActivePane(
                             containerColor = MaterialTheme.colorScheme.errorContainer,
                         ),
                     ) {
-                        Text("FINISH")
+                        Text(copy.finish)
                     }
                 }
             }
@@ -469,15 +474,16 @@ private fun WearActivePane(
 @Composable
 private fun WearSummaryPane(engine: LiveActivityEngine) {
     val snap by engine.state.collectAsState()
+    val copy = WearCopy.current()
     WearColumn(
         edgeButton = {
-            EdgeButton(onClick = engine::discard) { Text("DONE") }
+            EdgeButton(onClick = engine::discard) { Text(copy.done) }
         },
     ) {
         item {
             ListHeader {
                 Text(
-                    "COMPLETE",
+                    copy.complete,
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() },
@@ -495,7 +501,7 @@ private fun WearSummaryPane(engine: LiveActivityEngine) {
         item {
             val ascend = WearRuntime.ascend.snapshot(LocalDemoIdentity.ATHLETE_ID)
             Text(
-                "ASCEND ${ascend.level.rank.code} · LOCAL_DEMO",
+                "${copy.ascend} ${ascend.level.rank.code} · LOCAL_DEMO",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary,
                 textAlign = TextAlign.Center,

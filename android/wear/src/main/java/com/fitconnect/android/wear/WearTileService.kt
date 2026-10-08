@@ -2,6 +2,7 @@ package com.fitconnect.android.wear
 
 import androidx.wear.protolayout.ActionBuilders
 import androidx.wear.protolayout.ColorBuilders.argb
+import androidx.wear.protolayout.DimensionBuilders.dp
 import androidx.wear.protolayout.DimensionBuilders.expand
 import androidx.wear.protolayout.LayoutElementBuilders
 import androidx.wear.protolayout.ModifiersBuilders
@@ -36,12 +37,13 @@ class WearTileService : TileService() {
     private fun buildTile(): TileBuilders.Tile {
         val engine = WearRuntime.engine
         val phase = engine?.state?.value?.phase
+        val copy = WearCopy.current()
         val layout = when {
-            engine == null -> emptyLayout()
+            engine == null -> emptyLayout(copy)
             phase == LiveActivityPhase.RUNNING || phase == LiveActivityPhase.PAUSED ->
-                sessionLayout(engine.state.value)
-            WearRuntime.lastBlockCode != null -> errorLayout(WearRuntime.lastBlockCode ?: "ERROR")
-            else -> readinessLayout(WearRuntime.resolveReadiness().toPresentation())
+                sessionLayout(engine.state.value, copy)
+            WearRuntime.lastBlockCode != null -> errorLayout(WearRuntime.lastBlockCode ?: "ERROR", copy)
+            else -> readinessLayout(WearRuntime.resolveReadiness().toPresentation(copy), copy)
         }
         val freshness = if (phase == LiveActivityPhase.RUNNING) 15_000L else 3_600_000L
         return TileBuilders.Tile.Builder()
@@ -61,24 +63,27 @@ class WearTileService : TileService() {
             .build()
     }
 
-    private fun readinessLayout(presentation: ReadinessPresentation) = metricColumn(
-        kicker = "READINESS",
+    private fun readinessLayout(presentation: ReadinessPresentation, copy: WearStrings) = metricColumn(
+        kicker = copy.readiness,
         value = presentation.value,
         footnote = presentation.footnote,
         kickerColor = EliteSurfaceColors.CONNECT,
         valueColor = EliteSurfaceColors.VOLTLINE,
     )
 
-    private fun sessionLayout(snap: com.fitconnect.android.capture.LiveActivitySnapshot) = metricColumn(
-        kicker = if (snap.phase == LiveActivityPhase.PAUSED) "PAUSED" else "ACTIVE",
+    private fun sessionLayout(
+        snap: com.fitconnect.android.capture.LiveActivitySnapshot,
+        copy: WearStrings,
+    ) = metricColumn(
+        kicker = if (snap.phase == LiveActivityPhase.PAUSED) copy.paused else copy.active,
         value = formatElapsed(snap.elapsedMs),
         footnote = if (
             snap.hrBpm != null &&
             snap.sourceKind != com.fitconnect.shared.source.DataSourceKind.LOCAL_DEMO
         ) {
-            "HR ${snap.hrBpm}"
+            "${copy.hr} ${snap.hrBpm}"
         } else {
-            "SESSION · NO FAKE HR"
+            copy.sessionNoHr
         },
         kickerColor = EliteSurfaceColors.TELEMETRY,
         valueColor = EliteSurfaceColors.VOLTLINE,
@@ -91,18 +96,18 @@ class WearTileService : TileService() {
         return "${m}:${s.toString().padStart(2, '0')}"
     }
 
-    private fun emptyLayout() = metricColumn(
+    private fun emptyLayout(copy: WearStrings) = metricColumn(
         kicker = "FITCONNECT",
         value = "—",
-        footnote = "OPEN APP",
+        footnote = copy.openApp,
         kickerColor = EliteSurfaceColors.CONNECT,
         valueColor = EliteSurfaceColors.ON_SURFACE,
     )
 
-    private fun errorLayout(code: String) = metricColumn(
-        kicker = "BLOCKED",
+    private fun errorLayout(code: String, copy: WearStrings) = metricColumn(
+        kicker = copy.blocked,
         value = code,
-        footnote = "OWNERSHIP",
+        footnote = copy.ownership,
         kickerColor = EliteSurfaceColors.ALERT,
         valueColor = EliteSurfaceColors.ALERT,
     )
@@ -114,45 +119,64 @@ class WearTileService : TileService() {
         kickerColor: Long,
         valueColor: Long,
     ): LayoutElementBuilders.LayoutElement {
-        val click = ModifiersBuilders.Modifiers.Builder()
-            .setClickable(
-                ModifiersBuilders.Clickable.Builder()
-                    .setId("open_app")
-                    .setOnClick(
-                        ActionBuilders.LaunchAction.Builder()
-                            .setAndroidActivity(
-                                ActionBuilders.AndroidActivity.Builder()
-                                    .setPackageName(packageName)
-                                    .setClassName(WearMainActivity::class.java.name)
-                                    .build(),
-                            )
+        val clickable = ModifiersBuilders.Clickable.Builder()
+            .setId("open_app")
+            .setOnClick(
+                ActionBuilders.LaunchAction.Builder()
+                    .setAndroidActivity(
+                        ActionBuilders.AndroidActivity.Builder()
+                            .setPackageName(packageName)
+                            .setClassName(WearMainActivity::class.java.name)
                             .build(),
                     )
                     .build(),
             )
             .build()
-        return LayoutElementBuilders.Column.Builder()
+        // Round-screen safe: content centred both ways inside a padded box so captions
+        // never touch the bezel (Canva 02 tile; was top-left aligned and clipped).
+        val column = LayoutElementBuilders.Column.Builder()
+            .setWidth(expand())
+            .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
+            .addContent(text(kicker, kickerColor, caption = true))
+            .addContent(LayoutElementBuilders.Spacer.Builder().setHeight(dp(4f)).build())
+            .addContent(text(value, valueColor, caption = false))
+            .addContent(LayoutElementBuilders.Spacer.Builder().setHeight(dp(4f)).build())
+            .addContent(text(footnote, EliteSurfaceColors.ON_SURFACE_MUTED, caption = true))
+            .build()
+        val padded = ModifiersBuilders.Modifiers.Builder()
+                        .setClickable(clickable)
+            .setPadding(
+                ModifiersBuilders.Padding.Builder()
+                    .setStart(dp(TILE_SIDE_PADDING_DP))
+                    .setEnd(dp(TILE_SIDE_PADDING_DP))
+                    .build(),
+            )
+            .build()
+        return LayoutElementBuilders.Box.Builder()
             .setWidth(expand())
             .setHeight(expand())
-            .setModifiers(click)
-            .addContent(text(kicker, kickerColor, caption = true))
-            .addContent(text(value, valueColor, caption = false))
-            .addContent(text(footnote, EliteSurfaceColors.ON_SURFACE_MUTED, caption = true))
+            .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
+            .setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_CENTER)
+            .setModifiers(padded)
+            .addContent(column)
             .build()
     }
 
     private fun text(value: String, color: Long, caption: Boolean): LayoutElementBuilders.Text {
         val size = LayoutElementBuilders.FontStyle.Builder()
             .setColor(argb(color.toInt()))
-            .setSize(androidx.wear.protolayout.DimensionBuilders.sp(if (caption) 12f else 32f))
+            .setSize(androidx.wear.protolayout.DimensionBuilders.sp(if (caption) 12f else 36f))
             .build()
         return LayoutElementBuilders.Text.Builder()
             .setText(value)
             .setFontStyle(size)
+            .setMaxLines(if (caption) 2 else 1)
+            .setMultilineAlignment(LayoutElementBuilders.TEXT_ALIGN_CENTER)
             .build()
     }
 
     companion object {
         private const val RESOURCES_VERSION = "1"
+        private const val TILE_SIDE_PADDING_DP = 24f
     }
 }

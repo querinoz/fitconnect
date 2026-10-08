@@ -43,6 +43,7 @@ fun WearMetricRing(
         -> scheme.tertiary
         else -> scheme.onSurfaceVariant
     }
+    val copy = WearCopy.current()
     val display = when {
         availability != MetricAvailability.AVAILABLE -> "—"
         valueText.isNullOrBlank() -> "—"
@@ -57,12 +58,12 @@ fun WearMetricRing(
                 MetricAvailability.AVAILABLE -> display
                 MetricAvailability.PERMISSION_REQUIRED,
                 MetricAvailability.PERMISSION_DENIED,
-                -> "permission required"
-                MetricAvailability.UNSUPPORTED -> "unsupported"
-                MetricAvailability.SYNCING -> "syncing"
-                MetricAvailability.FAILED -> "failed"
-                MetricAvailability.NEEDS_UPDATE -> "needs update"
-                MetricAvailability.UNAVAILABLE -> "unavailable"
+                -> copy.permissionRequired
+                MetricAvailability.UNSUPPORTED -> copy.unsupported
+                MetricAvailability.SYNCING -> copy.syncing.lowercase()
+                MetricAvailability.FAILED -> copy.failed
+                MetricAvailability.NEEDS_UPDATE -> copy.needsUpdate
+                MetricAvailability.UNAVAILABLE -> copy.unavailable.lowercase()
             },
         )
     }

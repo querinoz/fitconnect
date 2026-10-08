@@ -5,11 +5,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.wear.compose.material3.ColorScheme
+import androidx.wear.compose.material3.Typography
 import androidx.wear.compose.material3.dynamicColorScheme
 import com.fitconnect.android.design.EliteSurfaceColors
 
 internal val LocalWearAmbient = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+/** Inter (same files as :design-ui on the phone) so Wear matches the Canva type. */
+val InterWear: FontFamily = FontFamily(
+    Font(R.font.inter_regular, FontWeight.Normal),
+    Font(R.font.inter_medium, FontWeight.Medium),
+    Font(R.font.inter_semibold, FontWeight.SemiBold),
+    Font(R.font.inter_bold, FontWeight.Bold),
+)
+
+fun eliteWearTypography(): Typography = Typography(defaultFontFamily = InterWear)
 
 fun eliteWearColorScheme(): ColorScheme {
     val volt = Color(EliteSurfaceColors.VOLTLINE)

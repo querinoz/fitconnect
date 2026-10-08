@@ -57,13 +57,13 @@ object WearCompanionHonesty {
     fun metricDisplay(value: String?, availability: MetricAvailability): String =
         if (availability == MetricAvailability.AVAILABLE && !value.isNullOrBlank()) value else "—"
 
-    fun deviceLabel(status: WearCompanionDeviceStatus): String = when (status) {
-        WearCompanionDeviceStatus.CONNECTED -> "PHONE LINKED"
-        WearCompanionDeviceStatus.SYNCING -> "SYNCING"
-        WearCompanionDeviceStatus.NOT_CONNECTED -> "NOT CONNECTED"
-        WearCompanionDeviceStatus.UNAVAILABLE -> "UNAVAILABLE"
-        WearCompanionDeviceStatus.ERROR -> "LINK ERROR"
-        WearCompanionDeviceStatus.UNKNOWN -> "LINK UNKNOWN"
+    fun deviceLabel(status: WearCompanionDeviceStatus, copy: WearStrings = WearCopy.EN): String = when (status) {
+        WearCompanionDeviceStatus.CONNECTED -> copy.phoneLinked
+        WearCompanionDeviceStatus.SYNCING -> copy.syncing
+        WearCompanionDeviceStatus.NOT_CONNECTED -> copy.notConnected
+        WearCompanionDeviceStatus.UNAVAILABLE -> copy.unavailable
+        WearCompanionDeviceStatus.ERROR -> copy.linkError
+        WearCompanionDeviceStatus.UNKNOWN -> copy.linkUnknown
     }
 }
 
@@ -81,6 +81,7 @@ fun WearWorkoutCompanion(
         }
     }
 
+    val copy = WearCopy.current()
     val metric = WearCompanionHonesty.metricDisplay(state.primaryMetricValue, state.metricAvailability)
     Column(
         modifier = modifier
@@ -90,7 +91,7 @@ fun WearWorkoutCompanion(
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
     ) {
         Text(
-            text = state.phase.uppercase(),
+            text = if (state.phase.equals("IDLE", ignoreCase = true)) copy.idle else state.phase.uppercase(),
             color = MaterialTheme.colorScheme.secondary,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { heading() },
@@ -115,14 +116,14 @@ fun WearWorkoutCompanion(
             modifier = Modifier.fillMaxWidth(),
         )
         Text(
-            text = "NEXT · ${state.nextAction}",
+            text = copy.next(state.nextAction),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
         Text(
-            text = WearCompanionHonesty.deviceLabel(state.deviceStatus),
+            text = WearCompanionHonesty.deviceLabel(state.deviceStatus, copy),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.tertiary,
             textAlign = TextAlign.Center,
