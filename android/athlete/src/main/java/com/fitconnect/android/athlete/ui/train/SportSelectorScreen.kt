@@ -169,7 +169,8 @@ fun SportSelectorScreen(
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                             EliteSysLabel(stringResource(R.string.athlete_sport_selector_confirm_title))
-                            Text(AthleteCopy.sportOr(sport.id.value, sport.displayName), style = MaterialTheme.typography.titleLarge)
+                            val sportLabel = AthleteCopy.sportOr(sport.id.value, sport.displayName)
+                            Text(sportLabel, style = MaterialTheme.typography.titleLarge)
                             Text(
                                 if (sport.gpsSupported()) {
                                     stringResource(R.string.athlete_sport_selector_gps_ok)
@@ -196,12 +197,12 @@ fun SportSelectorScreen(
                                             )
                                         ) {
                                             is AppResult.Ok -> {
-                                                message = resources.getString(R.string.athlete_sport_selector_saved, sport.displayName)
+                                                message = resources.getString(R.string.athlete_sport_selector_saved, sportLabel)
                                                 onConfirmed()
                                             }
                                             is AppResult.Err -> {
                                                 message =
-                                                    resources.getString(R.string.athlete_sport_selector_saved_local, sport.displayName)
+                                                    resources.getString(R.string.athlete_sport_selector_saved_local, sportLabel)
                                                 onConfirmed()
                                             }
                                         }

@@ -47,6 +47,22 @@ class StringResourcesParityTest {
     }
 
     @Test
+    fun everyRegistryDisciplineHasLocalizedName() {
+        // Sport ids stay stable in :sports; the athlete UI maps each one to a pt-PT/en label.
+        val catalog = File(androidRoot, "sports/src/main/java/com/fitconnect/android/sports/registry/DefaultSportsCatalog.kt").readText()
+        val ids = Regex("""Spec\("([a-z_0-9]+)"""").findAll(catalog).map { it.groupValues[1] }.toList()
+        assertTrue(ids.size > 30)
+        val athlete = keys("athlete", "values")
+        val copy = File(androidRoot, "athlete/src/main/java/com/fitconnect/android/athlete/ui/i18n/AthleteCopy.kt").readText()
+        for (id in ids) {
+            val mapped = copy.contains("\"$id\" -> R.string.athlete_sport_") || copy.contains("\"$id\",")
+            assertTrue("no localized name mapping for sport $id", mapped)
+        }
+        assertEquals("Bicicleta elétrica", athlete["athlete_sport_e_bike_ride"])
+        assertEquals("Elíptica", athlete["athlete_sport_elliptical"])
+    }
+
+    @Test
     fun guestScreenOffersNoAnonymousDeadEnd() {
         // Anonymous sessions cannot enter any shell, so the guest screen must not offer one.
         for (folder in listOf("values", "values-en", "values-es")) {

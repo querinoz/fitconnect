@@ -32,6 +32,47 @@ object AthleteCopy {
         "triathlon" -> R.string.athlete_sport_triathlon
         "hike", "hiking" -> R.string.athlete_sport_hiking
         "other" -> R.string.athlete_sport_other
+        "trail_run" -> R.string.athlete_sport_trail_run
+        "walk" -> R.string.athlete_sport_walk
+        "virtual_run" -> R.string.athlete_sport_virtual_run
+        "virtual_ride" -> R.string.athlete_sport_virtual_ride
+        "e_bike_ride" -> R.string.athlete_sport_e_bike_ride
+        "gravel_ride" -> R.string.athlete_sport_gravel_ride
+        "mountain_bike_ride" -> R.string.athlete_sport_mountain_bike_ride
+        "e_mountain_bike_ride" -> R.string.athlete_sport_e_mountain_bike_ride
+        "handcycle" -> R.string.athlete_sport_handcycle
+        "velomobile" -> R.string.athlete_sport_velomobile
+        "elliptical" -> R.string.athlete_sport_elliptical
+        "stair_stepper" -> R.string.athlete_sport_stair_stepper
+        "hiit" -> R.string.athlete_sport_hiit
+        "pilates" -> R.string.athlete_sport_pilates
+        "workout" -> R.string.athlete_sport_workout
+        "weight_training" -> R.string.athlete_sport_weight_training
+        "alpine_ski" -> R.string.athlete_sport_alpine_ski
+        "backcountry_ski" -> R.string.athlete_sport_backcountry_ski
+        "nordic_ski" -> R.string.athlete_sport_nordic_ski
+        "snowboard" -> R.string.athlete_sport_snowboard
+        "snowshoe" -> R.string.athlete_sport_snowshoe
+        "ice_skate" -> R.string.athlete_sport_ice_skate
+        "inline_skate" -> R.string.athlete_sport_inline_skate
+        "roller_ski" -> R.string.athlete_sport_roller_ski
+        "skateboard" -> R.string.athlete_sport_skateboard
+        "canoeing" -> R.string.athlete_sport_canoeing
+        "kayaking" -> R.string.athlete_sport_kayaking
+        "kitesurf" -> R.string.athlete_sport_kitesurf
+        "sail" -> R.string.athlete_sport_sail
+        "stand_up_paddling" -> R.string.athlete_sport_stand_up_paddling
+        "surfing" -> R.string.athlete_sport_surfing
+        "windsurf" -> R.string.athlete_sport_windsurf
+        "virtual_row" -> R.string.athlete_sport_virtual_row
+        "golf" -> R.string.athlete_sport_golf
+        "rock_climbing" -> R.string.athlete_sport_rock_climbing
+        "badminton" -> R.string.athlete_sport_badminton
+        "table_tennis" -> R.string.athlete_sport_table_tennis
+        "squash" -> R.string.athlete_sport_squash
+        "racquetball" -> R.string.athlete_sport_racquetball
+        "pickleball" -> R.string.athlete_sport_pickleball
+        "wheelchair" -> R.string.athlete_sport_wheelchair
         else -> null
     }
 
