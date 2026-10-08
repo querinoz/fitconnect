@@ -33,6 +33,7 @@ import com.fitconnect.android.designui.components.EliteOnboardingProgress
 import com.fitconnect.android.designui.components.EliteTextField
 import com.fitconnect.android.designui.theme.EliteSpace
 import com.fitconnect.android.foundation.auth.DemoPersona
+import com.fitconnect.android.foundation.common.AppResult
 import com.fitconnect.android.foundation.identity.IdentityOnboarding
 import com.fitconnect.android.foundation.identity.IdentityRemote
 import com.fitconnect.android.foundation.storage.KeyValueStore
@@ -68,6 +69,17 @@ private fun coachChoiceLabel(value: String): String = when (value) {
     else -> value
 }
 
+/**
+ * Coach onboarding name prefill. Only the signed-in account's own identity profile name is
+ * used, else empty. Text the user has already typed is never replaced.
+ */
+internal object CoachOnboardingPrefill {
+    fun displayName(current: String, profileName: String?): String {
+        if (current.isNotBlank()) return current
+        return profileName?.trim().orEmpty()
+    }
+}
+
 @Composable
 fun CoachOnboardingScreen(
     keyValueStore: KeyValueStore,
@@ -77,7 +89,8 @@ fun CoachOnboardingScreen(
 ) {
     val scope = rememberCoroutineScope()
     var step by remember { mutableIntStateOf(0) }
-    var displayName by remember { mutableStateOf("Tomás Rivera") }
+    // Never a fixture name: prefilled only from this account's own data (see CoachOnboardingPrefill).
+    var displayName by remember { mutableStateOf("") }
     var specialty by remember { mutableStateOf("Endurance") }
     var documentState by remember {
         mutableStateOf(if (isLocalDemoSession) "Uploaded (LOCAL_DEMO)" else "Skip for now")
@@ -91,6 +104,10 @@ fun CoachOnboardingScreen(
     LaunchedEffect(Unit) {
         step = keyValueStore.coachOnboardingStep()
         hydrated = true
+        val remote = identityRemote ?: return@LaunchedEffect
+        // Not the saved onboarding payload: older builds wrote a fixture name there.
+        val profileName = (remote.getProfile() as? AppResult.Ok)?.value?.displayName
+        displayName = CoachOnboardingPrefill.displayName(displayName, profileName)
     }
 
     fun persistStep(next: Int) {
