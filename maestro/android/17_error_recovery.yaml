@@ -1,4 +1,6 @@
-# 17 — Error recovery: anonymous cannot enter Athlete OS
+# 17 - Error recovery: the guest screen offers no anonymous path into Athlete OS
+# ("Continuar sem conta" was removed in design-parity increment 8a: an anonymous
+# session could never enter a shell and only bounced back to sign-in).
 appId: com.fitconnect.android.debug
 ---
 - launchApp
@@ -6,8 +8,10 @@ appId: com.fitconnect.android.debug
     visible:
       id: "screen_guest"
     timeout: 10000
-- tapOn:
+- assertNotVisible:
     id: "screen_guest_secondary"
+- tapOn:
+    id: "screen_guest_primary"
 - extendedWaitUntil:
     visible:
       id: "screen_auth"

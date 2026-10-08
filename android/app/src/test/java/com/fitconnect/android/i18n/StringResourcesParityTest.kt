@@ -47,10 +47,20 @@ class StringResourcesParityTest {
     }
 
     @Test
+    fun guestScreenOffersNoAnonymousDeadEnd() {
+        // Anonymous sessions cannot enter any shell, so the guest screen must not offer one.
+        for (folder in listOf("values", "values-en", "values-es")) {
+            assertFalse(folder, keys("app", folder).containsKey("nav_continue_anonymous"))
+        }
+        val navHost = File(androidRoot, "app/src/main/java/com/fitconnect/android/ui/navigation/FitConnectNavHost.kt").readText()
+        assertFalse(navHost.contains("signInAnonymously"))
+    }
+
+    @Test
     fun defaultLocaleIsEuropeanPortuguese() {
         val app = keys("app", "values")
         assertEquals("Começar", app["splash_get_started"])
-        assertEquals("Continuar sem conta", app["nav_continue_anonymous"])
+        assertEquals("FitConnect Elite OS: liga, treina e evolui. Inicia sessão ou cria conta para começar.", app["nav_guest_body"])
         assertEquals("O TEU TREINO. LIGADO.", app["splash_tagline_line1"])
         assertEquals("Get Started", keys("app", "values-en")["splash_get_started"])
         val athlete = keys("athlete", "values")

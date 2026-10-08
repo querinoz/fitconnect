@@ -7,9 +7,8 @@
 <resources>
     <string name="app_name">FitConnect</string>
     <string name="nav_guest_title">Bem-vindo</string>
-    <string name="nav_guest_body">FitConnect Elite OS: liga, treina e evolui. Inicia sessão ou continua para explorar.</string>
+    <string name="nav_guest_body">FitConnect Elite OS: liga, treina e evolui. Inicia sessão ou cria conta para começar.</string>
     <string name="nav_continue_auth">Continuar</string>
-    <string name="nav_continue_anonymous">Continuar sem conta</string>
     <string name="nav_auth_title">Entrar</string>
     <string name="nav_auth_body">Inicia sessão com a tua conta FitConnect.</string>
     <string name="nav_auth_live_body">Usa o teu email e palavra-passe. Começas como Atleta; o Coach desbloqueia-se mais tarde no teu perfil.</string>

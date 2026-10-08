@@ -2,9 +2,8 @@
 <resources>
     <string name="app_name">FitConnect</string>
     <string name="nav_guest_title">Bienvenido</string>
-    <string name="nav_guest_body">FitConnect Elite OS — conectar, entrenar y rendir. Continúa en LOCAL_DEMO o inicia sesión.</string>
+    <string name="nav_guest_body">FitConnect Elite OS — conectar, entrenar y rendir. Inicia sesión o crea una cuenta para empezar.</string>
     <string name="nav_continue_auth">Continuar</string>
-    <string name="nav_continue_anonymous">Continuar de forma anónima</string>
     <string name="nav_auth_title">Iniciar sesión</string>
     <string name="nav_auth_body">Inicia sesión con tu cuenta FitConnect.</string>
     <string name="auth_welcome_title">Bienvenido de nuevo</string>

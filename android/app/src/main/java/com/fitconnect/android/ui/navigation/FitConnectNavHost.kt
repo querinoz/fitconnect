@@ -244,13 +244,8 @@ fun FitConnectNavHost(
                 body = stringResource(R.string.nav_guest_body),
                 primaryLabel = stringResource(R.string.nav_continue_auth),
                 onPrimary = { navigateGuarded(CoreRoute.AUTH) },
-                secondaryLabel = stringResource(R.string.nav_continue_anonymous),
-                onSecondary = {
-                    scope.launch {
-                        container.authRepository.signInAnonymously()
-                        navigateGuarded(CoreRoute.AUTH)
-                    }
-                },
+                // No "continue without account": every shell needs an account (unified identity),
+                // so an anonymous session only bounced back to sign-in. Removed in design-parity increment 8a.
                 testTag = "screen_guest",
             )
         }
