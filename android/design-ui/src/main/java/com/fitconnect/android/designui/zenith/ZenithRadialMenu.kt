@@ -41,6 +41,32 @@ import com.fitconnect.android.designui.theme.toColor
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** Radial item box: 52dp glass button + 6dp gap + one 11sp label line. */
+internal const val RADIAL_ITEM_HEIGHT_DP = 74f
+internal const val RADIAL_ITEM_WIDTH_DP = 76f
+/** Clearance between the lowest label and the top edge of the bottom bar. */
+internal const val RADIAL_BAR_CLEARANCE_DP = 14f
+internal const val RADIAL_START_DEG = 162.0
+internal const val RADIAL_END_DEG = 18.0
+internal const val RADIAL_SCRIM_ALPHA = 0.9f
+
+/**
+ * Item centres (x from screen centre, y up from the bottom inset) on a raised arc. The arc's base is
+ * lifted so the lowest items (at the arc ends) and their labels sit fully above the bar instead of over
+ * its tab labels (interim screenshot bug, 2026-10-08).
+ */
+internal fun radialItemCenters(count: Int, maxWidthDp: Float, barHeightDp: Float): List<Pair<Float, Float>> {
+    if (count <= 0) return emptyList()
+    val radius = (maxWidthDp / 2f - RADIAL_ITEM_WIDTH_DP / 2f - 8f).coerceIn(96f, 150f)
+    val lowSin = kotlin.math.sin(Math.toRadians(RADIAL_END_DEG)).toFloat()
+    val baseY = barHeightDp + RADIAL_BAR_CLEARANCE_DP + RADIAL_ITEM_HEIGHT_DP / 2f - radius * lowSin
+    return (0 until count).map { i ->
+        val f = if (count == 1) 0.5 else i / (count - 1).toDouble()
+        val a = Math.toRadians(RADIAL_START_DEG - (RADIAL_START_DEG - RADIAL_END_DEG) * f)
+        Pair(radius * cos(a).toFloat(), baseY + radius * sin(a).toFloat())
+    }
+}
+
 data class ZenithRadialItem(
     val label: String,
     @DrawableRes val icon: Int,
@@ -59,7 +85,8 @@ fun ZenithRadialMenu(
     onDismiss: () -> Unit,
 ) {
     val reduce = reduceMotionEnabled()
-    val scrim = EliteSurfaceColors.FLOOR.toColor().copy(alpha = 0.72f)
+    // Opaque enough that bright Voltline CTAs on the screen underneath (e.g. TRAIN "Iniciar") don't read through.
+    val scrim = EliteSurfaceColors.FLOOR.toColor().copy(alpha = RADIAL_SCRIM_ALPHA)
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -78,15 +105,10 @@ fun ZenithRadialMenu(
                 .navigationBarsPadding()
                 .padding(bottom = 10.dp),
         ) {
-            val barHeight = (EliteSurfaceDepth.BOTTOM_BAR_HEIGHT - 4).dp
-            val orbCenterFromBottom = barHeight / 2 + EliteSurfaceDepth.ORB_LIFT.dp
-            val radius = (maxWidth / 2 - 48.dp).coerceAtMost(150.dp)
-            val count = items.size
+            val barHeight = EliteSurfaceDepth.BOTTOM_BAR_HEIGHT.toFloat()
+            val centers = radialItemCenters(items.size, maxWidth.value, barHeight)
             items.forEachIndexed { index, item ->
-                val fraction = if (count == 1) 0.5f else index / (count - 1).toFloat()
-                val angle = Math.toRadians((180.0 - 180.0 * fraction))
-                val dx = radius * cos(angle).toFloat()
-                val dy = radius * sin(angle).toFloat()
+                val (cx, cy) = centers[index]
                 val anim = remember { Animatable(if (reduce) 1f else 0f) }
                 LaunchedEffect(reduce) {
                     if (reduce) {
@@ -99,8 +121,8 @@ fun ZenithRadialMenu(
                 Column(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
-                        .offset(x = dx, y = -(orbCenterFromBottom + dy) + 28.dp)
-                        .width(76.dp)
+                        .offset(x = cx.dp, y = -(cy - RADIAL_ITEM_HEIGHT_DP / 2f).dp)
+                        .width(RADIAL_ITEM_WIDTH_DP.dp)
                         .graphicsLayer {
                             alpha = anim.value
                             scaleX = 0.6f + 0.4f * anim.value
