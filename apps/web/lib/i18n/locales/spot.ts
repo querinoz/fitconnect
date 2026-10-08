@@ -58,7 +58,18 @@ export const enSpot = {
   qualityFair: "Fair",
   qualityPoor: "Poor",
   qualityDangerous: "Dangerous",
-  qualityUnavailable: "Unavailable"
+  qualityUnavailable: "Unavailable",
+  loadingSpots: "Loading spots…",
+  spotsUnavailable: "Spots unavailable",
+  spotsEmpty: "No public spots in this area yet",
+  spotsUnavailableHint: "The spot database did not respond. The map still works.",
+  spotsPanHint: "Pan the map or search a city to discover training spots.",
+  spotsRetry: "Try again",
+  noticeUnavailable: "Spot data unavailable. The database did not respond.",
+  noticeSecret: "Secret spots never appear on the public map. Exact locations stay owner-only.",
+  noticeLocation: "Enable location to discover spots near you. You can still search and pan the map.",
+  noticeSearchNotConfigured: "Place search is not configured. The map still works.",
+  noticeSearchQuota: "Place search quota is used up. The map still works."
 } as const;
 
 export const ptSpot = {
@@ -119,7 +130,18 @@ export const ptSpot = {
   qualityFair: "Razoável",
   qualityPoor: "Fraco",
   qualityDangerous: "Perigoso",
-  qualityUnavailable: "Indisponível"
+  qualityUnavailable: "Indisponível",
+  loadingSpots: "A carregar spots…",
+  spotsUnavailable: "Spots indisponíveis",
+  spotsEmpty: "Ainda não há spots públicos nesta zona",
+  spotsUnavailableHint: "A base de dados de spots não respondeu. O mapa continua a funcionar.",
+  spotsPanHint: "Move o mapa ou pesquisa uma cidade para descobrir spots de treino.",
+  spotsRetry: "Tentar de novo",
+  noticeUnavailable: "Dados de spots indisponíveis. A base de dados não respondeu.",
+  noticeSecret: "Os spots secretos nunca aparecem no mapa público. A localização exata fica só para o dono.",
+  noticeLocation: "Ativa a localização para descobrir spots perto de ti. Podes continuar a pesquisar e a mover o mapa.",
+  noticeSearchNotConfigured: "A pesquisa de locais não está configurada. O mapa continua a funcionar.",
+  noticeSearchQuota: "A quota da pesquisa de locais esgotou. O mapa continua a funcionar."
 } as const;
 
 export const esSpot = {
@@ -180,7 +202,18 @@ export const esSpot = {
   qualityFair: "Aceptable",
   qualityPoor: "Malo",
   qualityDangerous: "Peligroso",
-  qualityUnavailable: "No disponible"
+  qualityUnavailable: "No disponible",
+  loadingSpots: "Cargando spots…",
+  spotsUnavailable: "Spots no disponibles",
+  spotsEmpty: "Aún no hay spots públicos en esta zona",
+  spotsUnavailableHint: "La base de datos de spots no respondió. El mapa sigue funcionando.",
+  spotsPanHint: "Mueve el mapa o busca una ciudad para descubrir spots de entrenamiento.",
+  spotsRetry: "Reintentar",
+  noticeUnavailable: "Datos de spots no disponibles. La base de datos no respondió.",
+  noticeSecret: "Los spots secretos nunca aparecen en el mapa público. La ubicación exacta solo la ve su dueño.",
+  noticeLocation: "Activa la ubicación para descubrir spots cerca de ti. Puedes seguir buscando y moviendo el mapa.",
+  noticeSearchNotConfigured: "La búsqueda de lugares no está configurada. El mapa sigue funcionando.",
+  noticeSearchQuota: "Se agotó la cuota de búsqueda de lugares. El mapa sigue funcionando."
 } as const;
 
 export const frSpot = {
@@ -241,7 +274,18 @@ export const frSpot = {
   qualityFair: "Correct",
   qualityPoor: "Mauvais",
   qualityDangerous: "Dangereux",
-  qualityUnavailable: "Indisponible"
+  qualityUnavailable: "Indisponible",
+  loadingSpots: "Chargement des spots…",
+  spotsUnavailable: "Spots indisponibles",
+  spotsEmpty: "Aucun spot public dans cette zone pour l’instant",
+  spotsUnavailableHint: "La base de spots n’a pas répondu. La carte fonctionne toujours.",
+  spotsPanHint: "Déplacez la carte ou cherchez une ville pour découvrir des spots d’entraînement.",
+  spotsRetry: "Réessayer",
+  noticeUnavailable: "Données des spots indisponibles. La base n’a pas répondu.",
+  noticeSecret: "Les spots secrets n’apparaissent jamais sur la carte publique. L’emplacement exact reste réservé au propriétaire.",
+  noticeLocation: "Activez la localisation pour découvrir des spots près de vous. Vous pouvez toujours chercher et déplacer la carte.",
+  noticeSearchNotConfigured: "La recherche de lieux n’est pas configurée. La carte fonctionne toujours.",
+  noticeSearchQuota: "Le quota de recherche de lieux est épuisé. La carte fonctionne toujours."
 } as const;
 
 export const deSpot = {
@@ -302,7 +346,18 @@ export const deSpot = {
   qualityFair: "Mäßig",
   qualityPoor: "Schlecht",
   qualityDangerous: "Gefährlich",
-  qualityUnavailable: "Nicht verfügbar"
+  qualityUnavailable: "Nicht verfügbar",
+  loadingSpots: "Spots werden geladen…",
+  spotsUnavailable: "Spots nicht verfügbar",
+  spotsEmpty: "Noch keine öffentlichen Spots in diesem Gebiet",
+  spotsUnavailableHint: "Die Spot-Datenbank hat nicht geantwortet. Die Karte funktioniert weiterhin.",
+  spotsPanHint: "Verschiebe die Karte oder suche eine Stadt, um Trainingsspots zu entdecken.",
+  spotsRetry: "Erneut versuchen",
+  noticeUnavailable: "Spot-Daten nicht verfügbar. Die Datenbank hat nicht geantwortet.",
+  noticeSecret: "Geheime Spots erscheinen nie auf der öffentlichen Karte. Der genaue Ort bleibt nur für den Besitzer sichtbar.",
+  noticeLocation: "Aktiviere den Standort, um Spots in deiner Nähe zu finden. Du kannst weiterhin suchen und die Karte verschieben.",
+  noticeSearchNotConfigured: "Die Ortssuche ist nicht konfiguriert. Die Karte funktioniert weiterhin.",
+  noticeSearchQuota: "Das Kontingent der Ortssuche ist aufgebraucht. Die Karte funktioniert weiterhin."
 } as const;
 
 export const itSpot = {
@@ -363,7 +418,18 @@ export const itSpot = {
   qualityFair: "Discreto",
   qualityPoor: "Scarso",
   qualityDangerous: "Pericoloso",
-  qualityUnavailable: "Non disponibile"
+  qualityUnavailable: "Non disponibile",
+  loadingSpots: "Caricamento spot…",
+  spotsUnavailable: "Spot non disponibili",
+  spotsEmpty: "Ancora nessuno spot pubblico in questa zona",
+  spotsUnavailableHint: "Il database degli spot non ha risposto. La mappa funziona comunque.",
+  spotsPanHint: "Sposta la mappa o cerca una città per scoprire spot di allenamento.",
+  spotsRetry: "Riprova",
+  noticeUnavailable: "Dati degli spot non disponibili. Il database non ha risposto.",
+  noticeSecret: "Gli spot segreti non compaiono mai sulla mappa pubblica. La posizione esatta resta visibile solo al proprietario.",
+  noticeLocation: "Attiva la posizione per scoprire spot vicino a te. Puoi comunque cercare e spostare la mappa.",
+  noticeSearchNotConfigured: "La ricerca dei luoghi non è configurata. La mappa funziona comunque.",
+  noticeSearchQuota: "La quota di ricerca dei luoghi è esaurita. La mappa funziona comunque."
 } as const;
 
 export const enSpotSport = {

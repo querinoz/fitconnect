@@ -4,6 +4,9 @@ import { postgresSslOption } from "./pg-ssl";
 
 let pool: pg.Pool | null = null;
 
+export const PG_CONNECT_TIMEOUT_MS = 5_000;
+export const PG_QUERY_TIMEOUT_MS = 15_000;
+
 export function getPgPool(): pg.Pool | null {
   const url = process.env.DATABASE_URL?.trim();
   if (!isRuntimeSafeDatabaseUrl(url)) return null;
@@ -11,7 +14,11 @@ export function getPgPool(): pg.Pool | null {
     pool = new pg.Pool({
       connectionString: url,
       ssl: postgresSslOption(url!),
-      max: 4
+      max: 4,
+      // Without these, an unreachable host keeps API requests (e.g. /api/v1/spots) pending forever.
+      connectionTimeoutMillis: PG_CONNECT_TIMEOUT_MS,
+      query_timeout: PG_QUERY_TIMEOUT_MS,
+      idleTimeoutMillis: 30_000
     });
   }
   return pool;

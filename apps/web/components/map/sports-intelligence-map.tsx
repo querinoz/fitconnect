@@ -59,6 +59,9 @@ type LocationState =
 
 type ViewMode = "MAP" | "LIST";
 
+/** A spots request that has not answered by now is shown as unavailable (with retry), never as an endless "Loading". */
+export const SPOTS_FETCH_TIMEOUT_MS = 12_000;
+
 /** Lisbon and Costa da Caparica in one frame. */
 const DEFAULT_VIEW = { latitude: 38.68, longitude: -9.22, zoom: 10.8 };
 
@@ -144,6 +147,12 @@ export function SportsIntelligenceMap({
       if (skill !== "ALL") params.set("skill", skill);
       params.set("limit", "1000");
 
+      let timedOut = false;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        ac.abort();
+      }, SPOTS_FETCH_TIMEOUT_MS);
+
       fetch(`/api/v1/spots?${params}`, { signal: ac.signal, credentials: "include" })
         .then(async (res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -157,10 +166,12 @@ export function SportsIntelligenceMap({
           setSource(data.source ?? "empty");
         })
         .catch((err: unknown) => {
-          if (err instanceof DOMException && err.name === "AbortError") return;
+          // A newer request superseded this one: leave state to it. A timeout is a real failure.
+          if (!timedOut && err instanceof DOMException && err.name === "AbortError") return;
           setSpots([]);
           setSource("unavailable");
-        });
+        })
+        .finally(() => clearTimeout(timer));
     },
     [kind, skill, sport, userPos]
   );
@@ -391,15 +402,15 @@ export function SportsIntelligenceMap({
     : null;
   const statusNotice =
     source === "unavailable"
-      ? { tone: "alert" as const, text: "Spot data UNAVAILABLE — database not connected." }
+      ? { tone: "alert" as const, text: t("spot", "noticeUnavailable") }
       : kind === "SECRET"
-        ? { tone: "muted" as const, text: "Secret spots never appear on the public map. Exact locations stay owner-only." }
+        ? { tone: "muted" as const, text: t("spot", "noticeSecret") }
         : locState === "LOCATION_DENIED"
-          ? { tone: "muted" as const, text: "Enable location to discover spots near you. You can still search and pan the map." }
+          ? { tone: "muted" as const, text: t("spot", "noticeLocation") }
           : searchStatus === "NOT_CONFIGURED" || searchStatus === "QUOTA_EXHAUSTED"
             ? {
                 tone: "muted" as const,
-                text: `Place search ${searchStatus === "QUOTA_EXHAUSTED" ? "quota exhausted" : "not configured"} — map still works.`
+                text: t("spot", searchStatus === "QUOTA_EXHAUSTED" ? "noticeSearchQuota" : "noticeSearchNotConfigured")
               }
             : null;
 
@@ -745,18 +756,28 @@ export function SportsIntelligenceMap({
           <div className="flex min-h-24 flex-col items-center justify-center gap-1 pb-2 text-center" role="status">
             <p className="text-sm font-semibold text-white">
               {source === "loading"
-                ? "Loading spots…"
+                ? t("spot", "loadingSpots")
                 : source === "unavailable"
-                  ? "Spots unavailable"
-                  : "No public spots in this area yet"}
+                  ? t("spot", "spotsUnavailable")
+                  : t("spot", "spotsEmpty")}
             </p>
             <p className="text-xs text-white/50">
               {addNotice
                 ? addNotice
                 : source === "unavailable"
-                  ? "The spot database is not connected. The map still works."
-                  : "Pan the map or search a city to discover training spots."}
+                  ? t("spot", "spotsUnavailableHint")
+                  : t("spot", "spotsPanHint")}
             </p>
+            {source === "unavailable" && !addNotice ? (
+              <button
+                type="button"
+                data-testid="spots-retry"
+                onClick={scheduleFetchFromMap}
+                className="mt-1 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C8FF00]"
+              >
+                {t("spot", "spotsRetry")}
+              </button>
+            ) : null}
           </div>
         )}
       </ZenithSheet>
