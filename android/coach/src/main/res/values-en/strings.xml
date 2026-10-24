@@ -340,4 +340,6 @@
     <string name="coach_z_no_upcoming">No sessions scheduled.</string>
     <string name="coach_z_no_past">No past sessions yet.</string>
     <string name="coach_z_profile_title">Profile</string>
+    <string name="coach_zp_sport_no_data">No connected athlete data for this sport yet.</string>
+    <string name="coach_zp_docs_empty">No documents uploaded yet.</string>
 </resources>

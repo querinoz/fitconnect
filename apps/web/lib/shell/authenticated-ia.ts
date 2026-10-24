@@ -155,7 +155,7 @@ const FEATURES: readonly Feature[] = [
     icon: Trophy,
     roles: ATHLETE,
     labels: L(
-      "Athlete OS · Ascend",
+      "Ascend · Painel",
       "Athlete OS · Ascend",
       "Athlete OS · Ascend",
       "Athlete OS · Ascend",
@@ -177,7 +177,7 @@ const FEATURES: readonly Feature[] = [
     href: "/train?sport=martial_arts",
     icon: Swords,
     roles: ATHLETE,
-    labels: L("Fight Mode", "Fight Mode", "Fight Mode", "Fight Mode", "Fight Mode", "Fight Mode")
+    labels: L("Modo combate", "Fight Mode", "Modo combate", "Fight Mode", "Fight Mode", "Fight Mode")
   },
   {
     id: "feed",
@@ -201,7 +201,7 @@ const FEATURES: readonly Feature[] = [
     href: "/insights",
     icon: LineChart,
     roles: ATHLETE,
-    labels: L("Insights", "Insights", "Insights", "Insights", "Insights", "Insights")
+    labels: L("Análises", "Insights", "Análisis", "Insights", "Insights", "Insights")
   },
   {
     id: "nutrition",

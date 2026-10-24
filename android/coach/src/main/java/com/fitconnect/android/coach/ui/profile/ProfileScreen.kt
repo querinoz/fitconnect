@@ -78,7 +78,7 @@ fun ProfileScreen(
         capabilities = snap.capabilities + UserRole.ATHLETE
         activeMode = snap.activeMode
         profile = (container.coachRepository.profile() as? AppResult.Ok)?.value
-        docs = (container.coachRepository.documents() as? AppResult.Ok)?.value.orEmpty()
+        docs = if (snap.isLocalDemo) emptyList() else (container.coachRepository.documents() as? AppResult.Ok)?.value.orEmpty()
     }
 
     CoachScreenScaffold(
@@ -198,19 +198,18 @@ fun ProfileScreen(
             EosPremiumCard {
                 EliteStack(spacing = EliteSpace.Xs) {
                     Text(surface.sport.displayName, style = MaterialTheme.typography.titleMedium)
-                    Text(surface.performanceSummary, style = MaterialTheme.typography.bodyMedium)
+                    // performanceSummary comes from a fixed synthetic load series, not athlete data — show an honest note instead.
+                    Text(stringResource(R.string.coach_zp_sport_no_data), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         stringResource(R.string.coach_profile_templates, surface.programTemplates.joinToString().ifBlank { "—" }),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    if (surface.riskAlerts.isNotEmpty()) {
-                        Text(surface.riskAlerts.first(), color = MaterialTheme.colorScheme.error)
-                    }
                 }
             }
         }
         item { Text(stringResource(R.string.coach_documents_exercise_library), style = MaterialTheme.typography.titleMedium) }
+        if (docs.isEmpty()) item { Text(stringResource(R.string.coach_zp_docs_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         items(docs, key = { it.id }) { file ->
             EliteCard {
                 EliteStack(spacing = EliteSpace.Xxs) {

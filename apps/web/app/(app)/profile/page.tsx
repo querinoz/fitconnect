@@ -3,7 +3,8 @@
 export const dynamic = "force-dynamic";
 
 import { AuthGate } from "@/components/auth-gate";
-import { ProfileTabPanel } from "@/components/mobile/athlete-tab-panels";
+import { ZenithProfileBody, useZenithProfileCopy } from "@/components/profile/zenith-profile-body";
+import type { ReactNode } from "react";
 import { AthleteProfileForm } from "@/components/athlete/athlete-profile-form";
 import { SportsIdentityForm } from "@/components/profile/sports-identity-form";
 import { ActiveExperienceSwitcher } from "@/components/identity/active-experience-switcher";
@@ -25,31 +26,42 @@ export default function AthleteProfilePage() {
   return (
     <AuthGate roles={["athlete", "admin"]}>
       <div className="mx-auto w-full max-w-2xl px-4 pb-8 pt-3">
-      <ProfileTabPanel
+      <AthleteZenithProfile
         name={user?.name ?? athlete?.name ?? copy.fallbackName}
-        identityLine={sports.length ? sports.join(" · ") : null}
-        streakDays={(athlete?.streakWeeks ?? 0) * 7}
-        readinessScore={athlete?.readiness ?? null}
+        detail={sports.length ? sports.join(" · ") : null}
         extra={
           <>
-            <FullMenuButton />
             <ActiveExperienceSwitcher />
             <SportsIdentityForm userId={athleteId} />
             {stitchMobile ? undefined : <AthleteProfileForm />}
-            <p className="mt-4 text-sm">
-              <a className="text-eos-telemetry underline-offset-4 hover:underline" href="/nutrition">
-                Nutrition — targets, food search, confirm log
-              </a>
-            </p>
-            <p className="mt-2 text-sm">
-              <a className="text-eos-telemetry underline-offset-4 hover:underline" href="/martial-arts">
-                Martial Arts OS — discipline, rank, gym, competition
-              </a>
-            </p>
           </>
         }
       />
       </div>
     </AuthGate>
+  );
+}
+
+function AthleteZenithProfile({ name, detail, extra }: { name: string; detail: string | null; extra: ReactNode }) {
+  const c = useZenithProfileCopy();
+  return (
+    <>
+      <div className="mb-4 flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-ink-50">{c.title}</h1>
+        <FullMenuButton compact />
+      </div>
+      <ZenithProfileBody
+        name={name}
+        detail={detail}
+        rows={[
+          { href: "/settings/wearables", label: c.connections, testId: "profile-row-connections" },
+          { href: "/ascend", label: c.goals, testId: "profile-row-goals" },
+          { href: "/settings/appearance", label: c.settings, testId: "profile-row-settings" },
+          { href: "/settings/privacy", label: c.privacy, testId: "profile-row-privacy" },
+        ]}
+      >
+        {extra}
+      </ZenithProfileBody>
+    </>
   );
 }

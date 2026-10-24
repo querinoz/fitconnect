@@ -3,10 +3,10 @@
 export const dynamic = "force-dynamic";
 
 import { AuthGate } from "@/components/auth-gate";
-import { ProfileTabPanel } from "@/components/mobile/athlete-tab-panels";
+import { ZenithProfileBody, useZenithProfileCopy } from "@/components/profile/zenith-profile-body";
+import type { ReactNode } from "react";
 import { ProfileSettingsPanel } from "@/components/mobile/profile-settings-panel";
 import { ActiveExperienceSwitcher } from "@/components/identity/active-experience-switcher";
-import { EliteAppPage } from "@/components/shell/elite";
 import { BentoCard } from "@/components/elite-os";
 import { useAuthStore } from "@/lib/auth-store";
 import { useStitchMobile } from "@/lib/hooks/use-media-query";
@@ -42,31 +42,41 @@ export default function CoachProfilePlaceholderPage() {
 
   return (
     <AuthGate roles={["coach", "admin"]}>
-      {stitchMobile ? (
-        <ProfileTabPanel
-          isCoach
-          name={user?.name ?? "Coach"}
-          streakDays={0}
-          readinessScore={null}
-          extra={
-            <>
-              <ActiveExperienceSwitcher />
-              {themeExtra}
-            </>
-          }
-        />
-      ) : (
-        <EliteAppPage
-          eyebrow="Coach"
-          title="Profile"
-          subtitle="Branding, availability and athlete-facing theme defaults."
-        >
+      <div className="mx-auto w-full max-w-2xl px-4 pb-8 pt-3">
+        <CoachZenithProfile name={user?.name ?? "Coach"}>
           <ActiveExperienceSwitcher />
-          <ProfileSettingsPanel />
+          {stitchMobile ? null : <ProfileSettingsPanel />}
           {themeExtra}
-        </EliteAppPage>
-      )}
-    <FullMenuButton />
+        </CoachZenithProfile>
+      </div>
     </AuthGate>
+  );
+}
+
+function CoachZenithProfile({ name, children }: { name: string; children: ReactNode }) {
+  const c = useZenithProfileCopy();
+  return (
+    <>
+      <div className="mb-4 flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-ink-50">{c.title}</h1>
+        <FullMenuButton compact />
+      </div>
+      <ZenithProfileBody
+        name={name}
+        isCoach
+        showDevices={false}
+        sectionTitle={c.workspace}
+        rows={[
+          { href: "/coach/athletes", label: c.athletes, testId: "coach-profile-row-athletes" },
+          { href: "/coach/sessions", label: c.sessions, testId: "coach-profile-row-sessions" },
+          { href: "/coach/earnings", label: c.earnings, testId: "coach-profile-row-earnings" },
+          { href: "/coach/inbox", label: c.inbox, testId: "coach-profile-row-inbox" },
+          { href: "/notifications", label: c.notifications, testId: "coach-profile-row-notifications" },
+          { href: "/settings/appearance", label: c.settings, testId: "coach-profile-row-settings" },
+        ]}
+      >
+        {children}
+      </ZenithProfileBody>
+    </>
   );
 }

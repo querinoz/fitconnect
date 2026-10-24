@@ -7,7 +7,13 @@ import { BentoCard, EliteButton } from "@/components/elite-os";
 import { dashboardPathForRole, type UserRole } from "@/lib/auth";
 import { useAuthStore } from "@/lib/auth-store";
 import { fetchIdentityMe, persistActiveMode } from "@/lib/identity/client";
-import { useT } from "@/lib/i18n-provider";
+import { useLanguage, useT } from "@/lib/i18n-provider";
+
+const SW = {
+  pt: { label: "EXPERIÊNCIA ATUAL", aria: "Experiência atual", note: "A mesma conta e a mesma sessão: só muda o contexto.", athlete: "Atleta", athleteSub: "Treino, recuperação, performance e dados de saúde", coach: "Coach", coachSub: "Atletas, programas, sessões e análises", toAthlete: "A mudar para Atleta…", toCoach: "A mudar para Coach…", error: "Não foi possível mudar de experiência. Tenta novamente." },
+  en: { label: "CURRENT EXPERIENCE", aria: "Current experience", note: "Same account · same session · switch context only", athlete: "Athlete", athleteSub: "Training, recovery, performance & health data", coach: "Coach", coachSub: "Athletes, programs, sessions & analytics", toAthlete: "Switching to Athlete…", toCoach: "Switching to Coach…", error: "Could not switch experience. Try again." },
+  es: { label: "EXPERIENCIA ACTUAL", aria: "Experiencia actual", note: "La misma cuenta y la misma sesión: solo cambia el contexto.", athlete: "Atleta", athleteSub: "Entreno, recuperación, rendimiento y datos de salud", coach: "Coach", coachSub: "Atletas, programas, sesiones y análisis", toAthlete: "Cambiando a Atleta…", toCoach: "Cambiando a Coach…", error: "No se pudo cambiar de experiencia. Inténtalo de nuevo." },
+} as const;
 import { trackEvent } from "@/lib/observability/posthog";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +34,8 @@ export function ActiveExperienceSwitcher() {
   const user = useAuthStore((s) => s.user);
   const login = useAuthStore((s) => s.login);
   const t = useT();
+  const { lang } = useLanguage();
+  const sw = SW[lang === "en" || lang === "es" ? lang : "pt"];
   const [capabilities, setCapabilities] = useState<Set<Mode>>(new Set(["athlete"]));
   const [activeMode, setActiveMode] = useState<Mode>(asMode(user?.role));
   const [switching, setSwitching] = useState(false);
@@ -59,7 +67,7 @@ export function ActiveExperienceSwitcher() {
     setSwitching(true);
     const result = await persistActiveMode(next);
     if (!result) {
-      setError("Could not switch experience. Try again.");
+      setError(sw.error);
       setSwitching(false);
       return;
     }
@@ -78,16 +86,14 @@ export function ActiveExperienceSwitcher() {
     <BentoCard
       elevation="2"
       data-testid="active_experience_switcher"
-      label="CURRENT EXPERIENCE"
+      label={sw.label}
     >
-      <p className="mb-4 text-sm text-ink-300">
-        Same account · same session · switch context only
-      </p>
-      <div className="space-y-2" role="radiogroup" aria-label="Current experience">
+      <p className="mb-4 text-sm text-ink-300">{sw.note}</p>
+      <div className="space-y-2" role="radiogroup" aria-label={sw.aria}>
         {hasAthlete ? (
           <ModeOption
-            title="Athlete"
-            subtitle="Training, recovery, performance & health data"
+            title={sw.athlete}
+            subtitle={sw.athleteSub}
             selected={activeMode === "athlete"}
             enabled={!switching}
             testId="mode_option_athlete"
@@ -96,8 +102,8 @@ export function ActiveExperienceSwitcher() {
         ) : null}
         {hasCoach ? (
           <ModeOption
-            title="Coach"
-            subtitle="Athletes, programs, sessions & analytics"
+            title={sw.coach}
+            subtitle={sw.coachSub}
             selected={activeMode === "coach"}
             enabled={!switching}
             testId="mode_option_coach"
@@ -121,7 +127,7 @@ export function ActiveExperienceSwitcher() {
       </div>
       {switching ? (
         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-eos-voltline" data-testid="mode_switching_label">
-          {activeMode === "coach" ? "Switching to Athlete…" : "Switching to Coach…"}
+          {activeMode === "coach" ? sw.toAthlete : sw.toCoach}
         </p>
       ) : null}
       {error ? (
