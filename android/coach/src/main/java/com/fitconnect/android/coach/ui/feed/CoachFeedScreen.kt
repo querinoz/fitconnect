@@ -87,6 +87,7 @@ fun CoachFeedScreen(
     onOpenAscend: () -> Unit = {},
     onOpenDashboard: () -> Unit = {},
     onOpenProfile: () -> Unit = {},
+    onOpenHelp: () -> Unit = {},
     onOpenMessages: () -> Unit = {},
 ) {
     val sharedFeed = LocalCoachFeedContent.current
@@ -261,7 +262,7 @@ fun CoachFeedScreen(
                     },
                     onHelp = {
                         settle(false)
-                        onOpenProfile()
+                        onOpenHelp()
                     },
                 )
             }

@@ -97,6 +97,7 @@ fun FeedScreen(
     onOpenSports: () -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenProfile: () -> Unit,
+    onOpenHelp: () -> Unit = {},
     onOpenAscend: () -> Unit,
     onOpenDashboard: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -308,7 +309,7 @@ fun FeedScreen(
                     },
                     onHelp = {
                         settle(false)
-                        onOpenProfile()
+                        onOpenHelp()
                     },
                 )
             }

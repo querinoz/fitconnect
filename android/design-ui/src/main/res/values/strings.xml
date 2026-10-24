@@ -112,4 +112,23 @@
     <string name="eos_sample_readiness_badge">// EXEMPLO · NÃO É UMA MEDIÇÃO REAL</string>
     <string name="eos_sample_readiness_title">PRONTIDÃO · SEM DADOS LIGADOS</string>
     <string name="eos_sample_readiness_line">VFC · CARGA · SONO: sem dados ligados</string>
+    <string name="dui_help_title">Ajuda</string>
+    <string name="dui_help_subtitle">Perguntas frequentes, contacto e informação legal.</string>
+    <string name="dui_help_faq">Perguntas frequentes</string>
+    <string name="dui_help_contact">Contacto</string>
+    <string name="dui_help_legal">Legal</string>
+    <string name="dui_help_email">Enviar email ao suporte</string>
+    <string name="dui_help_mail_subject">Ajuda FitConnect</string>
+    <string name="dui_help_privacy">Política de privacidade</string>
+    <string name="dui_help_terms">Termos de utilização</string>
+    <string name="dui_help_q_mode">Como mudo entre Atleta e Treinador?</string>
+    <string name="dui_help_a_mode">Em Perfil, no seletor Experiência atual. Todas as contas começam como Atleta; o modo Treinador só aparece se estiver ativo na tua conta.</string>
+    <string name="dui_help_q_devices">Como ligo o relógio ou o Health Connect?</string>
+    <string name="dui_help_a_devices">Em Perfil, abre Conexões e escolhe o dispositivo ou o Health Connect. Os pedidos de permissão aparecem quando ligas cada fonte.</string>
+    <string name="dui_help_q_empty">Porque vejo “Sem dados”?</string>
+    <string name="dui_help_a_empty">Só mostramos dados reais dos teus treinos e dispositivos ligados. Sem uma fonte ligada, o ecrã fica vazio em vez de mostrar valores inventados.</string>
+    <string name="dui_help_q_language">Como mudo o idioma ou o tema?</string>
+    <string name="dui_help_a_language">Em Definições podes escolher o idioma (português, inglês ou espanhol) e o tema escuro ou claro.</string>
+    <string name="dui_help_q_privacy">Como controlo a minha privacidade?</string>
+    <string name="dui_help_a_privacy">Em Definições, na secção de privacidade, decides o que partilhas. Também podes terminar sessão ou pedir a eliminação da conta no Perfil.</string>
 </resources>

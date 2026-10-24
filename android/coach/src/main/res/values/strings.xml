@@ -347,4 +347,5 @@
     <string name="coach_z_profile_title">Perfil</string>
     <string name="coach_zp_sport_no_data">Sem dados de atletas ligados para esta modalidade.</string>
     <string name="coach_zp_docs_empty">Ainda sem documentos carregados.</string>
+    <string name="coach_dest_help">Ajuda</string>
 </resources>

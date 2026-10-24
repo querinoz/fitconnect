@@ -19,6 +19,7 @@ import {
   Home,
   Inbox,
   LayoutDashboard,
+  LifeBuoy,
   LineChart,
   Map as MapIcon,
   Medal,
@@ -406,6 +407,14 @@ const FEATURES: readonly Feature[] = [
     icon: Shield,
     roles: ALL,
     labels: L("Privacidade", "Privacy", "Privacidad", "Confidentialité", "Privatsphäre", "Privacy")
+  },
+  {
+    id: "help",
+    group: "account",
+    href: "/help",
+    icon: LifeBuoy,
+    roles: ALL,
+    labels: L("Ajuda", "Help", "Ayuda", "Aide", "Hilfe", "Aiuto")
   },
   {
     id: "persona",

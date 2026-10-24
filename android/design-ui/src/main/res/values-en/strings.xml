@@ -112,4 +112,23 @@
     <string name="eos_sample_readiness_badge">// SAMPLE · NOT A LIVE MEASUREMENT</string>
     <string name="eos_sample_readiness_title">READINESS · NO DATA CONNECTED</string>
     <string name="eos_sample_readiness_line">HRV · LOAD · SLEEP: no data connected</string>
+    <string name="dui_help_title">Help</string>
+    <string name="dui_help_subtitle">Frequently asked questions, contact and legal information.</string>
+    <string name="dui_help_faq">FAQ</string>
+    <string name="dui_help_contact">Contact</string>
+    <string name="dui_help_legal">Legal</string>
+    <string name="dui_help_email">Email support</string>
+    <string name="dui_help_mail_subject">FitConnect help</string>
+    <string name="dui_help_privacy">Privacy policy</string>
+    <string name="dui_help_terms">Terms of use</string>
+    <string name="dui_help_q_mode">How do I switch between Athlete and Coach?</string>
+    <string name="dui_help_a_mode">In Profile, use the Current experience switcher. Every account starts as an Athlete; Coach mode only appears when it is active on your account.</string>
+    <string name="dui_help_q_devices">How do I connect my watch or Health Connect?</string>
+    <string name="dui_help_a_devices">In Profile, open Connections and pick the device or Health Connect. Permission prompts appear when you connect each source.</string>
+    <string name="dui_help_q_empty">Why do I see “No data”?</string>
+    <string name="dui_help_a_empty">We only show real data from your workouts and connected devices. Without a connected source the screen stays empty instead of showing made-up values.</string>
+    <string name="dui_help_q_language">How do I change language or theme?</string>
+    <string name="dui_help_a_language">In Settings you can pick the language (Portuguese, English or Spanish) and the dark or light theme.</string>
+    <string name="dui_help_q_privacy">How do I control my privacy?</string>
+    <string name="dui_help_a_privacy">In Settings, under privacy, you decide what you share. You can also sign out or request account deletion from Profile.</string>
 </resources>

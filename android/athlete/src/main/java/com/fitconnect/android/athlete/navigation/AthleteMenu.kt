@@ -50,6 +50,7 @@ object AthleteMenu {
         item("profile", AthleteMenuGroup.ACCOUNT, AthleteDest.PROFILE, R.string.athlete_menu_profile),
         item("devices", AthleteMenuGroup.ACCOUNT, AthleteDest.TELEMETRY, R.string.athlete_menu_devices),
         item("settings", AthleteMenuGroup.ACCOUNT, AthleteDest.SETTINGS, R.string.athlete_menu_settings),
+        item("help", AthleteMenuGroup.ACCOUNT, AthleteDest.HELP, R.string.athlete_menu_help),
     )
 
     /** Web athlete menu ids with no Android destination yet. Each needs a reason. */

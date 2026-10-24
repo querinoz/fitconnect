@@ -49,4 +49,6 @@
     <string name="athlete_zp_settings">Ajustes</string>
     <string name="athlete_zp_settings_sub">Apariencia, idioma y notificaciones</string>
     <string name="athlete_zp_level">Nivel %1$d · %2$d XP</string>
+    <string name="athlete_menu_help">Ayuda</string>
+    <string name="athlete_dest_help">Ayuda</string>
 </resources>

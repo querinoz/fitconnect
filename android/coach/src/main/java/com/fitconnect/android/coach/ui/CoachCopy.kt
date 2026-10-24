@@ -33,6 +33,7 @@ object CoachCopy {
         CoachDest.AI -> R.string.coach_dest_ai
         CoachDest.NOTIFICATIONS -> R.string.coach_dest_alerts
         CoachDest.SETTINGS -> R.string.coach_dest_settings
+        CoachDest.HELP -> R.string.coach_dest_help
         CoachDest.INBOX -> R.string.coach_dest_inbox
         CoachDest.ANALYTICS -> R.string.coach_dest_analytics
         CoachDest.OVERVIEW -> R.string.coach_dest_home

@@ -102,4 +102,23 @@
     <string name="eos_sample_readiness_badge">// EJEMPLO · NO ES UNA MEDICIÓN EN VIVO</string>
     <string name="eos_sample_readiness_title">PREPARACIÓN · SIN DATOS CONECTADOS</string>
     <string name="eos_sample_readiness_line">VFC · CARGA · SUEÑO: sin datos conectados</string>
+    <string name="dui_help_title">Ayuda</string>
+    <string name="dui_help_subtitle">Preguntas frecuentes, contacto e información legal.</string>
+    <string name="dui_help_faq">Preguntas frecuentes</string>
+    <string name="dui_help_contact">Contacto</string>
+    <string name="dui_help_legal">Legal</string>
+    <string name="dui_help_email">Enviar email a soporte</string>
+    <string name="dui_help_mail_subject">Ayuda FitConnect</string>
+    <string name="dui_help_privacy">Política de privacidad</string>
+    <string name="dui_help_terms">Términos de uso</string>
+    <string name="dui_help_q_mode">¿Cómo cambio entre Atleta y Entrenador?</string>
+    <string name="dui_help_a_mode">En Perfil, con el selector Experiencia actual. Todas las cuentas empiezan como Atleta; el modo Entrenador solo aparece si está activo en tu cuenta.</string>
+    <string name="dui_help_q_devices">¿Cómo conecto el reloj o Health Connect?</string>
+    <string name="dui_help_a_devices">En Perfil, abre Conexiones y elige el dispositivo o Health Connect. Los permisos se piden al conectar cada fuente.</string>
+    <string name="dui_help_q_empty">¿Por qué veo “Sin datos”?</string>
+    <string name="dui_help_a_empty">Solo mostramos datos reales de tus entrenamientos y dispositivos conectados. Sin una fuente conectada la pantalla queda vacía en lugar de mostrar valores inventados.</string>
+    <string name="dui_help_q_language">¿Cómo cambio el idioma o el tema?</string>
+    <string name="dui_help_a_language">En Ajustes puedes elegir el idioma (portugués, inglés o español) y el tema oscuro o claro.</string>
+    <string name="dui_help_q_privacy">¿Cómo controlo mi privacidad?</string>
+    <string name="dui_help_a_privacy">En Ajustes, en privacidad, decides qué compartes. También puedes cerrar sesión o solicitar la eliminación de la cuenta desde Perfil.</string>
 </resources>

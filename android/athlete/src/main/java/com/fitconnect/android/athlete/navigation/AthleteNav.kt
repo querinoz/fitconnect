@@ -89,6 +89,7 @@ enum class AthleteDest(
     SLEEP("athlete/sleep", "Sleep", "Z"),
     DAILY("athlete/daily", "Daily", "D"),
     SETTINGS("athlete/settings", "Settings", "G"),
+    HELP("athlete/help", "Help", "?"),
     /** Legacy vault path — redirects to Ascend progression content. */
     VAULT("athlete/vault", "Achievements", "V"),
     /** Legacy Today path aliases Dashboard. */
@@ -124,6 +125,7 @@ enum class AthleteDest(
             SLEEP -> R.string.athlete_dest_sleep
             DAILY -> R.string.athlete_dest_daily
             SETTINGS -> R.string.athlete_dest_settings
+            HELP -> R.string.athlete_dest_help
             VAULT -> R.string.athlete_dest_vault
             HOME -> R.string.athlete_dest_home
         }
@@ -160,6 +162,7 @@ fun AthleteNavHost(
             ),
         ) {
             FeedScreen(
+                onOpenHelp = { navController.navigate(AthleteDest.HELP.route) },
                 onOpenDiscover = { navController.navigate(AthleteDest.DISCOVER.route) },
                 onOpenPrograms = { navController.navigate(AthleteDest.PROGRAMS.route) },
                 onOpenSports = { navController.navigate(AthleteDest.SPORTS.route) },
@@ -375,5 +378,9 @@ fun AthleteNavHost(
             AthleteDest.NOTIFICATIONS.route,
             deepLinks = listOf(navDeepLink { uriPattern = "fitconnect://app/athlete/notifications" }),
         ) { NotificationsScreen() }
+        composable(
+            AthleteDest.HELP.route,
+            deepLinks = listOf(navDeepLink { uriPattern = "fitconnect://app/athlete/help" }),
+        ) { com.fitconnect.android.designui.help.ZenithHelpScreen() }
     }
 }

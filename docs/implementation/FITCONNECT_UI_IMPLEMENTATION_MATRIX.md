@@ -491,3 +491,10 @@ Known: web /notifications stayed on "A carregar notificações…" during captur
 - 22 Persona chat (web): pt-PT/en/es, pt-BR greetings and NOT_CONNECTED/engineering copy replaced, 3 free-text suggestions sent as messages, the "unknown" freshness tag hidden. Android has no Persona screen (AthleteMenu marks it "no Android equivalent yet"). 23 Voice not changed.
 - Coach module values-es (801a9327): 321 entries, key parity with pt/en.
 - Checks: Android app, coach and design-ui unit tests plus installDebug pass (StringResourcesParityTest updated for the new tagline). Web tsc clean. vitest: 1222 passed, 11 skipped, 0 failed. e2e helper signUpAthlete was updated for the 3-step wizard but not run (GitHub Actions blocked, no local e2e run).
+## Zenith pass 2026-10-25: Ajuda (26)
+
+- Web `/help` (new app/(app)/help/page.tsx): FAQ (5 accordion items, only about shipped features: Atleta/Treinador switch in Perfil, connecting devices, why "Sem dados", language/theme, privacy), "Enviar email ao suporte" via `mailto()` with FITCONNECT_CONTACT_EMAIL, and Legal links to /privacy and /terms. pt-PT default, en/es. Added a Menu completo entry "help" (group account, Ajuda/Help/Ayuda) and "/help" to the server protected prefixes.
+- Android: shared `ZenithHelpScreen` in design-ui (strings dui_help_* in pt/en/es). Mail opens via ACTION_SENDTO, legal pages via ACTION_VIEW on https://fitconnect-phi.vercel.app/privacy|terms. Athlete: AthleteDest.HELP (`athlete/help`, deep link fitconnect://app/athlete/help) and AthleteMenu item "help" (parity with web). Coach: CoachDest.HELP (`coach/help`). Dead links fixed: athlete Feed side-sheet "Ajuda" and coach Feed side-sheet "Ajuda" used to open Perfil and now open Ajuda.
+- Not built: "Reportar um problema" from the mockup, because there is no reporting backend; the support email covers it.
+- Captures: android-help-v1, -open, -bottom; web-mobile-help-v1, -open (each with sbs-*, mockup 26).
+- Checks: web tsc clean; vitest full run 1222 passed, 0 failed after adding /help to protected prefixes (the route-protection test caught the gap). Android design-ui, athlete, coach and app unit tests plus installDebug pass.

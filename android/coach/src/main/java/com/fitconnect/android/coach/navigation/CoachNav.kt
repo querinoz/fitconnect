@@ -59,6 +59,7 @@ enum class CoachDest(
     AI("coach/ai", "AI", "A"),
     NOTIFICATIONS("coach/notifications", "Alerts", "!"),
     SETTINGS("coach/settings", "Settings", "G"),
+    HELP("coach/help", "Help", "?"),
 
     /** Legacy inbox path — same content as Feed body. */
     INBOX("coach/inbox", "Inbox", "I"),
@@ -98,8 +99,13 @@ fun CoachNavHost(navController: NavHostController) {
                 onOpenDashboard = { navController.navigate(CoachDest.DASHBOARD.route) },
                 onOpenProfile = { navController.navigate(CoachDest.PROFILE.route) },
                 onOpenMessages = { navController.navigate(CoachDest.INBOX.route) },
+                onOpenHelp = { navController.navigate(CoachDest.HELP.route) },
             )
         }
+        composable(
+            CoachDest.HELP.route,
+            deepLinks = listOf(navDeepLink { uriPattern = "fitconnect://app/coach/help" }),
+        ) { com.fitconnect.android.designui.help.ZenithHelpScreen() }
         composable(
             CoachDest.ASCEND.route,
             deepLinks = listOf(navDeepLink { uriPattern = "fitconnect://app/coach/ascend" }),

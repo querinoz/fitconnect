@@ -342,4 +342,5 @@
     <string name="coach_z_profile_title">Profile</string>
     <string name="coach_zp_sport_no_data">No connected athlete data for this sport yet.</string>
     <string name="coach_zp_docs_empty">No documents uploaded yet.</string>
+    <string name="coach_dest_help">Help</string>
 </resources>

@@ -18,6 +18,7 @@ export const PROTECTED_PREFIXES = [
   "/martial-arts",
   "/nutrition",
   "/notifications",
+  "/help",
 ] as const;
 
 export function isProtectedPath(pathname: string): boolean {
