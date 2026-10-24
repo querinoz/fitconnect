@@ -75,7 +75,23 @@ export type ParsedCreateSpot =
       exactLat: number | null;
       exactLng: number | null;
       skillLevel: SkillLevel | null;
+      /** Optional details (migration 044). Unknown stays null; nothing is inferred. */
+      extraSports: string[];
+      indoor: boolean | null;
+      accessStatus: SpotAccessStatus;
+      difficultyValue: string | null;
+      spotType: string | null;
     };
+
+export const SPOT_ACCESS_STATUSES = ["PUBLIC", "PRIVATE", "PERMISSION_REQUIRED", "RESTRICTED", "UNKNOWN"] as const;
+export type SpotAccessStatus = (typeof SPOT_ACCESS_STATUSES)[number];
+export const USER_SPOT_TYPES = [
+  "PITCH", "SPORTS_CENTRE", "SPORTS_HALL", "FITNESS_CENTRE", "OUTDOOR_GYM", "TRACK", "SWIMMING_POOL",
+  "BATHING_PLACE", "BEACH_BREAK", "CLIMBING_AREA", "DOJO", "GOLF_COURSE", "SKATEPARK", "WINTER_SPORTS_AREA",
+  "ROUTE", "WATER_SPORTS_BASE", "OTHER"
+] as const;
+/** Self-reported difficulty is stored as community content, never as a verified grade. */
+export const COMMUNITY_DIFFICULTY_SYSTEM = "community_reported";
 
 export function parseCreateSpot(body: Record<string, unknown>): ParsedCreateSpot {
   if (body.confirm !== true) return { ok: false, error: "confirmation_required", status: 400 };
@@ -119,8 +135,31 @@ export function parseCreateSpot(body: Record<string, unknown>): ParsedCreateSpot
     ? (skillRaw as SkillLevel)
     : null;
 
+  const extraRaw = Array.isArray(body.extraSports) ? body.extraSports : [];
+  if (extraRaw.length > 5) return { ok: false, error: "too_many_sports", status: 400 };
+  const extraSports: string[] = [];
+  for (const raw of extraRaw) {
+    const id = typeof raw === "string" ? raw.trim().toUpperCase() : "";
+    if (!isSpotSport(id)) return { ok: false, error: "invalid_sport", status: 400 };
+    if (id !== sportKey && !extraSports.includes(id)) extraSports.push(id);
+  }
+  const indoor = body.indoor === true ? true : body.indoor === false ? false : null;
+  const accessRaw = typeof body.accessStatus === "string" ? body.accessStatus.toUpperCase() : "UNKNOWN";
+  if (!(SPOT_ACCESS_STATUSES as readonly string[]).includes(accessRaw)) return { ok: false, error: "invalid_access", status: 400 };
+  const difficultyValue =
+    typeof body.difficultyValue === "string" && body.difficultyValue.trim()
+      ? body.difficultyValue.replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 32)
+      : null;
+  const spotTypeRaw = typeof body.spotType === "string" ? body.spotType.toUpperCase() : null;
+  if (spotTypeRaw && !(USER_SPOT_TYPES as readonly string[]).includes(spotTypeRaw)) return { ok: false, error: "invalid_spot_type", status: 400 };
+
   return {
     ok: true,
+    extraSports,
+    indoor,
+    accessStatus: accessRaw as SpotAccessStatus,
+    difficultyValue,
+    spotType: spotTypeRaw,
     name,
     sportKey,
     description: typeof body.description === "string" ? body.description.slice(0, 4000) : "",

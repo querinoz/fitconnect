@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Map, { Layer, Marker, Source, type MapRef } from "react-map-gl/maplibre";
+import Map, { Layer, Marker, Source, type MapLayerMouseEvent, type MapRef } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
 import {
   Bike,
@@ -28,6 +28,8 @@ import { ensureMapLibreWorker } from "@/lib/maps/maplibre-setup";
 import { applyQuickChip, isQuickChipActive, QUICK_CHIPS, type QuickChipId } from "./map-filters";
 import { ZenithSpotCard } from "./zenith-spot-card";
 import { AddSpotForm } from "./add-spot-form";
+import { SpotFloatingWindow } from "./spot-floating-window";
+import { SPOT_SPORT_OPTIONS } from "@/lib/spots/spot-sports";
 import { conditionCategory, formatObservedClock, formatSpotLine, type ConditionView, type QualityLabel } from "@/lib/spots/condition-rules";
 
 ensureMapLibreWorker();
@@ -112,6 +114,11 @@ export function SportsIntelligenceMap({
   const [draftPin, setDraftPin] = useState<{ lat: number; lng: number } | null>(null);
   const [addNotice, setAddNotice] = useState<string | null>(null);
   const [conditions, setConditions] = useState<ConditionView | null>(null);
+  const [indoorFilter, setIndoorFilter] = useState<"ALL" | "INDOOR" | "OUTDOOR">("ALL");
+  const [ratedOnly, setRatedOnly] = useState(false);
+  const [nameQuery, setNameQuery] = useState("");
+  const [zoom, setZoom] = useState(DEFAULT_VIEW.zoom);
+  const [addCandidate, setAddCandidate] = useState<{ lat: number; lng: number } | null>(null);
   const [routeLine, setRouteLine] = useState<{
     type: "FeatureCollection";
     features: Array<{ type: "Feature"; properties: Record<string, never>; geometry: { type: "LineString"; coordinates: number[][] } }>;
@@ -145,7 +152,10 @@ export function SportsIntelligenceMap({
       if (sport) params.set("sport", sport);
       if (kind !== "ALL") params.set("kind", kind);
       if (skill !== "ALL") params.set("skill", skill);
-      params.set("limit", "1000");
+      if (indoorFilter !== "ALL") params.set("indoor", indoorFilter);
+      if (ratedOnly) params.set("minRating", "0.5");
+      if (nameQuery.trim().length >= 2) params.set("q", nameQuery.trim());
+      params.set("limit", "500");
 
       let timedOut = false;
       const timer = setTimeout(() => {
@@ -173,7 +183,7 @@ export function SportsIntelligenceMap({
         })
         .finally(() => clearTimeout(timer));
     },
-    [kind, skill, sport, userPos]
+    [kind, skill, sport, userPos, indoorFilter, ratedOnly, nameQuery]
   );
 
   const scheduleFetchFromMap = useCallback(() => {
@@ -243,6 +253,7 @@ export function SportsIntelligenceMap({
 
   const runSearch = async () => {
     const q = searchQ.trim();
+    setNameQuery(q.length >= 2 ? q : "");
     if (q.length < 2) return;
     setSearchStatus("LOADING");
     try {
@@ -326,6 +337,8 @@ export function SportsIntelligenceMap({
   );
 
   const featured = selected ?? spots[0] ?? null;
+  /** DOM pins only when few enough to stay smooth; otherwise clusters + a GL point layer. */
+  const showDomMarkers = zoom >= 13 || spots.length <= 120;
 
   useEffect(() => {
     if (!featured || addOpen) {
@@ -447,10 +460,40 @@ export function SportsIntelligenceMap({
             e.target.resize();
             scheduleFetchFromMap();
           }}
-          onMoveEnd={scheduleFetchFromMap}
-          onClick={(event) => {
-            if (!addOpen) return;
-            setDraftPin({ lat: event.lngLat.lat, lng: event.lngLat.lng });
+          onMoveEnd={(e) => {
+            setZoom(e.viewState.zoom);
+            scheduleFetchFromMap();
+          }}
+          interactiveLayerIds={["clusters", "unclustered-spots"]}
+          onClick={(event: MapLayerMouseEvent) => {
+            if (addOpen) {
+              setDraftPin({ lat: event.lngLat.lat, lng: event.lngLat.lng });
+              return;
+            }
+            const feature = event.features?.[0];
+            if (feature?.layer?.id === "clusters") {
+              const map = mapRef.current?.getMap();
+              const src = map?.getSource("spots-cluster") as unknown as { getClusterExpansionZoom?: (id: number) => Promise<number> } | undefined;
+              const clusterId = Number(feature.properties?.cluster_id);
+              const coords = (feature.geometry as { coordinates?: [number, number] }).coordinates;
+              void src?.getClusterExpansionZoom?.(clusterId).then((z) => {
+                if (coords) mapRef.current?.easeTo({ center: coords, zoom: z, duration: 500 });
+              });
+              return;
+            }
+            if (feature?.layer?.id === "unclustered-spots") {
+              const hit = spots.find((x) => x.id === feature.properties?.id);
+              if (hit) {
+                setSelected(hit);
+                setAddCandidate(null);
+              }
+              return;
+            }
+            if (selected) {
+              setSelected(null);
+              return;
+            }
+            setAddCandidate({ lat: event.lngLat.lat, lng: event.lngLat.lng });
           }}
         >
           <Source
@@ -481,6 +524,19 @@ export function SportsIntelligenceMap({
               }}
               paint={{ "text-color": COLOR_TOKENS.floor }}
             />
+            {!showDomMarkers ? (
+              <Layer
+                id="unclustered-spots"
+                type="circle"
+                filter={["!", ["has", "point_count"]]}
+                paint={{
+                  "circle-color": COLOR_TOKENS.voltline,
+                  "circle-radius": 6,
+                  "circle-stroke-width": 2,
+                  "circle-stroke-color": COLOR_TOKENS.floor
+                }}
+              />
+            ) : null}
           </Source>
           {routeLine ? (
             <Source id="route" type="geojson" data={routeLine}>
@@ -495,7 +551,7 @@ export function SportsIntelligenceMap({
               />
             </Source>
           ) : null}
-          {spots.map((s) => (
+          {(showDomMarkers ? spots : []).map((s) => (
             <Marker
               key={s.id}
               latitude={s.approxLat}
@@ -511,6 +567,7 @@ export function SportsIntelligenceMap({
                 onClick={(event) => {
                   event.stopPropagation();
                   setSelected(s);
+                  setAddCandidate(null);
                 }}
                 className={cn(
                   "flex size-9 items-center justify-center rounded-full border-2 text-sm font-bold shadow-lg",
@@ -693,7 +750,34 @@ export function SportsIntelligenceMap({
       </button>
 
       {/* Bottom sheet: selected spot, else the first spot in view, else an honest state */}
-      <div ref={sheetRef} className="absolute inset-x-0 bottom-0 z-10">
+      {addCandidate && !addOpen && !selected ? (
+        <div className="absolute inset-x-0 bottom-[calc(var(--map-sheet-h,13rem)+4.5rem)] z-20 flex justify-center px-4" data-testid="add-spot-here">
+          <div className="flex items-center gap-2 rounded-full border border-[#26384D] bg-[#0B111C] p-1.5 pl-4 shadow-xl">
+            <span className="text-xs text-white/70">{lang === "pt" ? "Novo local aqui?" : "New place here?"}</span>
+            <button
+              type="button"
+              className="min-h-10 rounded-full bg-eos-voltline px-4 text-xs font-semibold text-eos-floor"
+              onClick={() => {
+                setDraftPin(addCandidate);
+                setAddCandidate(null);
+                setAddOpen(true);
+                setAddNotice(null);
+              }}
+            >
+              {lang === "pt" ? "Adicionar spot aqui" : "Add spot here"}
+            </button>
+            <button type="button" aria-label={t("spot", "close")} className="flex size-10 items-center justify-center text-white/50" onClick={() => setAddCandidate(null)}>
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {selected && !addOpen ? (
+        <SpotFloatingWindow key={selected.id} spot={selected} userPos={userPos} onClose={() => setSelected(null)} />
+      ) : null}
+
+      <div ref={sheetRef} className={cn("absolute inset-x-0 bottom-0 z-10", selected && !addOpen && "hidden")}>
       <ZenithSheet
         aria-label={addOpen ? t("spot", "addSpotTitle") : featured ? featured.name : t("spot", "spots")}
         data-testid="spot-detail"
@@ -872,6 +956,41 @@ export function SportsIntelligenceMap({
                             : lvl === "ADVANCED"
                               ? t("spot", "chipAdvanced")
                               : t("spot", "chipPro")}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset className="space-y-2">
+                <legend className="zenith-section-label mb-2">{lang === "pt" ? "Interior / exterior" : "Indoor / outdoor"}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {(["ALL", "INDOOR", "OUTDOOR"] as const).map((v) => (
+                    <button key={v} type="button" className="zenith-chip" aria-pressed={indoorFilter === v} onClick={() => setIndoorFilter(v)} data-testid={`filter-indoor-${v.toLowerCase()}`}>
+                      {v === "ALL" ? t("spot", "chipAll") : v === "INDOOR" ? (lang === "pt" ? "Interior" : "Indoor") : lang === "pt" ? "Exterior" : "Outdoor"}
+                    </button>
+                  ))}
+                  <button type="button" className="zenith-chip" aria-pressed={ratedOnly} onClick={() => setRatedOnly((v) => !v)} data-testid="filter-rated">
+                    {lang === "pt" ? "Com avaliações" : "Rated"}
+                  </button>
+                </div>
+              </fieldset>
+
+              <fieldset className="space-y-2" data-testid="filter-all-sports">
+                <legend className="zenith-section-label mb-2">{lang === "pt" ? "Todas as modalidades" : "All sports"}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {SPOT_SPORT_OPTIONS.map((sp) => (
+                    <button
+                      key={sp.id}
+                      type="button"
+                      className="zenith-chip"
+                      aria-pressed={sport === sp.id}
+                      data-sport={sp.id}
+                      onClick={() => {
+                        setSport(sport === sp.id ? null : sp.id);
+                        setSportGroup(null);
+                      }}
+                    >
+                      {sportLabel(sp.id)}
                     </button>
                   ))}
                 </div>

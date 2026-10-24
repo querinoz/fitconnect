@@ -7,6 +7,8 @@ import {
   listOwnSpots,
   queryPublicSpots,
 } from "@/lib/spots/repository";
+import { queryMapSpots, SchemaNotReadyError } from "@/lib/spots/map-query";
+import { getPgPool } from "@/lib/db/pg-pool";
 import {
   parseCertification,
   parseSkillLevel,
@@ -49,6 +51,58 @@ export async function GET(request: Request) {
   const radiusM = num(url.searchParams.get("radiusM"));
   const sport = url.searchParams.get("sport") ?? undefined;
   const limit = num(url.searchParams.get("limit")) ?? undefined;
+
+  const indoorRaw = (url.searchParams.get("indoor") ?? "ALL").toUpperCase();
+  const indoor = indoorRaw === "INDOOR" || indoorRaw === "OUTDOOR" ? indoorRaw : "ALL";
+  const minRating = num(url.searchParams.get("minRating"));
+  const offset = num(url.searchParams.get("offset"));
+  const q = url.searchParams.get("q") ?? undefined;
+  const spotType = url.searchParams.get("type") ?? undefined;
+  if ((minRating != null && (minRating < 0 || minRating > 5)) || (spotType && !/^[A-Z_]{2,32}$/.test(spotType))) {
+    return NextResponse.json({ error: "invalid_filter" }, { status: 400 });
+  }
+
+  // 044 surface: multi-sport, indoor/outdoor, real ratings, search, pagination.
+  if (getPgPool()) {
+  try {
+    const page = await queryMapSpots({
+      west: west ?? undefined,
+      south: south ?? undefined,
+      east: east ?? undefined,
+      north: north ?? undefined,
+      lat: lat ?? undefined,
+      lng: lng ?? undefined,
+      sport,
+      kind,
+      skill,
+      certification,
+      limit,
+      q,
+      indoor,
+      minRating: minRating ?? undefined,
+      spotType,
+      access: url.searchParams.get("access") === "PUBLIC" ? "PUBLIC" : "ALL",
+      offset: offset ?? undefined
+    });
+    const seenIds = new Set(page.spots.map((spot) => spot.id));
+    const ownSpots = await listOwnSpots(auth.user.id, sport);
+    const merged: Array<(typeof page.spots)[number] | (typeof ownSpots)[number]> = [...page.spots];
+    for (const spot of ownSpots) if (!seenIds.has(spot.id)) merged.push(spot);
+    return NextResponse.json({
+      spots: merged,
+      source: page.spots.length || ownSpots.length ? "postgres" : "empty",
+      hasMore: page.hasMore,
+      nextOffset: page.nextOffset,
+      exactCoordinates: "never",
+      secretSpots: "never_auto_exposed",
+      attribution: "Spot data © OpenStreetMap contributors (ODbL) where marked; community content © FitConnect users",
+      note: "Public spots never expose exact coordinates. Secret spots never appear on the shared map. Pending submissions stay off the public list."
+    });
+  } catch (err) {
+    // Pre-044 schema or a transient failure: the legacy query below answers (or reports "unavailable").
+    void (err instanceof SchemaNotReadyError);
+  }
+  }
 
   const result = await queryPublicSpots({
     west: west ?? undefined,

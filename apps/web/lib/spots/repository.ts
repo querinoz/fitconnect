@@ -418,8 +418,35 @@ export async function createTrainingSpot(
   );
   const row = rows[0];
   if (!row) return null;
+  await applyCreateDetails(row.id, input);
   const summary = toPublicSummary({ ...row, distance_m: null });
   return { ...summary, exactLat: null, exactLng: null, moderationState: "PENDING_REVIEW" };
+}
+
+/**
+ * Optional submission details from migration 044 (sports relation, indoor, access, type,
+ * self-reported difficulty). Skipped quietly when 044 is not applied yet so creation keeps working.
+ */
+async function applyCreateDetails(spotId: string, input: Extract<ParsedCreateSpot, { ok: true }>): Promise<void> {
+  try {
+    await pgQuery(
+      `UPDATE public.training_spots SET
+         indoor = $2, access_status = $3,
+         difficulty_system = CASE WHEN $4::text IS NULL THEN NULL ELSE 'community_reported' END,
+         difficulty_value = $4,
+         facilities = facilities || CASE WHEN $5::text IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('osm_spot_type', $5::text, 'spot_type_origin', 'user') END
+       WHERE id = $1`,
+      [spotId, input.indoor, input.accessStatus, input.difficultyValue, input.spotType]
+    );
+    await pgQuery(
+      `INSERT INTO public.training_spot_sports (spot_id, sport_key, origin)
+       SELECT $1::uuid, unnest($2::text[]), 'USER' ON CONFLICT DO NOTHING`,
+      [spotId, [input.sportKey, ...input.extraSports]]
+    );
+  } catch (err) {
+    const code = pgCode(err);
+    if (code !== "42703" && code !== "42P01") throw err;
+  }
 }
 
 /** Future AI hook — never invent recommendations. */
