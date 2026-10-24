@@ -1206,4 +1206,15 @@ HR: %5$s</string>
     <string name="athlete_notif_alerts_empty">No alerts right now.</string>
     <string name="athlete_notif_messages">Coach messages</string>
     <string name="athlete_notif_messages_empty">No messages. They show up here when your coach writes to you.</string>
+    <string name="athlete_conn_cat_devices">Devices</string>
+    <string name="athlete_conn_cat_fitness">Fitness</string>
+    <string name="athlete_conn_cat_music">Music</string>
+    <string name="athlete_conn_cat_social">Social</string>
+    <string name="athlete_conn_cat_automation">Automation</string>
+    <string name="athlete_conn_cat_calendar">Calendar</string>
+    <string name="athlete_conn_detail_wear">Pair from Connected Devices</string>
+    <string name="athlete_conn_detail_hc">Grant sensor access</string>
+    <string name="athlete_conn_detail_strava">Personal sync only, never social</string>
+    <string name="athlete_conn_detail_spotify">Metadata and links only</string>
+    <string name="athlete_conn_detail_zapier">Distribution orchestration</string>
 </resources>

@@ -16,4 +16,15 @@
     <string name="athlete_notif_alerts_empty">Sin alertas por ahora.</string>
     <string name="athlete_notif_messages">Mensajes del entrenador</string>
     <string name="athlete_notif_messages_empty">Sin mensajes. Aparecen aquí cuando tu entrenador te escriba.</string>
+    <string name="athlete_conn_cat_devices">Dispositivos</string>
+    <string name="athlete_conn_cat_fitness">Fitness</string>
+    <string name="athlete_conn_cat_music">Música</string>
+    <string name="athlete_conn_cat_social">Social</string>
+    <string name="athlete_conn_cat_automation">Automatización</string>
+    <string name="athlete_conn_cat_calendar">Calendario</string>
+    <string name="athlete_conn_detail_wear">Empareja en Dispositivos conectados</string>
+    <string name="athlete_conn_detail_hc">Concede acceso a los sensores</string>
+    <string name="athlete_conn_detail_strava">Solo sincronización personal, nunca social</string>
+    <string name="athlete_conn_detail_spotify">Solo metadatos y enlaces</string>
+    <string name="athlete_conn_detail_zapier">Orquestación de la distribución</string>
 </resources>

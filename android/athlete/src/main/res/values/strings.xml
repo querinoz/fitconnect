@@ -1206,4 +1206,15 @@ FC: %5$s</string>
     <string name="athlete_notif_alerts_empty">Sem alertas por agora.</string>
     <string name="athlete_notif_messages">Mensagens do treinador</string>
     <string name="athlete_notif_messages_empty">Sem mensagens. Aparecem aqui quando o teu treinador te escrever.</string>
+    <string name="athlete_conn_cat_devices">Dispositivos</string>
+    <string name="athlete_conn_cat_fitness">Fitness</string>
+    <string name="athlete_conn_cat_music">Música</string>
+    <string name="athlete_conn_cat_social">Social</string>
+    <string name="athlete_conn_cat_automation">Automação</string>
+    <string name="athlete_conn_cat_calendar">Calendário</string>
+    <string name="athlete_conn_detail_wear">Emparelha em Dispositivos ligados</string>
+    <string name="athlete_conn_detail_hc">Concede acesso aos sensores</string>
+    <string name="athlete_conn_detail_strava">Só sincronização pessoal, nunca social</string>
+    <string name="athlete_conn_detail_spotify">Só metadados e ligações</string>
+    <string name="athlete_conn_detail_zapier">Orquestração da distribuição</string>
 </resources>

@@ -70,10 +70,17 @@ private fun Section(
     catalog: DefaultConnectionsCatalog,
     onClick: (IntegrationConnection) -> Unit,
 ) {
-    EliteSysLabel(category.name.replace('_', ' '))
+    EliteSysLabel(stringResource(when (category) {
+        ConnectionCategory.DEVICES -> R.string.athlete_conn_cat_devices
+        ConnectionCategory.FITNESS -> R.string.athlete_conn_cat_fitness
+        ConnectionCategory.MUSIC -> R.string.athlete_conn_cat_music
+        ConnectionCategory.SOCIAL -> R.string.athlete_conn_cat_social
+        ConnectionCategory.AUTOMATION -> R.string.athlete_conn_cat_automation
+        ConnectionCategory.CALENDAR -> R.string.athlete_conn_cat_calendar
+    }))
     catalog.byCategory(category).forEach { row ->
         EliteSettingsRow(
-            title = row.displayName,
+            title = if (row.id == "calendar") stringResource(R.string.athlete_conn_cat_calendar) else row.displayName,
             icon = when (category) {
                 ConnectionCategory.DEVICES -> Icons.Outlined.Watch
                 ConnectionCategory.FITNESS -> Icons.Outlined.FitnessCenter
@@ -85,7 +92,7 @@ private fun Section(
             trailing = stringResource(row.state.labelRes()),
             onClick = { onClick(row) },
         )
-        row.detail?.let {
+        connDetailRes(row.id)?.let { stringResource(it) }?.let {
             Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -99,4 +106,14 @@ private fun ConnectionState.labelRes(): Int = when (this) {
     ConnectionState.EXPIRED -> R.string.athlete_connection_state_expired
     ConnectionState.NEEDS_ATTENTION -> R.string.athlete_connection_state_attention
     ConnectionState.PERMISSION_REQUIRED -> R.string.athlete_connection_state_permission
+}
+
+@StringRes
+internal fun connDetailRes(id: String): Int? = when (id) {
+    "wear_os" -> R.string.athlete_conn_detail_wear
+    "health_connect" -> R.string.athlete_conn_detail_hc
+    "strava" -> R.string.athlete_conn_detail_strava
+    "spotify" -> R.string.athlete_conn_detail_spotify
+    "zapier" -> R.string.athlete_conn_detail_zapier
+    else -> null
 }
