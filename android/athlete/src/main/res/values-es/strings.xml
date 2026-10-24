@@ -10,4 +10,10 @@
     <string name="athlete_menu_fight_mode">Modo combate</string>
     <string name="athlete_menu_insights">Análisis</string>
     <string name="zenith_radial_insights">Análisis</string>
+    <string name="athlete_notif_title">Notificaciones</string>
+    <string name="athlete_notif_subtitle">Alertas y mensajes de tu entrenador.</string>
+    <string name="athlete_notif_alerts">Alertas</string>
+    <string name="athlete_notif_alerts_empty">Sin alertas por ahora.</string>
+    <string name="athlete_notif_messages">Mensajes del entrenador</string>
+    <string name="athlete_notif_messages_empty">Sin mensajes. Aparecen aquí cuando tu entrenador te escriba.</string>
 </resources>

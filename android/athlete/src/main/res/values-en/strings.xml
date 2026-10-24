@@ -1200,4 +1200,10 @@ HR: %5$s</string>
     <string name="athlete_sleep_stages_empty">Stages (deep, light, REM) only appear with a compatible sensor.</string>
     <string name="athlete_profile_zenith_title">Profile</string>
     <string name="athlete_profile_sessions_count">%1$d sessions</string>
+    <string name="athlete_notif_title">Notifications</string>
+    <string name="athlete_notif_subtitle">Alerts and messages from your coach.</string>
+    <string name="athlete_notif_alerts">Alerts</string>
+    <string name="athlete_notif_alerts_empty">No alerts right now.</string>
+    <string name="athlete_notif_messages">Coach messages</string>
+    <string name="athlete_notif_messages_empty">No messages. They show up here when your coach writes to you.</string>
 </resources>

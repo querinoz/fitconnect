@@ -37,7 +37,7 @@ fun EliteZenithHeader(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             EliteSysLabel(sysLabel)
-            badge?.invoke()
+            // Zenith calm: no hex badge chrome in headers.
         }
         Text(
             text = title,
@@ -52,6 +52,5 @@ fun EliteZenithHeader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        HoneycombDivider()
     }
 }

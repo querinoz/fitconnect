@@ -1200,4 +1200,10 @@ FC: %5$s</string>
     <string name="athlete_sleep_stages_empty">As fases (profundo, leve, REM) só aparecem com um sensor compatível.</string>
     <string name="athlete_profile_zenith_title">Perfil</string>
     <string name="athlete_profile_sessions_count">%1$d sessões</string>
+    <string name="athlete_notif_title">Notificações</string>
+    <string name="athlete_notif_subtitle">Alertas e mensagens do teu treinador.</string>
+    <string name="athlete_notif_alerts">Alertas</string>
+    <string name="athlete_notif_alerts_empty">Sem alertas por agora.</string>
+    <string name="athlete_notif_messages">Mensagens do treinador</string>
+    <string name="athlete_notif_messages_empty">Sem mensagens. Aparecem aqui quando o teu treinador te escrever.</string>
 </resources>
