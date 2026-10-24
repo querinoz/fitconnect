@@ -17,7 +17,9 @@ export async function GET(request: Request) {
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(request.url);
-  const userId = auth.demo ? searchParams.get("userId") ?? auth.user.id : auth.user.id;
+  // Identity is always the verified session; a client userId is ignored (also in demo).
+  void searchParams;
+  const userId = auth.user.id;
 
   if (!persistenceReady()) {
     return NextResponse.json({ error: "persistence_not_configured" }, { status: 503 });
@@ -72,7 +74,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "eventId and type required" }, { status: 400 });
   }
 
-  const userId = auth.demo ? body.userId ?? auth.user.id : auth.user.id;
+  const userId = auth.user.id;
 
   if (!persistenceReady()) {
     return NextResponse.json({ error: "persistence_not_configured" }, { status: 503 });

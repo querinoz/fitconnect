@@ -81,6 +81,8 @@ export function hasFirebaseSessionCookie(cookieValue: string | undefined | null)
 
 /** Fail-closed: demo only when explicitly set to "true". */
 export function isDemoModeEnv(value: string | undefined): boolean {
+  // Hard prod guard (see lib/env/demo-production-guard.mjs; production builds also fail with demo on).
+  if (process.env.VERCEL_ENV === "production" || process.env.NEXT_PUBLIC_VERCEL_ENV === "production") return false;
   return value === "true";
 }
 
