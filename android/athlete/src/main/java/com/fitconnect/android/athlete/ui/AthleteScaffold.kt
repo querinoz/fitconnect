@@ -554,6 +554,7 @@ fun AthleteOsApp(
                         maisOpen = false
                         navController.navigate(route) { launchSingleTop = true }
                     },
+                    aboveBar = if (!hideNav && !useRail) ZenithBottomBarReserve else null,
                 )
             }
         }

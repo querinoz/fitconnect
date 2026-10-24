@@ -1,11 +1,14 @@
 package com.fitconnect.android.athlete.ui.menu
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -65,6 +68,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fitconnect.android.athlete.R
@@ -144,19 +148,12 @@ internal fun AthleteMaisSheet(
     currentRoute: String?,
     onDismiss: () -> Unit,
     onNavigate: (String) -> Unit,
+    aboveBar: Dp? = null,
 ) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val active = AthleteMenu.activeItem(currentRoute)
     val title = stringResource(R.string.athlete_menu_sheet_title)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = state,
-        shape = RoundedCornerShape(topStart = EliteRadius.Modal, topEnd = EliteRadius.Modal),
-        containerColor = EliteSurfaceColors.GLASS_SCRIM.toColor(),
-        tonalElevation = EliteSpace.None,
-        scrimColor = EliteSurfaceColors.FLOOR.toColor().copy(alpha = 0.7f),
-        modifier = Modifier.testTag("athlete_mais_sheet"),
-    ) {
+    val body: @Composable ColumnScope.() -> Unit = {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -204,6 +201,46 @@ internal fun AthleteMaisSheet(
                 }
             }
             Spacer(Modifier.height(EliteSpace.Md))
+        }
+    }
+    if (aboveBar != null) {
+        // Decision 30: like web, the sheet sits above the bottom bar, which stays visible and tappable.
+        BackHandler(onBack = onDismiss)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .navigationBarsPadding()
+                .padding(bottom = aboveBar),
+        ) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(EliteSurfaceColors.FLOOR.toColor().copy(alpha = 0.7f))
+                    .clickable(onClickLabel = stringResource(R.string.athlete_menu_close), onClick = onDismiss),
+            )
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .heightIn(max = 600.dp)
+                    .clip(RoundedCornerShape(topStart = EliteRadius.Modal, topEnd = EliteRadius.Modal))
+                    .background(EliteSurfaceColors.GLASS_SCRIM.toColor())
+                    .padding(top = EliteSpace.Md)
+                    .testTag("athlete_mais_sheet"),
+                content = body,
+            )
+        }
+    } else {
+        ModalBottomSheet(
+            onDismissRequest = onDismiss,
+            sheetState = state,
+            shape = RoundedCornerShape(topStart = EliteRadius.Modal, topEnd = EliteRadius.Modal),
+            containerColor = EliteSurfaceColors.GLASS_SCRIM.toColor(),
+            tonalElevation = EliteSpace.None,
+            scrimColor = EliteSurfaceColors.FLOOR.toColor().copy(alpha = 0.7f),
+            modifier = Modifier.testTag("athlete_mais_sheet"),
+        ) {
+                body()
         }
     }
 }
