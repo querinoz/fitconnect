@@ -71,7 +71,7 @@ fun EliteButton(
     contentDescription: String? = null,
 ) {
     val pill = variant == EliteButtonVariant.Primary || variant == EliteButtonVariant.Destructive
-    val shape = RoundedCornerShape(if (pill) EliteRadius.Full else EliteRadius.Md)
+    val shape = RoundedCornerShape(EliteRadius.Full)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val reduceMotion = reduceMotionEnabled()
@@ -122,24 +122,12 @@ fun EliteButton(
     }
     val face = when (variant) {
         EliteButtonVariant.Ghost -> Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
-        EliteButtonVariant.Secondary -> Brush.verticalGradient(
-            listOf(
-                Color.White.copy(alpha = EliteGlass.Highlight),
-                carbon.copy(alpha = EliteOpacity.Glass),
-            ),
-        )
-        else -> Brush.verticalGradient(
-            listOf(
-                androidx.compose.ui.graphics.lerp(fillBase, Color.White, 0.22f),
-                fillBase,
-                androidx.compose.ui.graphics.lerp(fillBase, floor, 0.28f),
-            ),
-        )
+        EliteButtonVariant.Secondary -> Brush.verticalGradient(listOf(Color(0xFF111A28), Color(0xFF111A28)))
+        else -> Brush.verticalGradient(listOf(fillBase, fillBase))
     }
     val rim = when (variant) {
-        EliteButtonVariant.Primary, EliteButtonVariant.Destructive ->
-            Color.White.copy(alpha = if (press) 0.12f else EliteGlass.Highlight + 0.08f)
-        EliteButtonVariant.Secondary -> volt.copy(alpha = 0.35f)
+        EliteButtonVariant.Primary, EliteButtonVariant.Destructive -> Color.Transparent
+        EliteButtonVariant.Secondary -> Color.White.copy(alpha = 0.10f)
         EliteButtonVariant.Ghost -> Color.Transparent
     }
     Box(
@@ -155,8 +143,8 @@ fun EliteButton(
             .shadow(
                 elevation = elevation,
                 shape = shape,
-                ambientColor = glow.copy(alpha = if (variant == EliteButtonVariant.Ghost) 0f else 0.45f),
-                spotColor = glow.copy(alpha = if (variant == EliteButtonVariant.Ghost) 0f else 0.7f),
+                ambientColor = Color.Transparent,
+                spotColor = Color.Transparent,
             )
             .clip(shape)
             .background(face, shape)
@@ -177,11 +165,11 @@ fun EliteButton(
             }
             .padding(
                 horizontal = EliteSpace.Xl,
-                vertical = if (pill) EliteSpace.Lg else EliteSpace.Md,
+                vertical = EliteSpace.Md,
             ),
         contentAlignment = Alignment.Center,
     ) {
-        if (variant != EliteButtonVariant.Ghost) {
+        if (false) {
             Box(
                 modifier = Modifier
                     .matchParentSize()
@@ -216,7 +204,7 @@ fun EliteButton(
                 }
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, letterSpacing = androidx.compose.ui.unit.TextUnit.Unspecified),
                     color = contentColor.copy(alpha = if (clickable) 1f else EliteOpacity.Disabled),
                 )
             }
