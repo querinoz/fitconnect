@@ -27,3 +27,19 @@ Checks run: :athlete:testDebugUnitTest, :coach:testDebugUnitTest, :app:installDe
 - Perfil (18) Android athlete: Zenith header "Perfil" + name/sessions/goals meta + volt "Menu completo" pill (62f9454b). Capture android-athlete-profile-v2. Hero/switcher sections below still legacy style; coach Perfil and web parity pending.
 - Full menu re-captured opaque above the bar; Fight Mode/Insights → Modo combate/Análises (pt-PT, es) (49f85749). Capture android-athlete-full-menu-v4.
 - Pending: Agora card buttons, Conexões, Notificações, Definições, Ajuda, TREINO live/summary. Map intentionally skipped (other agent).
+
+### Update 2026-10-24 17:30 (Europe/Lisbon)
+| Item | Status | Commit | Capture (zenith-2026-10-24/) |
+|---|---|---|---|
+| Agora buttons + app-wide calm buttons (flat pill, no glow/sheen) | done | 2e55012c | android-coach-dashboard-v4 |
+| Calm headers (no hex badge / honeycomb divider) app-wide | done | 6cec45cf | android-athlete-settings-v2 |
+| Notificações (Android) pt-PT, no raw deep links/UNREAD codes, seeded demo inbox hidden | done | 6cec45cf | android-athlete-notifications-v2 |
+| Conexões categories/details localized pt-PT/en/es | done | a1fb7d5d | android-athlete-connections-v2 |
+| TREINO live/rest/summary: pt-PT phase labels, localized progression, dev effort note removed | done | 0dedda54 | android-athlete-train-live-v2, -rest-v2, -summary-v3 |
+| Perfil coach Zenith header; pt-PT string scan fixes | done | c7b8c64c | android-coach-profile-v3 |
+| Perfil athlete full scroll (masked email) | reviewed | 62f9454b | android-athlete-profile-v3-s1..s4 |
+| Web parity: Definições/Notificações/theme pt-PT | done | 0b2d2a78 | web-mobile-settings-v3, web-mobile-notifications-v3, web-mobile-profile-v2, web-mobile-coach-profile-v2 |
+| Ajuda | blocked: no Help screen/route or content contract on Android or web (Feed "Ajuda" link opens Perfil) | — | — |
+| Feeling rating on summary | not built: no feeling field in the workout-session contract | — | — |
+| Map | skipped (other agent) | — | — |
+Known: web /notifications stayed on "A carregar notificações…" during capture (API slow/hanging locally); remaining pt==en strings are proper nouns (sports, brands).
