@@ -488,6 +488,14 @@ fun ProfileScreen(
                 }
             }
         }
+        item {
+            EliteButton(
+                label = stringResource(R.string.athlete_profile_full_menu),
+                variant = EliteButtonVariant.Secondary,
+                onClick = { com.fitconnect.android.athlete.ui.AthleteFullMenu.open.value = true },
+                modifier = Modifier.testTag("profile_full_menu"),
+            )
+        }
         item { EliteSysLabel(stringResource(R.string.athlete_profile_vault_label)) }
         item {
             EliteButton(

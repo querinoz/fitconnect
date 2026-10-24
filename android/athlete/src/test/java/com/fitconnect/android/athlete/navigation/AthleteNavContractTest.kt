@@ -38,7 +38,7 @@ class AthleteNavContractTest {
      */
     @Test
     fun canva02PhoneBarAndOrbShortcuts() {
-        assertEquals(listOf("FEED", "ACTIVITY", "PROFILE"), AthleteDest.zenithBarTabs.map { it.name })
+        assertEquals(listOf("FEED", "MAP", "ACTIVITY", "DASHBOARD", "PROFILE"), AthleteDest.zenithBarTabs.map { it.name })
         assertEquals(AthleteDest.AI, AthleteDest.zenithOrbDestination)
         assertEquals(
             listOf("ACTIVITY", "NUTRITION", "SLEEP", "SETTINGS", "DASHBOARD", "RECOVERY"),
@@ -49,7 +49,9 @@ class AthleteNavContractTest {
             assertTrue("radial shortcut ${dest.name} wired", scaffold.contains("AthleteDest.${dest.name})"))
         }
         assertTrue(scaffold.contains("ZenithBottomBar("))
-        assertTrue(scaffold.contains("\"athlete_mais_trigger\""))
+        assertTrue(scaffold.contains("primary = true"))
+        assertTrue(scaffold.contains("AthleteFullMenu.open"))
+        assertFalse(scaffold.contains("ZenithPersonaButton("))
     }
 
     @Test

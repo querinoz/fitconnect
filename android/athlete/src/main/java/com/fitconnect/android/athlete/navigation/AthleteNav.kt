@@ -137,7 +137,8 @@ enum class AthleteDest(
          * [Mais]. The orb opens AI; Mais opens the full menu. Map and Ascend move to the menu and
          * the orb's radial shortcuts on phones; tablets keep [bottomTabs] in the rail.
          */
-        val zenithBarTabs = listOf(FEED, ACTIVITY, PROFILE)
+        /** Phone bar v3 (owner decision 30): Feed · Mapa · TRAIN · Ascend · Perfil. */
+        val zenithBarTabs = listOf(FEED, MAP, ACTIVITY, DASHBOARD, PROFILE)
         val zenithOrbDestination = AI
         val zenithRadialShortcuts = listOf(ACTIVITY, NUTRITION, SLEEP, SETTINGS, DASHBOARD, RECOVERY)
     }

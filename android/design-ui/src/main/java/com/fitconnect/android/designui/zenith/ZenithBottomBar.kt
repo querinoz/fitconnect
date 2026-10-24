@@ -62,108 +62,127 @@ data class ZenithBarItem(
     val selected: Boolean,
     val testTag: String,
     val onClick: () -> Unit,
+    /** Centre primary action (TRAIN / coach Sessões): 52dp Voltline disc, 56dp minimum hit area. */
+    val primary: Boolean = false,
+    /** Spoken name when it differs from the visible label (TRAIN → "Treinar: iniciar ou continuar treino"). */
+    val contentDescription: String? = null,
 )
 
 /**
- * Bar v2 geometry (owner decision 28, 2026-10-08 18:40 PT, supersedes the Canva 02 centre orb):
- * a floating frosted pill, 64dp tall, 12dp side and 8dp bottom margins, 24dp corners.
+ * Bar v3 geometry (owner decision 30, 2026-10-24 15:04 PT; supersedes decision 28):
+ * an opaque bar (#090F19, 1dp #1A293B top divider), 68dp content row + navigation inset,
+ * centre TRAIN disc 52dp with a 56dp hit area. No floating Persona.
  */
 object ZenithBarV2 {
-    val Height: Dp = 64.dp
-    val SideMargin: Dp = 12.dp
-    val BottomMargin: Dp = 8.dp
-    val Corner: Dp = 24.dp
-    val ActiveCorner: Dp = 16.dp
+    val Height: Dp = 68.dp
+    val SideMargin: Dp = 0.dp
+    val BottomMargin: Dp = 0.dp
+    val Corner: Dp = 0.dp
+    val ActiveCorner: Dp = 12.dp
+    val TrainDisc: Dp = 52.dp
+    val TrainHit: Dp = 56.dp
+    val Background: Color = Color(0xFF090F19)
+    val Divider: Color = Color(0xFF1A293B)
 
-    /** Persona floating button (owner decision 28): 48dp, bottom-right, 8dp above the bar. */
+    /** Legacy Persona orb size (the floating button is no longer placed by the scaffolds). */
     val PersonaSize: Dp = 48.dp
     val PersonaGap: Dp = 8.dp
 
-    /** Extra end-of-list padding so the last content scrolls clear of the floating Persona. */
-    val PersonaClearance: Dp = PersonaSize + PersonaGap * 2
+    /** Extra end-of-list padding (spec 3.3: nav footprint + 16-24dp). */
+    val PersonaClearance: Dp = 24.dp
 }
 
 /** Height the bar occupies above the navigation inset (screens pad their content by this). */
 val ZenithBottomBarReserve: Dp get() = ZenithBarV2.Height + ZenithBarV2.BottomMargin
 
-/** End-of-list padding for scrolling screens so nothing ends under the floating Persona. */
+/** End-of-list breathing room above the bar (spec: 16-24dp). */
 val ZenithPersonaClearance: Dp get() = ZenithBarV2.PersonaClearance
 
-private val BarShape = RoundedCornerShape(ZenithBarV2.Corner)
-
 /**
- * Bar v2 (owner decision 28): frosted translucent glass (Haze blur on API 31+, tinted scrim
- * fallback) with soft neumorphic depth: a soft dark outer shadow, a subtle top inner highlight and
- * a faint rim. No centre orb; the Persona is [ZenithPersonaButton], floating above the bar's right
- * end. The active item sits on a raised (embossed) pill with a Voltline accent.
+ * Bar v3 (owner decision 30): opaque, no glass, subtle top divider. Feed · Mapa · TRAIN · Ascend · Perfil.
+ * [backdrop] is ignored (kept for source compatibility): glass is reserved for overlays and sheets.
  */
 @Composable
 fun ZenithBottomBar(
     items: List<ZenithBarItem>,
     modifier: Modifier = Modifier,
-    backdrop: ZenithBackdropState? = null,
+    @Suppress("UNUSED_PARAMETER") backdrop: ZenithBackdropState? = null,
 ) {
-    val floor = EliteSurfaceColors.FLOOR.toColor()
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .background(ZenithBarV2.Background)
+            .drawBehind {
+                drawRect(color = ZenithBarV2.Divider, size = Size(size.width, 1.dp.toPx()))
+            }
             .navigationBarsPadding()
-            .padding(start = ZenithBarV2.SideMargin, end = ZenithBarV2.SideMargin, bottom = ZenithBarV2.BottomMargin)
             .testTag("zenith_bottom_bar"),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(ZenithBarV2.Height)
-                // Neumorphic outer depth: soft dark shadow under the pill.
-                .shadow(elevation = 18.dp, shape = BarShape, ambientColor = Color.Black, spotColor = Color.Black)
-                .clip(BarShape)
-                .then(
-                    if (backdrop != null) Modifier.zenithBackdropGlass(backdrop) else Modifier.background(floor.copy(alpha = 0.9f)),
-                )
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color.White.copy(alpha = 0.075f),
-                        1f to Color.White.copy(alpha = 0.02f),
-                    ),
-                )
-                .drawBehind {
-                    // Subtle top inner highlight (light from above).
-                    drawRect(
-                        brush = Brush.verticalGradient(
-                            0f to Color.White.copy(alpha = 0.10f),
-                            1f to Color.Transparent,
-                            endY = 10.dp.toPx(),
-                        ),
-                        size = Size(size.width, 10.dp.toPx()),
-                    )
-                }
-                .border(
-                    width = 1.dp,
-                    brush = Brush.verticalGradient(
-                        0f to Color.White.copy(alpha = 0.16f),
-                        1f to Color.White.copy(alpha = 0.04f),
-                    ),
-                    shape = BarShape,
-                )
-                .padding(horizontal = 6.dp),
+                .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            items.forEach { BarTab(it, Modifier.weight(1f)) }
+            items.forEach { item ->
+                if (item.primary) TrainTab(item, Modifier.weight(1f)) else BarTab(item, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrainTab(item: ZenithBarItem, modifier: Modifier) {
+    val volt = EliteSurfaceColors.VOLTLINE.toColor()
+    val interaction = remember { MutableInteractionSource() }
+    val description = item.contentDescription ?: item.label
+    Box(modifier = modifier.fillMaxHeight(), contentAlignment = Alignment.Center) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .size(width = ZenithBarV2.TrainHit + 8.dp, height = ZenithBarV2.Height)
+                .zenithPress(interaction)
+                .clickable(interactionSource = interaction, indication = null, role = Role.Tab, onClick = item.onClick)
+                .semantics {
+                    selected = item.selected
+                    role = Role.Tab
+                    contentDescription = description
+                }
+                .testTag(item.testTag),
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(ZenithBarV2.TrainDisc)
+                    .clip(CircleShape)
+                    .background(if (item.selected) Color(0xFFD7FF4A) else volt),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(if (item.selected) item.iconSelected else item.icon),
+                    contentDescription = null,
+                    tint = Color(0xFF070B14),
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = item.label,
+                fontFamily = EliteInter,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = volt,
+                maxLines = 1,
+            )
         }
     }
 }
 
 @Composable
 private fun BarTab(item: ZenithBarItem, modifier: Modifier) {
-    val reduce = reduceMotionEnabled()
     val volt = EliteSurfaceColors.VOLTLINE.toColor()
-    val idle = EliteSurfaceColors.ON_SURFACE.toColor().copy(alpha = 0.66f)
-    val raise by animateFloatAsState(
-        targetValue = if (item.selected) 1f else 0f,
-        animationSpec = tween(if (reduce) 0 else EliteSurfaceMotionSpec.STANDARD_MS, easing = ZenithEase),
-        label = "tabRaise",
-    )
+    val idle = Color(0xFF8593A8)
     val interaction = remember { MutableInteractionSource() }
     Box(
         modifier = modifier
@@ -173,60 +192,14 @@ private fun BarTab(item: ZenithBarItem, modifier: Modifier) {
             .semantics {
                 selected = item.selected
                 role = Role.Tab
+                item.contentDescription?.let { contentDescription = it }
             }
             .testTag(item.testTag),
         contentAlignment = Alignment.Center,
     ) {
-        // Raised (embossed) pill behind the active item: lit top edge, dark lower shadow, Voltline accent.
-        Box(
-            modifier = Modifier
-                .padding(vertical = 7.dp, horizontal = 2.dp)
-                .fillMaxWidth()
-                .fillMaxHeight()
-                .graphicsLayer { alpha = raise }
-                .drawBehind {
-                    val r = ZenithBarV2.ActiveCorner.toPx()
-                    drawRoundRect(
-                        color = Color.Black.copy(alpha = 0.45f),
-                        topLeft = Offset(0f, 3.dp.toPx()),
-                        size = size,
-                        cornerRadius = CornerRadius(r, r),
-                    )
-                    drawRoundRect(
-                        brush = Brush.verticalGradient(
-                            0f to Color.White.copy(alpha = 0.13f),
-                            1f to Color.White.copy(alpha = 0.04f),
-                        ),
-                        size = size,
-                        cornerRadius = CornerRadius(r, r),
-                    )
-                    drawRoundRect(
-                        color = Color(0xFF151B29),
-                        topLeft = Offset(0f, 1.dp.toPx()),
-                        size = Size(size.width, size.height - 1.dp.toPx()),
-                        cornerRadius = CornerRadius(r, r),
-                        alpha = 0.85f,
-                    )
-                    drawRoundRect(
-                        color = volt.copy(alpha = 0.10f),
-                        size = size,
-                        cornerRadius = CornerRadius(r, r),
-                    )
-                    // Voltline accent under the label.
-                    val w = 16.dp.toPx()
-                    drawRoundRect(
-                        color = volt,
-                        topLeft = Offset((size.width - w) / 2f, size.height - 3.dp.toPx()),
-                        size = Size(w, 2.dp.toPx()),
-                        cornerRadius = CornerRadius(1.dp.toPx(), 1.dp.toPx()),
-                    )
-                }
-                .testTag("${item.testTag}_raised"),
-        )
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
-            modifier = Modifier.graphicsLayer { translationY = -1.dp.toPx() * raise },
         ) {
             Icon(
                 painter = painterResource(if (item.selected) item.iconSelected else item.icon),
@@ -238,7 +211,7 @@ private fun BarTab(item: ZenithBarItem, modifier: Modifier) {
             Text(
                 text = item.label,
                 fontFamily = EliteInter,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 fontWeight = if (item.selected) FontWeight.SemiBold else FontWeight.Medium,
                 color = if (item.selected) volt else idle,
                 maxLines = 1,

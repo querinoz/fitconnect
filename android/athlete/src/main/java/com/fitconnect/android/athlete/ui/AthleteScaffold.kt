@@ -87,7 +87,6 @@ import com.fitconnect.android.designui.zenith.ZenithAtmosphere
 import com.fitconnect.android.designui.zenith.ZenithBarItem
 import com.fitconnect.android.designui.zenith.ZenithBottomBar
 import com.fitconnect.android.designui.zenith.ZenithBottomBarReserve
-import com.fitconnect.android.designui.zenith.ZenithPersonaButton
 import com.fitconnect.android.designui.zenith.ZenithRadialItem
 import com.fitconnect.android.designui.zenith.ZenithRadialMenu
 import com.fitconnect.android.designui.zenith.rememberZenithBackdrop
@@ -311,13 +310,14 @@ fun AthleteOsApp(
     }
 
     val backdrop = rememberZenithBackdrop()
-    var maisOpen by remember { mutableStateOf(false) }
+    var maisOpen by AthleteFullMenu.open
     var radialOpen by remember { mutableStateOf(false) }
     LaunchedEffect(current) {
         maisOpen = false
         radialOpen = false
     }
     val barTrainLabel = stringResource(R.string.zenith_bar_train)
+    val barTrainA11y = stringResource(R.string.zenith_bar_train_a11y)
     val maisLabel = stringResource(R.string.athlete_menu_trigger)
     val barMapLabel = stringResource(R.string.zenith_bar_map)
     val personaA11y = stringResource(R.string.zenith_persona_a11y)
@@ -485,8 +485,8 @@ fun AthleteOsApp(
             )
           }
             if (!hideNav && !useRail && !overlayState.sideSheetOpen) {
-                // Bar v2 (owner decision 28, supersedes the Canva 02 centre orb): Feed, Treino, Mapa,
-                // Perfil, Mais. Ascend/Insights stay reachable from Mais and the Persona radial.
+                // Bar v3 (owner decision 30): Feed · Mapa · TRAIN (centre) · Ascend · Perfil. Opaque, no
+                // floating Persona: Persona stays reachable from Perfil → Menu completo and contextual entries.
                 ZenithBottomBar(
                     items = listOf(
                         ZenithBarItem(
@@ -498,20 +498,30 @@ fun AthleteOsApp(
                             onClick = { navigateTab(AthleteDest.FEED.route) },
                         ),
                         ZenithBarItem(
-                            label = barTrainLabel,
-                            icon = DesignR.drawable.ph_barbell,
-                            iconSelected = DesignR.drawable.ph_barbell_fill,
-                            selected = trainSelected,
-                            testTag = "athlete_tab_train",
-                            onClick = { navController.navigate(AthleteDest.ACTIVITY.route) { launchSingleTop = true } },
-                        ),
-                        ZenithBarItem(
                             label = barMapLabel,
                             icon = DesignR.drawable.ph_map_trifold,
                             iconSelected = DesignR.drawable.ph_map_trifold_fill,
                             selected = current == AthleteDest.MAP.route,
                             testTag = "athlete_tab_map",
                             onClick = { navigateTab(AthleteDest.MAP.route) },
+                        ),
+                        ZenithBarItem(
+                            label = barTrainLabel,
+                            icon = DesignR.drawable.ph_barbell,
+                            iconSelected = DesignR.drawable.ph_barbell_fill,
+                            selected = trainSelected,
+                            testTag = "athlete_tab_train",
+                            onClick = { navController.navigate(AthleteDest.ACTIVITY.route) { launchSingleTop = true } },
+                            primary = true,
+                            contentDescription = barTrainA11y,
+                        ),
+                        ZenithBarItem(
+                            label = tabLabels.getValue(AthleteDest.DASHBOARD),
+                            icon = DesignR.drawable.ph_chart_line_up,
+                            iconSelected = DesignR.drawable.ph_chart_line_up_fill,
+                            selected = current == AthleteDest.DASHBOARD.route || current == AthleteDest.ASCEND.route,
+                            testTag = "athlete_tab_ascend",
+                            onClick = { navigateTab(AthleteDest.DASHBOARD.route) },
                         ),
                         ZenithBarItem(
                             label = tabLabels.getValue(AthleteDest.PROFILE),
@@ -521,31 +531,9 @@ fun AthleteOsApp(
                             testTag = "athlete_tab_profile",
                             onClick = { navigateTab(AthleteDest.PROFILE.route) },
                         ),
-                        ZenithBarItem(
-                            label = maisLabel,
-                            icon = DesignR.drawable.ph_dots_three,
-                            iconSelected = DesignR.drawable.ph_dots_three_fill,
-                            selected = maisOpen,
-                            testTag = "athlete_mais_trigger",
-                            onClick = { maisOpen = true },
-                        ),
                     ),
-                    backdrop = backdrop,
                     modifier = Modifier.align(Alignment.BottomCenter),
                 )
-                // Persona floats above the bar, bottom-right. Hidden where it would cover a screen
-                // CTA: MAP (spot sheet + Voltline routes FAB) and TRAIN (best-spot routes button,
-                // start/more buttons while scrolling). Persona stays reachable from Mais there.
-                val personaCoversCta = current == AthleteDest.MAP.route || trainSelected
-                if (!personaCoversCta && !radialOpen && !maisOpen) {
-                    ZenithPersonaButton(
-                        contentDescription = personaA11y,
-                        longPressLabel = personaLongPressLabel,
-                        onClick = { radialOpen = true },
-                        onLongPress = { navController.navigate(AthleteDest.AI.route) { launchSingleTop = true } },
-                        modifier = Modifier.align(Alignment.BottomEnd),
-                    )
-                }
             }
             // System back closes the radial instead of leaving the app.
             BackHandler(enabled = radialOpen) { radialOpen = false }

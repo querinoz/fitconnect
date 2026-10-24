@@ -905,7 +905,9 @@ FC: %5$s</string>
     <string name="athlete_os_overline_analysis">ATLETA · ANÁLISE</string>
     <string name="athlete_os_overline_sleep">ATLETA · SONO</string>
     <!-- Canva 02 bar and Persona orb radial menu -->
-    <string name="zenith_bar_train">Treino</string>
+    <string name="zenith_bar_train">TRAIN</string>
+    <string name="zenith_bar_train_a11y">Treinar: iniciar ou continuar treino</string>
+    <string name="athlete_profile_full_menu">Menu completo</string>
     <string name="zenith_orb_a11y">Abrir Persona</string>
     <string name="zenith_orb_long_press">Atalhos</string>
     <string name="zenith_radial_dismiss">Fechar atalhos</string>

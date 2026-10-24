@@ -58,7 +58,6 @@ import com.fitconnect.android.designui.theme.toColor
 import com.fitconnect.android.designui.zenith.ZenithBarItem
 import com.fitconnect.android.designui.zenith.ZenithBottomBar
 import com.fitconnect.android.designui.zenith.ZenithBottomBarReserve
-import com.fitconnect.android.designui.zenith.ZenithPersonaButton
 import com.fitconnect.android.designui.zenith.rememberZenithBackdrop
 import com.fitconnect.android.designui.zenith.zenithBackdropSource
 import com.fitconnect.android.designui.R as DesignR
@@ -186,7 +185,7 @@ fun CoachOsApp(
     val backdrop = rememberZenithBackdrop()
     val personaA11y = stringResource(R.string.coach_persona_a11y)
     val personaLongPress = stringResource(R.string.coach_persona_long_press)
-    // Bar v2 (owner decision 28): no centre TREINAR FAB; Sessions is a regular bar item.
+    // Bar v3 (owner decision 30): opaque bar, Sessões is the centre primary action.
     val barItems = listOf(
         ZenithBarItem(
             label = CoachCopy.destLabel(CoachDest.FEED),
@@ -211,6 +210,7 @@ fun CoachOsApp(
             selected = current == CoachDest.SESSIONS.route,
             testTag = "coach_train_fab",
             onClick = { navController.navigate(CoachDest.SESSIONS.route) },
+            primary = true,
         ),
         ZenithBarItem(
             label = CoachCopy.destLabel(CoachDest.ASCEND),
@@ -303,14 +303,7 @@ fun CoachOsApp(
                 },
             )
             if (onBottomTab && !useRail) {
-                ZenithBottomBar(items = barItems, backdrop = backdrop, modifier = Modifier.align(Alignment.BottomCenter))
-                ZenithPersonaButton(
-                    contentDescription = personaA11y,
-                    longPressLabel = personaLongPress,
-                    onClick = { navController.navigate(CoachDest.AI.route) { launchSingleTop = true } },
-                    onLongPress = { navController.navigate(CoachDest.AI.route) { launchSingleTop = true } },
-                    modifier = Modifier.align(Alignment.BottomEnd),
-                )
+                ZenithBottomBar(items = barItems, modifier = Modifier.align(Alignment.BottomCenter))
             }
         }
     }
