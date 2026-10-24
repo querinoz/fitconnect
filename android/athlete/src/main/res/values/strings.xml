@@ -1229,4 +1229,14 @@ FC: %5$s</string>
     <string name="athlete_prog_up">Progressão dupla: atingiste o topo (%1$s reps). Próxima vez +%2$s kg e recomeça as reps.</string>
     <string name="athlete_prog_hold">Progressão dupla: falhaste reps. Mantém a carga e reconstrói o intervalo.</string>
     <string name="athlete_prog_rep">Progressão dupla: soma uma rep (%1$s–%2$s) a %3$s kg.</string>
+    <string name="athlete_zp_devices_title">Liga os teus dispositivos</string>
+    <string name="athlete_zp_devices_body">Relógio, Health Connect e apps de treino.</string>
+    <string name="athlete_zp_tile_wearable">Wearable</string>
+    <string name="athlete_zp_tile_health">Saúde</string>
+    <string name="athlete_zp_tile_apps">Apps</string>
+    <string name="athlete_zp_connections">Conexões</string>
+    <string name="athlete_zp_connections_sub">Dispositivos, música, social e automação</string>
+    <string name="athlete_zp_settings">Definições</string>
+    <string name="athlete_zp_settings_sub">Aparência, idioma e notificações</string>
+    <string name="athlete_zp_level">Nível %1$d · %2$d XP</string>
 </resources>

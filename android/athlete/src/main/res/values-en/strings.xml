@@ -1229,4 +1229,14 @@ HR: %5$s</string>
     <string name="athlete_prog_up">Double progression: you hit the top of the range (%1$s reps). Next time +%2$s kg and reset reps.</string>
     <string name="athlete_prog_hold">Double progression: missed reps. Hold the weight and rebuild the range.</string>
     <string name="athlete_prog_rep">Double progression: add a rep (%1$s–%2$s) at %3$s kg.</string>
+    <string name="athlete_zp_devices_title">Connect your devices</string>
+    <string name="athlete_zp_devices_body">Watch, Health Connect and training apps.</string>
+    <string name="athlete_zp_tile_wearable">Wearable</string>
+    <string name="athlete_zp_tile_health">Health</string>
+    <string name="athlete_zp_tile_apps">Apps</string>
+    <string name="athlete_zp_connections">Connections</string>
+    <string name="athlete_zp_connections_sub">Devices, music, social and automation</string>
+    <string name="athlete_zp_settings">Settings</string>
+    <string name="athlete_zp_settings_sub">Appearance, language and notifications</string>
+    <string name="athlete_zp_level">Level %1$d · %2$d XP</string>
 </resources>

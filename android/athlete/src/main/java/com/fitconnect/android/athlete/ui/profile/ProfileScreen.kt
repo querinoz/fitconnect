@@ -100,6 +100,7 @@ fun ProfileScreen(
     var switchingMode by remember { mutableStateOf(false) }
     var showGoalsDialog by remember { mutableStateOf(false) }
     var showCoachUpsell by remember { mutableStateOf(false) }
+    var localDemoProfile by remember { mutableStateOf(true) }
     val avatarPath by container.platform.keyValueStore
         .observe(PreferenceKeys.PROFILE_AVATAR_PATH)
         .collectAsState(initial = null)
@@ -138,7 +139,9 @@ fun ProfileScreen(
         }
         profile = (container.athleteRepository.profile() as? AppResult.Ok)?.value
         goals = (container.athleteRepository.goals() as? AppResult.Ok)?.value.orEmpty()
-        body = (container.athleteRepository.bodyMetrics() as? AppResult.Ok)?.value
+        // Local demo body metrics / medical fields are seeded: never show them as the user's data.
+        localDemoProfile = snap.isLocalDemo
+        body = if (snap.isLocalDemo) null else (container.athleteRepository.bodyMetrics() as? AppResult.Ok)?.value
         devices = container.telemetry.deviceCenter.devices(athleteId)
         val sessions = (container.athleteRepository.sessions() as? AppResult.Ok)?.value
         sessionCount = sessions?.size?.takeIf { it > 0 }
@@ -251,6 +254,152 @@ fun ProfileScreen(
                 }
             }
         }
+        profile?.let { p ->
+            item {
+                val ascend = container.ascend.snapshot(athleteId)
+                val locale by container.platform.localeManager.observe().collectAsState(
+                    initial = com.fitconnect.android.foundation.i18n.DEFAULT_APP_LOCALE,
+                )
+                val t = { key: String -> com.fitconnect.ascend.copy.AscendCopy.t(locale.bcp47, key) }
+                val titles = com.fitconnect.ascend.titles.TitleRegistry.unlocked(ascend)
+                val streak = ascend.streaks.firstOrNull {
+                    it.kind == com.fitconnect.ascend.domain.StreakKind.PERFORMANCE
+                }
+                val patent = LocalAthletePatentStatus.current
+                EliteStack(spacing = EliteSpace.Md) {
+                    ZenithProfileIdentity(
+                        name = p.displayName,
+                        roleLine = listOfNotNull(
+                            stringResource(R.string.athlete_profile_role_athlete),
+                            patent.rank?.patent?.name?.lowercase()?.replaceFirstChar { it.uppercase() },
+                        ).joinToString(" · "),
+                        levelLine = stringResource(R.string.athlete_zp_level, ascend.level.level, ascend.totalXp),
+                        progress = patent.progressToNext,
+                        avatarPath = avatarPath,
+                        onAvatarPathChanged = { path ->
+                            scope.launch { container.platform.keyValueStore.set(PreferenceKeys.PROFILE_AVATAR_PATH, path) }
+                        },
+                    )
+                    ZenithDevicesCard(onWearable = onOpenTelemetry, onHealth = onOpenTelemetry, onApps = onOpenSettings)
+                    val tiles = buildList {
+                        sessionCount?.let { add(sessionsLabel to it.toString() to false) }
+                        streak?.days?.let { add(streakLabel to it.toString() to true) }
+                    }
+                    if (tiles.isNotEmpty()) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
+                        ) {
+                            tiles.forEach { (labelValue, volt) ->
+                                val (label, value) = labelValue
+                                EliteMetricTile(
+                                    label = label,
+                                    value = value,
+                                    accentVolt = volt,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                    }
+                    var showConnections by remember { mutableStateOf(false) }
+                    ZenithMenuRow(
+                        title = stringResource(R.string.athlete_zp_connections),
+                        subtitle = stringResource(R.string.athlete_zp_connections_sub),
+                        icon = Icons.Outlined.MonitorHeart,
+                        tag = "profile_row_connections",
+                        onClick = { showConnections = !showConnections },
+                    )
+                    if (showConnections) {
+                        ConnectionCenterCard(onOpenSettings = onOpenSettings, onOpenTelemetry = onOpenTelemetry)
+                    }
+                    ZenithMenuRow(
+                        title = stringResource(R.string.athlete_profile_goals),
+                        subtitle = goals.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.athlete_profile_goals_count, it.size) } ?: stringResource(R.string.athlete_profile_none),
+                        icon = Icons.Outlined.Flag,
+                        tag = "profile_row_goals",
+                        onClick = {
+                            showGoalsDialog = true
+                            container.platform.analytics.track(AnalyticsEvent("profile_goals_open", emptyMap()))
+                        },
+                    )
+                    ZenithMenuRow(
+                        title = stringResource(R.string.athlete_zp_settings),
+                        subtitle = stringResource(R.string.athlete_zp_settings_sub),
+                        icon = Icons.Outlined.Palette,
+                        tag = "profile_row_settings",
+                        onClick = onOpenSettings,
+                    )
+                    ZenithMenuRow(
+                        title = stringResource(R.string.athlete_profile_privacy_data),
+                        subtitle = stringResource(R.string.athlete_profile_on_device),
+                        icon = Icons.Outlined.Shield,
+                        tag = "profile_row_privacy",
+                        onClick = onOpenSettings,
+                    )
+                    if (titles.isNotEmpty()) {
+                        EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
+                            EliteStack(spacing = EliteSpace.Sm) {
+                                EliteSysLabel(stringResource(R.string.athlete_profile_featured_titles))
+                                titles.take(4).forEach { title ->
+                                    Text(t(title.nameKey), style = MaterialTheme.typography.titleMedium)
+                                }
+                            }
+                        }
+                    }
+                    val achievementTiles = PROFILE_ACHIEVEMENT_IDS.mapNotNull { id ->
+                        ascend.achievements.firstOrNull { it.definition.id == id }
+                    }
+                    if (achievementTiles.isNotEmpty()) {
+                        EosPremiumCard(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("profile_recent_badges"),
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
+                                EliteSysLabel(
+                                    if (chromeDiet || profileSurface?.isAnyDemo != true) recentBadgesLabel else "$recentBadgesLabel · ${AthleteDemoCatalog.MODE_LABEL}",
+                                )
+                                achievementTiles.chunked(4).forEach { row ->
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
+                                    ) {
+                                        row.forEach { item ->
+                                            ProfileAchievementTile(
+                                                emoji = achievementGlyph(item.definition.category),
+                                                label = t(item.definition.nameKey),
+                                                domain = achievementDomain(item.definition.category),
+                                                unlocked = item.unlocked,
+                                                modifier = Modifier.weight(1f),
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            item {
+                EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
+                    EliteStack(spacing = EliteSpace.Md) {
+                        ProfileField(label = stringResource(R.string.athlete_profile_medical), value = p.medicalNotes?.takeUnless { localDemoProfile } ?: stringResource(R.string.athlete_profile_medical_none))
+                        ProfileField(label = stringResource(R.string.athlete_profile_emergency), value = p.emergencyContact?.takeUnless { localDemoProfile } ?: stringResource(R.string.athlete_profile_not_set))
+                        ProfileField(label = stringResource(R.string.athlete_profile_privacy), value = stringResource(R.string.athlete_profile_privacy_value))
+                    }
+                }
+            }
+        }
+        body?.let { metrics ->
+            item {
+                EliteStack {
+                    EliteSysLabel(if (chromeDiet || profileSurface?.bodyMetricsDemo != true) bodyMetricsLabel else "$bodyMetricsLabel · ${AthleteDemoCatalog.MODE_LABEL}")
+                    EliteMetricCard(label = stringResource(R.string.athlete_profile_weight), value = "${metrics.weightKg} kg")
+                    EliteMetricCard(label = stringResource(R.string.athlete_profile_hydration), value = "${metrics.hydrationLiters} L")
+                    EliteMetricCard(label = stringResource(R.string.athlete_profile_nutrition), value = "${metrics.nutritionKcal} kcal")
+                }
+            }
+        }
         item {
             ActiveExperienceSwitcher(
                 capabilities = capabilities,
@@ -320,171 +469,6 @@ fun ProfileScreen(
                     null
                 },
             )
-        }
-        profile?.let { p ->
-            item {
-                val ascend = container.ascend.snapshot(athleteId)
-                val locale by container.platform.localeManager.observe().collectAsState(
-                    initial = com.fitconnect.android.foundation.i18n.DEFAULT_APP_LOCALE,
-                )
-                val t = { key: String -> com.fitconnect.ascend.copy.AscendCopy.t(locale.bcp47, key) }
-                val titles = com.fitconnect.ascend.titles.TitleRegistry.unlocked(ascend)
-                val streak = ascend.streaks.firstOrNull {
-                    it.kind == com.fitconnect.ascend.domain.StreakKind.PERFORMANCE
-                }
-                val patent = LocalAthletePatentStatus.current
-                EliteStack(spacing = EliteSpace.Md) {
-                    ProfileHeroSection(
-                        userId = athleteId,
-                        displayName = p.displayName,
-                        level = ascend.level.level,
-                        totalXp = ascend.totalXp,
-                        rank = patent.rank,
-                        email = sessionEmail,
-                        roleLabel = stringResource(R.string.athlete_profile_role_athlete),
-                        avatarPath = avatarPath,
-                        bannerPath = bannerPath,
-                        onAvatarPathChanged = { path ->
-                            scope.launch {
-                                container.platform.keyValueStore.set(
-                                    PreferenceKeys.PROFILE_AVATAR_PATH,
-                                    path,
-                                )
-                            }
-                        },
-                        onBannerPathChanged = { path ->
-                            scope.launch {
-                                container.platform.keyValueStore.set(
-                                    PreferenceKeys.PROFILE_BANNER_PATH,
-                                    path,
-                                )
-                            }
-                        },
-                    )
-                    EliteTierProgress(
-                        title = patent.nextPatent?.name ?: Patent.INICIADO.name,
-                        progress = patent.progressToNext,
-                        remaining = patent.remainingLabel,
-                        fill = (patent.rank?.patent ?: Patent.INICIADO).fillColor(),
-                    )
-                    val tiles = buildList {
-                        sessionCount?.let { add(sessionsLabel to it.toString() to false) }
-                        streak?.days?.let { add(streakLabel to it.toString() to true) }
-                    }
-                    if (tiles.isNotEmpty()) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
-                        ) {
-                            tiles.forEach { (labelValue, volt) ->
-                                val (label, value) = labelValue
-                                EliteMetricTile(
-                                    label = label,
-                                    value = value,
-                                    accentVolt = volt,
-                                    modifier = Modifier.weight(1f),
-                                )
-                            }
-                        }
-                    }
-                    EliteSettingsRow(
-                        title = stringResource(R.string.athlete_profile_devices),
-                        icon = Icons.Outlined.MonitorHeart,
-                        onClick = onOpenTelemetry,
-                    )
-                    EliteSettingsRow(
-                        title = stringResource(R.string.athlete_profile_goals),
-                        icon = Icons.Outlined.Flag,
-                        trailing = goals.size.takeIf { it > 0 }?.toString() ?: stringResource(R.string.athlete_profile_none),
-                        onClick = {
-                            showGoalsDialog = true
-                            container.platform.analytics.track(
-                                AnalyticsEvent("profile_goals_open", emptyMap()),
-                            )
-                        },
-                    )
-                    EliteSettingsRow(
-                        title = stringResource(R.string.athlete_profile_appearance),
-                        icon = Icons.Outlined.Palette,
-                        trailing = stringResource(
-                            if (honeycomb.name == "OFF") R.string.athlete_profile_honeycomb_off else R.string.athlete_profile_honeycomb_subtle,
-                        ),
-                        onClick = onOpenSettings,
-                    )
-                    EliteSettingsRow(
-                        title = stringResource(R.string.athlete_profile_privacy_data),
-                        icon = Icons.Outlined.Shield,
-                        trailing = stringResource(R.string.athlete_profile_on_device),
-                        onClick = onOpenSettings,
-                    )
-                    EliteSysLabel(stringResource(R.string.athlete_profile_connections_label))
-                    ConnectionCenterCard(
-                        onOpenSettings = onOpenSettings,
-                        onOpenTelemetry = onOpenTelemetry,
-                    )
-                    if (titles.isNotEmpty()) {
-                        EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
-                            EliteStack(spacing = EliteSpace.Sm) {
-                                EliteSysLabel(stringResource(R.string.athlete_profile_featured_titles))
-                                titles.take(4).forEach { title ->
-                                    Text(t(title.nameKey), style = MaterialTheme.typography.titleMedium)
-                                }
-                            }
-                        }
-                    }
-                    val achievementTiles = PROFILE_ACHIEVEMENT_IDS.mapNotNull { id ->
-                        ascend.achievements.firstOrNull { it.definition.id == id }
-                    }
-                    if (achievementTiles.isNotEmpty()) {
-                        EosPremiumCard(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("profile_recent_badges"),
-                        ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                                EliteSysLabel(
-                                    if (chromeDiet || profileSurface?.isAnyDemo != true) recentBadgesLabel else "$recentBadgesLabel · ${AthleteDemoCatalog.MODE_LABEL}",
-                                )
-                                achievementTiles.chunked(4).forEach { row ->
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
-                                    ) {
-                                        row.forEach { item ->
-                                            ProfileAchievementTile(
-                                                emoji = achievementGlyph(item.definition.category),
-                                                label = t(item.definition.nameKey),
-                                                domain = achievementDomain(item.definition.category),
-                                                unlocked = item.unlocked,
-                                                modifier = Modifier.weight(1f),
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            item {
-                EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
-                    EliteStack(spacing = EliteSpace.Md) {
-                        ProfileField(label = stringResource(R.string.athlete_profile_medical), value = p.medicalNotes ?: stringResource(R.string.athlete_profile_medical_none))
-                        ProfileField(label = stringResource(R.string.athlete_profile_emergency), value = p.emergencyContact ?: stringResource(R.string.athlete_profile_not_set))
-                        ProfileField(label = stringResource(R.string.athlete_profile_privacy), value = stringResource(R.string.athlete_profile_privacy_value))
-                    }
-                }
-            }
-        }
-        body?.let { metrics ->
-            item {
-                EliteStack {
-                    EliteSysLabel(if (chromeDiet || profileSurface?.bodyMetricsDemo != true) bodyMetricsLabel else "$bodyMetricsLabel · ${AthleteDemoCatalog.MODE_LABEL}")
-                    EliteMetricCard(label = stringResource(R.string.athlete_profile_weight), value = "${metrics.weightKg} kg")
-                    EliteMetricCard(label = stringResource(R.string.athlete_profile_hydration), value = "${metrics.hydrationLiters} L")
-                    EliteMetricCard(label = stringResource(R.string.athlete_profile_nutrition), value = "${metrics.nutritionKcal} kcal")
-                }
-            }
         }
         item { EliteSysLabel(if (chromeDiet || profileSurface?.goalsDemo != true) goalsLabel else "$goalsLabel · ${AthleteDemoCatalog.MODE_LABEL}") }
         items(goals, key = { it.id }) { goal ->

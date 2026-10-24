@@ -39,4 +39,14 @@
     <string name="athlete_prog_up">Progresión doble: llegaste al tope (%1$s reps). La próxima vez +%2$s kg y reinicia las reps.</string>
     <string name="athlete_prog_hold">Progresión doble: fallaste reps. Mantén la carga y reconstruye el rango.</string>
     <string name="athlete_prog_rep">Progresión doble: suma una rep (%1$s–%2$s) a %3$s kg.</string>
+    <string name="athlete_zp_devices_title">Conecta tus dispositivos</string>
+    <string name="athlete_zp_devices_body">Reloj, Health Connect y apps de entrenamiento.</string>
+    <string name="athlete_zp_tile_wearable">Wearable</string>
+    <string name="athlete_zp_tile_health">Salud</string>
+    <string name="athlete_zp_tile_apps">Apps</string>
+    <string name="athlete_zp_connections">Conexiones</string>
+    <string name="athlete_zp_connections_sub">Dispositivos, música, social y automatización</string>
+    <string name="athlete_zp_settings">Ajustes</string>
+    <string name="athlete_zp_settings_sub">Apariencia, idioma y notificaciones</string>
+    <string name="athlete_zp_level">Nivel %1$d · %2$d XP</string>
 </resources>
