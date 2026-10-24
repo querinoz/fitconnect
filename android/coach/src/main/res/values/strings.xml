@@ -332,4 +332,16 @@
     <string name="coach_ov_squad_note">A distribuição da recuperação está protegida. Isto é participação, não um ranking para humilhar. Dados de demonstração.</string>
     <string name="coach_persona_a11y">Abrir Persona</string>
     <string name="coach_persona_long_press">Conversar com a Persona</string>
+    <string name="coach_lc_upcoming">Agendada</string>
+    <string name="coach_lc_live">A decorrer</string>
+    <string name="coach_lc_completed">Concluída</string>
+    <string name="coach_lc_cancelled">Cancelada</string>
+    <string name="coach_lc_rescheduled">Reagendada</string>
+    <string name="coach_z_no_data">Sem dados</string>
+    <string name="coach_z_ascend_title">Ascend</string>
+    <string name="coach_z_ascend_subtitle">A evolução do teu plantel, só com dados reais.</string>
+    <string name="coach_z_trend_empty">Sem dados de tendência ainda.</string>
+    <string name="coach_z_demo_hidden">Na conta de demonstração os indicadores ficam vazios: não mostramos números inventados.</string>
+    <string name="coach_z_no_upcoming">Sem sessões agendadas.</string>
+    <string name="coach_z_no_past">Ainda sem sessões passadas.</string>
 </resources>

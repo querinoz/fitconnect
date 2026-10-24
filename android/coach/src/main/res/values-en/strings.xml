@@ -327,4 +327,16 @@
     <string name="coach_ov_squad_note">Recovery distribution is protected. This is participation, not a humiliation ranking. Demo data.</string>
     <string name="coach_persona_a11y">Open Persona</string>
     <string name="coach_persona_long_press">Chat with Persona</string>
+    <string name="coach_lc_upcoming">Scheduled</string>
+    <string name="coach_lc_live">Live</string>
+    <string name="coach_lc_completed">Completed</string>
+    <string name="coach_lc_cancelled">Cancelled</string>
+    <string name="coach_lc_rescheduled">Rescheduled</string>
+    <string name="coach_z_no_data">No data</string>
+    <string name="coach_z_ascend_title">Ascend</string>
+    <string name="coach_z_ascend_subtitle">Your squad\'s progress, real data only.</string>
+    <string name="coach_z_trend_empty">No trend data yet.</string>
+    <string name="coach_z_demo_hidden">In the demo account KPIs stay empty: we never show made-up numbers.</string>
+    <string name="coach_z_no_upcoming">No sessions scheduled.</string>
+    <string name="coach_z_no_past">No past sessions yet.</string>
 </resources>

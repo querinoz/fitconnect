@@ -38,6 +38,8 @@ import com.fitconnect.android.designui.components.EliteStack
 import com.fitconnect.android.designui.neumorphic.EosPremiumCard
 import com.fitconnect.android.foundation.common.AppResult
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.coach.R
 import androidx.compose.ui.res.pluralStringResource
@@ -155,15 +157,18 @@ fun OverviewScreen(
                 }
             }
             item {
-                EliteStack(spacing = EliteSpace.Sm) {
-                    com.fitconnect.android.designui.components.EliteSectionHeader(
-                        title = stringResource(R.string.coach_squad_kpis),
-                        overline = stringResource(R.string.coach_signal),
-                    )
-                    EliteMetricCard(label = stringResource(R.string.coach_attention), value = "$attentionCount")
-                    EliteMetricCard(label = stringResource(R.string.coach_bookings), value = "${home.pendingBookings}")
-                    EliteMetricCard(label = stringResource(R.string.coach_inbox), value = "${home.unreadMessages}")
-                    EliteMetricCard(label = stringResource(R.string.coach_revenue), value = "€${home.revenueSummaryCents / 100}")
+                val localDemo = androidx.compose.runtime.produceState(true) { value = container.platform.sessionStore.snapshot().isLocalDemo }.value
+                androidx.compose.foundation.layout.Column {
+                    com.fitconnect.android.coach.ui.components.ZSection(stringResource(R.string.coach_squad_kpis))
+                    androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
+                    com.fitconnect.android.coach.ui.components.ZTileGrid(
+                        listOf(
+                            Triple(stringResource(R.string.coach_attention), "$attentionCount", "coach_kpi_attention"),
+                            Triple(stringResource(R.string.coach_bookings), "${home.pendingBookings}", "coach_kpi_bookings"),
+                            Triple(stringResource(R.string.coach_inbox), "${home.unreadMessages}", "coach_kpi_inbox"),
+                            Triple(stringResource(R.string.coach_revenue), com.fitconnect.android.coach.ui.components.honestEuros(localDemo, false, home.revenueSummaryCents.toLong()), "coach_kpi_revenue"),
+                        ),
+                    ) { idx -> when (idx) { 0 -> onOpenAthletes(); 1 -> onOpenBookings(); 2 -> onOpenInbox(); else -> onOpenRevenue() } }
                 }
             }
             item {

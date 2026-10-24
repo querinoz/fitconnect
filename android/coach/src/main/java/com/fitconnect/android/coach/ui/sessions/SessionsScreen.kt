@@ -40,22 +40,23 @@ fun SessionsScreen(onOpenSession: (String) -> Unit) {
             subtitle = stringResource(R.string.coach_upcoming_past_attendance_feedback),
             testTag = "coach_sessions",
         ) {
-            item { Text(stringResource(R.string.coach_upcoming), style = MaterialTheme.typography.titleMedium) }
+            item { com.fitconnect.android.coach.ui.components.ZSection(stringResource(R.string.coach_upcoming)) }
+            if (upcoming.isEmpty()) item { com.fitconnect.android.coach.ui.components.ZEmpty(stringResource(R.string.coach_z_no_upcoming), "coach_sessions_upcoming_empty") }
             items(upcoming, key = { it.id }) { session ->
-                EliteCard(onClick = { onOpenSession(session.id) }) {
-                    Text(session.title, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        "${session.lifecycle} · ${session.kind} · ${session.athleteNames.joinToString()}",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
+                com.fitconnect.android.coach.ui.components.ZSessionRow(
+                    title = session.title,
+                    meta = listOf(com.fitconnect.android.coach.ui.CoachCopy.sessionKind(session.kind), session.athleteNames.joinToString(), "${session.durationMin} min").filter { it.isNotBlank() }.joinToString(" · "),
+                    lifecycle = session.lifecycle, tag = "coach_session_${session.id}", onClick = { onOpenSession(session.id) },
+                )
             }
-            item { Text(stringResource(R.string.coach_past), style = MaterialTheme.typography.titleMedium) }
+            item { com.fitconnect.android.coach.ui.components.ZSection(stringResource(R.string.coach_past)) }
+            if (past.isEmpty()) item { com.fitconnect.android.coach.ui.components.ZEmpty(stringResource(R.string.coach_z_no_past), "coach_sessions_past_empty") }
             items(past, key = { it.id }) { session ->
-                EliteCard(onClick = { onOpenSession(session.id) }) {
-                    Text(session.title, style = MaterialTheme.typography.titleMedium)
-                    Text(session.lifecycle.name, style = MaterialTheme.typography.bodyMedium)
-                }
+                com.fitconnect.android.coach.ui.components.ZSessionRow(
+                    title = session.title,
+                    meta = listOf(com.fitconnect.android.coach.ui.CoachCopy.sessionKind(session.kind), session.athleteNames.joinToString()).filter { it.isNotBlank() }.joinToString(" · "),
+                    lifecycle = session.lifecycle, tag = "coach_session_${session.id}", onClick = { onOpenSession(session.id) },
+                )
             }
         }
     }
@@ -75,7 +76,7 @@ fun SessionDetailScreen(sessionId: String) {
     CoachLoad(result, ::reload) { session ->
         CoachScreenScaffold(
             title = session.title,
-            subtitle = "${session.kind} · ${session.lifecycle}",
+            subtitle = com.fitconnect.android.coach.ui.CoachCopy.sessionKind(session.kind) + " · " + stringResource(com.fitconnect.android.coach.ui.components.sessionLifecycleRes(session.lifecycle)),
             testTag = "coach_session_detail",
         ) {
             item {
