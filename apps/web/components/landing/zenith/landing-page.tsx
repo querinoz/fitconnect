@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/i18n/types";
+import { serializeForInlineScript } from "@/lib/security/inline-script-json";
 import { ZenithLanding } from "./zenith-landing";
 
 /**
@@ -19,8 +20,8 @@ export function LandingPage({ lang }: { lang: Lang }) {
   return (
     <>
       {/* The root layout is shared and static; this page knows its language, so it corrects <html lang> before paint. */}
-      <script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang=${JSON.stringify(lang)};` }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang=${serializeForInlineScript(lang)};` }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForInlineScript(jsonLd) }} />
       <ZenithLanding lang={lang} />
     </>
   );
