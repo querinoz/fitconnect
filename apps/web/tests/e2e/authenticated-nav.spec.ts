@@ -4,7 +4,7 @@ import { signInDemo } from "./helpers/auth";
 
 const DESTINATIONS = athleteIaHrefs("pt", "athlete");
 
-test("athlete sidebar and Mais sheet list every feature that role can open", async ({ page }) => {
+test("athlete sidebar and full menu (Perfil) list every feature that role can open", async ({ page }) => {
   test.setTimeout(120_000);
   await signInDemo(page, "ines@fitconnect.local", "Athlete");
   const width = page.viewportSize()?.width ?? 0;
@@ -26,7 +26,9 @@ test("athlete sidebar and Mais sheet list every feature that role can open", asy
   await expect(dock.getByRole("link")).toHaveCount(5);
   await expect(page.getByTestId("athlete-side-rail")).toBeHidden();
 
-  await page.getByTestId("athlete-mais-trigger").click();
+  // Decision 30: the full menu (former Mais) opens from Perfil.
+  await dock.getByRole("link", { name: "Perfil" }).click();
+  await page.getByTestId("profile-full-menu").click();
   const sheet = page.getByTestId("athlete-mais-sheet");
   await expect(sheet).toBeVisible();
   for (const href of DESTINATIONS) {
