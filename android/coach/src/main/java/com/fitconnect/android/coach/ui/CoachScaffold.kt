@@ -138,7 +138,9 @@ fun CoachOsApp(
     val onBottomTab = CoachDest.bottomTabs.any { it.route == current } ||
         current == CoachDest.OVERVIEW.route ||
         current == CoachDest.INBOX.route ||
-        current == CoachDest.ANALYTICS.route
+        current == CoachDest.ANALYTICS.route ||
+        // Decision 30: Sessões is the centre bar action, so its screen keeps the bar.
+        current == CoachDest.SESSIONS.route
 
     val widthDp = LocalConfiguration.current.screenWidthDp
     val compact = widthDp < 600

@@ -41,6 +41,7 @@ class CoachCopyTest {
         val scaffold = source("ui/CoachScaffold.kt")
         assertTrue(scaffold.contains("label = CoachCopy.destLabel(CoachDest.SESSIONS)"))
         assertTrue(scaffold.contains("ZenithBottomBar(items = barItems"))
+        assertTrue(scaffold.contains("current == CoachDest.SESSIONS.route"))
         assertFalse(scaffold.contains("EosPremiumBottomNavigation("))
     }
 
