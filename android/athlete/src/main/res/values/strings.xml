@@ -38,7 +38,7 @@
     <string name="athlete_menu_group_training">Treino</string>
     <string name="athlete_menu_group_people">Pessoas</string>
     <string name="athlete_menu_group_account">Conta</string>
-    <string name="athlete_menu_dashboard">Athlete OS · Ascend</string>
+    <string name="athlete_menu_dashboard">Ascend · Painel</string>
     <string name="athlete_menu_train">Treinar</string>
     <string name="athlete_menu_fight_mode">Fight Mode</string>
     <string name="athlete_menu_feed">Feed</string>
@@ -1064,7 +1064,7 @@ FC: %5$s</string>
     </plurals>
     <string name="athlete_offline_cache">CACHE %1$s</string>
     <string name="athlete_offline_cache_unavailable">CACHE INDISPONÍVEL</string>
-    <string name="athlete_train_title">TRAIN</string>
+    <string name="athlete_train_title">TREINO</string>
     <string name="athlete_train_plan_a11y">Abrir plano de treino</string>
     <string name="athlete_train_selected_sport">Desporto escolhido</string>
     <string name="athlete_train_change_sport_pill">Mudar desporto</string>
@@ -1150,4 +1150,14 @@ FC: %5$s</string>
     <string name="athlete_feed_empty_for_you">Adiciona um desporto ao teu perfil para veres publicações à tua medida.</string>
     <string name="athlete_feed_create">Criar publicação</string>
     <string name="athlete_feed_messages">Mensagens</string>
+    <string name="athlete_train_mode_plan">Plano</string>
+    <string name="athlete_train_mode_free">Livre</string>
+    <string name="athlete_train_mode_programs">Programas</string>
+    <string name="athlete_train_recommended">Recomendado para ti</string>
+    <string name="athlete_train_start">Iniciar treino</string>
+    <string name="athlete_train_other_options">Tens outras opções</string>
+    <string name="athlete_train_option_free">Sessão livre</string>
+    <string name="athlete_train_free_title">Escolhe um desporto para uma sessão livre</string>
+    <string name="athlete_train_programs_body">Os teus programas e planos guiados vivem no Plano de treino.</string>
+    <string name="athlete_train_open_programs">Abrir programas</string>
 </resources>

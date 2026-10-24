@@ -186,48 +186,56 @@ fun ZenithTrainScreen(
         }
     }
 
+    var mode by remember { mutableStateOf(TrainMode.PLAN) }
+    val pick: (SportId) -> Unit = { sport -> selectedSport = sport; identityResolved = true; onSportResolved(sport); start() }
+
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("train_intelligence_hub"),
         contentPadding = PaddingValues(start = ZenithSpec.Gutter - 8.dp, end = ZenithSpec.Gutter - 8.dp, bottom = ZenithPersonaClearance),
         verticalArrangement = Arrangement.spacedBy(ZenithSpec.CardGap),
     ) {
         item { TrainHeader(onFilter = onOpenTrainPlan) }
-        item {
-            SportRow(
-                sportId = selectedSport.value,
-                known = identityResolved,
-                onChange = onOpenSportSelector,
-            )
-        }
-        item {
-            TodayWorkoutCard(
-                title = AthleteCopy.sessionType(recommendation.sessionType).replaceFirstChar { it.titlecase() },
-                intent = AthleteCopy.sessionIntent(recommendation.sessionType, view.score).split(" · ").last(),
-                minutes = recommendation.estimatedDurationMin,
-                sportLabel = AthleteCopy.sport(recommendation.sportId.value),
-                sportIcon = zenithSportIcon(recommendation.sportId.value),
-                description = stringResource(
-                    R.string.athlete_home_session_reason,
-                    AthleteCopy.sport(recommendation.sportId.value),
-                    AthleteCopy.sessionType(recommendation.sessionType),
-                ),
-                onStart = start,
-                onMore = onOpenTrainPlan,
-            )
+        // Zenith 13: Plano / Livre / Programas.
+        item { TrainModeTabs(mode) { mode = it } }
+        when (mode) {
+            TrainMode.PLAN -> {
+                item {
+                    RecommendedHeroCard(
+                        sportId = recommendation.sportId.value,
+                        title = AthleteCopy.sessionType(recommendation.sessionType).replaceFirstChar { it.titlecase() },
+                        minutes = recommendation.estimatedDurationMin,
+                        onStart = start,
+                    )
+                }
+                item { TrainOptionsList(stringResource(R.string.athlete_train_other_options), trainOtherOptions(selectedSport), pick) }
+            }
+            TrainMode.FREE -> {
+                item {
+                    SportRow(
+                        sportId = selectedSport.value,
+                        known = identityResolved,
+                        onChange = onOpenSportSelector,
+                    )
+                }
+                item { TrainOptionsList(stringResource(R.string.athlete_train_free_title), trainOtherOptions(selectedSport, includeSelected = true), pick) }
+            }
+            TrainMode.PROGRAMS -> item { TrainProgramsPanel(onOpen = onOpenTrainPlan) }
         }
         if (startError != null) {
             item {
                 Text(startError, style = ZenithType.Meta, color = Color(0xFFFF6B6B), modifier = Modifier.padding(horizontal = 8.dp).testTag("activity_start_error"))
             }
         }
-        item {
+        if (mode == TrainMode.PLAN) item {
             Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(ZenithSpec.CardGap)) {
                 ReadinessCard(score = view.score, demo = view.isDemo, onOpen = onOpenRecovery, modifier = Modifier.weight(1f).fillMaxHeight())
                 RecoveryCard(score = recoveryScore, demo = isDemo, onOpen = onOpenRecovery, modifier = Modifier.weight(1f).fillMaxHeight())
             }
         }
-        item { ProgressCard(progress) }
-        item { BestSpotCard(gpsOk = gpsOk, onOpenRoutes = onOpenRoutes) }
+        if (mode == TrainMode.PLAN) {
+            item { ProgressCard(progress) }
+            item { BestSpotCard(gpsOk = gpsOk, onOpenRoutes = onOpenRoutes) }
+        }
     }
 }
 
