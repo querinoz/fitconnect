@@ -95,7 +95,7 @@ fun TelemetryScreen() {
 
     AthleteScreenScaffold(
         title = "Telemetry",
-        subtitle = "Primary vitals · trends · devices",
+        subtitle = stringResource(R.string.ath_tel_sub),
         testTag = "athlete_telemetry",
         showTitle = true,
     ) {
@@ -109,7 +109,7 @@ fun TelemetryScreen() {
         if (freshness == TelemetryUiLabel.UNAVAILABLE || freshness == TelemetryUiLabel.OFFLINE) {
             item {
                 com.fitconnect.android.designui.components.EliteEmptyState(
-                    title = "No live vitals",
+                    title = stringResource(R.string.ath_tel_empty),
                     body = "Connect a device or sync DEMO fixtures to populate HR, HRV, and sleep.",
                     actionLabel = "Refresh",
                     onAction = { scope.launch { reload() } },
@@ -202,7 +202,7 @@ fun TelemetryScreen() {
             }
         }
         overview?.takeIf { it.recentWorkouts.isNotEmpty() }?.let { o ->
-            item { Text("Imported workouts", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.ath_tel_imported), style = MaterialTheme.typography.titleMedium) }
             items(o.recentWorkouts, key = { it.id }) { workout ->
                 EliteCard {
                     Text(workout.title, style = MaterialTheme.typography.titleMedium)
@@ -277,7 +277,7 @@ private fun WatchLinkCard(container: AthleteContainer) {
     EliteCard {
         Text("FITCONNECT WATCH", style = MaterialTheme.typography.titleMedium)
         Text("${companion.name} · $transport", style = MaterialTheme.typography.bodyMedium)
-        Text("Battery UNAVAILABLE · HR sensor UNAVAILABLE · GPS UNAVAILABLE", style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.ath_tel_watch_status), style = MaterialTheme.typography.bodySmall)
         Text("Health Connect SDK ${hc.name}", style = MaterialTheme.typography.bodySmall)
         Text(
             "Xiaomi HyperOS ${xiaomi.status.name} — not Wear OS.",
@@ -290,13 +290,13 @@ private fun WatchLinkCard(container: AthleteContainer) {
             style = MaterialTheme.typography.bodySmall,
         )
         EliteButton(
-            label = "PAIR WATCH",
+            label = stringResource(R.string.ath_tel_pair),
             onClick = {
                 context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
             },
         )
         EliteButton(
-            label = "SYNC NOW",
+            label = stringResource(R.string.ath_tel_sync),
             variant = EliteButtonVariant.Secondary,
             onClick = {
                 scope.launch {
@@ -307,14 +307,14 @@ private fun WatchLinkCard(container: AthleteContainer) {
             },
         )
         EliteButton(
-            label = "UNPAIR IN SYSTEM SETTINGS",
+            label = stringResource(R.string.ath_tel_unpair),
             variant = EliteButtonVariant.Ghost,
             onClick = {
                 context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
             },
         )
         EliteButton(
-            label = "DEVICE SETTINGS",
+            label = stringResource(R.string.ath_tel_devset),
             variant = EliteButtonVariant.Ghost,
             onClick = {
                 context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {

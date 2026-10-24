@@ -381,7 +381,8 @@ private fun WearHomePane(
             }
         }
         item {
-            Button(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
+            // Round-safe: a full-width chip near the bottom chord clips on round faces, so keep it at 75%.
+            Button(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth(0.75f)) {
                 Text(copy.more)
             }
         }

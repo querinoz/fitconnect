@@ -11,7 +11,10 @@ Scope: bring the app to the Zenith design (spec section 6), web and Android, ath
 | Coach values-es (321 entries) | Android | 801a9327 | StringResourcesParityTest |
 | 05/07 Sign-in, sign-up | Web | 97f6bcfe | web-mobile-signin-v1, signup-v1 + sbs |
 | 20 Marketplace, 22 Persona | Web | 25bc9bbb | web-mobile-marketplace-v1, persona-v1 + sbs |
-| 26 Ajuda | Web + Android | see git log ("Ajuda") | android-help-v1*, web-mobile-help-v1* + sbs |
+| 26 Ajuda | Web + Android | 65ea88a0 | android-help-v1*, web-mobile-help-v1* + sbs |
+| 22 Persona chat | Android | see git log ("Persona") | android-persona-v1 + sbs |
+| Leftover EN (40 literals) | Android | same commit | resources pt/en/es |
+| Wear round clipping | Wear | same commit | wear-round-v1 / v2 / sbs |
 
 ## Not built, on purpose
 - 08 Role selection: the athlete-first contract (tests/identity/athlete-first) forbids a role choice at sign-up.
@@ -22,11 +25,12 @@ Scope: bring the app to the Zenith design (spec section 6), web and Android, ath
 - Ajuda "Reportar um problema": no reporting backend.
 
 ## Open notes
-- Android Persona (22): feasible (POST /api/persona/chat with Firebase bearer via OkHttpApiClient), not yet built. The local demo account has no token, so it would need an honest "requires a real account" state.
+- Android Persona (22): built; the live reply path is not exercised (demo account only, local API off).
 - The Persona "ONLINE" badge is not verified against a live status.
 - Web sign-in provider buttons sit above the form; whether each provider is configured is unverified.
 - The e2e helper signUpAthlete was updated for the 3-step wizard but not run.
-- Wear round clipping, leftover EN strings and the empty-state audit are still to be checked.
+- Remaining EN: proper nouns, demo seed titles, debug card and 3 templated lines (see matrix).
+- Empty-state audit was a literal scan plus the screens touched, not a full screen-by-screen pass.
 
 ## Checks (latest)
-Web tsc clean; vitest 1222 passed, 11 skipped, 0 failed. Android design-ui, athlete, coach and app unit tests pass; installDebug OK.
+Web tsc clean; full vitest measured 2026-10-25: 1222 passed, 11 skipped, 0 failed (292 files passed, 2 skipped). Android design-ui, athlete, coach and app unit tests pass; installDebug OK.

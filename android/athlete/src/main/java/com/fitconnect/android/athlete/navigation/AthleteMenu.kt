@@ -51,6 +51,7 @@ object AthleteMenu {
         item("devices", AthleteMenuGroup.ACCOUNT, AthleteDest.TELEMETRY, R.string.athlete_menu_devices),
         item("settings", AthleteMenuGroup.ACCOUNT, AthleteDest.SETTINGS, R.string.athlete_menu_settings),
         item("help", AthleteMenuGroup.ACCOUNT, AthleteDest.HELP, R.string.athlete_menu_help),
+        item("persona", AthleteMenuGroup.ACCOUNT, AthleteDest.PERSONA, R.string.athlete_menu_persona),
     )
 
     /** Web athlete menu ids with no Android destination yet. Each needs a reason. */
@@ -65,7 +66,6 @@ object AthleteMenu {
         "inbox" to "No Android inbox yet.",
         "profile-coach" to "The Coach upsell lives in Profile on Android.",
         "privacy" to "Privacy controls live in Settings on Android.",
-        "persona" to "Web persona panel; no Android equivalent yet.",
     )
 
     /** Android menu ids the web menu does not have yet. Each needs a reason. */

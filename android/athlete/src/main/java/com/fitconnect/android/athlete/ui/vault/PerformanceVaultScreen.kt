@@ -1,5 +1,7 @@
 package com.fitconnect.android.athlete.ui.vault
 
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -192,7 +194,7 @@ fun PerformanceVaultScreen() {
             }
             1 -> {
                 if (snap.records.isEmpty()) {
-                    item { Text("No performance records yet.", style = MaterialTheme.typography.bodyLarge) }
+                    item { Text(stringResource(R.string.ath_vault_empty), style = MaterialTheme.typography.bodyLarge) }
                 }
                 snap.records.forEach { record ->
                     item(key = record.kind.name) {

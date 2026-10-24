@@ -42,11 +42,11 @@ fun SportsScreen() {
         val athleteSports = container.sports.athleteFacade.profile(profile.id)
         val selected = focusSport ?: athleteSports.primarySport
         AthleteScreenScaffold(
-            title = "Sports Intelligence",
+            title = stringResource(R.string.ath_sports_title),
             subtitle = "Primary ${engine.profile(athleteSports.primarySport).displayName} · season ${athleteSports.seasonLabel ?: "—"}",
             testTag = "athlete_sports",
         ) {
-            item { Text("Your sports", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.ath_sports_yours), style = MaterialTheme.typography.titleMedium) }
             items(profile.sports) { sportId ->
                 val sport = engine.profile(sportId)
                 EliteCard {
@@ -61,11 +61,11 @@ fun SportsScreen() {
                     }
                 }
             }
-            item { Text("Personal records", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.ath_sports_prs), style = MaterialTheme.typography.titleMedium) }
             items(athleteSports.personalRecords.entries.toList()) { (k, v) ->
                 Text("$k · $v", style = MaterialTheme.typography.bodyMedium)
             }
-            item { Text("Competition calendar", style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.ath_sports_comp), style = MaterialTheme.typography.titleMedium) }
             items(container.sports.athleteFacade.competitionCalendar(profile.id)) { line ->
                 Text(line, style = MaterialTheme.typography.bodyMedium)
             }

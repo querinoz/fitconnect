@@ -90,6 +90,7 @@ enum class AthleteDest(
     DAILY("athlete/daily", "Daily", "D"),
     SETTINGS("athlete/settings", "Settings", "G"),
     HELP("athlete/help", "Help", "?"),
+    PERSONA("athlete/persona", "Persona", "P"),
     /** Legacy vault path — redirects to Ascend progression content. */
     VAULT("athlete/vault", "Achievements", "V"),
     /** Legacy Today path aliases Dashboard. */
@@ -126,6 +127,7 @@ enum class AthleteDest(
             DAILY -> R.string.athlete_dest_daily
             SETTINGS -> R.string.athlete_dest_settings
             HELP -> R.string.athlete_dest_help
+            PERSONA -> R.string.athlete_dest_persona
             VAULT -> R.string.athlete_dest_vault
             HOME -> R.string.athlete_dest_home
         }
@@ -382,5 +384,9 @@ fun AthleteNavHost(
             AthleteDest.HELP.route,
             deepLinks = listOf(navDeepLink { uriPattern = "fitconnect://app/athlete/help" }),
         ) { com.fitconnect.android.designui.help.ZenithHelpScreen() }
+        composable(
+            AthleteDest.PERSONA.route,
+            deepLinks = listOf(navDeepLink { uriPattern = "fitconnect://app/athlete/persona" }),
+        ) { com.fitconnect.android.athlete.ui.persona.PersonaChatScreen() }
     }
 }

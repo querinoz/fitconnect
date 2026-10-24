@@ -1,5 +1,7 @@
 package com.fitconnect.android.athlete.ui.programs
 
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -91,8 +93,8 @@ fun ProgramsScreen() {
 
     AthleteLoad(result, ::reload) { programs ->
         AthleteScreenScaffold(
-            title = "Programs",
-            subtitle = "List · detail · week · enroll · progress",
+            title = stringResource(R.string.ath_prog_title),
+            subtitle = stringResource(R.string.ath_prog_sub),
             testTag = "athlete_programs",
             showTitle = false,
         ) {
@@ -100,9 +102,9 @@ fun ProgramsScreen() {
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "LIBRARY COMMAND",
-                            title = "Programs",
-                            subtitle = "Training library, enrollments, and next workout progression in one command lane.",
+                            sysLabel = stringResource(R.string.ath_prog_sys),
+                            title = stringResource(R.string.ath_prog_title),
+                            subtitle = stringResource(R.string.ath_prog_sub2),
                             badge = {
                                 HexBadge(
                                     text = programs.size.coerceAtMost(99).toString().padStart(2, '0'),
@@ -152,7 +154,7 @@ fun ProgramsScreen() {
             if (programs.isEmpty()) {
                 item {
                     EliteEmptyState(
-                        title = "No programs yet",
+                        title = stringResource(R.string.ath_prog_empty),
                         body = "Enroll from the catalog to track weekly progress and your next workout.",
                         actionLabel = "Refresh",
                         onAction = ::reload,
@@ -174,7 +176,7 @@ fun ProgramsScreen() {
                     Text("Next: ${program.nextWorkoutTitle}", style = MaterialTheme.typography.bodyLarge)
                     if (expanded) {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
-                            Text("Program detail", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.ath_prog_detail), style = MaterialTheme.typography.titleMedium)
                             Text(
                                 "Progress ${program.progressPercent}% · complete when week ${program.totalWeeks} finishes.",
                                 style = MaterialTheme.typography.bodyMedium,

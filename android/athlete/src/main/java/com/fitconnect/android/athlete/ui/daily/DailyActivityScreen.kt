@@ -49,7 +49,7 @@ fun DailyActivityScreen() {
     val missing = steps == null && calories == null && distance == null
 
     AthleteScreenScaffold(
-        title = "Daily activity",
+        title = stringResource(R.string.ath_daily_title),
         subtitle = "Steps · load · recovery · ${DemoPersona.MODE_LABEL}",
         overline = stringResource(R.string.athlete_os_overline_today),
         testTag = "athlete_daily",
@@ -67,7 +67,7 @@ fun DailyActivityScreen() {
                         EliteMetricCard(label = "Steps", value = steps?.toInt()?.toString() ?: "UNAVAILABLE")
                         EliteMetricCard(label = "Calories", value = calories?.toInt()?.toString() ?: "UNAVAILABLE")
                         EliteMetricCard(label = "Distance", value = distance?.let { "%.2f km".format(it / 1000.0) } ?: "UNAVAILABLE")
-                        EliteMetricCard(label = "Active minutes", value = "UNAVAILABLE")
+                        EliteMetricCard(label = stringResource(R.string.ath_daily_active), value = stringResource(R.string.ath_unavailable))
                         EliteMetricCard(label = "Standing", value = "UNAVAILABLE")
                     }
                     Text(

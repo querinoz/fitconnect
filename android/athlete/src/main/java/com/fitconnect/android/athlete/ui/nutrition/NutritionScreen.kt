@@ -1,5 +1,7 @@
 package com.fitconnect.android.athlete.ui.nutrition
 
+import com.fitconnect.android.athlete.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -183,7 +185,7 @@ fun NutritionScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                             EliteSysLabel("TARGETS")
                             when (targetsState) {
-                                "LOADING" -> Text("Loading targets…")
+                                "LOADING" -> Text(stringResource(R.string.ath_nut_loading))
                                 "UNAVAILABLE" -> Text(
                                     "Targets unavailable — no fabricated calories.",
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -191,7 +193,7 @@ fun NutritionScreen(
                                 else -> {
                                     val t = targets
                                     if (t == null) {
-                                        Text("No targets returned.")
+                                        Text(stringResource(R.string.ath_nut_none))
                                     } else {
                                         Text(
                                             buildString {
@@ -258,7 +260,7 @@ fun NutritionScreen(
                                 value = query,
                                 onValueChange = { query = it },
                                 modifier = Modifier.fillMaxWidth().testTag("nutrition_food_query"),
-                                label = { Text("Search food") },
+                                label = { Text(stringResource(R.string.ath_nut_search)) },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                 keyboardActions = KeyboardActions(
@@ -346,7 +348,7 @@ fun NutritionScreen(
                                 )
                                 if (!confirming) {
                                     EliteButton(
-                                        label = "REVIEW LOG",
+                                        label = stringResource(R.string.ath_nut_review),
                                         onClick = { confirming = true },
                                         variant = EliteButtonVariant.Primary,
                                         modifier = Modifier
@@ -360,7 +362,7 @@ fun NutritionScreen(
                                         style = MaterialTheme.typography.bodyMedium,
                                     )
                                     EliteButton(
-                                        label = "CONFIRM LOG",
+                                        label = stringResource(R.string.ath_nut_confirm),
                                         onClick = {
                                             scope.launch {
                                                 when (

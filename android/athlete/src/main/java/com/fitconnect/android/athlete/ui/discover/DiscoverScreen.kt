@@ -210,7 +210,7 @@ fun DiscoverScreen() {
                 EosPremiumCard {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
-                            sysLabel = "ANALYSIS COMMAND",
+                            sysLabel = stringResource(R.string.ath_disc_sys),
                             title = "Analysis + discover",
                             subtitle = if (isLocalDemo) {
                                 "Telemetry samples and marketplace cards stay clearly labeled in local demo mode."
@@ -235,7 +235,7 @@ fun DiscoverScreen() {
             }
             item {
                 EliteSectionHeader(
-                    title = "Performance signals",
+                    title = stringResource(R.string.ath_disc_signals),
                     overline = if (isLocalDemo) AthleteDemoCatalog.MODE_LABEL else "LIVE TELEMETRY",
                 )
             }
@@ -243,7 +243,7 @@ fun DiscoverScreen() {
                 analysisLoading -> {
                     item {
                         EliteCard(modifier = Modifier.testTag("analysis_charts_loading")) {
-                            Text("Loading telemetry…", style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.ath_disc_loading), style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }
@@ -329,7 +329,7 @@ fun DiscoverScreen() {
                 }
             }
             item {
-                EliteSectionHeader(title = "Coach marketplace", overline = "DISCOVER")
+                EliteSectionHeader(title = stringResource(R.string.ath_disc_market), overline = "DISCOVER")
             }
             item {
                 val route = container.geo.routes.all().firstOrNull()
@@ -370,7 +370,7 @@ fun DiscoverScreen() {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     EliteSwitch(checked = verifiedOnly, onCheckedChange = { verifiedOnly = it })
-                    Text("Verified only", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.ath_disc_verified), style = MaterialTheme.typography.bodyLarge)
                 }
                 statusMessage?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
@@ -479,9 +479,9 @@ fun DiscoverScreen() {
             if (filtered.isEmpty()) {
                 item {
                     EliteEmptyState(
-                        title = "No coaches match",
+                        title = stringResource(R.string.ath_disc_nomatch),
                         body = "Clear filters or widen specialty, city, or language to see more coaches.",
-                        actionLabel = "Reset filters",
+                        actionLabel = stringResource(R.string.ath_disc_reset),
                         onAction = {
                             specialty = ""
                             language = ""
@@ -536,10 +536,10 @@ fun DiscoverScreen() {
             lastBookingId?.let { id ->
                 item {
                     EliteCard {
-                        Text("Last booking", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.ath_disc_last), style = MaterialTheme.typography.titleMedium)
                         Text(id, style = MaterialTheme.typography.bodyMedium)
                         EliteButton(
-                            label = "Cancel booking",
+                            label = stringResource(R.string.ath_disc_cancel),
                             variant = EliteButtonVariant.Ghost,
                             onClick = {
                                 scope.launch {
@@ -619,7 +619,7 @@ private fun CoachProfileCard(
             style = MaterialTheme.typography.bodyMedium,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
-            EliteButton(label = "Book intro", enabled = coach.available && !messageSending, onClick = onBook)
+            EliteButton(label = stringResource(R.string.ath_disc_book), enabled = coach.available && !messageSending, onClick = onBook)
             EliteButton(
                 label = if (messageSending) "Sending…" else "Message",
                 variant = EliteButtonVariant.Secondary,
@@ -643,13 +643,13 @@ private fun BookingSheet(
 ) {
     EliteCard(modifier = Modifier.testTag("booking_sheet")) {
         Text("Book intro · ${draft.coach.name}", style = MaterialTheme.typography.titleLarge)
-        Text("Select day", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.ath_disc_day), style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
             listOf(1 to "Tomorrow", 2 to "+2d", 3 to "+3d").forEach { (offset, label) ->
                 EliteChip(label = label, onClick = { onDay(offset) })
             }
         }
-        Text("Select time", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.ath_disc_time), style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
             listOf(9, 10, 14, 18).forEach { hour ->
                 EliteChip(label = "%02d:00".format(hour), onClick = { onHour(hour) })
@@ -661,7 +661,7 @@ private fun BookingSheet(
         )
         com.fitconnect.android.designui.components.EliteFlowRow {
             EliteButton(
-                label = "Confirm booking",
+                label = stringResource(R.string.ath_disc_confirm),
                 onClick = onConfirm,
                 loading = submitting,
                 enabled = !submitting,
@@ -715,7 +715,7 @@ private fun LocalMapPreview(
             EliteEmptyState(
                 title = copy.title,
                 body = copy.body,
-                actionLabel = "Retry search",
+                actionLabel = stringResource(R.string.ath_disc_retry),
                 onAction = onRetry,
                 modifier = Modifier
                     .fillMaxWidth()
