@@ -1,0 +1,118 @@
+/* Canonical CSS mapping for the FitConnect Zenith spec.
+   Merge these values into the current app token source; do not create duplicate token systems. */
+:root {
+  color-scheme: dark;
+  --zenith-floor: #070B14;
+  --zenith-surface-0: #090F19;
+  --zenith-surface-1: #0D1522;
+  --zenith-surface-2: #111A27;
+  --zenith-surface-3: #172234;
+  --zenith-surface-input: #0A1320;
+  --zenith-border-subtle: #1A293B;
+  --zenith-border: #26384D;
+  --zenith-border-strong: #3A5069;
+  --zenith-text: #F4F7FB;
+  --zenith-text-secondary: #B5C0D0;
+  --zenith-text-muted: #8593A8;
+  --zenith-text-disabled: #59667A;
+  --zenith-voltline: #C8FF00;
+  --zenith-voltline-hover: #D7FF4A;
+  --zenith-voltline-pressed: #A9D900;
+  --zenith-voltline-tint: #C8FF0018;
+  --zenith-iris: #6C63FF;
+  --zenith-iris-tint: #6C63FF1A;
+  --zenith-telemetry: #3CD7FF;
+  --zenith-telemetry-tint: #3CD7FF1A;
+  --zenith-success: #43D9A3;
+  --zenith-warning: #FFC857;
+  --zenith-danger: #FF647C;
+  --zenith-overlay: #02050BCC;
+
+  --zenith-space-1: 4px;
+  --zenith-space-1-5: 6px;
+  --zenith-space-2: 8px;
+  --zenith-space-3: 12px;
+  --zenith-space-4: 16px;
+  --zenith-space-5: 20px;
+  --zenith-space-6: 24px;
+  --zenith-space-8: 32px;
+  --zenith-space-10: 40px;
+  --zenith-space-12: 48px;
+  --zenith-space-16: 64px;
+
+  --zenith-radius-xs: 6px;
+  --zenith-radius-sm: 8px;
+  --zenith-radius-md: 12px;
+  --zenith-radius-lg: 16px;
+  --zenith-radius-xl: 20px;
+  --zenith-radius-2xl: 24px;
+  --zenith-radius-pill: 999px;
+
+  --zenith-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --zenith-shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.24);
+  --zenith-shadow-voltline: 0 0 18px rgba(200, 255, 0, 0.14);
+  --zenith-focus-ring: 0 0 0 2px #070B14, 0 0 0 4px #C8FF00;
+
+  --zenith-motion-instant: 80ms;
+  --zenith-motion-fast: 120ms;
+  --zenith-motion-standard: 180ms;
+  --zenith-motion-emphasized: 240ms;
+  --zenith-motion-sheet: 280ms;
+  --zenith-motion-complex: 320ms;
+  --zenith-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --zenith-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --zenith-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --zenith-mobile-inset: 20px;
+  --zenith-control-target: 44px;
+  --zenith-primary-button-height: 52px;
+  --zenith-input-height: 52px;
+  --zenith-content-max-width: 1200px;
+}
+
+html { background: var(--zenith-floor); }
+body {
+  background: var(--zenith-floor);
+  color: var(--zenith-text);
+  /* Preserve the established project font if already configured. */
+  font-family: var(--font-sans, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+:where(button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: none;
+  box-shadow: var(--zenith-focus-ring);
+}
+
+.zenith-primary-button {
+  min-height: var(--zenith-primary-button-height);
+  border: 1px solid transparent;
+  border-radius: var(--zenith-radius-pill);
+  background: var(--zenith-voltline);
+  color: var(--zenith-floor);
+  font-weight: 700;
+  transition: background-color var(--zenith-motion-fast) var(--zenith-ease-standard),
+              transform var(--zenith-motion-instant) var(--zenith-ease-standard),
+              box-shadow var(--zenith-motion-fast) var(--zenith-ease-standard);
+}
+.zenith-primary-button:hover { background: var(--zenith-voltline-hover); }
+.zenith-primary-button:active { background: var(--zenith-voltline-pressed); transform: scale(0.98); }
+.zenith-primary-button:disabled { cursor: not-allowed; opacity: 0.48; transform: none; }
+
+.zenith-surface {
+  border: 1px solid var(--zenith-border);
+  border-radius: var(--zenith-radius-lg);
+  background: var(--zenith-surface-2);
+  box-shadow: var(--zenith-shadow-card);
+}
+
+@media (max-width: 359px) {
+  :root { --zenith-mobile-inset: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

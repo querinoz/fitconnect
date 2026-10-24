@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "FitConnect Zenith Design Tokens",
+  "version": "1.0.0",
+  "units": "CSS pixels unless specified",
+  "colors": {
+    "floor": "#070B14",
+    "surface": { "0": "#090F19", "1": "#0D1522", "2": "#111A27", "3": "#172234", "input": "#0A1320" },
+    "border": { "subtle": "#1A293B", "default": "#26384D", "strong": "#3A5069" },
+    "text": { "primary": "#F4F7FB", "secondary": "#B5C0D0", "muted": "#8593A8", "disabled": "#59667A" },
+    "voltline": { "default": "#C8FF00", "hover": "#D7FF4A", "pressed": "#A9D900", "tint": "#C8FF0018" },
+    "iris": { "default": "#6C63FF", "tint": "#6C63FF1A" },
+    "telemetry": { "default": "#3CD7FF", "tint": "#3CD7FF1A" },
+    "status": { "success": "#43D9A3", "warning": "#FFC857", "danger": "#FF647C" },
+    "overlay": "#02050BCC"
+  },
+  "spacing": { "0": 0, "1": 4, "1_5": 6, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "10": 40, "12": 48, "16": 64 },
+  "radius": { "xs": 6, "sm": 8, "md": 12, "lg": 16, "xl": 20, "2xl": 24, "pill": 999 },
+  "typography": {
+    "display": { "fontSize": 32, "lineHeight": 38, "fontWeight": 700 },
+    "h1": { "fontSize": 28, "lineHeight": 34, "fontWeight": 700 },
+    "h2": { "fontSize": 22, "lineHeight": 28, "fontWeight": 700 },
+    "h3": { "fontSize": 18, "lineHeight": 24, "fontWeight": 650 },
+    "titleSm": { "fontSize": 16, "lineHeight": 22, "fontWeight": 600 },
+    "body": { "fontSize": 15, "lineHeight": 22, "fontWeight": 400 },
+    "bodySm": { "fontSize": 13, "lineHeight": 18, "fontWeight": 400 },
+    "label": { "fontSize": 12, "lineHeight": 16, "fontWeight": 600 },
+    "caption": { "fontSize": 11, "lineHeight": 15, "fontWeight": 400 },
+    "metric": { "fontSizeMin": 28, "fontSizeMax": 36, "lineHeight": 1, "fontWeight": 700 }
+  },
+  "dimensions": {
+    "mobilePageInset": 20,
+    "compactMobilePageInset": 16,
+    "sectionGap": 24,
+    "relatedItemGapMin": 8,
+    "contentGroupGapMin": 16,
+    "cardPadding": 16,
+    "heroCardPadding": 20,
+    "primaryButtonHeight": 52,
+    "secondaryButtonHeight": 48,
+    "compactButtonHeight": 40,
+    "inputHeight": 52,
+    "chipHeight": 34,
+    "minTouchTarget": 44,
+    "bottomNavHeight": 68,
+    "trainButtonDiameter": 56,
+    "desktopContentMaxWidth": 1200
+  },
+  "shadows": {
+    "card": "0 8px 24px rgba(0,0,0,0.18)",
+    "elevated": "0 12px 32px rgba(0,0,0,0.24)",
+    "voltlineHalo": "0 0 18px rgba(200,255,0,0.14)",
+    "focus": "0 0 0 2px #070B14, 0 0 0 4px #C8FF00"
+  },
+  "motion": {
+    "instantMs": 80,
+    "fastMs": 120,
+    "standardMs": 180,
+    "emphasizedMs": 240,
+    "sheetMs": 280,
+    "complexMs": 320,
+    "standardEasing": "cubic-bezier(0.2, 0, 0, 1)",
+    "enterEasing": "cubic-bezier(0, 0, 0.2, 1)",
+    "exitEasing": "cubic-bezier(0.4, 0, 1, 1)",
+    "buttonPressScale": 0.98,
+    "contentTranslateYMinPx": 4,
+    "contentTranslateYMaxPx": 8,
+    "respectReducedMotion": true
+  },
+  "breakpoints": { "compactMobileMax": 359, "mobileMax": 599, "largeMobileTabletMax": 839, "tabletMax": 1099, "desktopMin": 1100 },
+  "navigation": ["Feed", "Mapa", "TRAIN", "Ascend", "Perfil"],
+  "productRules": {
+    "noFakeMetrics": true,
+    "noDemoMapFallback": true,
+    "singleEmailPasswordLogin": true,
+    "roleSwitchRequiresEntitlement": true,
+    "externalIntegrationStatusMustBeReal": true,
+    "primaryActionColor": "voltline"
+  }
+}

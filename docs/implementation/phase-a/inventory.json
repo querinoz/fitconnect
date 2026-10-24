@@ -1,0 +1,6644 @@
+{
+ "web": [
+  {
+   "route": "/achievements",
+   "file": "apps/web/app/(app)/achievements/page.tsx",
+   "lines": 13,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/ascend",
+   "file": "apps/web/app/(app)/ascend/page.tsx",
+   "lines": 16,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/coach/athletes/[id]",
+   "file": "apps/web/app/(app)/coach/athletes/[id]/page.tsx",
+   "lines": 265,
+   "client": true,
+   "onClick": 0,
+   "links": 4,
+   "forms": 0,
+   "imports": 25,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": true
+  },
+  {
+   "route": "/coach/athletes/[id]/plan",
+   "file": "apps/web/app/(app)/coach/athletes/[id]/plan/page.tsx",
+   "lines": 54,
+   "client": true,
+   "onClick": 0,
+   "links": 1,
+   "forms": 0,
+   "imports": 9,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/coach/dashboard",
+   "file": "apps/web/app/(app)/coach/dashboard/page.tsx",
+   "lines": 139,
+   "client": true,
+   "onClick": 2,
+   "links": 0,
+   "forms": 0,
+   "imports": 16,
+   "auth": false,
+   "methods": "",
+   "loading": true,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/coach/earnings",
+   "file": "apps/web/app/(app)/coach/earnings/page.tsx",
+   "lines": 20,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/coach/inbox",
+   "file": "apps/web/app/(app)/coach/inbox/page.tsx",
+   "lines": 48,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 8,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/coach/profile",
+   "file": "apps/web/app/(app)/coach/profile/page.tsx",
+   "lines": 71,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 9,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/coach/roster",
+   "file": "apps/web/app/(app)/coach/roster/page.tsx",
+   "lines": 64,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 10,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/coach/sessions",
+   "file": "apps/web/app/(app)/coach/sessions/page.tsx",
+   "lines": 50,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 9,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/coaches",
+   "file": "apps/web/app/(app)/coaches/page.tsx",
+   "lines": 111,
+   "client": true,
+   "onClick": 0,
+   "links": 2,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/dashboard",
+   "file": "apps/web/app/(app)/dashboard/page.tsx",
+   "lines": 408,
+   "client": true,
+   "onClick": 2,
+   "links": 2,
+   "forms": 1,
+   "imports": 35,
+   "auth": false,
+   "methods": "",
+   "loading": true,
+   "error": false,
+   "i18n": true
+  },
+  {
+   "route": "/feed",
+   "file": "apps/web/app/(app)/feed/page.tsx",
+   "lines": 97,
+   "client": true,
+   "onClick": 1,
+   "links": 3,
+   "forms": 0,
+   "imports": 13,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": true
+  },
+  {
+   "route": "/inbox",
+   "file": "apps/web/app/(app)/inbox/page.tsx",
+   "lines": 22,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/insights",
+   "file": "apps/web/app/(app)/insights/page.tsx",
+   "lines": 13,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": true,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/map",
+   "file": "apps/web/app/(app)/map/page.tsx",
+   "lines": 28,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/martial-arts",
+   "file": "apps/web/app/(app)/martial-arts/page.tsx",
+   "lines": 15,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/my-coach",
+   "file": "apps/web/app/(app)/my-coach/page.tsx",
+   "lines": 30,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/notifications",
+   "file": "apps/web/app/(app)/notifications/page.tsx",
+   "lines": 152,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": true
+  },
+  {
+   "route": "/nutrition/grocery",
+   "file": "apps/web/app/(app)/nutrition/grocery/page.tsx",
+   "lines": 15,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/nutrition/meals",
+   "file": "apps/web/app/(app)/nutrition/meals/page.tsx",
+   "lines": 15,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/nutrition",
+   "file": "apps/web/app/(app)/nutrition/page.tsx",
+   "lines": 15,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/nutrition/recipes",
+   "file": "apps/web/app/(app)/nutrition/recipes/page.tsx",
+   "lines": 13,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/profile/coach",
+   "file": "apps/web/app/(app)/profile/coach/page.tsx",
+   "lines": 218,
+   "client": true,
+   "onClick": 2,
+   "links": 1,
+   "forms": 0,
+   "imports": 11,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": true
+  },
+  {
+   "route": "/profile",
+   "file": "apps/web/app/(app)/profile/page.tsx",
+   "lines": 54,
+   "client": true,
+   "onClick": 0,
+   "links": 2,
+   "forms": 0,
+   "imports": 10,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/recovery",
+   "file": "apps/web/app/(app)/recovery/page.tsx",
+   "lines": 15,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/sessions",
+   "file": "apps/web/app/(app)/sessions/page.tsx",
+   "lines": 30,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 7,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/sessions/[id]/room",
+   "file": "apps/web/app/(app)/sessions/[id]/room/page.tsx",
+   "lines": 121,
+   "client": true,
+   "onClick": 0,
+   "links": 1,
+   "forms": 0,
+   "imports": 9,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/settings/appearance",
+   "file": "apps/web/app/(app)/settings/appearance/page.tsx",
+   "lines": 47,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/settings",
+   "file": "apps/web/app/(app)/settings/page.tsx",
+   "lines": 7,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 1,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/settings/privacy",
+   "file": "apps/web/app/(app)/settings/privacy/page.tsx",
+   "lines": 64,
+   "client": true,
+   "onClick": 1,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/settings/wearables",
+   "file": "apps/web/app/(app)/settings/wearables/page.tsx",
+   "lines": 203,
+   "client": true,
+   "onClick": 1,
+   "links": 3,
+   "forms": 0,
+   "imports": 12,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/train",
+   "file": "apps/web/app/(app)/train/page.tsx",
+   "lines": 15,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/community",
+   "file": "apps/web/app/(marketing)/community/page.tsx",
+   "lines": 219,
+   "client": true,
+   "onClick": 4,
+   "links": 0,
+   "forms": 0,
+   "imports": 12,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/discover",
+   "file": "apps/web/app/(marketing)/discover/page.tsx",
+   "lines": 504,
+   "client": true,
+   "onClick": 14,
+   "links": 1,
+   "forms": 0,
+   "imports": 13,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": true
+  },
+  {
+   "route": "/investors",
+   "file": "apps/web/app/(marketing)/investors/page.tsx",
+   "lines": 114,
+   "client": true,
+   "onClick": 0,
+   "links": 4,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/ios",
+   "file": "apps/web/app/(marketing)/ios/page.tsx",
+   "lines": 40,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/methodology",
+   "file": "apps/web/app/(marketing)/methodology/page.tsx",
+   "lines": 12,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 1,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/mobile",
+   "file": "apps/web/app/(marketing)/mobile/page.tsx",
+   "lines": 12,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/onboarding/athlete",
+   "file": "apps/web/app/(marketing)/onboarding/athlete/page.tsx",
+   "lines": 281,
+   "client": true,
+   "onClick": 4,
+   "links": 2,
+   "forms": 0,
+   "imports": 12,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/onboarding/coach",
+   "file": "apps/web/app/(marketing)/onboarding/coach/page.tsx",
+   "lines": 286,
+   "client": true,
+   "onClick": 2,
+   "links": 0,
+   "forms": 0,
+   "imports": 9,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/pricing",
+   "file": "apps/web/app/(marketing)/pricing/page.tsx",
+   "lines": 258,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 15,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/privacy",
+   "file": "apps/web/app/(marketing)/privacy/page.tsx",
+   "lines": 65,
+   "client": false,
+   "onClick": 0,
+   "links": 1,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/programs",
+   "file": "apps/web/app/(marketing)/programs/page.tsx",
+   "lines": 257,
+   "client": true,
+   "onClick": 3,
+   "links": 3,
+   "forms": 0,
+   "imports": 10,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/programs/[id]",
+   "file": "apps/web/app/(marketing)/programs/[id]/page.tsx",
+   "lines": 219,
+   "client": true,
+   "onClick": 1,
+   "links": 2,
+   "forms": 0,
+   "imports": 9,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/signin",
+   "file": "apps/web/app/(marketing)/signin/page.tsx",
+   "lines": 21,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/signup",
+   "file": "apps/web/app/(marketing)/signup/page.tsx",
+   "lines": 10,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 1,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/terms",
+   "file": "apps/web/app/(marketing)/terms/page.tsx",
+   "lines": 29,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/trainer",
+   "file": "apps/web/app/(marketing)/trainer/page.tsx",
+   "lines": 12,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 1,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/trainer/[id]",
+   "file": "apps/web/app/(marketing)/trainer/[id]/page.tsx",
+   "lines": 458,
+   "client": false,
+   "onClick": 0,
+   "links": 2,
+   "forms": 0,
+   "imports": 11,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/@modal/(.)pricing",
+   "file": "apps/web/app/@modal/(.)pricing/page.tsx",
+   "lines": 13,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/@modal/(.)signin",
+   "file": "apps/web/app/@modal/(.)signin/page.tsx",
+   "lines": 13,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/@modal/(.)signup",
+   "file": "apps/web/app/@modal/(.)signup/page.tsx",
+   "lines": 15,
+   "client": true,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/@modal/(.)trainer/[id]",
+   "file": "apps/web/app/@modal/(.)trainer/[id]/page.tsx",
+   "lines": 21,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/admin/analytics",
+   "file": "apps/web/app/admin/analytics/page.tsx",
+   "lines": 46,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/admin/athletes",
+   "file": "apps/web/app/admin/athletes/page.tsx",
+   "lines": 53,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/admin/coach-verification",
+   "file": "apps/web/app/admin/coach-verification/page.tsx",
+   "lines": 85,
+   "client": true,
+   "onClick": 3,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/admin",
+   "file": "apps/web/app/admin/page.tsx",
+   "lines": 72,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 8,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": true,
+   "i18n": false
+  },
+  {
+   "route": "/admin/payments",
+   "file": "apps/web/app/admin/payments/page.tsx",
+   "lines": 58,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/app/mobile",
+   "file": "apps/web/app/app/mobile/page.tsx",
+   "lines": 12,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/brand",
+   "file": "apps/web/app/brand/page.tsx",
+   "lines": 247,
+   "client": true,
+   "onClick": 3,
+   "links": 1,
+   "forms": 0,
+   "imports": 5,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/landing/[lang]",
+   "file": "apps/web/app/landing/[lang]/page.tsx",
+   "lines": 33,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/",
+   "file": "apps/web/app/page.tsx",
+   "lines": 12,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": true,
+   "i18n": false
+  }
+ ],
+ "api": [
+  {
+   "route": "/ios/install",
+   "file": "apps/web/app/(marketing)/ios/install/route.ts",
+   "lines": 28,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/health",
+   "file": "apps/web/app/api/health/route.ts",
+   "lines": 10,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/persona/chat",
+   "file": "apps/web/app/api/persona/chat/route.ts",
+   "lines": 52,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/persona/voice",
+   "file": "apps/web/app/api/persona/voice/route.ts",
+   "lines": 31,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/stripe/checkout",
+   "file": "apps/web/app/api/stripe/checkout/route.ts",
+   "lines": 53,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/stripe/connect",
+   "file": "apps/web/app/api/stripe/connect/route.ts",
+   "lines": 38,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/stripe/portal",
+   "file": "apps/web/app/api/stripe/portal/route.ts",
+   "lines": 27,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/stripe/status",
+   "file": "apps/web/app/api/stripe/status/route.ts",
+   "lines": 43,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/stripe/subscribe",
+   "file": "apps/web/app/api/stripe/subscribe/route.ts",
+   "lines": 45,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/stripe/webhook",
+   "file": "apps/web/app/api/stripe/webhook/route.ts",
+   "lines": 67,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/trpc/[trpc]",
+   "file": "apps/web/app/api/trpc/[trpc]/route.ts",
+   "lines": 26,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/trpc-playground",
+   "file": "apps/web/app/api/trpc-playground/route.ts",
+   "lines": 17,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/account/delete",
+   "file": "apps/web/app/api/v1/account/delete/route.ts",
+   "lines": 58,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 8,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/ai/chat",
+   "file": "apps/web/app/api/v1/ai/chat/route.ts",
+   "lines": 31,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/ai/readiness",
+   "file": "apps/web/app/api/v1/ai/readiness/route.ts",
+   "lines": 58,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/ai/route-agent",
+   "file": "apps/web/app/api/v1/ai/route-agent/route.ts",
+   "lines": 27,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/ascend/progression",
+   "file": "apps/web/app/api/v1/ascend/progression/route.ts",
+   "lines": 93,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,PATCH,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/athletes/body-metrics",
+   "file": "apps/web/app/api/v1/athletes/body-metrics/route.ts",
+   "lines": 44,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "GET,PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/athletes/programs",
+   "file": "apps/web/app/api/v1/athletes/programs/route.ts",
+   "lines": 65,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/athletes/tasks/toggle",
+   "file": "apps/web/app/api/v1/athletes/tasks/toggle/route.ts",
+   "lines": 21,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/athletes/[athleteId]/readiness",
+   "file": "apps/web/app/api/v1/athletes/[athleteId]/readiness/route.ts",
+   "lines": 19,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/auth/config",
+   "file": "apps/web/app/api/v1/auth/config/route.ts",
+   "lines": 22,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/bookings",
+   "file": "apps/web/app/api/v1/bookings/route.ts",
+   "lines": 110,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coach/activation",
+   "file": "apps/web/app/api/v1/coach/activation/route.ts",
+   "lines": 116,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coach/athlete-today",
+   "file": "apps/web/app/api/v1/coach/athlete-today/route.ts",
+   "lines": 91,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 8,
+   "auth": true,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coach/roster",
+   "file": "apps/web/app/api/v1/coach/roster/route.ts",
+   "lines": 113,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coaches/athletes/[id]",
+   "file": "apps/web/app/api/v1/coaches/athletes/[id]/route.ts",
+   "lines": 28,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coaches/bookings",
+   "file": "apps/web/app/api/v1/coaches/bookings/route.ts",
+   "lines": 62,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": false,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coaches/discover",
+   "file": "apps/web/app/api/v1/coaches/discover/route.ts",
+   "lines": 12,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": true,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coaches/earnings",
+   "file": "apps/web/app/api/v1/coaches/earnings/route.ts",
+   "lines": 15,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coaches/favorites",
+   "file": "apps/web/app/api/v1/coaches/favorites/route.ts",
+   "lines": 15,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coaches/programs",
+   "file": "apps/web/app/api/v1/coaches/programs/route.ts",
+   "lines": 49,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coaches/roster",
+   "file": "apps/web/app/api/v1/coaches/roster/route.ts",
+   "lines": 11,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/coaches/settings",
+   "file": "apps/web/app/api/v1/coaches/settings/route.ts",
+   "lines": 18,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/community/posts",
+   "file": "apps/web/app/api/v1/community/posts/route.ts",
+   "lines": 101,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 9,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/community/posts/[id]/comments",
+   "file": "apps/web/app/api/v1/community/posts/[id]/comments/route.ts",
+   "lines": 90,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET,POST,DELETE",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/community/posts/[id]/reactions",
+   "file": "apps/web/app/api/v1/community/posts/[id]/reactions/route.ts",
+   "lines": 88,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,POST,DELETE",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/community/posts/[id]/report",
+   "file": "apps/web/app/api/v1/community/posts/[id]/report/route.ts",
+   "lines": 29,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/context",
+   "file": "apps/web/app/api/v1/context/route.ts",
+   "lines": 49,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": true,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/devices/status",
+   "file": "apps/web/app/api/v1/devices/status/route.ts",
+   "lines": 107,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/events",
+   "file": "apps/web/app/api/v1/events/route.ts",
+   "lines": 81,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/firebase/public-config",
+   "file": "apps/web/app/api/v1/firebase/public-config/route.ts",
+   "lines": 15,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/geo",
+   "file": "apps/web/app/api/v1/geo/route.ts",
+   "lines": 77,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/identity/active-mode",
+   "file": "apps/web/app/api/v1/identity/active-mode/route.ts",
+   "lines": 59,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/identity/me",
+   "file": "apps/web/app/api/v1/identity/me/route.ts",
+   "lines": 72,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/identity/onboarding",
+   "file": "apps/web/app/api/v1/identity/onboarding/route.ts",
+   "lines": 69,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET,PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/identity/profile",
+   "file": "apps/web/app/api/v1/identity/profile/route.ts",
+   "lines": 129,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,POST,PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/identity/role",
+   "file": "apps/web/app/api/v1/identity/role/route.ts",
+   "lines": 75,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/identity/session",
+   "file": "apps/web/app/api/v1/identity/session/route.ts",
+   "lines": 43,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 7,
+   "auth": false,
+   "methods": "POST,DELETE",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/ingestion/webhook",
+   "file": "apps/web/app/api/v1/ingestion/webhook/route.ts",
+   "lines": 54,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/status",
+   "file": "apps/web/app/api/v1/integrations/status/route.ts",
+   "lines": 121,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 10,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/strava/activity",
+   "file": "apps/web/app/api/v1/integrations/strava/activity/route.ts",
+   "lines": 69,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/strava/callback",
+   "file": "apps/web/app/api/v1/integrations/strava/callback/route.ts",
+   "lines": 100,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/strava/coach",
+   "file": "apps/web/app/api/v1/integrations/strava/coach/route.ts",
+   "lines": 17,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/strava/connect",
+   "file": "apps/web/app/api/v1/integrations/strava/connect/route.ts",
+   "lines": 40,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 7,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/strava/disconnect",
+   "file": "apps/web/app/api/v1/integrations/strava/disconnect/route.ts",
+   "lines": 48,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 7,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/strava/endpoints",
+   "file": "apps/web/app/api/v1/integrations/strava/endpoints/route.ts",
+   "lines": 18,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/strava/sync",
+   "file": "apps/web/app/api/v1/integrations/strava/sync/route.ts",
+   "lines": 85,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/strava/v3/[...path]",
+   "file": "apps/web/app/api/v1/integrations/strava/v3/[...path]/route.ts",
+   "lines": 14,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 1,
+   "auth": false,
+   "methods": "",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/integrations/strava/webhook",
+   "file": "apps/web/app/api/v1/integrations/strava/webhook/route.ts",
+   "lines": 137,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/jobs/strava-sync",
+   "file": "apps/web/app/api/v1/jobs/strava-sync/route.ts",
+   "lines": 76,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/leads",
+   "file": "apps/web/app/api/v1/leads/route.ts",
+   "lines": 20,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/martial-arts/calibration",
+   "file": "apps/web/app/api/v1/martial-arts/calibration/route.ts",
+   "lines": 39,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": true,
+   "methods": "GET,PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/martial-arts/competitions",
+   "file": "apps/web/app/api/v1/martial-arts/competitions/route.ts",
+   "lines": 65,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/martial-arts/profile",
+   "file": "apps/web/app/api/v1/martial-arts/profile/route.ts",
+   "lines": 38,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET,PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/martial-arts",
+   "file": "apps/web/app/api/v1/martial-arts/route.ts",
+   "lines": 32,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 2,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/martial-arts/sessions",
+   "file": "apps/web/app/api/v1/martial-arts/sessions/route.ts",
+   "lines": 51,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/martial-arts/sessions/[id]/events",
+   "file": "apps/web/app/api/v1/martial-arts/sessions/[id]/events/route.ts",
+   "lines": 59,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/martial-arts/sessions/[id]/measurements",
+   "file": "apps/web/app/api/v1/martial-arts/sessions/[id]/measurements/route.ts",
+   "lines": 38,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/mcp",
+   "file": "apps/web/app/api/v1/mcp/route.ts",
+   "lines": 70,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/messages",
+   "file": "apps/web/app/api/v1/messages/route.ts",
+   "lines": 125,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 7,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/network",
+   "file": "apps/web/app/api/v1/network/route.ts",
+   "lines": 101,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/notifications",
+   "file": "apps/web/app/api/v1/notifications/route.ts",
+   "lines": 75,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,POST,PUT,PATCH",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/nutrition/foods",
+   "file": "apps/web/app/api/v1/nutrition/foods/route.ts",
+   "lines": 42,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": true,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/nutrition/log",
+   "file": "apps/web/app/api/v1/nutrition/log/route.ts",
+   "lines": 80,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/nutrition/meal-swap",
+   "file": "apps/web/app/api/v1/nutrition/meal-swap/route.ts",
+   "lines": 103,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/nutrition/profile",
+   "file": "apps/web/app/api/v1/nutrition/profile/route.ts",
+   "lines": 63,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET,PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/nutrition/targets",
+   "file": "apps/web/app/api/v1/nutrition/targets/route.ts",
+   "lines": 194,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 10,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/push/register",
+   "file": "apps/web/app/api/v1/push/register/route.ts",
+   "lines": 35,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/readiness/compute",
+   "file": "apps/web/app/api/v1/readiness/compute/route.ts",
+   "lines": 49,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/readiness",
+   "file": "apps/web/app/api/v1/readiness/route.ts",
+   "lines": 66,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/realtime/bridge",
+   "file": "apps/web/app/api/v1/realtime/bridge/route.ts",
+   "lines": 62,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/sessions",
+   "file": "apps/web/app/api/v1/sessions/route.ts",
+   "lines": 39,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/sessions/[id]/feedback",
+   "file": "apps/web/app/api/v1/sessions/[id]/feedback/route.ts",
+   "lines": 45,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": false,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/sessions/[id]",
+   "file": "apps/web/app/api/v1/sessions/[id]/route.ts",
+   "lines": 102,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "PATCH,PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/sports/identity",
+   "file": "apps/web/app/api/v1/sports/identity/route.ts",
+   "lines": 87,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,PUT",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/spots/conditions",
+   "file": "apps/web/app/api/v1/spots/conditions/route.ts",
+   "lines": 56,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": true,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/spots",
+   "file": "apps/web/app/api/v1/spots/route.ts",
+   "lines": 120,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/squads/challenges/[id]",
+   "file": "apps/web/app/api/v1/squads/challenges/[id]/route.ts",
+   "lines": 81,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 5,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/telemetry",
+   "file": "apps/web/app/api/v1/telemetry/route.ts",
+   "lines": 36,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/training/completions",
+   "file": "apps/web/app/api/v1/training/completions/route.ts",
+   "lines": 85,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/training/today",
+   "file": "apps/web/app/api/v1/training/today/route.ts",
+   "lines": 121,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 12,
+   "auth": true,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/video/token",
+   "file": "apps/web/app/api/v1/video/token/route.ts",
+   "lines": 45,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 4,
+   "auth": true,
+   "methods": "POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/api/v1/workout-sessions",
+   "file": "apps/web/app/api/v1/workout-sessions/route.ts",
+   "lines": 105,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": true,
+   "methods": "GET,POST",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/auth/callback",
+   "file": "apps/web/app/auth/callback/route.ts",
+   "lines": 10,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 1,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/zenith/scene/[file]",
+   "file": "apps/web/app/zenith/scene/[file]/route.ts",
+   "lines": 56,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 3,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  },
+  {
+   "route": "/zenith/screen/[lang]/[file]",
+   "file": "apps/web/app/zenith/screen/[lang]/[file]/route.ts",
+   "lines": 38,
+   "client": false,
+   "onClick": 0,
+   "links": 0,
+   "forms": 0,
+   "imports": 6,
+   "auth": false,
+   "methods": "GET",
+   "loading": false,
+   "error": false,
+   "i18n": false
+  }
+ ],
+ "android": [
+  {
+   "module": "app",
+   "screen": "AuthScreen",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/auth/AuthScreen.kt",
+   "onClick": 12,
+   "emptyClick": 0,
+   "strRes": 31,
+   "literals": 0
+  },
+  {
+   "module": "app",
+   "screen": "SplashRoute",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/navigation/FitConnectNavHost.kt",
+   "onClick": 3,
+   "emptyClick": 0,
+   "strRes": 20,
+   "literals": 0
+  },
+  {
+   "module": "app",
+   "screen": "RoleGateRoute",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/navigation/FitConnectNavHost.kt",
+   "onClick": 3,
+   "emptyClick": 0,
+   "strRes": 20,
+   "literals": 0
+  },
+  {
+   "module": "app",
+   "screen": "FoundationScreen",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/navigation/FitConnectNavHost.kt",
+   "onClick": 3,
+   "emptyClick": 0,
+   "strRes": 20,
+   "literals": 0
+  },
+  {
+   "module": "app",
+   "screen": "CoachOnboardingScreen",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
+   "onClick": 14,
+   "emptyClick": 0,
+   "strRes": 41,
+   "literals": 0
+  },
+  {
+   "module": "app",
+   "screen": "OnboardingScreen",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/OnboardingScreen.kt",
+   "onClick": 16,
+   "emptyClick": 0,
+   "strRes": 41,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "ActivityRouteDetailScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityRouteDetailScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 4,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "ActivityScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityScreen.kt",
+   "onClick": 8,
+   "emptyClick": 0,
+   "strRes": 89,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "RoutesHubScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/RoutesHubScreen.kt",
+   "onClick": 1,
+   "emptyClick": 0,
+   "strRes": 10,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "AthleteAiScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ai/AthleteAiScreen.kt",
+   "onClick": 1,
+   "emptyClick": 0,
+   "strRes": 15,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "AscendIntelligenceScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "onClick": 6,
+   "emptyClick": 0,
+   "strRes": 40,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "CommunityScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/community/CommunityScreen.kt",
+   "onClick": 9,
+   "emptyClick": 0,
+   "strRes": 21,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "DailyActivityScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/daily/DailyActivityScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 1,
+   "literals": 2
+  },
+  {
+   "module": "athlete",
+   "screen": "DiscoverScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "onClick": 13,
+   "emptyClick": 0,
+   "strRes": 1,
+   "literals": 12
+  },
+  {
+   "module": "athlete",
+   "screen": "FeedScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/feed/FeedScreen.kt",
+   "onClick": 2,
+   "emptyClick": 0,
+   "strRes": 41,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "HomeScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HomeScreen.kt",
+   "onClick": 5,
+   "emptyClick": 0,
+   "strRes": 19,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "SportsIntelligenceMapScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/map/SportsIntelligenceMapScreen.kt",
+   "onClick": 1,
+   "emptyClick": 0,
+   "strRes": 13,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "NotificationsScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/notifications/NotificationsScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 0,
+   "literals": 2
+  },
+  {
+   "module": "athlete",
+   "screen": "NutritionScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/nutrition/NutritionScreen.kt",
+   "onClick": 6,
+   "emptyClick": 0,
+   "strRes": 0,
+   "literals": 12
+  },
+  {
+   "module": "athlete",
+   "screen": "ProfileScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ProfileScreen.kt",
+   "onClick": 12,
+   "emptyClick": 0,
+   "strRes": 48,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "ProgramsScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/programs/ProgramsScreen.kt",
+   "onClick": 4,
+   "emptyClick": 0,
+   "strRes": 0,
+   "literals": 5
+  },
+  {
+   "module": "athlete",
+   "screen": "RecoveryScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/recovery/RecoveryScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 1,
+   "literals": 3
+  },
+  {
+   "module": "athlete",
+   "screen": "SettingsScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/settings/SettingsScreen.kt",
+   "onClick": 4,
+   "emptyClick": 0,
+   "strRes": 24,
+   "literals": 1
+  },
+  {
+   "module": "athlete",
+   "screen": "SleepScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/sleep/SleepScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 1,
+   "literals": 2
+  },
+  {
+   "module": "athlete",
+   "screen": "SportsScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/sports/SportsScreen.kt",
+   "onClick": 1,
+   "emptyClick": 0,
+   "strRes": 1,
+   "literals": 4
+  },
+  {
+   "module": "athlete",
+   "screen": "TelemetryScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/telemetry/TelemetryScreen.kt",
+   "onClick": 6,
+   "emptyClick": 0,
+   "strRes": 5,
+   "literals": 9
+  },
+  {
+   "module": "athlete",
+   "screen": "SportSelectorScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/SportSelectorScreen.kt",
+   "onClick": 4,
+   "emptyClick": 0,
+   "strRes": 14,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "TrainPlanScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/TrainPlanScreen.kt",
+   "onClick": 2,
+   "emptyClick": 0,
+   "strRes": 6,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "ZenithTrainScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "onClick": 7,
+   "emptyClick": 0,
+   "strRes": 26,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "CombatFightModeScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/training/CombatFightModeScreen.kt",
+   "onClick": 5,
+   "emptyClick": 0,
+   "strRes": 16,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "TrainingScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/training/TrainingScreen.kt",
+   "onClick": 7,
+   "emptyClick": 0,
+   "strRes": 39,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "SessionDetailScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/training/TrainingScreen.kt",
+   "onClick": 7,
+   "emptyClick": 0,
+   "strRes": 39,
+   "literals": 0
+  },
+  {
+   "module": "athlete",
+   "screen": "PerformanceVaultScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/vault/PerformanceVaultScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 0,
+   "literals": 2
+  },
+  {
+   "module": "athlete",
+   "screen": "StrengthWorkoutScreen",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/workout/StrengthWorkoutScreen.kt",
+   "onClick": 19,
+   "emptyClick": 1,
+   "strRes": 77,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "CoachAiScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/ai/CoachAiScreen.kt",
+   "onClick": 1,
+   "emptyClick": 0,
+   "strRes": 6,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "AnalyticsScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/analytics/AnalyticsScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 15,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "AthleteDetailScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/athletes/AthleteDetailScreen.kt",
+   "onClick": 1,
+   "emptyClick": 0,
+   "strRes": 25,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "AthletesScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/athletes/AthletesScreen.kt",
+   "onClick": 3,
+   "emptyClick": 0,
+   "strRes": 12,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "BookingsScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/bookings/BookingsScreen.kt",
+   "onClick": 2,
+   "emptyClick": 0,
+   "strRes": 14,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "CalendarScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/calendar/CalendarScreen.kt",
+   "onClick": 5,
+   "emptyClick": 0,
+   "strRes": 11,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "CoachFeedScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/feed/CoachFeedScreen.kt",
+   "onClick": 4,
+   "emptyClick": 0,
+   "strRes": 30,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "InboxScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/inbox/InboxScreen.kt",
+   "onClick": 1,
+   "emptyClick": 0,
+   "strRes": 9,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "NotificationsScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/notifications/NotificationsScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 7,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "OverviewScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/overview/OverviewScreen.kt",
+   "onClick": 9,
+   "emptyClick": 0,
+   "strRes": 71,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "ProfileScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/profile/ProfileScreen.kt",
+   "onClick": 10,
+   "emptyClick": 0,
+   "strRes": 24,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "ProgramsScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/programs/ProgramsScreen.kt",
+   "onClick": 6,
+   "emptyClick": 0,
+   "strRes": 26,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "ProgramBuilderScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/programs/ProgramsScreen.kt",
+   "onClick": 6,
+   "emptyClick": 0,
+   "strRes": 26,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "RevenueScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/revenue/RevenueScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 15,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "SessionsScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/sessions/SessionsScreen.kt",
+   "onClick": 4,
+   "emptyClick": 0,
+   "strRes": 17,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "SessionDetailScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/sessions/SessionsScreen.kt",
+   "onClick": 4,
+   "emptyClick": 0,
+   "strRes": 17,
+   "literals": 0
+  },
+  {
+   "module": "coach",
+   "screen": "CoachSettingsScreen",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/settings/CoachSettingsScreen.kt",
+   "onClick": 0,
+   "emptyClick": 0,
+   "strRes": 8,
+   "literals": 0
+  }
+ ],
+ "flags": [
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(app)/coach/dashboard/page.tsx",
+   "line": 88,
+   "src": "<p className=\"eos-label-caps text-eos-voltline\">Voltline demo</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(app)/coach/profile/page.tsx",
+   "line": 23,
+   "src": "<p className=\"font-semibold text-ink-50\">Match my coach theme for athletes</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(app)/dashboard/page.tsx",
+   "line": 143,
+   "src": "<Link href=\"/settings/wearables\">Connect a device</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(app)/dashboard/page.tsx",
+   "line": 146,
+   "src": "<Link href=\"/onboarding/athlete\">Finish onboarding</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(app)/dashboard/page.tsx",
+   "line": 208,
+   "src": "<p className=\"eos-label-caps text-eos-voltline\">Voltline demo</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(app)/error.tsx",
+   "line": 20,
+   "src": "<h1 className=\"font-display text-2xl font-bold\">Dashboard error</h1>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(app)/error.tsx",
+   "line": 27,
+   "src": "<Link href={home}>Back to dashboard</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(app)/sessions/[id]/room/page.tsx",
+   "line": 89,
+   "src": "<p className=\"mt-4 text-lg font-semibold text-ink-50\">Demo video room</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(app)/settings/appearance/page.tsx",
+   "line": 24,
+   "src": "<p className=\"font-semibold text-ink-50\">Match my coach</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/investors/page.tsx",
+   "line": 46,
+   "src": "<h2 className=\"text-xl font-semibold text-eos-on-surface\">Product surfaces</h2>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/investors/page.tsx",
+   "line": 80,
+   "src": "<h2 className=\"text-xl font-semibold text-eos-on-surface\">Request materials</h2>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/onboarding/coach/page.tsx",
+   "line": 184,
+   "src": "<p className=\"text-sm font-semibold text-ink-200\">Drop files or click to upload</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/privacy/page.tsx",
+   "line": 28,
+   "src": "<h2 className=\"text-lg font-semibold\">Health and location</h2>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/programs/page.tsx",
+   "line": 62,
+   "src": "action={<RealtimeBadge>Programs live</RealtimeBadge>}"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/programs/[id]/page.tsx",
+   "line": 35,
+   "src": "<Link href=\"/programs\">Browse programs</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/programs/[id]/page.tsx",
+   "line": 161,
+   "src": "<h2 className=\"text-sm uppercase tracking-[0.18em] text-ink-400\">Sample workout</h2>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/programs/[id]/page.tsx",
+   "line": 202,
+   "src": "<h2 className=\"text-sm uppercase tracking-[0.18em] text-ink-400 mb-4\">Athlete results</h2>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/trainer/[id]/page.tsx",
+   "line": 190,
+   "src": "<h2 className=\"font-display text-2xl font-semibold\">About me</h2>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/trainer/[id]/page.tsx",
+   "line": 324,
+   "src": "<h2 className=\"font-display text-2xl font-semibold\">Athlete reviews</h2>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/(marketing)/trainer/[id]/page.tsx",
+   "line": 358,
+   "src": "<p className=\"text-sm text-ink-400\">Starting from</p>"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/trpc-playground/route.ts",
+   "line": 2,
+   "src": "import { isDemoMode } from \"@/lib/auth/supabase/client\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/trpc-playground/route.ts",
+   "line": 5,
+   "src": "if (!isDemoMode()) {"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/app/api/v1/ascend/progression/route.ts",
+   "line": 20,
+   "src": "const userId = auth.demo ? searchParams.get(\"userId\") ?? auth.user.id : auth.user.id;"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/app/api/v1/ascend/progression/route.ts",
+   "line": 75,
+   "src": "const userId = auth.demo ? body.userId ?? auth.user.id : auth.user.id;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/v1/coaches/programs/route.ts",
+   "line": 11,
+   "src": "/** Path A: postgres or empty/memory mutations — never expose seed fixtures. */"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/app/api/v1/community/posts/[id]/reactions/route.ts",
+   "line": 41,
+   "src": "if (body?.userId && body.userId !== auth.user.id) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/v1/identity/session/route.ts",
+   "line": 5,
+   "src": "import { isDemoMode } from \"@/lib/auth/supabase/client\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/v1/identity/session/route.ts",
+   "line": 13,
+   "src": "if (isDemoMode()) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/v1/ingestion/webhook/route.ts",
+   "line": 22,
+   "src": "if (isProductionSecurityMode() || process.env.NEXT_PUBLIC_DEMO_MODE !== \"true\") {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/v1/integrations/status/route.ts",
+   "line": 48,
+   "src": "if (connections.length === 0 && process.env.NEXT_PUBLIC_DEMO_MODE === \"true\") {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/v1/integrations/strava/callback/route.ts",
+   "line": 11,
+   "src": "if (searchParams.get(\"format\") === \"json\" && process.env.NEXT_PUBLIC_DEMO_MODE === \"true\") {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/v1/integrations/strava/webhook/route.ts",
+   "line": 8,
+   "src": "import { isDemoMode } from \"@/lib/integrations/strava/route-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/app/api/v1/integrations/strava/webhook/route.ts",
+   "line": 101,
+   "src": "if (isDemoMode()) {"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/app/api/v1/notifications/route.ts",
+   "line": 38,
+   "src": "const targetUserId = body.userId?.trim() || auth.user.id;"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/app/api/v1/push/register/route.ts",
+   "line": 23,
+   "src": "if (body.userId && body.userId !== auth.user.id) {"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/app/api/v1/workout-sessions/route.ts",
+   "line": 27,
+   "src": "const targetUserId = url.searchParams.get(\"userId\") ?? auth.user.id;"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/app/api/v1/workout-sessions/route.ts",
+   "line": 66,
+   "src": "if (!body?.sessionId || !body.userId || !body.idempotencyKey || !body.activityId) {"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/app/api/v1/workout-sessions/route.ts",
+   "line": 69,
+   "src": "if (!assertGuidedOwnership(auth.user.id, body.userId) || !assertOutdoorOwnership(auth.user.id, body.userId)) {"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/brand/page.tsx",
+   "line": 96,
+   "src": "<h2 className=\"text-xs uppercase tracking-[0.18em] text-white/40 mb-4\">Size tests</h2>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/brand/page.tsx",
+   "line": 108,
+   "src": "<p className=\"mt-2 text-[10px] text-black/50\">Black on white</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/brand/page.tsx",
+   "line": 112,
+   "src": "<p className=\"mt-2 text-[10px] text-white/50\">White on black</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/app/brand/page.tsx",
+   "line": 116,
+   "src": "<p className=\"mt-2 text-[10px] text-neutral-700\">Emboss test</p>"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/app/layout.tsx",
+   "line": 77,
+   "src": "dangerouslySetInnerHTML={{"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/app/layout.tsx",
+   "line": 83,
+   "src": "dangerouslySetInnerHTML={{"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/app/layout.tsx",
+   "line": 87,
+   "src": "<script dangerouslySetInnerHTML={{ __html: introBootstrapScript() }} />"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/ai-assistant.tsx",
+   "line": 7,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/ai-assistant.tsx",
+   "line": 53,
+   "src": "const isDemoMode = isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/ai-assistant.tsx",
+   "line": 172,
+   "src": "{isDemoMode ? ("
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/auth/elite/elite-auth.test.tsx",
+   "line": 11,
+   "src": "<p>Form body</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/auth/signup-wizard.tsx",
+   "line": 221,
+   "src": "<Headline>Experience level</Headline>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/auth/signup-wizard.tsx",
+   "line": 262,
+   "src": "<Headline>Create account</Headline>"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 12,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 48,
+   "src": "* NEXT_PUBLIC_DEMO_MODE=true. With demo off, UI cannot invent authenticated users."
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 59,
+   "src": "const isDemoMode = isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 73,
+   "src": "if (!hydrated || !isDemoMode) return;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 91,
+   "src": "}, [hydrated, user, isDemoMode, demoParam, pathname]);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 98,
+   "src": "if (isDemoMode && hydrated && !timedOut && demoAutoLoginApplies(pathname, demoParam)) return;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 102,
+   "src": "const demoSuffix = isDemoMode"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 111,
+   "src": "}, [hydrated, timedOut, user, router, pathname, isDemoMode, demoParam]);"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 129,
+   "src": "<p className=\"text-lg font-semibold text-ink-100\">Sign in required</p>"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 131,
+   "src": "{isDemoMode"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 136,
+   "src": "{isDemoMode ? ("
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/auth-gate.tsx",
+   "line": 151,
+   "src": "<Link href={`/signin?next=${encodeURIComponent(pathname)}`}>Sign in</Link>"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-shell.tsx",
+   "line": 54,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-shell.tsx",
+   "line": 113,
+   "src": "const isDemoMode = isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-shell.tsx",
+   "line": 114,
+   "src": "const bullets = isDemoMode ? locale.auth.demoBullets : locale.auth.bullets;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-shell.tsx",
+   "line": 131,
+   "src": "if (mode !== \"signin\" || !coachDemoShortcut || !isDemoMode) return;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-shell.tsx",
+   "line": 134,
+   "src": "}, [coachDemoShortcut, mode, isDemoMode]);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/auth-shell.tsx",
+   "line": 347,
+   "src": "badge={isDemoMode ? \"LOCAL_DEMO\" : \"ONE LOGIN\"}"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/booking/recovery-booking-modal.tsx",
+   "line": 178,
+   "src": "<Link href=\"/discover\">Find a coach</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/coach/earnings-dashboard.tsx",
+   "line": 172,
+   "src": "<th className=\"px-4 py-3\">Coach net</th>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/coach/plan-builder.tsx",
+   "line": 128,
+   "src": "<h2 className=\"text-sm font-semibold text-ink-100\">Exercise library</h2>"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/dashboard/ascend/ascend-zenith-screen.test.tsx",
+   "line": 58,
+   "src": "\"/api/v1/readiness\": { status: 200, body: { score: 78, hrvMs: 58, sleepHours: 7.5, restingHrBpm: 52 } },"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/dashboard/ascend/ascend-zenith-screen.test.tsx",
+   "line": 64,
+   "src": "expect(await within(glance).findByRole(\"img\", { name: \"Readiness: 78\" })).toBeInTheDocument();"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/dashboard/coach-strava-feed.tsx",
+   "line": 8,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/dashboard/coach-strava-feed.tsx",
+   "line": 49,
+   "src": "{isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE) ? ("
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/dashboard-shell.test.tsx",
+   "line": 39,
+   "src": "<p>Dashboard body</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/dashboard-shell.test.tsx",
+   "line": 53,
+   "src": "<p>Legacy dashboard</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/integrations-hub.tsx",
+   "line": 208,
+   "src": "<p className=\"text-ink-500\">Daily quota</p>"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/dashboard/os/ai-insights-panel.test.tsx",
+   "line": 22,
+   "src": "hrvMs: 40,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/dashboard/os/ai-insights-panel.test.tsx",
+   "line": 23,
+   "src": "baselineHrvMs: 70,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/dashboard/os/ai-insights-panel.test.tsx",
+   "line": 42,
+   "src": "hrvMs: 40,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/dashboard/os/ai-insights-panel.test.tsx",
+   "line": 43,
+   "src": "baselineHrvMs: 70,"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/os/ai-insights-panel.tsx",
+   "line": 69,
+   "src": "<LabelCaps className=\"text-eos-on-surface\">Recovery needs your data</LabelCaps>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/os/coach-alerts.tsx",
+   "line": 117,
+   "src": "<span className=\"text-sm font-semibold text-ink-200\">Net payout</span>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/os/hrv-chart-full.tsx",
+   "line": 62,
+   "src": "<p className=\"font-display text-base font-bold text-ink-100\">Recovery trend</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/os/hrv-chart-full.tsx",
+   "line": 78,
+   "src": "<p className=\"font-display text-base font-bold text-ink-100\">Recovery trend</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/os/readiness-card-full.test.tsx",
+   "line": 33,
+   "src": "headerAction={<button type=\"button\">How it works</button>}"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/os/sessions-panel.tsx",
+   "line": 54,
+   "src": "<Link href=\"/discover\">Find a coach</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/os/sessions-panel.tsx",
+   "line": 83,
+   "src": "<Link href=\"/discover\">Find a coach</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/dashboard/os/sessions-panel.tsx",
+   "line": 87,
+   "src": "<Link href=\"/settings/wearables\">Connect a device</Link>"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/dashboard-preview.tsx",
+   "line": 14,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/dashboard-preview.tsx",
+   "line": 103,
+   "src": "{isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE)"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/dashboard-preview.tsx",
+   "line": 113,
+   "src": "{isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE)"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/demo-banner.test.tsx",
+   "line": 17,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/demo-banner.test.tsx",
+   "line": 23,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"true\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/demo-banner.tsx",
+   "line": 5,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/demo-banner.tsx",
+   "line": 10,
+   "src": "if (!isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE)) {"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/elite-os/elite-os.test.tsx",
+   "line": 31,
+   "src": "render(<EliteButton>Start session</EliteButton>);"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/elite-os/elite-os.test.tsx",
+   "line": 61,
+   "src": "telemetry={{ readinessPercent: 85, hrvMs: 68, load: 0.82 }}"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/gamification/gamification-panel.tsx",
+   "line": 138,
+   "src": "<p className=\"text-xs font-bold uppercase tracking-wider text-volt-500\">Super mission</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/inbox/message-inbox.tsx",
+   "line": 199,
+   "src": "action={<RealtimeBadge>Live sync</RealtimeBadge>}"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/ios-install/installation-help.tsx",
+   "line": 57,
+   "src": "<li>Live workout</li>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/ios-install/installation-help.tsx",
+   "line": 58,
+   "src": "<li>Background workout</li>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/landing/zenith/frames.test.tsx",
+   "line": 110,
+   "src": "<span>Child copy</span>"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/components/landing/zenith/frames.tsx",
+   "line": 57,
+   "src": "if (html !== undefined) return { dangerouslySetInnerHTML: { __html: DOMPurify.sanitize(html, SCREEN_HTML_CONFIG) } };"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/components/landing/zenith/landing-page.tsx",
+   "line": 22,
+   "src": "<script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang=${JSON.stringify(lang)};` }} />"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/components/landing/zenith/landing-page.tsx",
+   "line": 23,
+   "src": "<script type=\"application/ld+json\" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/components/landing/zenith/scene-stage.tsx",
+   "line": 29,
+   "src": "<div className=\"zl-stage__art\" dangerouslySetInnerHTML={{ __html: renderStatic(<SceneArt id={scene} uid={`zls-${scene}`} animated />) }} />"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/components/landing/zenith/sections-core.tsx",
+   "line": 27,
+   "src": "<div className=\"absolute inset-0\" dangerouslySetInnerHTML={{ __html: renderStatic(<MapArt uid=\"zl-map\" />) }} />"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/loops/celebrations/streak-card.tsx",
+   "line": 10,
+   "src": "<p className=\"text-xs uppercase tracking-[0.18em] text-ink-400\">Shared streak</p>"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/loops/live-session/use-live-session.test.tsx",
+   "line": 7,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"true\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/loops/live-session/use-live-session.test.tsx",
+   "line": 28,
+   "src": "it(\"does not synthesize heart rate when DEMO_MODE is off\", () => {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/loops/live-session/use-live-session.test.tsx",
+   "line": 29,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/loops/morning-handshake/readiness-card.test.tsx",
+   "line": 8,
+   "src": "hrv: 64,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/loops/morning-handshake/roster-heatmap.test.tsx",
+   "line": 7,
+   "src": "{ id: \"a1\", name: \"Iris\", readiness: 82, hrvDelta: +4 },"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/loops/morning-handshake/roster-heatmap.test.tsx",
+   "line": 8,
+   "src": "{ id: \"a2\", name: \"João\", readiness: 58, hrvDelta: -2 },"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/loops/morning-handshake/roster-heatmap.test.tsx",
+   "line": 9,
+   "src": "{ id: \"a3\", name: \"Sofia\", readiness: 28, hrvDelta: -10 }"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/martial-arts/combat-desk.tsx",
+   "line": 159,
+   "src": "<p className=\"font-display text-2xl\">Athlete combat profile</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/martial-arts/combat-desk.tsx",
+   "line": 199,
+   "src": "<p className=\"font-display text-2xl\">Manual confirmation</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/martial-arts/martial-arts-experience.tsx",
+   "line": 144,
+   "src": "<dt className=\"eos-label-caps text-eos-telemetry\">Rank system</dt>"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/mobile-app-launcher.tsx",
+   "line": 40,
+   "src": "const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === \"true\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/mobile-app-launcher.tsx",
+   "line": 66,
+   "src": "if (!isDemoMode) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/mobile-app-launcher.tsx",
+   "line": 97,
+   "src": "{isDemoMode ? ("
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/mobile-app-launcher.tsx",
+   "line": 137,
+   "src": "{isDemoMode ? ("
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/mobile-app-launcher.tsx",
+   "line": 187,
+   "src": "<span className=\"block font-semibold text-ink-50\">Sign in</span>"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/nav/marketing-nav.tsx",
+   "line": 10,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/nav/marketing-nav.tsx",
+   "line": 90,
+   "src": "{!minimal && isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE) && ("
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/nutrition/grocery-experience.tsx",
+   "line": 143,
+   "src": "<h1 className=\"font-display text-3xl text-eos-on-surface\">Shopping list</h1>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/nutrition/grocery-experience.tsx",
+   "line": 150,
+   "src": "<Link href=\"/nutrition\">Nutrition hub</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/nutrition/meal-plan-experience.tsx",
+   "line": 192,
+   "src": "<Link href=\"/nutrition\">Nutrition hub</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/nutrition/meal-plan-experience.tsx",
+   "line": 314,
+   "src": "<Link href=\"/nutrition/recipes\">Open recipes</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/nutrition/nutrition-experience.tsx",
+   "line": 165,
+   "src": "<h1 className=\"font-display text-3xl text-eos-on-surface\">Fuel the session</h1>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/nutrition/nutrition-experience.tsx",
+   "line": 187,
+   "src": "<Link href=\"/profile\">Sport identity</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/nutrition/recipe-experience.tsx",
+   "line": 147,
+   "src": "<h1 className=\"font-display text-3xl text-eos-on-surface\">Cook with context</h1>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/nutrition/recipe-experience.tsx",
+   "line": 154,
+   "src": "<Link href=\"/nutrition\">Nutrition hub</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/nutrition/recipe-experience.tsx",
+   "line": 285,
+   "src": "<Link href=\"/nutrition/meals\">Swap into meal plan</Link>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/profile/sports-identity-form.tsx",
+   "line": 87,
+   "src": "<p className=\"text-[10px] uppercase tracking-widest text-eos-on-surface-subtle\">Primary sport</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/profile/sports-identity-form.tsx",
+   "line": 132,
+   "src": "<p className=\"text-[10px] uppercase tracking-widest text-eos-on-surface-subtle\">Primary goal</p>"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/components/sharing/strava-branded-card.test.tsx",
+   "line": 15,
+   "src": "readinessScore: 94,"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/shell/admin-shell.test.tsx",
+   "line": 14,
+   "src": "AdminNav: () => <nav data-testid=\"admin-nav\">Admin nav</nav>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/shell/admin-shell.test.tsx",
+   "line": 21,
+   "src": "<p>Admin panel</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/shell/admin-shell.test.tsx",
+   "line": 34,
+   "src": "<p>Admin panel</p>"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/components/shell/command-palette.tsx",
+   "line": 129,
+   "src": "if (process.env.NEXT_PUBLIC_DEMO_MODE === \"true\") {"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/shell/elite/elite-app-page.test.tsx",
+   "line": 9,
+   "src": "<p>Panel body</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/shell/route-modal.test.tsx",
+   "line": 19,
+   "src": "<p>Form content</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/train/today-sport-engine.tsx",
+   "line": 40,
+   "src": "<p className=\"eos-label-caps text-eos-telemetry\">Session blocks</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/train/train-experience.tsx",
+   "line": 603,
+   "src": "<GhostButton onClick={finishNow}>Finish workout</GhostButton>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/train/train-experience.tsx",
+   "line": 863,
+   "src": "<GhostButton onClick={onBack}>Back to catalog</GhostButton>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/train/train-experience.tsx",
+   "line": 982,
+   "src": "<GhostButton onClick={props.onSkip}>Skip exercise</GhostButton>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/trainer/coach-cockpit-preview.tsx",
+   "line": 52,
+   "src": "action={<RealtimeBadge>Live cockpit</RealtimeBadge>}"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/trainer/coach-cockpit-preview.tsx",
+   "line": 78,
+   "src": "<p className=\"font-display text-lg font-bold\">Performance telemetry</p>"
+  },
+  {
+   "t": "HARDCODED_STRING",
+   "file": "apps/web/components/ui-glass/premium-system.test.tsx",
+   "line": 18,
+   "src": "<RealtimeBadge>Live sync</RealtimeBadge>"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/ai/orchestrator.test.ts",
+   "line": 16,
+   "src": "hrvMs: 60,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/ai/orchestrator.test.ts",
+   "line": 28,
+   "src": "hrvMs: 70,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/ai/orchestrator.test.ts",
+   "line": 41,
+   "src": "baselineHrv: 60"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/api/require-auth.prod.test.ts",
+   "line": 8,
+   "src": "isDemoMode: () => false"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/api/require-auth.test.ts",
+   "line": 6,
+   "src": "isDemoMode: () => true"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/api/require-auth.ts",
+   "line": 5,
+   "src": "import { isDemoMode } from \"@/lib/auth/supabase/client\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/api/require-auth.ts",
+   "line": 58,
+   "src": "if (isDemoMode()) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/api/require-auth.unconfigured.test.ts",
+   "line": 5,
+   "src": "isDemoMode: () => false"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/api/require-auth.unconfigured.test.ts",
+   "line": 16,
+   "src": "describe(\"require-auth DEMO_MODE=false + Firebase missing\", () => {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/app-entry-href.test.ts",
+   "line": 6,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/app-entry-href.test.ts",
+   "line": 13,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"true\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/app-entry-href.ts",
+   "line": 1,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/app-entry-href.ts",
+   "line": 5,
+   "src": "demoMode = isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE),"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/app-entry-href.ts",
+   "line": 7,
+   "src": "return demoMode ? \"/dashboard?demo=athlete\" : \"/signin?next=/dashboard\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/app-entry-href.ts",
+   "line": 11,
+   "src": "demoMode = isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE),"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/app-entry-href.ts",
+   "line": 13,
+   "src": "return demoMode ? \"/coach/dashboard?demo=coach\" : \"/signin?next=/coach/dashboard\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-backend.test.ts",
+   "line": 9,
+   "src": "it(\"returns demo when NEXT_PUBLIC_DEMO_MODE is true\", () => {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-backend.test.ts",
+   "line": 10,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"true\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-backend.test.ts",
+   "line": 15,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-backend.ts",
+   "line": 1,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-backend.ts",
+   "line": 8,
+   "src": "if (isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE)) return \"demo\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-config-status.test.ts",
+   "line": 9,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\""
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-config-status.test.ts",
+   "line": 14,
+   "src": "expect(report.DEMO_MODE).toBe(\"DISABLED\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-config-status.test.ts",
+   "line": 24,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-config-status.test.ts",
+   "line": 42,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-config-status.ts",
+   "line": 13,
+   "src": "DEMO_MODE: \"ENABLED\" | \"DISABLED\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-config-status.ts",
+   "line": 45,
+   "src": "const demo = env.NEXT_PUBLIC_DEMO_MODE === \"true\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-config-status.ts",
+   "line": 57,
+   "src": "DEMO_MODE: demo ? \"ENABLED\" : \"DISABLED\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-phase.test.ts",
+   "line": 58,
+   "src": "expect(resolveProtectedRouteGate({ demoMode: true, firebaseConfigured: false })).toBe("
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-phase.test.ts",
+   "line": 64,
+   "src": "expect(resolveProtectedRouteGate({ demoMode: false, firebaseConfigured: false })).toBe("
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/auth-phase.test.ts",
+   "line": 70,
+   "src": "expect(resolveProtectedRouteGate({ demoMode: false, firebaseConfigured: true })).toBe("
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 3,
+   "src": "isDemoModeEnv,"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 15,
+   "src": "it(\"treats unset DEMO_MODE as demo off (fail-closed)\", () => {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 16,
+   "src": "expect(isDemoModeEnv(undefined)).toBe(false);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 20,
+   "src": "expect(isDemoModeEnv(\"true\")).toBe(true);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 21,
+   "src": "expect(isDemoModeEnv(\"false\")).toBe(false);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 26,
+   "src": "shouldEnforceSupabaseAuth({ demoMode: true, supabaseConfigured: true })"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 29,
+   "src": "shouldEnforceSupabaseAuth({ demoMode: true, supabaseConfigured: false })"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 35,
+   "src": "shouldEnforceSupabaseAuth({ demoMode: false, supabaseConfigured: true })"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 38,
+   "src": "shouldEnforceSupabaseAuth({ demoMode: false, supabaseConfigured: false })"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 41,
+   "src": "shouldEnforceFirebaseAuth({ demoMode: false, firebaseConfigured: true })"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 44,
+   "src": "shouldEnforceFirebaseAuth({ demoMode: true, firebaseConfigured: true })"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 51,
+   "src": "expect(resolveProtectedRouteGate({ demoMode: false, firebaseConfigured: false })).toBe("
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 54,
+   "src": "expect(resolveProtectedRouteGate({ demoMode: false, firebaseConfigured: true })).toBe("
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.test.ts",
+   "line": 57,
+   "src": "expect(resolveProtectedRouteGate({ demoMode: true, firebaseConfigured: false })).toBe(\"open\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.ts",
+   "line": 31,
+   "src": "demoMode: boolean;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.ts",
+   "line": 34,
+   "src": "return !options.demoMode && options.firebaseConfigured;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.ts",
+   "line": 46,
+   "src": "demoMode: boolean;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.ts",
+   "line": 49,
+   "src": "if (options.demoMode) return \"open\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.ts",
+   "line": 56,
+   "src": "demoMode: boolean;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.ts",
+   "line": 60,
+   "src": "demoMode: options.demoMode,"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-auth.ts",
+   "line": 83,
+   "src": "export function isDemoModeEnv(value: string | undefined): boolean {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/middleware-firebase.test.ts",
+   "line": 12,
+   "src": "expect(shouldEnforceFirebaseAuth({ demoMode: true, firebaseConfigured: true })).toBe(false);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/supabase/client.ts",
+   "line": 18,
+   "src": "export function isDemoMode(): boolean {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/auth/supabase/client.ts",
+   "line": 19,
+   "src": "return process.env.NEXT_PUBLIC_DEMO_MODE === \"true\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/coach/p1-api-closure.test.ts",
+   "line": 68,
+   "src": "// \"coach\" in these fixtures = an athlete holding a live coach plan (the only way to be a coach)"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/dashboard/resolve-scope.test.ts",
+   "line": 6,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/dashboard/resolve-scope.test.ts",
+   "line": 13,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"true\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/dashboard/resolve-scope.test.ts",
+   "line": 21,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/dashboard/resolve-scope.test.ts",
+   "line": 28,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"true\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/dashboard/resolve-scope.ts",
+   "line": 1,
+   "src": "import { isDemoModeEnv } from \"@/lib/auth/middleware-auth\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/dashboard/resolve-scope.ts",
+   "line": 5,
+   "src": "return isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE);"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/db/bookings.ts",
+   "line": 249,
+   "src": "* Path A: postgres or memory — never seed/demo fixtures."
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/db/repository.ts",
+   "line": 317,
+   "src": "// Path A: never return seed fixtures as production coach programs."
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/firebase/config.test.ts",
+   "line": 59,
+   "src": "const snapshot = { NEXT_PUBLIC_DEMO_MODE: \"false\" } as unknown as NodeJS.ProcessEnv;"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/lib/fitness/complete-guided-workout.ts",
+   "line": 61,
+   "src": "${body.userId},"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/lib/fitness/complete-guided-workout.ts",
+   "line": 84,
+   "src": "${body.userId},"
+  },
+  {
+   "t": "CLIENT_USERID",
+   "file": "apps/web/lib/fitness/complete-outdoor-activity.ts",
+   "line": 76,
+   "src": "${body.userId},"
+  },
+  {
+   "t": "TODO",
+   "file": "apps/web/lib/i18n/locales/en.ts",
+   "line": 295,
+   "src": "footer: \"Android · Web · Wear OS preview · watchOS coming soon\""
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/identity/access.ts",
+   "line": 92,
+   "src": "* LOCAL_DEMO only (NEXT_PUBLIC_DEMO_MODE=true, never production). The demo Coach persona is an"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/identity/account-delete.test.ts",
+   "line": 7,
+   "src": "isDemoMode: () => false"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/identity/test-access.ts",
+   "line": 5,
+   "src": "* Test fixture for the canonical AccessContext. `coach: true` means \"holds a live coach plan\""
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/ingestion/providers/whoop.test.ts",
+   "line": 21,
+   "src": "recovery_score: 64,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/ingestion/providers/whoop.test.ts",
+   "line": 23,
+   "src": "hrv_rmssd_milli: 72"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/ingestion/webhook-route.test.ts",
+   "line": 17,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/status-route.test.ts",
+   "line": 7,
+   "src": "isDemoMode: () => false"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/route-auth.test.ts",
+   "line": 7,
+   "src": "isDemoMode: () => false"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/route-auth.test.ts",
+   "line": 31,
+   "src": "const prevDemo = process.env.NEXT_PUBLIC_DEMO_MODE;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/route-auth.test.ts",
+   "line": 35,
+   "src": "process.env.NEXT_PUBLIC_DEMO_MODE = \"false\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/route-auth.test.ts",
+   "line": 41,
+   "src": "process.env.NEXT_PUBLIC_DEMO_MODE = prevDemo;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/route-auth.ts",
+   "line": 8,
+   "src": "export function isDemoMode(): boolean {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/route-auth.ts",
+   "line": 9,
+   "src": "return process.env.NEXT_PUBLIC_DEMO_MODE === \"true\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/route-auth.ts",
+   "line": 30,
+   "src": "if (isDemoMode()) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/route-auth.ts",
+   "line": 58,
+   "src": "if (isDemoMode()) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/token-crypto.test.ts",
+   "line": 48,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"true\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/token-crypto.test.ts",
+   "line": 58,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/token-crypto.test.ts",
+   "line": 75,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/webhook-route.test.ts",
+   "line": 15,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/webhook-secrets.test.ts",
+   "line": 21,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\""
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/webhook-secrets.test.ts",
+   "line": 30,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/webhook-secrets.test.ts",
+   "line": 40,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\""
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/integrations/strava/webhook-secrets.test.ts",
+   "line": 46,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/lib/landing/static-markup.ts",
+   "line": 6,
+   "src": "* `dangerouslySetInnerHTML` keeps them out of the RSC payload as element trees (one string instead"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/lib/landing/static-markup.ts",
+   "line": 87,
+   "src": "if (key === \"children\" || key === \"key\" || key === \"ref\" || key === \"dangerouslySetInnerHTML\") continue;"
+  },
+  {
+   "t": "DANGEROUS_HTML",
+   "file": "apps/web/lib/landing/static-markup.ts",
+   "line": 134,
+   "src": "const inner = props.dangerouslySetInnerHTML as { __html?: string } | undefined;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/notifications/push-register.test.ts",
+   "line": 8,
+   "src": "isDemoMode: () => false"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.test.ts",
+   "line": 8,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"true\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.test.ts",
+   "line": 20,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.test.ts",
+   "line": 38,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.test.ts",
+   "line": 53,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.test.ts",
+   "line": 63,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.test.ts",
+   "line": 75,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.test.ts",
+   "line": 85,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.test.ts",
+   "line": 94,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.test.ts",
+   "line": 95,
+   "src": "STRIPE_SECRET_KEY: \"<test-fixture-redacted>\""
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.ts",
+   "line": 27,
+   "src": "const demoMode = env.NEXT_PUBLIC_DEMO_MODE === \"true\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.ts",
+   "line": 33,
+   "src": "status: demoMode ? \"ok\" : firebaseReady ? \"ok\" : \"down\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.ts",
+   "line": 34,
+   "src": "detail: demoMode"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.ts",
+   "line": 67,
+   "src": ": demoMode"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.ts",
+   "line": 75,
+   "src": "status: redisBackend === \"upstash\" ? \"ok\" : demoMode ? \"ok\" : \"degraded\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.ts",
+   "line": 131,
+   "src": "const hasDown = !demoMode && deps.some((d) => d.status === \"down\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/observability/health.ts",
+   "line": 132,
+   "src": "const hasDegraded = !demoMode && deps.some((d) => d.status !== \"ok\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/persistence/config.test.ts",
+   "line": 6,
+   "src": "const env = { NEXT_PUBLIC_DEMO_MODE: \"true\" };"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/persistence/config.test.ts",
+   "line": 13,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"true\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/persistence/config.test.ts",
+   "line": 22,
+   "src": "const env = { NEXT_PUBLIC_DEMO_MODE: \"false\" };"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/persistence/config.ts",
+   "line": 14,
+   "src": "if (env.NEXT_PUBLIC_DEMO_MODE === \"true\" && !isSupabasePersistenceConfigured(env)) return true;"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 12,
+   "src": "hrvMs: 68,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 13,
+   "src": "baselineHrvMs: 64,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 25,
+   "src": "hrvMs: 42,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 26,
+   "src": "baselineHrvMs: 64,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 37,
+   "src": "hrvMs: 38,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 38,
+   "src": "baselineHrvMs: 64,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 50,
+   "src": "baselineHrvMs: 64,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 61,
+   "src": "baselineHrvMs: 64,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 72,
+   "src": "hrvMs: 62,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 73,
+   "src": "baselineHrvMs: 58,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 83,
+   "src": "hrvMs: 62,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 84,
+   "src": "baselineHrvMs: 58,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 98,
+   "src": "hrvMs: 68,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 99,
+   "src": "baselineHrvMs: 64,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 111,
+   "src": "hrvMs: 38,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/compute.test.ts",
+   "line": 112,
+   "src": "baselineHrvMs: 64,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/readiness/recalc-from-activities.test.ts",
+   "line": 33,
+   "src": "hrv_ms: 62,"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/realtime/bridge-route.test.ts",
+   "line": 7,
+   "src": "isDemoMode: () => false"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/realtime/channel-policy.test.ts",
+   "line": 16,
+   "src": "hrvMs: 62,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/realtime/use-channel.test.tsx",
+   "line": 103,
+   "src": "hrvMs: 58,"
+  },
+  {
+   "t": "FAKE_METRIC",
+   "file": "apps/web/lib/roadmap/v10-v11.test.ts",
+   "line": 162,
+   "src": "readinessScore: 70,"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/security/rate-limit.test.ts",
+   "line": 19,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\""
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/security/rate-limit.test.ts",
+   "line": 26,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\""
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/security/rate-limit.test.ts",
+   "line": 32,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\""
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/security/rate-limit.test.ts",
+   "line": 60,
+   "src": "NEXT_PUBLIC_DEMO_MODE: \"false\","
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/security/rate-limit.test.ts",
+   "line": 78,
+   "src": "{ NODE_ENV: \"test\", NEXT_PUBLIC_DEMO_MODE: \"true\" } as NodeJS.ProcessEnv"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/security/rate-limit.test.ts",
+   "line": 82,
+   "src": "resolveRateLimitBackend({ NEXT_PUBLIC_DEMO_MODE: \"true\" } as unknown as NodeJS.ProcessEnv)"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/security/rate-limit.ts",
+   "line": 49,
+   "src": "if (env.NEXT_PUBLIC_DEMO_MODE === \"true\") return \"skipped\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/security/rate-limit.ts",
+   "line": 128,
+   "src": "if (env.NEXT_PUBLIC_DEMO_MODE === \"true\") return null;"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/security/runtime.ts",
+   "line": 5,
+   "src": "return env.NODE_ENV === \"production\" && env.NEXT_PUBLIC_DEMO_MODE !== \"true\";"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/stripe/webhook-handler.test.ts",
+   "line": 101,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/stripe/webhook-handler.test.ts",
+   "line": 118,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"true\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/stripe/webhook-route.test.ts",
+   "line": 24,
+   "src": "vi.stubEnv(\"NEXT_PUBLIC_DEMO_MODE\", \"false\");"
+  },
+  {
+   "t": "DEMO",
+   "file": "apps/web/lib/video/token-route.test.ts",
+   "line": 7,
+   "src": "isDemoMode: () => false"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ai/src/main/java/com/fitconnect/android/ai/insights/InsightEngine.kt",
+   "line": 19,
+   "src": "val hrvTrend = e.valueOf(\"hrv_trend_pct\")?.toDoubleOrNull()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ai/src/main/java/com/fitconnect/android/ai/insights/InsightEngine.kt",
+   "line": 20,
+   "src": "val sleepTrend = e.valueOf(\"sleep_trend_pct\")?.toDoubleOrNull()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ai/src/main/java/com/fitconnect/android/ai/insights/InsightEngine.kt",
+   "line": 21,
+   "src": "val load = e.valueOf(\"load\")?.toDoubleOrNull()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ai/src/main/java/com/fitconnect/android/ai/retrieval/RetrievalEngine.kt",
+   "line": 40,
+   "src": "val score = q.split(Regex(\"\\\\s+\")).count { token -> token.length > 2 && hay.contains(token) }.toDouble()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/FitConnectApplication.kt",
+   "line": 176,
+   "src": "val demoAi = BuildConfig.DEBUG && BuildConfig.ALLOW_LOCAL_AUTH"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/FitConnectApplication.kt",
+   "line": 181,
+   "src": "programPort = if (demoAi) DemoProgramAiAdapter() else UnavailableProgramAiAdapter(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/FitConnectApplication.kt",
+   "line": 182,
+   "src": "sportsPort = if (demoAi) DemoSportsAiAdapter() else UnavailableSportsAiAdapter(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/FitConnectApplication.kt",
+   "line": 183,
+   "src": "sessionPort = if (demoAi) DemoSessionAiAdapter() else UnavailableSessionAiAdapter(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/FitConnectApplication.kt",
+   "line": 184,
+   "src": "communityPort = if (demoAi) DemoCommunityAiAdapter() else UnavailableCommunityAiAdapter(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/FitConnectApplication.kt",
+   "line": 320,
+   "src": "if (BuildConfig.DEBUG && shouldBootstrapDemoTelemetry()) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/FitConnectApplication.kt",
+   "line": 340,
+   "src": "private fun shouldBootstrapDemoTelemetry(): Boolean = false"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/FitConnectApplication.kt",
+   "line": 386,
+   "src": "private suspend fun bootstrapDemoTelemetry() {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/auth/AuthViewModel.kt",
+   "line": 158,
+   "src": "if (!user.isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/auth/AuthViewModel.kt",
+   "line": 162,
+   "src": "if (fromEmail && !user.isLocalDemo && !user.emailVerified) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/navigation/FitConnectNavHost.kt",
+   "line": 290,
+   "src": "if (snap.userId != null && !snap.isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/navigation/FitConnectNavHost.kt",
+   "line": 336,
+   "src": "if (!localDemoSession) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/navigation/FitConnectNavHost.kt",
+   "line": 386,
+   "src": "if (!localDemoSession) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/navigation/FitConnectNavHost.kt",
+   "line": 490,
+   "src": "val localDemo = (restored as? AppResult.Ok<*>)?.value.let { snap ->"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
+   "line": 96,
+   "src": "mutableStateOf(if (isLocalDemoSession) \"Uploaded (LOCAL_DEMO)\" else \"Skip for now\")"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
+   "line": 100,
+   "src": "mutableStateOf(if (isLocalDemoSession) \"Connect pending (LOCAL_DEMO)\" else \"Connect pending\")"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
+   "line": 153,
+   "src": "if (isLocalDemoSession) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
+   "line": 195,
+   "src": "if (isLocalDemoSession) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
+   "line": 202,
+   "src": "val docOptions = if (isLocalDemoSession) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
+   "line": 235,
+   "src": "if (isLocalDemoSession) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
+   "line": 243,
+   "src": "val stripeOptions = if (isLocalDemoSession) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/OnboardingScreen.kt",
+   "line": 174,
+   "src": "if (isLocalDemoSession) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/OnboardingScreen.kt",
+   "line": 262,
+   "src": "if (isLocalDemoSession) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/OnboardingScreen.kt",
+   "line": 295,
+   "src": "if (isLocalDemoSession) stringResource(R.string.onb_plan_name_demo) else stringResource(R.string.onb_plan_name),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/OnboardingScreen.kt",
+   "line": 302,
+   "src": "if (isLocalDemoSession) {"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/challenges/ChallengeCatalog.kt",
+   "line": 61,
+   "src": "ChallengeType.TIME -> event.payload.durationMs.toDouble()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/conversions/ConversionEngine.kt",
+   "line": 22,
+   "src": "fun conversions(distanceM: Double, elevationM: Double, durationMs: Long, demo: Boolean): List<RealWorldConversion> {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/conversions/ConversionEngine.kt",
+   "line": 41,
+   "src": "fun demoSegment(elevationM: Double, distanceM: Double): MapSegment? {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/demo/AscendDemo.kt",
+   "line": 14,
+   "src": "object AscendDemo {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/demo/AscendDemo.kt",
+   "line": 15,
+   "src": "const val INES = \"ines@fitconnect.demo\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/demo/AscendDemo.kt",
+   "line": 16,
+   "src": "const val MARINA = \"marina@fitconnect.demo\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/demo/AscendDemo.kt",
+   "line": 17,
+   "src": "const val TOMAS = \"tomas@fitconnect.demo\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/dna/DnaLogic.kt",
+   "line": 86,
+   "src": "evidence = if (demoLabeled) EvidenceKind.LOCAL_DEMO else EvidenceKind.CALCULATED,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/dna/DnaLogic.kt",
+   "line": 90,
+   "src": "evidenceNotesKey = if (demoLabeled) \"dna.demo\" else \"dna.calculated\","
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/domain/Models.kt",
+   "line": 21,
+   "src": "val demo: Boolean = false,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/domain/Models.kt",
+   "line": 114,
+   "src": "val demoOwnershipLabel: String? = null,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/domain/Models.kt",
+   "line": 139,
+   "src": "val demoLabeled: Boolean = false,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/domain/Models.kt",
+   "line": 184,
+   "src": "val demoLabeled: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/domain/Models.kt",
+   "line": 193,
+   "src": "val demoLabeled: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/domain/Models.kt",
+   "line": 251,
+   "src": "val demoLabeled: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 39,
+   "src": "private val demoLabeledUsers: Set<String> = emptySet(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 166,
+   "src": "val demo = userId in demoLabeledUsers || userId == \"ath-1\" || userId.endsWith(\"@fitconnect.demo\")"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 282,
+   "src": "demoOwnershipLabel = if (demo) \"ach.owned.demo\" else null,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 285,
+   "src": "val dna = DnaLogic.compute(acceptedEvents, streaks, sports, routes, demo)"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 338,
+   "src": "CriterionKind.WORKOUTS -> workouts.toDouble()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 340,
+   "src": "CriterionKind.PERFORMANCE_STREAK_DAYS -> performanceStreak.toDouble()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 341,
+   "src": "CriterionKind.TRAINING_STREAK_DAYS -> trainingStreak.toDouble()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 342,
+   "src": "CriterionKind.SLEEP_STREAK_DAYS -> sleepStreak.toDouble()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 343,
+   "src": "CriterionKind.RECOVERY_STREAK_DAYS -> recoveryStreak.toDouble()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 344,
+   "src": "CriterionKind.PR_COUNT -> prCount.toDouble()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 345,
+   "src": "CriterionKind.SPORT_COUNT -> sports.toDouble()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 346,
+   "src": "CriterionKind.ROUTE_COUNT -> routes.toDouble()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/AscendEngine.kt",
+   "line": 349,
+   "src": "CriterionKind.CARDIO_SESSIONS -> cardioSessions.toDouble()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/engine/XpScoring.kt",
+   "line": 136,
+   "src": "val factor = cap.toDouble() / total"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/levels/LevelTable.kt",
+   "line": 51,
+   "src": "val percent = if (next == null) 100 else ((into.toDouble() / span) * 100.0).toInt().coerceIn(0, 99)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/motivation/MotivationLogic.kt",
+   "line": 50,
+   "src": "evidence = if (demoLabeled) EvidenceKind.LOCAL_DEMO else EvidenceKind.INFERRED,"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/records/RecordLogic.kt",
+   "line": 24,
+   "src": "performanceStreakDays.toDouble(),"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/records/RecordLogic.kt",
+   "line": 47,
+   "src": "consider(RecordKind.LONGEST_SESSION, p.durationMs.toDouble(), \"ms\", higher = true)"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/records/RecordLogic.kt",
+   "line": 48,
+   "src": "consider(RecordKind.LONGEST_STREAK, performanceStreakDays.toDouble(), \"days\", higher = true)"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/records/RecordLogic.kt",
+   "line": 49,
+   "src": "p.recoveryScore?.let { consider(RecordKind.BEST_RECOVERY, it.toDouble(), \"score\", higher = true) }"
+  },
+  {
+   "t": "TODO",
+   "file": "android/ascend/src/main/kotlin/com/fitconnect/ascend/records/RecordLogic.kt",
+   "line": 51,
+   "src": "consider(RecordKind.BEST_WEEKLY_CONSISTENCY, weeklySessions.toDouble(), \"sessions\", higher = true)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/data/AthleteRepository.kt",
+   "line": 395,
+   "src": "const val ATHLETE_ID = LocalDemoIdentity.ATHLETE_ID"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 38,
+   "src": "val anyInputDemo = !hrvMeasured || !sleepMeasured || !restingHrMeasured"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 57,
+   "src": "value = AthleteDemoCatalog.formatSleepMinutes(minutes),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 63,
+   "src": "value = AthleteDemoCatalog.FALLBACK_SLEEP_LABEL,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 71,
+   "src": "provenance = if (anyInputDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 76,
+   "src": "sourceLabel = if (anyInputDemo) AthleteDemoCatalog.MODE_LABEL else SPORTS_ENGINE_SOURCE,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 81,
+   "src": "provenance = if (anyInputDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 86,
+   "src": "sourceLabel = if (anyInputDemo) AthleteDemoCatalog.MODE_LABEL else SPORTS_ENGINE_SOURCE,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 98,
+   "src": "value = AthleteDemoCatalog.FALLBACK_STEPS,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 104,
+   "src": "val isAnyDemo = listOf(hrvMs, sleepLabel, readinessPercent, load, steps).any { it.isDemo }"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 117,
+   "src": "val template = AthleteDemoCatalog.READINESS_CHART_TEMPLATE_Y"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 124,
+   "src": "val demo = AthleteDataProvenance.LOCAL_DEMO"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 125,
+   "src": "val label = AthleteDemoCatalog.MODE_LABEL"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 126,
+   "src": "val weeklyLoad = AthleteDemoCatalog.ANALYSIS_WEEKLY_LOAD.map {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 129,
+   "src": "val hrvTrend = AthleteDemoCatalog.ANALYSIS_HRV_TREND_MS.map {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 132,
+   "src": "val zones = AthleteDemoCatalog.ANALYSIS_ZONE_MINUTES.map {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 262,
+   "src": "val demo = AthleteDataProvenance.LOCAL_DEMO"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 263,
+   "src": "val label = AthleteDemoCatalog.MODE_LABEL"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteContentResolver.kt",
+   "line": 284,
+   "src": "val workouts = AthleteDemoCatalog.VAULT_SHAREABLE_WORKOUTS +"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteDemoBanner.kt",
+   "line": 18,
+   "src": "fun AthleteDemoBanner("
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteDemoCatalog.kt",
+   "line": 10,
+   "src": "object AthleteDemoCatalog {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteDemoCatalog.kt",
+   "line": 11,
+   "src": "const val MODE_LABEL: String = DemoPersona.MODE_LABEL"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/demo/AthleteDemoCatalog.kt",
+   "line": 21,
+   "src": "const val DEMO_ATHLETE_DISPLAY_NAME: String = \"Inês Costa\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 6,
+   "src": "* How athlete-facing values were produced. UI must never present [LOCAL_DEMO] as measured."
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 28,
+   "src": "val isDemo: Boolean get() = provenance == AthleteDataProvenance.LOCAL_DEMO"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 38,
+   "src": "val isAnyDemo: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 49,
+   "src": "val isAnyDemo: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 58,
+   "src": "val isAnyDemo: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 66,
+   "src": "val isDemo: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 77,
+   "src": "val isAnyDemo: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 83,
+   "src": "val bodyMetricsDemo: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 84,
+   "src": "val goalsDemo: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 86,
+   "src": "val isAnyDemo: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/domain/Provenance.kt",
+   "line": 92,
+   "src": "val isDemoCapture: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/live/LiveKitTokenClient.kt",
+   "line": 37,
+   "src": "if (o.optBoolean(\"demo\", false)) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityScreen.kt",
+   "line": 538,
+   "src": "modifier = Modifier.testTag(\"activity_demo_banner\"),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityScreen.kt",
+   "line": 799,
+   "src": "\"${AscendCopy.t(locale.bcp47, conv.headlineKey)} · ${if (conv.demoLabeled) stringResource(R.string.athlete_source_demo) else \"\"}\","
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityScreen.kt",
+   "line": 807,
+   "src": "modifier = Modifier.testTag(\"ascend_segment_demo\"),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 77,
+   "src": "/** A value we may show: measured/calculated always; LOCAL_DEMO only inside a LOCAL_DEMO session (tagged DEMO). */"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 78,
+   "src": "internal data class AscendValue<T>(val value: T, val demo: Boolean)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 80,
+   "src": "internal fun <T> honestValue(p: Provenanced<T>?, sessionLocalDemo: Boolean): AscendValue<T>? = when {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 83,
+   "src": "p.provenance == AthleteDataProvenance.LOCAL_DEMO -> if (sessionLocalDemo) AscendValue(p.value, true) else null"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 137,
+   "src": "val demoSession = container.platform.sessionStore.snapshot().isLocalDemo"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 153,
+   "src": "load = honestValue(today?.load, demoSession)?.takeIf { it.value > 0f },"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 154,
+   "src": "hrv = honestValue(today?.hrvMs, demoSession)?.takeIf { it.value > 0 },"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 205,
+   "src": "private fun DemoTag(modifier: Modifier = Modifier) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 473,
+   "src": "VitalTile(stringResource(R.string.athlete_ascend_hrv), state.hrv?.let { \"${it.value} ms\" }, state.hrv?.demo == true, noData, Modifier.weight(1f))"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 474,
+   "src": "VitalTile(stringResource(R.string.athlete_ascend_resting_hr), state.restingHr?.let { \"${it.value} bpm\" }, state.restingHr?.demo == true, noData, Modifier.weight"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ascend/AscendIntelligenceScreen.kt",
+   "line": 487,
+   "src": "private fun VitalTile(label: String, value: String?, demo: Boolean, noData: String, modifier: Modifier = Modifier) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/community/CommunityScreen.kt",
+   "line": 225,
+   "src": "CommunityRuntimeMode.LOCAL_DEMO -> resources.getString(R.string.athlete_community_invalid)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/community/CommunityScreen.kt",
+   "line": 288,
+   "src": "if (!ok && mode != CommunityRuntimeMode.LOCAL_DEMO) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/components/AthleteScreen.kt",
+   "line": 120,
+   "src": "if (label == \"LOCAL_DEMO\") \"athlete_local_demo_badge\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/daily/DailyActivityScreen.kt",
+   "line": 57,
+   "src": "item { EliteBadge(text = if (missing) \"DATA SOURCE REQUIRED\" else DemoPersona.MODE_LABEL) }"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "line": 176,
+   "src": "if (isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "line": 191,
+   "src": "subtitle = if (isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "line": 205,
+   "src": "modifier = Modifier.testTag(\"discover_demo_banner\"),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "line": 214,
+   "src": "subtitle = if (isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "line": 238,
+   "src": "overline = if (isLocalDemo) AthleteDemoCatalog.MODE_LABEL else \"LIVE TELEMETRY\","
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "line": 255,
+   "src": "if (isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "line": 412,
+   "src": "notes = if (isLocalDemo) \"LOCAL_DEMO booking\" else null,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "line": 748,
+   "src": "if (isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+   "line": 788,
+   "src": "text = if (isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HomeScreen.kt",
+   "line": 81,
+   "src": "suspend fun loadSessions(includeDemoFallback: Boolean) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HomeScreen.kt",
+   "line": 260,
+   "src": "if (sessionId.startsWith(\"demo:\")) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HomeScreen.kt",
+   "line": 326,
+   "src": "if (sessionId.startsWith(\"demo:\")) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HomeScreen.kt",
+   "line": 340,
+   "src": "/** The LOCAL_DEMO readiness value, for surfaces that show it labelled as demo; null for anything else. */"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HomeScreen.kt",
+   "line": 341,
+   "src": "internal fun demoReadinessScore(provenanced: Provenanced<Int>?): Int? ="
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HomeScreen.kt",
+   "line": 342,
+   "src": "provenanced?.takeIf { it.provenance == AthleteDataProvenance.LOCAL_DEMO }?.value"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodayCommandCenter.kt",
+   "line": 183,
+   "src": "metaLeft = if (session?.isDemo == true && !hideDemoMeta) stringResource(R.string.athlete_source_demo) else stringResource(R.string.athlete_home_session_meta),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodayCommandCenter.kt",
+   "line": 187,
+   "src": "if (session == null || session.id.startsWith(\"demo:\")) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodayCommandCenter.kt",
+   "line": 194,
+   "src": "if (session == null || session.id.startsWith(\"demo:\")) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodayEditorialHeader.kt",
+   "line": 60,
+   "src": "if (label == \"LOCAL_DEMO\") \"athlete_local_demo_badge\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodaySessionCarousel.kt",
+   "line": 69,
+   "src": "val isDemo: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodaySessionResolver.kt",
+   "line": 9,
+   "src": "private val demoSessions = listOf("
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodaySessionResolver.kt",
+   "line": 55,
+   "src": "return if (includeDemoFallback) demoSessions else emptyList()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodaySportSessionCard.kt",
+   "line": 35,
+   "src": "internal data class SessionReadinessView(val score: Int?, val isDemo: Boolean, val status: HonestyStatus)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodaySportSessionCard.kt",
+   "line": 39,
+   "src": "* value \"unavailable\" on the same screen. Measured values win; a demo score is shown as demo; else status."
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodaySportSessionCard.kt",
+   "line": 41,
+   "src": "internal fun sessionReadinessView(metric: HonestMetric<Int>, demoScore: Int?): SessionReadinessView = when {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/TodaySportSessionCard.kt",
+   "line": 55,
+   "src": "val view = sessionReadinessView(recommendation.honesty.readiness, demoReadiness)"
+  },
+  {
+   "t": "TODO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/nutrition/NutritionScreen.kt",
+   "line": 341,
+   "src": "grams = v.toDoubleOrNull()?.coerceAtLeast(1.0) ?: grams"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ProfileScreen.kt",
+   "line": 117,
+   "src": "if (!snap.isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ProfileScreen.kt",
+   "line": 216,
+   "src": "modifier = Modifier.testTag(\"profile_demo_banner\"),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ProfileScreen.kt",
+   "line": 260,
+   "src": "if (snap.isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ProfileScreen.kt",
+   "line": 439,
+   "src": "if (chromeDiet) recentBadgesLabel else \"$recentBadgesLabel · ${AthleteDemoCatalog.MODE_LABEL}\","
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ProfileScreen.kt",
+   "line": 475,
+   "src": "EliteSysLabel(if (chromeDiet) bodyMetricsLabel else \"$bodyMetricsLabel · ${AthleteDemoCatalog.MODE_LABEL}\")"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ProfileScreen.kt",
+   "line": 482,
+   "src": "item { EliteSysLabel(if (chromeDiet) goalsLabel else \"$goalsLabel · ${AthleteDemoCatalog.MODE_LABEL}\") }"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/programs/ProgramsScreen.kt",
+   "line": 59,
+   "src": "if (!container.platform.sessionStore.snapshot().isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/telemetry/TelemetryScreen.kt",
+   "line": 126,
+   "src": "trend = if (isLocalDemo) \"DEMO stream\" else null,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "line": 175,
+   "src": "val view = sessionReadinessView(readinessMetric, demoReadinessScore(readinessProvenanced))"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "line": 176,
+   "src": "val isDemo = readinessProvenanced?.provenance == AthleteDataProvenance.LOCAL_DEMO"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "line": 225,
+   "src": "ReadinessCard(score = view.score, demo = view.isDemo, onOpen = onOpenRecovery, modifier = Modifier.weight(1f).fillMaxHeight())"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "line": 226,
+   "src": "RecoveryCard(score = recoveryScore, demo = isDemo, onOpen = onOpenRecovery, modifier = Modifier.weight(1f).fillMaxHeight())"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "line": 355,
+   "src": "private fun DemoTag() {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "line": 374,
+   "src": "private fun ReadinessCard(score: Int?, demo: Boolean, onOpen: () -> Unit, modifier: Modifier = Modifier) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "line": 378,
+   "src": "if (demo && score != null) DemoTag()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "line": 426,
+   "src": "private fun RecoveryCard(score: Int?, demo: Boolean, onOpen: () -> Unit, modifier: Modifier = Modifier) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/ZenithTrain.kt",
+   "line": 430,
+   "src": "if (demo && score != null) DemoTag()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/vault/PerformanceVaultScreen.kt",
+   "line": 91,
+   "src": "modifier = Modifier.testTag(\"vault_demo_banner\"),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/vault/PerformanceVaultScreen.kt",
+   "line": 177,
+   "src": "if (chromeDiet) \"BADGE VAULT\" else \"BADGE VAULT · ${AthleteDemoCatalog.MODE_LABEL}\","
+  },
+  {
+   "t": "DEAD",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/workout/StrengthWorkoutScreen.kt",
+   "line": 349,
+   "src": "onClick = {},"
+  },
+  {
+   "t": "TODO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/workout/StrengthWorkoutScreen.kt",
+   "line": 691,
+   "src": "onClick = { rpe = value.toDouble() },"
+  },
+  {
+   "t": "TODO",
+   "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/workout/StrengthWorkoutScreen.kt",
+   "line": 718,
+   "src": "loadKg = load.toDoubleOrNull(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 106,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 149,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 197,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 210,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 275,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 289,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 299,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 324,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "TODO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 350,
+   "src": "attendancePercent = ((completed.toDouble() / total) * 100).toInt(),"
+  },
+  {
+   "t": "TODO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 351,
+   "src": "programCompletionPercent = ((completed.toDouble() / total) * 100).toInt(),"
+  },
+  {
+   "t": "TODO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 356,
+   "src": "put(\"roster_size\", roster.size.toDouble())"
+  },
+  {
+   "t": "TODO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 357,
+   "src": "put(\"sessions_upcoming\", upcoming.toDouble())"
+  },
+  {
+   "t": "TODO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 358,
+   "src": "put(\"sessions_completed\", completed.toDouble())"
+  },
+  {
+   "t": "TODO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 360,
+   "src": "put(\"athletes_needing_attention\", atRisk.toDouble())"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 370,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "TODO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 375,
+   "src": "is AppResult.Ok -> AppResult.Ok(snap.value.programs.map { it.toDomain() })"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 387,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "TODO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 392,
+   "src": "is AppResult.Ok -> AppResult.Ok(row.value.toDomain())"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 397,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 407,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "TODO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 416,
+   "src": "private fun RemoteCoachProgramRow.toDomain(): CoachProgram ="
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 433,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 474,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 492,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 510,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 548,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 559,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 586,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 614,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 635,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/data/HttpCoachRepository.kt",
+   "line": 660,
+   "src": "if (sessionStore.snapshot().isLocalDemo && localFallback != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/payments/ConnectStatus.kt",
+   "line": 85,
+   "src": "private val localDemo: StripeConnectStatusPort = LocalDemoStripeConnectStatusPort(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/payments/ConnectStatus.kt",
+   "line": 89,
+   "src": "if (sessionStore.snapshot().isLocalDemo) localDemo.status() else live.status()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/payments/Payments.kt",
+   "line": 116,
+   "src": "private val localDemo: CoachPaymentsGateway = LocalDemoCoachPaymentsGateway(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/payments/Payments.kt",
+   "line": 123,
+   "src": "val gateway = if (sessionStore.snapshot().isLocalDemo) localDemo else live"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/profile/ProfileScreen.kt",
+   "line": 123,
+   "src": "val switched = if (snap.isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/community/src/main/java/com/fitconnect/android/community/catalog/CommunitySeed.kt",
+   "line": 520,
+   "src": "UserProfile(\"coach-1\", \"Coach Rivera\", CommunityRole.COACH, verifiedCoach = true, sportKeys = listOf(\"running\", \"cycling\"), bio = \"Os dias fáceis pagam os difíc"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/community/src/main/java/com/fitconnect/android/community/catalog/CommunitySeed.kt",
+   "line": 521,
+   "src": "UserProfile(\"coach-2\", \"Coach Maya\", CommunityRole.COACH, verifiedCoach = true, sportKeys = listOf(\"running\", \"yoga\"), bio = \"Primeiro, dormir.\", avatarUri = \"d"
+  },
+  {
+   "t": "TODO",
+   "file": "android/community/src/main/java/com/fitconnect/android/community/challenges/ChallengeEngine.kt",
+   "line": 107,
+   "src": "ChallengeScoring.STREAK -> facts.activeDayStreak(participation.userId).toDouble()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/community/src/main/java/com/fitconnect/android/community/di/CommunityContainer.kt",
+   "line": 86,
+   "src": "private val resolveMode: suspend () -> CommunityRuntimeMode = { CommunityRuntimeMode.LOCAL_DEMO },"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/community/src/main/java/com/fitconnect/android/community/di/CommunityContainer.kt",
+   "line": 172,
+   "src": "if (resolveMode() != CommunityRuntimeMode.LOCAL_DEMO) return"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/community/src/main/java/com/fitconnect/android/community/distribution/DistributionEngine.kt",
+   "line": 145,
+   "src": "private val publisher: DistributionPublisher = LocalDemoDistributionPublisher(),"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core/fitness/src/main/java/com/fitconnect/android/fitness/healthconnect/HealthConnectSource.kt",
+   "line": 56,
+   "src": "store.upsert(ExerciseSessionMapper.toDomain(dto, ProviderId.HEALTH_CONNECT))"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core/fitness/src/main/java/com/fitconnect/android/fitness/mapping/ExerciseSessionMapper.kt",
+   "line": 28,
+   "src": "fun toDomain("
+  },
+  {
+   "t": "TODO",
+   "file": "android/core/fitness/src/main/java/com/fitconnect/android/fitness/strava/StravaFitnessSource.kt",
+   "line": 28,
+   "src": "store.upsert(ExerciseSessionMapper.toDomain(dto, ProviderId.STRAVA))"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core/fitness/src/main/java/com/fitconnect/android/fitness/strava/StravaFitnessSource.kt",
+   "line": 41,
+   "src": "val fifteen = if (fifteenMinLimit <= 0) 0.0 else fifteenMinUsage.toDouble() / fifteenMinLimit"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core/fitness/src/main/java/com/fitconnect/android/fitness/strava/StravaFitnessSource.kt",
+   "line": 42,
+   "src": "val daily = if (dailyLimit <= 0) 0.0 else dailyUsage.toDouble() / dailyLimit"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/gps/FusedLocationGpsSource.kt",
+   "line": 22,
+   "src": "val isMock: Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/gps/FusedLocationGpsSource.kt",
+   "line": 69,
+   "src": "val mock = isFromMockProviderCompat()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/gps/FusedLocationGpsSource.kt",
+   "line": 70,
+   "src": "val feed = if (mock) GpsFeedStatus.EMULATOR_INJECTED else GpsFeedStatus.LIVE"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/gps/FusedLocationGpsSource.kt",
+   "line": 71,
+   "src": "val source = if (mock) DataSourceKind.EMULATED_SENSOR else DataSourceKind.REAL_SENSOR"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/gps/FusedLocationGpsSource.kt",
+   "line": 72,
+   "src": "val speed = if (hasSpeed() && speed >= 0f) speed.toDouble() else null"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/gps/FusedLocationGpsSource.kt",
+   "line": 74,
+   "src": "val acc = if (hasAccuracy()) accuracy.toDouble() else null"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/gps/FusedLocationGpsSource.kt",
+   "line": 83,
+   "src": "bearingDeg = if (hasBearing()) bearing.toDouble() else null,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/gps/FusedLocationGpsSource.kt",
+   "line": 91,
+   "src": "private fun Location.isFromMockProviderCompat(): Boolean ="
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/LiveActivityEngine.kt",
+   "line": 63,
+   "src": "val sourceKind: DataSourceKind = DataSourceKind.LOCAL_DEMO,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/LiveActivityEngine.kt",
+   "line": 89,
+   "src": "const val SOURCE_LABEL = \"LOCAL_DEMO\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/LiveActivityEngine.kt",
+   "line": 137,
+   "src": "sourceKind = if (allowSimulatedGps) DataSourceKind.LOCAL_DEMO else DataSourceKind.REAL_SENSOR,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/LiveActivityEngine.kt",
+   "line": 188,
+   "src": "sourceKind = if (waitingGps) DataSourceKind.REAL_SENSOR else DataSourceKind.LOCAL_DEMO,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/LiveActivityEngine.kt",
+   "line": 462,
+   "src": "sourceKind = if (liveGpsBound) current.sourceKind else DataSourceKind.LOCAL_DEMO,"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/LiveActivityEngine.kt",
+   "line": 504,
+   "src": "val hrScore = (snap.avgHrBpm ?: 0).coerceIn(0, 40).toDouble() * 0.2"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/LiveActivityEnvelope.kt",
+   "line": 35,
+   "src": "value = hrBpm?.takeIf { hrAvailable }?.toDouble(),"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/LiveActivityEnvelope.kt",
+   "line": 63,
+   "src": "value = caloriesKcal.toDouble(),"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/LiveActivityEnvelope.kt",
+   "line": 70,
+   "src": "value = elapsedMs.toDouble(),"
+  },
+  {
+   "t": "TODO",
+   "file": "android/core-capture/src/main/java/com/fitconnect/android/capture/sync/OutdoorSyncHandlers.kt",
+   "line": 76,
+   "src": "Regex(\"\\\"$key\\\"\\\\s*:\\\\s*(-?\\\\d+(?:\\\\.\\\\d+)?)\").find(raw)?.groupValues?.getOrNull(1)?.toDoubleOrNull()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/atmosphere/EosMarkMesh.kt",
+   "line": 23,
+   "src": "val width = ceil(periodW.toDouble()).toInt().coerceAtLeast(32)"
+  },
+  {
+   "t": "TODO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/atmosphere/EosMarkMesh.kt",
+   "line": 24,
+   "src": "val height = ceil(periodH.toDouble()).toInt().coerceAtLeast(32)"
+  },
+  {
+   "t": "TODO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/atmosphere/HoneycombBackground.kt",
+   "line": 217,
+   "src": "val width = ceil(periodW.toDouble()).toInt().coerceAtLeast(8)"
+  },
+  {
+   "t": "TODO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/atmosphere/HoneycombBackground.kt",
+   "line": 218,
+   "src": "val height = ceil(periodH.toDouble()).toInt().coerceAtLeast(8)"
+  },
+  {
+   "t": "TODO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/atmosphere/HoneycombMesh.kt",
+   "line": 41,
+   "src": "val cols = ceil((width / colW).toDouble()).toInt() + 2"
+  },
+  {
+   "t": "TODO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/atmosphere/HoneycombMesh.kt",
+   "line": 42,
+   "src": "val rows = ceil(((height * coverage) / rowH).toDouble()).toInt() + 2"
+  },
+  {
+   "t": "DEAD",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/catalog/DesignSystemCatalog.kt",
+   "line": 203,
+   "src": "EliteButton(\"Primary\", onClick = {})"
+  },
+  {
+   "t": "DEAD",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/catalog/DesignSystemCatalog.kt",
+   "line": 204,
+   "src": "EliteButton(\"Secondary\", onClick = {}, variant = EliteButtonVariant.Secondary)"
+  },
+  {
+   "t": "DEAD",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/catalog/DesignSystemCatalog.kt",
+   "line": 205,
+   "src": "EliteButton(\"Ghost\", onClick = {}, variant = EliteButtonVariant.Ghost)"
+  },
+  {
+   "t": "DEAD",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/catalog/DesignSystemCatalog.kt",
+   "line": 206,
+   "src": "EliteButton(\"Destructive\", onClick = {}, variant = EliteButtonVariant.Destructive)"
+  },
+  {
+   "t": "DEAD",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/catalog/DesignSystemCatalog.kt",
+   "line": 243,
+   "src": "EliteButton(\"Primary loading\", onClick = {}, loading = true)"
+  },
+  {
+   "t": "DEAD",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/catalog/DesignSystemCatalog.kt",
+   "line": 244,
+   "src": "EliteButton(\"Primary success\", onClick = {}, status = com.fitconnect.android.designui.components.EliteButtonStatus.Success)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/catalog/DesignSystemCatalog.kt",
+   "line": 364,
+   "src": "val demoRank = PatentRank(Patent.INICIADO, 1)"
+  },
+  {
+   "t": "DEAD",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/catalog/DesignSystemCatalog.kt",
+   "line": 398,
+   "src": "EliteSettingsRow(title = \"Appearance\", trailing = \"HONEYCOMB · SUBTLE\", onClick = {})"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/components/EliteTelemetryInsight.kt",
+   "line": 26,
+   "src": "* Does not invent data — callers supply real or clearly marked DEMO values."
+  },
+  {
+   "t": "DEMO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/components/EliteTelemetryInsight.kt",
+   "line": 42,
+   "src": "val demoA11y = stringResource(R.string.eos_demo_data_a11y)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/components/EliteTelemetryInsight.kt",
+   "line": 50,
+   "src": "if (demo) append(\". \").append(demoA11y)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/components/EliteTelemetryInsight.kt",
+   "line": 67,
+   "src": "if (demo) {"
+  },
+  {
+   "t": "DEAD",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/maps/FitConnectRouteMap.kt",
+   "line": 87,
+   "src": "onClick = {},"
+  },
+  {
+   "t": "TODO",
+   "file": "android/design-ui/src/main/java/com/fitconnect/android/designui/zenith/ZenithOrb.kt",
+   "line": 143,
+   "src": "val a = Math.toRadians((a0 + i * 120f).toDouble())"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/auth/AuthRepository.kt",
+   "line": 38,
+   "src": "val isLocalDemo: Boolean = false,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/auth/CompositeAuthRepository.kt",
+   "line": 164,
+   "src": "if (allowLocalAuth && DemoPersona.fromEmail(email.orEmpty()) != null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/auth/DemoPersona.kt",
+   "line": 49,
+   "src": "const val DEMO_PASSWORD = \"password1\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/auth/DemoPersona.kt",
+   "line": 50,
+   "src": "const val MODE_LABEL = \"LOCAL_DEMO\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/auth/DemoPersona.kt",
+   "line": 52,
+   "src": "fun fromEmail(email: String): DemoPersona? ="
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/auth/FirebaseAuthRepository.kt",
+   "line": 139,
+   "src": "return if (snap.tokens != null && !snap.isLocalDemo) AppResult.Ok(snap)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/auth/LocalAuthRepository.kt",
+   "line": 234,
+   "src": "val personaCaps = email?.let { DemoPersona.fromEmail(it)?.capabilities }.orEmpty()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/auth/LocalAuthRepository.kt",
+   "line": 271,
+   "src": "if (!snap.isLocalDemo || snap.isAnonymous || snap.tokens == null) return false"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/navigation/DeepLinkInbox.kt",
+   "line": 117,
+   "src": "fun identityBadgeLabel(isDebugBuild: Boolean, isLocalDemoSession: Boolean): String? = when {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/notifications/FakeNotificationGateway.kt",
+   "line": 10,
+   "src": "class FakeNotificationGateway("
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/notifications/FakeNotificationGateway.kt",
+   "line": 22,
+   "src": "val token = \"fake-fcm-token-$tokenSeq\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/notifications/FakeNotificationGateway.kt",
+   "line": 23,
+   "src": "logger?.i(\"FakeNotification\", \"registered $token\")"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/notifications/FakeNotificationGateway.kt",
+   "line": 28,
+   "src": "logger?.i(\"FakeNotification\", \"unregistered\")"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/notifications/FakeNotificationGateway.kt",
+   "line": 33,
+   "src": "logger?.i(\"FakeNotification\", \"show id=${request.id} title=${request.title}\")"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/notifications/PushTokenLifecycle.kt",
+   "line": 10,
+   "src": "private val isLocalDemo: () -> Boolean,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/notifications/PushTokenLifecycle.kt",
+   "line": 14,
+   "src": "if (isLocalDemo()) return"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/realtime/ProductRealtimeHub.kt",
+   "line": 59,
+   "src": "if (sessionStore.snapshot().userId.isNullOrBlank() && !sessionStore.snapshot().isLocalDemo) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/session/Session.kt",
+   "line": 24,
+   "src": "val isLocalDemo: Boolean = false,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/session/Session.kt",
+   "line": 63,
+   "src": "val localDemo = read(LOCAL_DEMO_KEY) == \"1\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/session/Session.kt",
+   "line": 142,
+   "src": "write(LOCAL_DEMO_KEY, if (snapshot.isLocalDemo) \"1\" else \"0\")?.let { return it }"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/session/Session.kt",
+   "line": 223,
+   "src": "const val LOCAL_DEMO_KEY = \"session.local_demo\""
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/storage/IdentityPrefs.kt",
+   "line": 7,
+   "src": "suspend fun KeyValueStore.needsIdentityRoleSelection(uid: String, isLocalDemo: Boolean): Boolean {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/foundation/src/main/java/com/fitconnect/android/foundation/storage/Storage.kt",
+   "line": 44,
+   "src": "fun localDemoEmail(uid: String) = stringPreferencesKey(\"identity.local_demo_email.$uid\")"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/booking/BookingEngine.kt",
+   "line": 93,
+   "src": "if (seedDemoBookings && store.size() == 0) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/booking/BookingEngine.kt",
+   "line": 442,
+   "src": "private fun seedDemo() {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/di/GeoContainer.kt",
+   "line": 60,
+   "src": "override val location: LocationEngine = DefaultLocationEngine(allowMock = allowMockLocation).also { engine ->"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/di/GeoContainer.kt",
+   "line": 62,
+   "src": "if (allowMockLocation) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/di/GeoContainer.kt",
+   "line": 72,
+   "src": "seed = if (seedDemoPlaces) PlacesCatalog.places() else emptyList(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/location/LocationEngine.kt",
+   "line": 19,
+   "src": "val mocked: Boolean = false,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/location/LocationEngine.kt",
+   "line": 41,
+   "src": "fun setMockLocation(point: GeoPoint, accuracy: LocationAccuracy = LocationAccuracy.HIGH)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/location/LocationEngine.kt",
+   "line": 42,
+   "src": "fun clearMock()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/location/LocationEngine.kt",
+   "line": 48,
+   "src": "private val allowMock: Boolean = true,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/location/LocationEngine.kt",
+   "line": 71,
+   "src": "if (!mockActive && _current.value == null) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/location/LocationEngine.kt",
+   "line": 91,
+   "src": "override fun setMockLocation(point: GeoPoint, accuracy: LocationAccuracy) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/location/LocationEngine.kt",
+   "line": 105,
+   "src": "override fun clearMock() {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/maps/MapsEngine.kt",
+   "line": 73,
+   "src": "val localDemo: Boolean"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/maps/MapsEngine.kt",
+   "line": 99,
+   "src": "override val kind: MapProviderKind = MapProviderKind.LOCAL_DEMO"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/maps/MapsEngine.kt",
+   "line": 100,
+   "src": "override val localDemo: Boolean = true"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/maps/MapsEngine.kt",
+   "line": 113,
+   "src": "override val localDemo: Boolean = false"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/maps/MapsEngine.kt",
+   "line": 125,
+   "src": "override val localDemo: Boolean = true"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/maps/MapsEngine.kt",
+   "line": 171,
+   "src": "private val localDemo: MapProvider = LocalDemoMapProvider(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/maps/MapsEngine.kt",
+   "line": 181,
+   "src": "override fun preferredProvider(): MapProvider = localDemo"
+  },
+  {
+   "t": "TODO",
+   "file": "android/geo/src/main/java/com/fitconnect/android/geo/routes/RouteEngine.kt",
+   "line": 125,
+   "src": ".map { GeoPoint(it.groupValues[1].toDouble(), it.groupValues[2].toDouble()) }"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/shared/src/main/kotlin/com/fitconnect/shared/geo/RouteModels.kt",
+   "line": 19,
+   "src": "val source: DataSourceKind = DataSourceKind.LOCAL_DEMO,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/shared/src/main/kotlin/com/fitconnect/shared/identity/LocalDemoIdentity.kt",
+   "line": 14,
+   "src": "object LocalDemoIdentity {"
+  },
+  {
+   "t": "TODO",
+   "file": "android/shared/src/main/kotlin/com/fitconnect/shared/telemetry/TelemetryEnvelope.kt",
+   "line": 60,
+   "src": "value = f[1].ifEmpty { null }?.toDouble(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/sports/src/main/java/com/fitconnect/android/sports/guided/domain/Models.kt",
+   "line": 60,
+   "src": "val sideMode: SideMode,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/sports/src/main/java/com/fitconnect/android/sports/guided/runtime/GuidedWorkoutRuntime.kt",
+   "line": 414,
+   "src": "fun guidedTestClock(): FakeWorkoutClock = FakeWorkoutClock()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/sports/src/main/java/com/fitconnect/android/sports/guided/schedule/ExecutionSchedule.kt",
+   "line": 37,
+   "src": "private fun sidesFor(exercise: PlannedExercise): List<SetSide> = when (exercise.sideMode) {"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/sports/src/main/java/com/fitconnect/android/sports/guided/store/room/SnapshotCodec.kt",
+   "line": 168,
+   "src": "sideMode = SideMode.valueOf(json.getString(\"sideMode\")),"
+  },
+  {
+   "t": "TODO",
+   "file": "android/sports/src/main/java/com/fitconnect/android/sports/guided/sync/WorkoutSyncHandlers.kt",
+   "line": 83,
+   "src": "return regex.find(raw)?.groupValues?.getOrNull(1)?.toDoubleOrNull()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/sports/src/main/java/com/fitconnect/android/sports/progression/ProgressionEngine.kt",
+   "line": 53,
+   "src": "val sideMode: SideMode,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/sports/src/main/java/com/fitconnect/android/sports/progression/ProgressionEngine.kt",
+   "line": 86,
+   "src": "val perSide = input.sideMode == SideMode.PER_SIDE"
+  },
+  {
+   "t": "TODO",
+   "file": "android/sports/src/main/java/com/fitconnect/android/sports/zones/EliteCoreBridge.kt",
+   "line": 53,
+   "src": "val floor = (lthrBpm * z.lowerFraction).roundToInt().toDouble()"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/domain/Telemetry.kt",
+   "line": 99,
+   "src": "if (isLocalDemo) return TelemetryUiLabel.TEST"
+  },
+  {
+   "t": "TODO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/healthconnect/HealthConnectSleepStepsReader.kt",
+   "line": 171,
+   "src": "value = total.toDouble(),"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/healthconnect/HealthDataRepository.kt",
+   "line": 19,
+   "src": "* Sleep/steps are durable via [TelemetryStore] — never invent demo values."
+  },
+  {
+   "t": "TODO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/store/room/RoomTelemetryStore.kt",
+   "line": 80,
+   "src": "val page = rows.take(limit).map { it.toDomain() }"
+  },
+  {
+   "t": "TODO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/store/room/RoomTelemetryStore.kt",
+   "line": 85,
+   "src": "db.samples().latest(athleteId, metric.name)?.toDomain()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/store/room/RoomTelemetryStore.kt",
+   "line": 93,
+   "src": "return db.samples().latestExcluding(athleteId, metric.name, excluded.map { it.name })?.toDomain()"
+  },
+  {
+   "t": "TODO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/store/room/RoomTelemetryStore.kt",
+   "line": 109,
+   "src": "val page = rows.take(limit).map { it.toDomain() }"
+  },
+  {
+   "t": "TODO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/store/room/RoomTelemetryStore.kt",
+   "line": 163,
+   "src": "private fun TelemetrySampleEntity.toDomain() = TelemetrySample("
+  },
+  {
+   "t": "TODO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/store/room/RoomTelemetryStore.kt",
+   "line": 203,
+   "src": "private fun TelemetrySleepEntity.toDomain() = SleepSession("
+  },
+  {
+   "t": "TODO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/store/room/RoomTelemetryStore.kt",
+   "line": 248,
+   "src": "private fun TelemetryWorkoutEntity.toDomain() = WorkoutSession("
+  },
+  {
+   "t": "TODO",
+   "file": "android/telemetry/src/main/java/com/fitconnect/android/telemetry/sync/Deduplication.kt",
+   "line": 65,
+   "src": "return overlap.toDouble() / shorter.toDouble() >= OVERLAP_THRESHOLD"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/wear/src/main/java/com/fitconnect/android/wear/ReadinessSource.kt",
+   "line": 86,
+   "src": "const val LOCAL_DEMO_SCORE = 88"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/wear/src/main/java/com/fitconnect/android/wear/ReadinessSource.kt",
+   "line": 97,
+   "src": "if (allowLocalDemo) return ReadinessSource.LocalDemo(localDemoScore)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/wear/src/main/java/com/fitconnect/android/wear/ReadinessSource.kt",
+   "line": 101,
+   "src": "fun allowLocalDemo(debugBuild: Boolean, explicitFlag: Boolean): Boolean ="
+  },
+  {
+   "t": "DEMO",
+   "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearCopy.kt",
+   "line": 55,
+   "src": "val demoTestOnly: String,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearCopy.kt",
+   "line": 60,
+   "src": "val a11yReadinessDemo: (score: Int) -> String,"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearInstrument.kt",
+   "line": 272,
+   "src": "val ascend = WearRuntime.ascend.snapshot(LocalDemoIdentity.ATHLETE_ID)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearInstrument.kt",
+   "line": 277,
+   "src": "footnote = \"${copy.streak(streak)} · ${copy.linkUnverified} · LOCAL_DEMO\","
+  },
+  {
+   "t": "DEMO",
+   "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearInstrument.kt",
+   "line": 502,
+   "src": "val ascend = WearRuntime.ascend.snapshot(LocalDemoIdentity.ATHLETE_ID)"
+  },
+  {
+   "t": "DEMO",
+   "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearRuntime.kt",
+   "line": 30,
+   "src": "val ascend: AscendEngine = AscendEngine(demoLabeledUsers = setOf(LocalDemoIdentity.ATHLETE_ID))"
+  }
+ ],
+ "ios": []
+}
