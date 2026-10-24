@@ -152,4 +152,45 @@ class LiveActivityEngineTest {
         assertEquals(LiveActivityPhase.RUNNING, engine.state.value.phase)
         assertEquals("Walk", engine.state.value.sport)
     }
+
+    @Test
+    fun noSensorMeansNoHeartRateAndNoZoneTime() {
+        var now = 2_000_000L
+        val engine = LiveActivityEngine(clockMs = { now }, allowSimulatedGps = false)
+        engine.start("Run")
+        repeat(5) {
+            now += 10_000L
+            engine.tick()
+        }
+        val s = engine.state.value
+        assertNull(s.hrBpm)
+        assertNull(s.avgHrBpm)
+        assertNull(s.maxHrBpm)
+        assertNull(s.zone)
+        assertEquals(0, s.timeInZoneSec.sum())
+    }
+
+    @Test
+    fun realSensorHeartRateIsUsedForZones() {
+        var now = 3_000_000L
+        val engine = LiveActivityEngine(clockMs = { now }, allowSimulatedGps = false)
+        engine.start("Run")
+        engine.ingestHeartRate(150, com.fitconnect.shared.source.DataSourceKind.REAL_SENSOR)
+        now += 10_000L
+        engine.tick()
+        val s = engine.state.value
+        assertEquals(150, s.hrBpm)
+        assertEquals(LiveActivityEngine.zoneFor(150), s.zone)
+        assertTrue(s.timeInZoneSec.sum() > 0)
+    }
+
+    @Test
+    fun indoorRunWithoutSimulationInventsNoDistance() {
+        var now = 4_000_000L
+        val engine = LiveActivityEngine(clockMs = { now }, allowSimulatedGps = false)
+        engine.start("IndoorRun")
+        now += 60_000L
+        engine.tick()
+        assertEquals(0.0, engine.state.value.distanceM, 0.0)
+    }
 }

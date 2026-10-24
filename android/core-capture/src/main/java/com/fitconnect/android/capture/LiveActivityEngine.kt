@@ -11,7 +11,6 @@ import com.fitconnect.shared.workout.WorkoutSport
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlin.math.sin
 
 enum class LiveActivityPhase {
     IDLE,
@@ -391,12 +390,13 @@ class LiveActivityEngine(
         val elapsed = now - startedAt
         val sport = current.sportType
         val tSec = moving / 1000.0
-        val simHr = (148 + 12 * sin(tSec / 18.0)).toInt().coerceIn(90, 190)
-        val hr = current.hrBpm ?: simHr
-        hrSamples += hr
+        // Honest HR: only a real sensor reading (ingestHeartRate) is used. No sensor -> null,
+        // no samples and no HR-zone time (UI shows "Sem dados"). Never synthesise a value.
+        val hr: Int? = current.hrBpm
+        if (hr != null) hrSamples += hr
         val zones = current.timeInZoneSec.copyOf()
-        val z = zoneFor(hr)
-        if (z in 1..5) zones[z - 1] = zones[z - 1] + (dt / 1000L).toInt().coerceAtLeast(0)
+        val z: Int? = hr?.let { zoneFor(it) }
+        if (z != null && z in 1..5) zones[z - 1] = zones[z - 1] + (dt / 1000L).toInt().coerceAtLeast(0)
 
         var distance = current.distanceM
         var route = current.route
@@ -430,7 +430,8 @@ class LiveActivityEngine(
             }
         } else if (!sport.outdoorGps) {
             gps = GpsFeedStatus.UNAVAILABLE
-            if (sport == WorkoutSport.INDOOR_RUN || sport == WorkoutSport.INDOOR_CYCLING) {
+            // Indoor distance has no sensor source yet: only the QA simulation may invent it.
+            if (allowSimulatedGps && (sport == WorkoutSport.INDOOR_RUN || sport == WorkoutSport.INDOOR_CYCLING)) {
                 distance = SIM_SPEED_MPS * tSec
                 pace = if (distance > 1.0) tSec / (distance / 1000.0) else null
                 speed = SIM_SPEED_MPS
@@ -453,7 +454,7 @@ class LiveActivityEngine(
             paceSecPerKm = pace,
             bestPaceSecPerKm = bestPace,
             hrBpm = hr,
-            avgHrBpm = hrSamples.average().toInt(),
+            avgHrBpm = if (hrSamples.isEmpty()) null else hrSamples.average().toInt(),
             maxHrBpm = hrSamples.maxOrNull(),
             zone = z,
             caloriesKcal = caloriesFor(sport, distance, moving),

@@ -651,7 +651,7 @@ fun ActivityScreen(
                 liveSession = liveSession,
                 phaseCopy = phaseCopy(snap.phase, snap.sessionState.name),
                 gpsCopy = gpsCopy(snap.gps),
-                hrLine = stringResource(R.string.athlete_activity_hr_line, snap.hrBpm?.toString() ?: "—", snap.sourceKind.name),
+                hrLine = stringResource(R.string.athlete_activity_hr_line, snap.hrBpm?.toString() ?: stringResource(R.string.athlete_train_no_data), snap.sourceKind.name),
             )
         }
         if (snap.phase == LiveActivityPhase.IDLE || snap.phase == LiveActivityPhase.ENDED) {
@@ -674,7 +674,7 @@ fun ActivityScreen(
                     cells = listOf(
                         stringResource(R.string.athlete_activity_cell_distance) to "%.2f km".format(snap.distanceM / 1000.0),
                         stringResource(R.string.athlete_activity_cell_pace) to LiveActivityEngine.formatPace(snap.paceSecPerKm),
-                        stringResource(R.string.athlete_activity_cell_hr) to (snap.hrBpm?.let { "$it" } ?: "—"),
+                        stringResource(R.string.athlete_activity_cell_hr) to (snap.hrBpm?.let { "$it" } ?: stringResource(R.string.athlete_train_no_data)),
                         stringResource(R.string.athlete_activity_cell_zone) to (snap.zone?.let { "Z$it" } ?: "—"),
                         stringResource(R.string.athlete_activity_cell_energy) to "${snap.caloriesKcal} kcal",
                         stringResource(R.string.athlete_activity_cell_elev) to "+${snap.elevationGainM.toInt()} m",
@@ -742,7 +742,7 @@ fun ActivityScreen(
                                 R.string.athlete_activity_replay_cursor,
                                 "%.0f".format(snap.replayFraction * 100),
                                 cursorPt?.altitudeM?.toInt()?.toString() ?: "—",
-                                (cursorPt?.heartRateBpm ?: snap.hrBpm)?.toString() ?: "—",
+                                (cursorPt?.heartRateBpm ?: snap.hrBpm)?.toString() ?: stringResource(R.string.athlete_train_no_data),
                             ),
                             style = MaterialTheme.typography.bodySmall,
                         )
