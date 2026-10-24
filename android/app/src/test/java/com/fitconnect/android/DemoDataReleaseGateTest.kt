@@ -37,4 +37,9 @@ class DemoDataReleaseGateTest {
         val app = File(androidRoot, "app/src/main/java/com/fitconnect/android/FitConnectApplication.kt").readText()
         assertTrue(app.contains("AthleteContentResolver.allowLocalDemoContent =\n            BuildConfig.DEBUG && BuildConfig.ALLOW_LOCAL_AUTH"))
     }
+@Test
+    fun fakeNotificationGatewayIsTestOnly() {
+        val main = File(androidRoot, "foundation/src/main/java/com/fitconnect/android/foundation/notifications/FakeNotificationGateway.kt")
+        assertTrue(!main.exists())
+    }
 }
