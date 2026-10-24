@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish (es) — Phase D starter (nav + honest states), 2026-10-24. Missing keys fall back to pt-PT. -->
+<resources>
+    <string name="zenith_bar_train">TRAIN</string>
+    <string name="zenith_bar_train_a11y">Entrenar: iniciar o continuar el entreno</string>
+    <string name="zenith_bar_map">Mapa</string>
+    <string name="athlete_profile_full_menu">Menú completo</string>
+    <string name="athlete_train_no_data">Sin datos</string>
+</resources>
