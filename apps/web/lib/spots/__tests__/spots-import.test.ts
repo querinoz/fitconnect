@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SPOT_SPORT_OPTIONS } from "@/lib/spots/spot-sports";
 import { SPORT_SOURCE_MAPPINGS, resolveSportsFromTags, spotTypeFromTags, difficultyFromTags } from "@/lib/spots/import/osm-sport-mapping";
-import { dedupeSpots, normalizeOsmElement, type NormalizedSpot, type OsmElement } from "@/lib/spots/import/osm-normalize";
+import { dedupeSpots, normalizeOsmElement, normalizeOsmName, type NormalizedSpot, type OsmElement } from "@/lib/spots/import/osm-normalize";
 import { runRegionImport } from "@/lib/spots/import/importer";
 import { findRegion } from "@/lib/spots/import/regions";
 
@@ -24,6 +24,16 @@ describe("sport source mapping", () => {
 });
 
 describe("normalize + dedupe", () => {
+  it("cleans OSM names: stray separators, whitespace, multi-value", () => {
+    expect(normalizeOsmName("110% Studio;")).toBe("110% Studio");
+    expect(normalizeOsmName("  Campo   Municipal  ")).toBe("Campo Municipal");
+    expect(normalizeOsmName("Piscina A;Piscina B")).toBe("Piscina A");
+    expect(normalizeOsmName(" ; ;Ginásio X")).toBe("Ginásio X");
+    expect(normalizeOsmName(";;")).toBe("");
+    expect(normalizeOsmName(undefined)).toBe("");
+    const r = normalizeOsmElement({ type: "node", id: 9, lat: 38.7, lon: -9.1, tags: { name: ";", leisure: "pitch", sport: "soccer" } }, LISBOA.bbox);
+    expect(r.ok ? null : r.reason).toBe("no_name");
+  });
   it("rejects invalid coordinates and unnamed features", () => {
     expect(normalizeOsmElement({ type: "node", id: 1, lat: 999, lon: 0, tags: { name: "X", leisure: "pitch", sport: "soccer" } }, null).ok).toBe(false);
     const r = normalizeOsmElement({ type: "node", id: 2, lat: 38.7, lon: -9.1, tags: { leisure: "pitch", sport: "soccer" } }, LISBOA.bbox);

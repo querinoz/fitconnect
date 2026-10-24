@@ -120,6 +120,16 @@ export function fnv1a(input: string): string {
   return h.toString(16).padStart(8, "0");
 }
 
+/**
+ * OSM names sometimes carry multiple values ("A;B") or stray separators/whitespace
+ * ("110% Studio;"). Keep the first non-empty value, collapse whitespace.
+ */
+export function normalizeOsmName(raw: string | undefined | null): string {
+  if (!raw) return "";
+  const first = raw.split(";").map((v) => v.replace(/\s+/g, " ").trim()).find((v) => v.length > 0);
+  return first ?? "";
+}
+
 export function normalizeOsmElement(el: OsmElement, region: Bbox | null, opts: { includeUnnamed?: boolean } = {}): NormalizeResult {
   const tags = el.tags ?? {};
   const { sports, unmapped } = resolveSportsFromTags(tags);
@@ -131,7 +141,7 @@ export function normalizeOsmElement(el: OsmElement, region: Bbox | null, opts: {
   if (sports.length === 0) return { ok: false, reason: "no_mapped_sport", unmapped };
 
   const access = accessStatus(tags);
-  const rawName = (tags.name ?? tags["name:pt"] ?? tags["name:en"] ?? "").trim();
+  const rawName = normalizeOsmName(tags.name ?? tags["name:pt"] ?? tags["name:en"]);
   if (tags.leisure === "swimming_pool" && (access === "PRIVATE" || !rawName)) {
     return { ok: false, reason: "private_pool", unmapped };
   }

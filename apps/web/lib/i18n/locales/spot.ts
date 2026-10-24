@@ -513,7 +513,7 @@ export const ptSpotSport = {
   GOLF: "Golfe",
   SAIL: "Vela",
   PADDLE: "Paddle",
-  WALK: "Caminhada",
+  WALK: "Passeio",
   MOBILITY: "Mobilidade",
   SNOWBOARD: "Snowboard",
   RACQUET: "Raquete",

@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { signInTestAccount } from "./helpers/auth";
 import { assertMapCanvasNotSingleColour, colourStats, rgbFromPng } from "../../lib/maps/canvas-colour";
 
 async function waitForWorkerAndTiles(page: Page) {
@@ -51,6 +52,8 @@ test("community map canvas is not a single colour", async ({ page }) => {
 });
 
 test("shell mapa canvas is not a single colour", async ({ page }) => {
+  // /map is an authenticated route: sign in with the real env test account (skips when unset).
+  await signInTestAccount(page);
   const pending = waitForWorkerAndTiles(page);
   await page.goto("/map", { waitUntil: "domcontentloaded" });
   await expect(page).not.toHaveURL(/\/signin/);
