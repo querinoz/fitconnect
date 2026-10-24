@@ -42,6 +42,19 @@ The spec itself says (line 7) the mockup is a 1536x1024 raster concept sheet; ex
 - **C7 Language.** Decision 16 = pt-PT default plus all languages. The spec's navigation labels mix PT and EN (`Mapa`, `Perfil`, `TRAIN`, `Ascend`). The shipped bar uses `Treino`, while the spec uses `TRAIN`.
 - **C8 Status colours.** The spec success colour `#43D9A3` vs the repo Connect `#00DDB4`, and the spec danger `#FF647C` vs the SOS red `#FF3A5C` (decision 5).
 
+## 2b. Resolutions (owner decision 30, 2026-10-24 15:04 PT) — supersedes the "pending" status above
+
+The Zenith spec and `zenith-design-tokens.json` are now the visual source of truth. The brand palette (Voltline, Iris, Telemetry, Connect) is kept. Single token source: `design/tokens/zenith-visual.ts` (web, mirrored by CSS vars in `app/elite-os.css` / `app/zenith-canva.css`); Android `EliteSurfaceTokens.kt`; iOS `iosApp/FitConnect/Design`.
+
+| Conflict | Resolution |
+|---|---|
+| C1-C3 nav / glass | **Nav:** Feed · Mapa · **TRAIN** (centre, 52px disc, 56×56 hit, accessible name "Treinar: iniciar ou continuar treino") · Ascend · Perfil. Coach: Painel · Plantel · Sessões (centre) · Mensagens · Perfil. The bar is opaque `#090F19` with a `#1A293B` top divider, a 68px row plus the safe area, and content padding of bar + safe area + 24px. **Glass:** only on overlays/sheets (`rgba(13,21,34,0.88)`, blur 12-18px, opaque fallback `#0D1522`); not on the bar. Glows reduced to the spec `voltlineHalo` (`0 0 18px rgba(200,255,0,0.14)`). The floating Persona button was removed. Persona is reached from the side rail, the full menu (Perfil → "Menu completo") and contextual entries. The former "Mais" sheet = the full menu, opened from Perfil (mobile) or the side rail (desktop). |
+| C4 radius | Card **16**, hero/sheet **20**, large modal **24**, xs 6, sm 8, md 12. Web `zenith-visual.ts` card 20→16, `--zenith-radius-card` 20→16; `--eos-radius-card` was already 16. Android `CARD = 16` already. |
+| C5 fonts | Inter (no change). |
+| C6 Ascend charts | Few rings on the overview (one focus card), details in drill-downs. |
+| C7 language | `TRAIN` is a brand label in every language (spec copy). Other labels are localised (pt-PT default). |
+| C8 status | General status uses the spec colours: success `#43D9A3`, warning `#FFC857`, danger `#FF647C`. Connect `#00DDB4` stays the brand accent. SOS red `#FF3A5C` stays exclusive to SOS (decision 5). |
+
 ## 3. Proposed single source (for Phase B, pending C1-C8)
 
 `design/tokens/zenith-visual.ts` (TS) → generated CSS vars in `globals.css` → Android `design-ui` theme → iOS `Theme.swift`. The spec's `zenith-tokens.css` should be merged into the existing `--eos-*` namespace, not added as a second system.

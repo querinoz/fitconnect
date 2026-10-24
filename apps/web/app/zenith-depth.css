@@ -219,102 +219,71 @@ html[data-motion="reduced"] .zn-orb__wave > span {
   transform: scaleY(0.6);
 }
 
-/* ── Bar v2 (owner decision 28): floating frosted pill + soft neumorphic depth, no centre orb ── */
+/* ── Bar v3 (owner decision 30): opaque #090F19 bar, top divider, centre TRAIN 56px ── */
 .zn-bottom-bar {
-  pointer-events: none;
-  padding: 0 12px calc(8px + env(safe-area-inset-bottom));
-}
-.zn-bottom-bar__glass {
-  pointer-events: auto;
-  position: relative;
-  border-radius: 24px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02)),
-    color-mix(in srgb, var(--eos-floor) 92%, transparent);
-  backdrop-filter: blur(var(--eos-blur-chrome)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--eos-blur-chrome)) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-    0 18px 40px -12px rgba(0, 0, 0, 0.85),
-    0 4px 12px -4px rgba(0, 0, 0, 0.6);
-}
-.zn-bottom-bar__glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .zn-bottom-bar__glass {
-    background: #0e131e;
-  }
+  background: #090f19;
+  border-top: 1px solid #1a293b;
+  padding: 0 4px env(safe-area-inset-bottom);
 }
 .zn-bottom-bar__grid {
   display: grid;
-  height: 64px;
+  height: 68px;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  padding: 0 6px;
 }
-.zn-bottom-bar__orb:focus-visible,
+.zn-bar-train:focus-visible,
 .zn-bar-tab:focus-visible {
-  outline: 2px solid var(--eos-voltline);
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: 0 0 0 2px #070b14, 0 0 0 4px var(--eos-voltline);
 }
 .zn-bar-tab {
   position: relative;
   display: flex;
-  height: 50px;
+  height: 56px;
   width: 100%;
   min-width: 48px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  border-radius: 16px;
-  font-size: 10px;
+  border-radius: 12px;
+  font-size: 11px;
   font-weight: 500;
-  color: rgba(228, 225, 238, 0.66);
+  color: #8593a8;
 }
 .zn-bar-tab.is-active {
   color: var(--eos-voltline);
   font-weight: 600;
 }
-.zn-bar-tab > svg,
-.zn-bar-tab > span:not(.zn-bar-tab__raised) {
-  position: relative;
-  z-index: 1;
+.zn-bar-train {
+  display: flex;
+  min-height: 56px;
+  min-width: 56px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 999px;
 }
-/* Raised / embossed active pill: lit top edge, dark drop, faint Voltline tint and accent. */
-.zn-bar-tab__raised {
-  position: absolute;
-  inset: 0 2px;
-  border-radius: 16px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--eos-voltline) 9%, transparent), color-mix(in srgb, var(--eos-voltline) 4%, transparent)),
-    #151b29;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.13),
-    0 3px 6px -1px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.04);
-}
-.zn-bar-tab__raised::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 3px;
-  width: 16px;
-  height: 2px;
-  margin-left: -8px;
-  border-radius: 1px;
+.zn-bar-train__disc {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-top: -14px;
+  border-radius: 999px;
   background: var(--eos-voltline);
+  color: #070b14;
+  box-shadow: 0 0 0 4px #090f19, 0 0 18px rgba(200, 255, 0, 0.14);
+}
+.zn-bar-train.is-active .zn-bar-train__disc {
+  background: #d7ff4a;
+}
+.zn-bar-train__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--eos-voltline);
 }
 
 /* ── Floating Persona (owner decision 28): 48px orb, bottom-right, 8px above the bar ── */

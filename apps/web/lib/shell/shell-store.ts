@@ -6,6 +6,9 @@ type ShellState = {
   setSidebarCollapsed: (collapsed: boolean) => void;
   toggleSidebar: () => void;
   setMobileNavOpen: (open: boolean) => void;
+  /** Full menu sheet (former bottom-bar Mais; decision 30 opens it from Perfil). */
+  fullMenuOpen: boolean;
+  setFullMenuOpen: (open: boolean) => void;
 };
 
 /** Shared shell UI state — sidebar collapse, mobile overlay nav. */
@@ -14,5 +17,7 @@ export const useShellStore = create<ShellState>((set) => ({
   mobileNavOpen: false,
   setSidebarCollapsed: (sidebarCollapsed) => set({ sidebarCollapsed }),
   toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
-  setMobileNavOpen: (mobileNavOpen) => set({ mobileNavOpen })
+  setMobileNavOpen: (mobileNavOpen) => set({ mobileNavOpen }),
+  fullMenuOpen: false,
+  setFullMenuOpen: (fullMenuOpen) => set({ fullMenuOpen })
 }));

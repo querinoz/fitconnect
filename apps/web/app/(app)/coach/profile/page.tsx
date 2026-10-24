@@ -11,6 +11,7 @@ import { BentoCard } from "@/components/elite-os";
 import { useAuthStore } from "@/lib/auth-store";
 import { useStitchMobile } from "@/lib/hooks/use-media-query";
 import { useTheme } from "@/lib/theme/use-theme";
+import { FullMenuButton } from "@/components/shell/elite/full-menu-button";
 
 export default function CoachProfilePlaceholderPage() {
   const { matchCoach, setMatchCoach, coachTheme } = useTheme();
@@ -65,6 +66,7 @@ export default function CoachProfilePlaceholderPage() {
           {themeExtra}
         </EliteAppPage>
       )}
+    <FullMenuButton />
     </AuthGate>
   );
 }

@@ -1,14 +1,14 @@
 import type { Lang } from "@/lib/i18n";
 import type { ZenithBarLabels } from "./zenith-bottom-bar";
 
-/** Bar v2 labels per language (pt-PT default: Feed, Treino, Mapa, Perfil, Mais; coach: Painel, Plantel, Sessões). */
+/** Bar v3 labels (decision 30): TRAIN is the brand label in every language; trainA11y is the spoken name. */
 export const ZENITH_BAR_LABELS: Record<Lang, ZenithBarLabels> = {
-  pt: { feed: "Feed", train: "Treino", map: "Mapa", profile: "Perfil", more: "Mais", orb: "Persona: abrir atalhos", orbHint: "Mantém premido para conversar com a Persona", dashboard: "Painel", roster: "Plantel", sessions: "Sessões" },
-  en: { feed: "Feed", train: "Training", map: "Map", profile: "Profile", more: "More", orb: "Persona: open shortcuts", orbHint: "Press and hold to chat with Persona", dashboard: "Dashboard", roster: "Roster", sessions: "Sessions" },
-  es: { feed: "Feed", train: "Entreno", map: "Mapa", profile: "Perfil", more: "Más", orb: "Persona: abrir atajos", orbHint: "Mantén pulsado para hablar con Persona", dashboard: "Panel", roster: "Plantilla", sessions: "Sesiones" },
-  fr: { feed: "Fil", train: "Entraînement", map: "Carte", profile: "Profil", more: "Plus", orb: "Persona : ouvrir les raccourcis", orbHint: "Appui long pour parler à Persona", dashboard: "Tableau", roster: "Effectif", sessions: "Séances" },
-  de: { feed: "Feed", train: "Training", map: "Karte", profile: "Profil", more: "Mehr", orb: "Persona: Verknüpfungen öffnen", orbHint: "Gedrückt halten, um mit Persona zu chatten", dashboard: "Übersicht", roster: "Kader", sessions: "Einheiten" },
-  it: { feed: "Feed", train: "Allenamento", map: "Mappa", profile: "Profilo", more: "Altro", orb: "Persona: apri scorciatoie", orbHint: "Tieni premuto per parlare con Persona", dashboard: "Pannello", roster: "Rosa", sessions: "Sessioni" }
+  pt: { feed: "Feed", train: "TRAIN", trainA11y: "Treinar: iniciar ou continuar treino", ascend: "Ascend", inbox: "Mensagens", menu: "Menu completo", map: "Mapa", profile: "Perfil", more: "Mais", orb: "Persona: abrir atalhos", orbHint: "Mantém premido para conversar com a Persona", dashboard: "Painel", roster: "Plantel", sessions: "Sessões" },
+  en: { feed: "Feed", train: "TRAIN", trainA11y: "Train: start or continue a workout", ascend: "Ascend", inbox: "Inbox", menu: "Full menu", map: "Map", profile: "Profile", more: "More", orb: "Persona: open shortcuts", orbHint: "Press and hold to chat with Persona", dashboard: "Dashboard", roster: "Roster", sessions: "Sessions" },
+  es: { feed: "Feed", train: "TRAIN", trainA11y: "Entrenar: iniciar o continuar el entreno", ascend: "Ascend", inbox: "Mensajes", menu: "Menú completo", map: "Mapa", profile: "Perfil", more: "Más", orb: "Persona: abrir atajos", orbHint: "Mantén pulsado para hablar con Persona", dashboard: "Panel", roster: "Plantilla", sessions: "Sesiones" },
+  fr: { feed: "Fil", train: "TRAIN", trainA11y: "Entraînement : démarrer ou reprendre", ascend: "Ascend", inbox: "Messages", menu: "Menu complet", map: "Carte", profile: "Profil", more: "Plus", orb: "Persona : ouvrir les raccourcis", orbHint: "Appui long pour parler à Persona", dashboard: "Tableau", roster: "Effectif", sessions: "Séances" },
+  de: { feed: "Feed", train: "TRAIN", trainA11y: "Training starten oder fortsetzen", ascend: "Ascend", inbox: "Nachrichten", menu: "Vollständiges Menü", map: "Karte", profile: "Profil", more: "Mehr", orb: "Persona: Verknüpfungen öffnen", orbHint: "Gedrückt halten, um mit Persona zu chatten", dashboard: "Übersicht", roster: "Kader", sessions: "Einheiten" },
+  it: { feed: "Feed", train: "TRAIN", trainA11y: "Allenati: avvia o continua l’allenamento", ascend: "Ascend", inbox: "Messaggi", menu: "Menu completo", map: "Mappa", profile: "Profilo", more: "Altro", orb: "Persona: apri scorciatoie", orbHint: "Tieni premuto per parlare con Persona", dashboard: "Pannello", roster: "Rosa", sessions: "Sessioni" }
 };
 
 export function zenithBarLabels(lang: Lang): ZenithBarLabels {

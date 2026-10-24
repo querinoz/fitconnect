@@ -12,6 +12,7 @@ import { resolveDashboardAthleteId } from "@/lib/dashboard/resolve-scope";
 import { selectAthlete, useDashboardStore } from "@/lib/dashboard-store";
 import { useStitchMobile } from "@/lib/hooks/use-media-query";
 import { useLocale } from "@/lib/i18n-provider";
+import { FullMenuButton } from "@/components/shell/elite/full-menu-button";
 
 export default function AthleteProfilePage() {
   const user = useAuthStore((s) => s.user);
@@ -31,6 +32,7 @@ export default function AthleteProfilePage() {
         readinessScore={athlete?.readiness ?? null}
         extra={
           <>
+            <FullMenuButton />
             <ActiveExperienceSwitcher />
             <SportsIdentityForm userId={athleteId} />
             {stitchMobile ? undefined : <AthleteProfileForm />}

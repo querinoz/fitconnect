@@ -5,6 +5,18 @@
 export const ZENITH_VISUAL = {
   color: {
     floor: "#070B14",
+    surface0: "#090F19",
+    surface1: "#0D1522",
+    surface2: "#111A27",
+    surface3: "#172234",
+    borderSubtle: "#1A293B",
+    borderDefault: "#26384D",
+    /** C8: spec status colours for general state; Connect #00DDB4 stays the brand accent, SOS #FF3A5C stays SOS-only (decision 5). */
+    success: "#43D9A3",
+    warning: "#FFC857",
+    danger: "#FF647C",
+    /** Overlay glass only (decision 30), opaque fallback = surface1. */
+    overlayGlass: "rgba(13,21,34,0.88)",
     voltline: "#C8FF00",
     iris: "#6C63FF",
     telemetry: "#3CD7FF",
@@ -25,13 +37,18 @@ export const ZENITH_VISUAL = {
     screenX: 16,
   },
   radius: {
+    xs: 6,
     sm: 8,
     md: 12,
     lg: 16,
-    xl: 24,
+    xl: 20,
+    "2xl": 24,
     pill: 9999,
-    card: 20,
-    sheet: 24,
+    /** Standard card = 16 (decision 8 + Zenith spec 3.4, C4 resolved 2026-10-24). */
+    card: 16,
+    /** Hero cards and bottom sheets = 20; 24 only for large modals. */
+    sheet: 20,
+    modal: 24,
     fab: 9999,
   },
   blur: {
@@ -40,9 +57,15 @@ export const ZENITH_VISUAL = {
     lg: 28,
   },
   nav: {
+    /** Opaque bar (decision 30): 68px content row + safe area, #090F19, top divider #1A293B. */
     dockHeight: 68,
-    fabSize: 64,
-    fabOffsetY: -28,
+    barBackground: "#090F19",
+    barDivider: "#1A293B",
+    /** Centre TRAIN: 52px disc, 56x56 minimum hit area. */
+    trainDiameter: 52,
+    trainHit: 56,
+    fabSize: 56,
+    fabOffsetY: -14,
     iconSize: 22,
     labelSize: 10,
   },
