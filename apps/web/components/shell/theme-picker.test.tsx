@@ -43,6 +43,6 @@ describe("<ThemePicker />", () => {
     await waitFor(() => {
       expect(screen.getByText("Voltline")).toBeInTheDocument();
     });
-    expect(screen.getByText(/electric lime/i)).toBeInTheDocument();
+    expect(screen.getByText(/lima elétrica/i)).toBeInTheDocument();
   });
 });

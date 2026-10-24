@@ -16,7 +16,7 @@ export const THEMES: Record<ThemeId, Theme> = {
   voltline: {
     id: "voltline",
     label: "Voltline",
-    description: "Default — electric lime on charcoal",
+    description: "Predefinido: lima elétrica sobre carvão",
     tokens: {
       "--volt-300": "#E4FF66",
       "--volt-400": "#D6FF33",
@@ -28,7 +28,7 @@ export const THEMES: Record<ThemeId, Theme> = {
   pulse: {
     id: "pulse",
     label: "Pulse",
-    description: "Coral heat for high-output athletes",
+    description: "Coral intenso para atletas de alta intensidade",
     tokens: {
       "--volt-300": "#FFC2C2",
       "--volt-400": "#FF9090",
@@ -40,7 +40,7 @@ export const THEMES: Record<ThemeId, Theme> = {
   tide: {
     id: "tide",
     label: "Tide",
-    description: "Deep teal for endurance and recovery",
+    description: "Azul-petróleo para resistência e recuperação",
     tokens: {
       "--volt-300": "#9EF5E2",
       "--volt-400": "#56E5C9",
@@ -52,7 +52,7 @@ export const THEMES: Record<ThemeId, Theme> = {
   solar: {
     id: "solar",
     label: "Solar",
-    description: "Amber sunrise for morning sessions",
+    description: "Âmbar de nascer do sol para treinos matinais",
     tokens: {
       "--volt-300": "#FFE3A1",
       "--volt-400": "#FFCB69",
@@ -64,7 +64,7 @@ export const THEMES: Record<ThemeId, Theme> = {
   aurora: {
     id: "aurora",
     label: "Aurora",
-    description: "Violet glow for late-night training",
+    description: "Violeta para treinos noturnos",
     tokens: {
       "--volt-300": "#D5C2FF",
       "--volt-400": "#B68FFF",

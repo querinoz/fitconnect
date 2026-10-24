@@ -114,9 +114,9 @@ export default function WearablesSettingsPage() {
   return (
     <AuthGate roles={["athlete", "coach", "admin"]}>
       <EliteAppPage
-        eyebrow="Recovery"
-        title="Wearables & APIs"
-        subtitle="Connect real providers. Missing credentials stay disconnected — we never invent a sync."
+        eyebrow="Recuperação"
+        title="Dispositivos e APIs"
+        subtitle="Liga fornecedores reais. Sem credenciais, fica desligado: nunca inventamos uma sincronização."
       >
         {loading ? (
           <p className="text-sm text-eos-on-surface-muted">Loading device status…</p>

@@ -83,7 +83,7 @@ function NotificationsBody() {
           <div>
             <h1 className="font-display text-2xl font-bold text-white">{t("zenith", "notifications")}</h1>
             <p className="mt-1 text-sm text-white/60">
-              Only messages stored for this account. Nothing is invented when the list is empty.
+              Só mensagens guardadas nesta conta. Nada é inventado quando a lista está vazia.
             </p>
           </div>
           {alerts.status === "ready" ? (
@@ -94,18 +94,18 @@ function NotificationsBody() {
         </div>
         <p className="text-xs text-white/55">
           {t("zenith", "coachMessages")}
-          {messages.status === "ready" ? ` · ${unread}` : messages.status === "loading" ? " · …" : " · UNAVAILABLE"}
+          {messages.status === "ready" ? ` · ${unread}` : messages.status === "loading" ? " · …" : " · indisponível"}
         </p>
       </header>
 
       <section className="space-y-2" data-testid="notification-alerts">
         <h2 className="zenith-section-label">{t("zenith", "alerts")}</h2>
-        {alerts.status === "loading" ? <p className="zenith-card p-4 text-sm text-white/55">Loading notifications…</p> : null}
+        {alerts.status === "loading" ? <p className="zenith-card p-4 text-sm text-white/55">A carregar notificações…</p> : null}
         {alerts.status === "error" ? (
-          <p className="zenith-card p-4 text-sm text-white/70">Notifications are unavailable right now.</p>
+          <p className="zenith-card p-4 text-sm text-white/70">As notificações não estão disponíveis agora.</p>
         ) : null}
         {alerts.status === "ready" && rows.length === 0 ? (
-          <p className="zenith-card p-4 text-sm text-white/70">No notifications yet.</p>
+          <p className="zenith-card p-4 text-sm text-white/70">Sem notificações por agora.</p>
         ) : null}
         {alerts.status === "ready" && rows.length > 0 ? (
           <ul className="space-y-2">
@@ -123,7 +123,7 @@ function NotificationsBody() {
       <section className="space-y-2" data-testid="notification-messages">
         <h2 className="zenith-section-label">{t("zenith", "coachMessages")}</h2>
         {messages.status === "loading" ? <p className="zenith-card p-4 text-sm text-white/55">…</p> : null}
-        {messages.status === "error" ? <p className="zenith-card p-4 text-sm text-white/70">UNAVAILABLE</p> : null}
+        {messages.status === "error" ? <p className="zenith-card p-4 text-sm text-white/70">Indisponível</p> : null}
         {messages.status === "ready" && inbox.length === 0 ? (
           <p className="zenith-card p-4 text-sm text-white/70">{t("zenith", "noCoachMessages")}</p>
         ) : null}

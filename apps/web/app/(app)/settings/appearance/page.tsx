@@ -14,9 +14,9 @@ export default function AppearanceSettingsPage() {
   return (
     <AuthGate>
       <EliteAppPage
-        eyebrow="Settings"
-        title="Appearance"
-        subtitle="Theme, motion preferences and coach palette matching."
+        eyebrow="Definições"
+        title="Aparência"
+        subtitle="Tema, preferências de movimento e paleta do treinador."
       >
         <ProfileSettingsPanel />
         <BentoCard elevation="1" className="flex items-center gap-3 flex-wrap">

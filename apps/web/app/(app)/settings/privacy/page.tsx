@@ -33,9 +33,9 @@ export default function PrivacySettingsPage() {
   return (
     <AuthGate roles={["athlete", "coach", "admin"]}>
       <EliteAppPage
-        eyebrow="Privacy"
-        title="Account and data"
-        subtitle="Request deletion of FitConnect app data. Legal retention of Firebase Auth is PENDING_HUMAN."
+        eyebrow="Privacidade"
+        title="Conta e dados"
+        subtitle="Pede a eliminação dos teus dados da app FitConnect."
       >
         <BentoCard elevation="1" className="max-w-xl space-y-3">
           <p className="text-sm text-ink-300">
