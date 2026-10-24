@@ -1,5 +1,13 @@
 package com.fitconnect.android.ui.auth
 
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.outlined.MarkEmailRead
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.activity.ComponentActivity
@@ -88,73 +96,87 @@ fun AuthScreen(
     val accent by container.themeSettings.observeAccent().collectAsState(initial = AccentPreset.VOLTLINE)
     val scope = rememberCoroutineScope()
     val reduceMotion = reduceMotionEnabled()
-    var introStep by remember { mutableIntStateOf(if (reduceMotion) 3 else 0) }
     val busy = state.phase == AuthPhase.AUTHENTICATING ||
         state.phase == AuthPhase.VERIFYING ||
         state.phase == AuthPhase.SYNCHRONIZING
-
-    LaunchedEffect(reduceMotion) {
-        if (reduceMotion) {
-            introStep = 3
-            return@LaunchedEffect
-        }
-        introStep = 0
-        delay(280)
-        introStep = 1
-        delay(280)
-        introStep = 2
-        delay(280)
-        introStep = 3
-    }
 
     LaunchedEffect(state.phase) {
         if (state.phase == AuthPhase.SUCCESS) onSignedIn()
     }
 
     val screenDescription = stringResource(R.string.a11y_sign_in_to_fitconnect)
-    Box(modifier = Modifier.fillMaxSize()) {
-        HoneycombAtmosphere(
-            modifier = Modifier.fillMaxSize(),
-            strokeColor = MaterialTheme.colorScheme.primary,
-        )
+    val (titleRes, bodyRes) = when (state.mode) {
+        AuthFormMode.EMAIL_REGISTER -> R.string.auth_register_title to R.string.auth_register_body
+        AuthFormMode.FORGOT -> R.string.auth_forgot_title to R.string.auth_forgot_body
+        AuthFormMode.VERIFY_EMAIL -> R.string.auth_verify_title to null
+        else -> R.string.auth_welcome_title to R.string.auth_welcome_body
+    }
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .statusBarsPadding()
-                .padding(EliteSpace.Xl)
+                .navigationBarsPadding()
+                .padding(horizontal = 24.dp, vertical = EliteSpace.Lg)
                 .testTag("screen_auth")
                 .semantics { contentDescription = screenDescription },
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            EosFitConnectLockup(
-                markSize = 56.dp,
-                assemble = true,
-                wordmarkSize = 22.sp,
-                modifier = Modifier.testTag("auth_brand_mark"),
-            )
-            Spacer(modifier = Modifier.height(EliteSpace.Md))
+            if (state.mode == AuthFormMode.EMAIL_SIGN_IN || state.mode == AuthFormMode.PROVIDERS) {
+                Box(Modifier.fillMaxWidth().padding(top = EliteSpace.Xl, bottom = EliteSpace.Xl), contentAlignment = Alignment.Center) {
+                    EosFitConnectLockup(
+                        markSize = 40.dp,
+                        assemble = !reduceMotion,
+                        wordmarkSize = 20.sp,
+                        modifier = Modifier.testTag("auth_brand_mark"),
+                    )
+                }
+            } else {
+                androidx.compose.material3.IconButton(
+                    onClick = { viewModel.setMode(AuthFormMode.EMAIL_SIGN_IN) },
+                    modifier = Modifier.size(48.dp).testTag("auth_back"),
+                ) {
+                    androidx.compose.material3.Icon(
+                        androidx.compose.material.icons.Icons.AutoMirrored.Outlined.ArrowBack,
+                        contentDescription = stringResource(R.string.nav_back),
+                        tint = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+                Spacer(Modifier.height(EliteSpace.Md))
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    androidx.compose.material3.Icon(
+                        if (state.mode == AuthFormMode.VERIFY_EMAIL) androidx.compose.material.icons.Icons.Outlined.MarkEmailRead
+                        else androidx.compose.material.icons.Icons.Outlined.VerifiedUser,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(44.dp),
+                    )
+                }
+                Spacer(Modifier.height(EliteSpace.Md))
+            }
             Text(
-                text = stringResource(R.string.auth_welcome_title),
+                text = stringResource(titleRes),
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.testTag("auth_welcome_title"),
             )
-            Spacer(modifier = Modifier.height(EliteSpace.Sm))
-            Text(
-                text = stringResource(R.string.auth_welcome_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (introStep >= 1) {
-                Spacer(modifier = Modifier.height(EliteSpace.Sm))
-                EliteSysLabel(stringResource(R.string.auth_sys_secure))
+            bodyRes?.let {
+                Spacer(modifier = Modifier.height(EliteSpace.Xs))
+                Text(
+                    text = stringResource(it),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             Spacer(modifier = Modifier.height(EliteSpace.Lg))
 
             if (busy) {
-                EliteSysLabel(stringResource(AuthMessages.phaseLabel(state.phase)))
+                Text(
+                    stringResource(AuthMessages.phaseLabel(state.phase)),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("auth_phase"),
+                )
                 Spacer(modifier = Modifier.height(EliteSpace.Md))
             }
 
@@ -165,47 +187,21 @@ fun AuthScreen(
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.testTag("auth_error"),
                 )
+                Spacer(modifier = Modifier.height(EliteSpace.Xs))
+                androidx.compose.material3.TextButton(
+                    onClick = { viewModel.clearError() },
+                    modifier = Modifier.testTag("auth_retry"),
+                ) { Text(stringResource(R.string.auth_retry), color = MaterialTheme.colorScheme.primary) }
                 Spacer(modifier = Modifier.height(EliteSpace.Sm))
-                Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                    EliteButton(
-                        label = stringResource(R.string.auth_retry),
-                        variant = EliteButtonVariant.Secondary,
-                        onClick = { viewModel.clearError() },
-                        modifier = Modifier.testTag("auth_retry"),
-                    )
-                    EliteButton(
-                        label = stringResource(R.string.nav_back),
-                        variant = EliteButtonVariant.Ghost,
-                        onClick = { viewModel.setMode(AuthFormMode.EMAIL_SIGN_IN) },
-                    )
-                }
-                Spacer(modifier = Modifier.height(EliteSpace.Md))
             }
 
-            if (introStep >= 3) {
-                EliteCard(variant = EliteCardVariant.Glass) {
-                    IdentityBody(
-                        config = config,
-                        state = state,
-                        busy = busy,
-                        viewModel = viewModel,
-                        host = host,
-                    )
-                }
-                Spacer(modifier = Modifier.height(EliteSpace.Xl))
-                EliteCard(variant = EliteCardVariant.Glass) {
-                    EliteAppearancePicker(
-                        mode = themeMode,
-                        onModeChange = { next ->
-                            scope.launch { container.themeSettings.setMode(next) }
-                        },
-                        accent = accent,
-                        onAccentChange = { next ->
-                            scope.launch { container.themeSettings.setAccent(next) }
-                        },
-                    )
-                }
-            }
+            IdentityBody(
+                config = config,
+                state = state,
+                busy = busy,
+                viewModel = viewModel,
+                host = host,
+            )
         }
     }
 }
@@ -237,36 +233,22 @@ private fun IdentityBody(
         -> {
             // ONE login surface: email/password first. No Athlete/Coach chooser.
             EmailForm(
-                body = stringResource(R.string.nav_auth_live_body),
+                body = null,
                 submitLabel = stringResource(R.string.auth_submit),
                 confirm = false,
                 busy = busy,
                 onSubmit = { email, password, _ -> viewModel.signInEmail(email, password) },
             )
-            Spacer(modifier = Modifier.height(EliteSpace.Md))
-            // Equal-width, equal-height pair: unweighted, the second button was squeezed into a
-            // narrow column and wrapped "Criar conta" into a tall pill.
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
-            ) {
-                EliteButton(
-                    label = stringResource(R.string.auth_forgot_link),
-                    variant = EliteButtonVariant.Ghost,
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                androidx.compose.material3.TextButton(
                     onClick = { viewModel.setMode(AuthFormMode.FORGOT) },
-                    modifier = Modifier.weight(1f).fillMaxHeight().testTag("auth_forgot_link"),
-                )
-                EliteButton(
-                    label = stringResource(R.string.auth_signup_link),
-                    variant = EliteButtonVariant.Ghost,
-                    onClick = { viewModel.setMode(AuthFormMode.EMAIL_REGISTER) },
-                    modifier = Modifier.weight(1f).fillMaxHeight().testTag("auth_signup_link"),
-                )
+                    modifier = Modifier.height(48.dp).testTag("auth_forgot_link"),
+                ) { Text(stringResource(R.string.auth_forgot_link), color = MaterialTheme.colorScheme.primary) }
             }
             if (showIdentityCore) {
-                Spacer(modifier = Modifier.height(EliteSpace.Lg))
-                EliteSysLabel(stringResource(R.string.auth_or_continue_with))
                 Spacer(modifier = Modifier.height(EliteSpace.Sm))
+                OrDivider()
+                Spacer(modifier = Modifier.height(EliteSpace.Md))
                 EliteButton(
                     label = stringResource(R.string.auth_continue_google),
                     variant = EliteButtonVariant.Secondary,
@@ -287,30 +269,32 @@ private fun IdentityBody(
                         .testTag("auth_apple"),
                 )
             }
+            Spacer(modifier = Modifier.height(EliteSpace.Lg))
+            FooterSwitch(
+                prompt = stringResource(R.string.auth_no_account),
+                action = stringResource(R.string.auth_register_cta),
+                tag = "auth_signup_link",
+                onClick = { viewModel.setMode(AuthFormMode.EMAIL_REGISTER) },
+            )
         }
         AuthFormMode.EMAIL_REGISTER -> {
             EmailForm(
-                body = stringResource(R.string.auth_signup_body),
+                body = null,
                 submitLabel = stringResource(R.string.auth_signup_submit),
                 confirm = true,
                 busy = busy,
                 onSubmit = { email, password, confirmPw -> viewModel.register(email, password, confirmPw) },
             )
-            Spacer(modifier = Modifier.height(EliteSpace.Md))
-            EliteButton(
-                label = stringResource(R.string.nav_back),
-                variant = EliteButtonVariant.Ghost,
+            Spacer(modifier = Modifier.height(EliteSpace.Lg))
+            FooterSwitch(
+                prompt = stringResource(R.string.auth_have_account),
+                action = stringResource(R.string.auth_sign_in_cta),
+                tag = "auth_signin_link",
                 onClick = { viewModel.setMode(AuthFormMode.EMAIL_SIGN_IN) },
             )
         }
         AuthFormMode.FORGOT -> {
             ForgotForm(busy = busy) { email -> viewModel.sendPasswordReset(email) }
-            Spacer(modifier = Modifier.height(EliteSpace.Md))
-            EliteButton(
-                label = stringResource(R.string.nav_back),
-                variant = EliteButtonVariant.Ghost,
-                onClick = { viewModel.setMode(AuthFormMode.EMAIL_SIGN_IN) },
-            )
         }
         AuthFormMode.VERIFY_EMAIL -> {
             Text(
@@ -358,7 +342,7 @@ private fun IdentityBody(
 
 @Composable
 private fun EmailForm(
-    body: String,
+    body: String?,
     submitLabel: String,
     confirm: Boolean,
     busy: Boolean,
@@ -368,12 +352,15 @@ private fun EmailForm(
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
 
-    Text(
-        text = body,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Spacer(modifier = Modifier.height(EliteSpace.Xl))
+    var showPassword by remember { mutableStateOf(false) }
+    if (body != null) {
+        Text(
+            text = body,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(EliteSpace.Lg))
+    }
     EliteTextField(
         value = email,
         onValueChange = { email = it },
@@ -381,13 +368,14 @@ private fun EmailForm(
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
         modifier = Modifier.testTag("auth_email"),
     )
-    Spacer(modifier = Modifier.height(EliteSpace.Md))
+    Spacer(modifier = Modifier.height(12.dp))
     EliteTextField(
         value = password,
         onValueChange = { password = it },
         label = stringResource(R.string.auth_password_label),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-        visualTransformation = PasswordVisualTransformation(),
+        visualTransformation = if (showPassword) androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),
+        trailingIcon = { PasswordToggle(showPassword) { showPassword = !showPassword } },
         modifier = Modifier.testTag("auth_password"),
     )
     if (confirm) {
@@ -397,7 +385,7 @@ private fun EmailForm(
             onValueChange = { confirmPassword = it },
             label = stringResource(R.string.auth_confirm_password_label),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            visualTransformation = PasswordVisualTransformation(),
+            visualTransformation = if (showPassword) androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),
             modifier = Modifier.testTag("auth_confirm_password"),
         )
     }
@@ -416,12 +404,6 @@ private fun EmailForm(
 @Composable
 private fun ForgotForm(busy: Boolean, onSubmit: (email: String) -> Unit) {
     var email by remember { mutableStateOf("") }
-    Text(
-        text = stringResource(R.string.auth_forgot_body),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Spacer(modifier = Modifier.height(EliteSpace.Md))
     EliteTextField(
         value = email,
         onValueChange = { email = it },
@@ -439,4 +421,38 @@ private fun ForgotForm(busy: Boolean, onSubmit: (email: String) -> Unit) {
             .fillMaxWidth()
             .testTag("auth_forgot_submit"),
     )
+}
+
+@Composable
+private fun OrDivider() {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.material3.HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+        Text(
+            stringResource(R.string.auth_or),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = EliteSpace.Md),
+        )
+        androidx.compose.material3.HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+    }
+}
+
+@Composable
+private fun FooterSwitch(prompt: String, action: String, tag: String, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+        Text(prompt, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        androidx.compose.material3.TextButton(onClick = onClick, modifier = Modifier.height(48.dp).testTag(tag)) {
+            Text(action, color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
+@Composable
+private fun PasswordToggle(visible: Boolean, onToggle: () -> Unit) {
+    androidx.compose.material3.IconButton(onClick = onToggle, modifier = Modifier.size(44.dp).testTag("auth_password_toggle")) {
+        androidx.compose.material3.Icon(
+            if (visible) androidx.compose.material.icons.Icons.Outlined.VisibilityOff else androidx.compose.material.icons.Icons.Outlined.Visibility,
+            contentDescription = stringResource(if (visible) R.string.auth_hide_password else R.string.auth_show_password),
+        )
+    }
 }

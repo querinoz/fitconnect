@@ -100,7 +100,7 @@ class StringResourcesParityTest {
         val app = keys("app", "values")
         assertEquals("Começar", app["splash_get_started"])
         assertEquals("FitConnect Elite OS: liga, treina e evolui. Inicia sessão ou cria conta para começar.", app["nav_guest_body"])
-        assertEquals("O TEU TREINO. LIGADO.", app["splash_tagline_line1"])
+        assertEquals("O teu mundo desportivo,", app["splash_tagline_line1"])
         assertEquals("Get Started", keys("app", "values-en")["splash_get_started"])
         val athlete = keys("athlete", "values")
         assertEquals("Mapa", athlete["athlete_dest_map"])

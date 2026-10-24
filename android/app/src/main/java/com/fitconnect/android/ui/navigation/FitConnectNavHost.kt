@@ -1,5 +1,6 @@
 package com.fitconnect.android.ui.navigation
 
+import androidx.compose.foundation.layout.Row
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.PredictiveBackHandler
@@ -230,6 +231,10 @@ fun FitConnectNavHost(
                     }
                 },
                 restore = { container.authRepository.restoreSession() },
+                onSignIn = {
+                    bootComplete = true
+                    navigateGuarded(CoreRoute.AUTH)
+                },
             )
         }
         composable(
@@ -239,15 +244,7 @@ fun FitConnectNavHost(
                 navDeepLink { uriPattern = "https://fitconnect-phi.vercel.app/app/guest" },
             ),
         ) {
-            FoundationScreen(
-                title = stringResource(R.string.nav_guest_title),
-                body = stringResource(R.string.nav_guest_body),
-                primaryLabel = stringResource(R.string.nav_continue_auth),
-                onPrimary = { navigateGuarded(CoreRoute.AUTH) },
-                // No "continue without account": every shell needs an account (unified identity),
-                // so an anonymous session only bounced back to sign-in. Removed in design-parity increment 8a.
-                testTag = "screen_guest",
-            )
+            com.fitconnect.android.ui.onboarding.IntroPager(onDone = { navigateGuarded(CoreRoute.AUTH) })
         }
         composable(
             route = AppDestination.Auth.route,
@@ -469,6 +466,7 @@ private fun BootLoadingSurface(label: String) {
 private fun SplashRoute(
     restore: suspend () -> AppResult<*>,
     onFinished: (loggedIn: Boolean, isLocalDemo: Boolean) -> Unit,
+    onSignIn: () -> Unit = {},
 ) {
     val reduceMotion = reduceMotionEnabled()
     val markAlpha = remember { Animatable(if (reduceMotion) 1f else 0f) }
@@ -585,6 +583,19 @@ private fun SplashRoute(
                     .testTag("splash_sys_init"),
                 contentDescription = getStarted,
             )
+            if (finishLoggedIn == false && !completed) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.splash_have_account),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
+                    )
+                    androidx.compose.material3.TextButton(
+                        onClick = { completed = true; onSignIn() },
+                        modifier = Modifier.height(48.dp).testTag("splash_sign_in"),
+                    ) { Text(stringResource(R.string.splash_sign_in), color = volt) }
+                }
+            }
             if (revealDebug) {
                 badge?.let { label ->
                     Spacer(modifier = Modifier.height(EliteSpace.Sm))
