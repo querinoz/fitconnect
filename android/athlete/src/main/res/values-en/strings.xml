@@ -1140,4 +1140,14 @@ HR: %5$s</string>
     <string name="zenith_bar_map">Map</string>
     <string name="zenith_persona_a11y">Persona: open shortcuts</string>
     <string name="zenith_persona_long_press">Chat with Persona</string>
+    <string name="athlete_feed_hello">Hi, %1$s</string>
+    <string name="athlete_feed_hello_anon">Hi</string>
+    <string name="athlete_feed_subtitle">What\'s happening in your community</string>
+    <string name="athlete_feed_tab_following">Following</string>
+    <string name="athlete_feed_tab_explore">Explore</string>
+    <string name="athlete_feed_tab_for_you">For you</string>
+    <string name="athlete_feed_empty_following">You don\'t follow anyone yet. Follow coaches and athletes to see their posts here.</string>
+    <string name="athlete_feed_empty_for_you">Add a sport to your profile to see posts picked for you.</string>
+    <string name="athlete_feed_create">Create post</string>
+    <string name="athlete_feed_messages">Messages</string>
 </resources>

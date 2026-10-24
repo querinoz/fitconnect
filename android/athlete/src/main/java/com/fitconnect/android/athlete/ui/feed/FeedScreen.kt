@@ -170,6 +170,8 @@ fun FeedScreen(
                     onOpenComments = onOpenCommunityLegacy,
                     onStartWorkout = { id -> if (id != null) onOpenSession(id) else onOpenActivity() },
                 )
+                // Zenith 10 create button; Feed only, clear of the centre TRAIN disc.
+                FeedCreateFab(onClick = onOpenCommunityLegacy, modifier = Modifier.align(Alignment.BottomEnd))
             }
         }
 

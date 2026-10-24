@@ -1140,4 +1140,14 @@ FC: %5$s</string>
     <string name="zenith_bar_map">Mapa</string>
     <string name="zenith_persona_a11y">Persona: abrir atalhos</string>
     <string name="zenith_persona_long_press">Conversar com a Persona</string>
+    <string name="athlete_feed_hello">Olá, %1$s</string>
+    <string name="athlete_feed_hello_anon">Olá</string>
+    <string name="athlete_feed_subtitle">O que se passa na tua comunidade</string>
+    <string name="athlete_feed_tab_following">Seguindo</string>
+    <string name="athlete_feed_tab_explore">Explorar</string>
+    <string name="athlete_feed_tab_for_you">Para ti</string>
+    <string name="athlete_feed_empty_following">Ainda não segues ninguém. Segue treinadores e atletas para veres aqui as publicações deles.</string>
+    <string name="athlete_feed_empty_for_you">Adiciona um desporto ao teu perfil para veres publicações à tua medida.</string>
+    <string name="athlete_feed_create">Criar publicação</string>
+    <string name="athlete_feed_messages">Mensagens</string>
 </resources>

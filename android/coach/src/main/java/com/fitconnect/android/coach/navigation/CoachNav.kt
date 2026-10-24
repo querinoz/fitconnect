@@ -97,6 +97,7 @@ fun CoachNavHost(navController: NavHostController) {
                 onOpenAscend = { navController.navigate(CoachDest.ASCEND.route) },
                 onOpenDashboard = { navController.navigate(CoachDest.DASHBOARD.route) },
                 onOpenProfile = { navController.navigate(CoachDest.PROFILE.route) },
+                onOpenMessages = { navController.navigate(CoachDest.INBOX.route) },
             )
         }
         composable(

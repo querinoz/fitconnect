@@ -65,6 +65,9 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.fitconnect.android.coach.R
 
+/** Provided by :app so the coach Feed is the same Zenith feed as the athlete one (bell, messages, profile). */
+val LocalCoachFeedContent = androidx.compose.runtime.staticCompositionLocalOf<(@Composable (onBell: () -> Unit, onMessages: () -> Unit, onProfile: () -> Unit) -> Unit)?> { null }
+
 private val CoachSidebarWidth = 304.dp
 private val CoachEdgeZoneWidth = 48.dp
 
@@ -84,7 +87,9 @@ fun CoachFeedScreen(
     onOpenAscend: () -> Unit = {},
     onOpenDashboard: () -> Unit = {},
     onOpenProfile: () -> Unit = {},
+    onOpenMessages: () -> Unit = {},
 ) {
+    val sharedFeed = LocalCoachFeedContent.current
     val scope = rememberCoroutineScope()
     val a11yProfile = stringResource(R.string.coach_profile)
     val a11yNotifications = stringResource(R.string.coach_notifications)
@@ -111,7 +116,7 @@ fun CoachFeedScreen(
             .fillMaxSize()
             .testTag("coach_feed"),
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        if (sharedFeed != null) Box(Modifier.fillMaxSize()) { sharedFeed(onOpenNotifications, onOpenMessages, onOpenProfile) } else Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

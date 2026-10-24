@@ -174,6 +174,7 @@ internal fun ZenithFeedHeader(
     onAvatar: () -> Unit,
     onPeople: () -> Unit,
     onBell: () -> Unit,
+    peopleIsMessages: Boolean = false,
 ) {
     Row(
         modifier = Modifier
@@ -189,8 +190,11 @@ internal fun ZenithFeedHeader(
             modifier = Modifier.clickable(role = Role.Button, onClick = onAvatar).semantics { contentDescription = viewerName },
         )
         Spacer(Modifier.width(14.dp))
-        Text(stringResource(R.string.athlete_feed_title), style = ZenithType.ScreenTitle, color = ZenithOnSurface, modifier = Modifier.weight(1f))
-        ZenithIconButton(DesignR.drawable.ph_users, stringResource(R.string.athlete_feed_people), onPeople, modifier = Modifier.testTag("feed_people"))
+        // Zenith 10: greeting + subtitle; the coach app also gets a messages entry (former Feed inbox).
+        FeedGreeting(viewerName, Modifier.weight(1f))
+        if (peopleIsMessages) {
+            ZenithIconButton(DesignR.drawable.ph_chat_circle, stringResource(R.string.athlete_feed_messages), onPeople, modifier = Modifier.testTag("feed_messages"))
+        }
         ZenithIconButton(
             DesignR.drawable.ph_bell,
             stringResource(R.string.athlete_a11y_notifications),
@@ -483,8 +487,10 @@ internal fun ZenithFeedBody(
     onOpenPeople: () -> Unit,
     onOpenComments: () -> Unit,
     onStartWorkout: (sessionId: String?) -> Unit,
+    showNextAction: Boolean = true,
 ) {
     val container = LocalAthleteContainer.current
+    var tab by remember { mutableStateOf(FeedTab.EXPLORE) }
     val scope = rememberCoroutineScope()
     var cards by remember { mutableStateOf<List<FeedCardState>>(emptyList()) }
     var nextAction by remember { mutableStateOf<NextAction?>(null) }
@@ -495,11 +501,15 @@ internal fun ZenithFeedBody(
     val nowMs = remember(reloadTick) { System.currentTimeMillis() }
     val sessionTypeRes = { type: String -> AthleteCopy.sessionTypeRes(type) }
 
-    LaunchedEffect(reloadTick) {
+    LaunchedEffect(reloadTick, tab) {
+        loading = true
         try {
             viewerId = container.platform.sessionStore.canonicalAthleteId()
             container.community.seedIfNeeded()
-            val page = container.community.feed.feed(FeedRequest(viewerId = viewerId, kind = FeedKind.FOLLOWING, contextId = null, limit = 40))
+            val hasFollowing = container.community.graph.following(viewerId).isNotEmpty()
+            val sportKey = (container.athleteRepository.profile() as? AppResult.Ok)?.value?.sports?.firstOrNull()?.value
+            val request = feedRequestFor(tab, viewerId, hasFollowing, sportKey)
+            val page = if (request == null) com.fitconnect.android.community.feed.FeedPage(emptyList(), null) else container.community.feed.feed(request)
             val savedIds = container.community.posts.saved(viewerId).map { it.id }.toSet()
             val profiles = mutableMapOf<String, UserProfile?>()
             suspend fun profile(id: String) = profiles.getOrPut(id) { container.community.profiles.get(id) }
@@ -523,7 +533,7 @@ internal fun ZenithFeedBody(
             loading = false
         }
     }
-    LaunchedEffect(Unit) {
+    if (showNextAction) LaunchedEffect(Unit) {
         val sessions = (container.athleteRepository.sessions() as? AppResult.Ok)?.value.orEmpty()
         val profile = (container.athleteRepository.profile() as? AppResult.Ok)?.value
         val load = sessions.filter { it.status == SessionStatus.COMPLETED }.sortedBy { it.scheduledAtEpochMs }
@@ -549,14 +559,10 @@ internal fun ZenithFeedBody(
                 Spacer(Modifier.height(6.dp))
             }
         }
+        item(key = "tabs") { FeedTabsRow(tab) { tab = it } }
         if (!loading && cards.isEmpty()) {
             item(key = "empty") {
-                Text(
-                    stringResource(R.string.athlete_community_empty_remote),
-                    style = ZenithType.Body,
-                    color = ZenithSpec.Muted,
-                    modifier = Modifier.padding(horizontal = ZenithSpec.Gutter),
-                )
+                FeedEmptyState(tab)
             }
         }
         cards.forEachIndexed { index, card ->

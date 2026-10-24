@@ -346,7 +346,12 @@ fun FitConnectNavHost(
                                         onFinished = { coachOnboardingDone = true },
                                         isLocalDemoSession = localDemoSession,
                                     )
-                                    true -> CoachOsApp(
+                                    true -> androidx.compose.runtime.CompositionLocalProvider(
+                                        com.fitconnect.android.coach.ui.feed.LocalCoachFeedContent provides { bell, messages, profile ->
+                                            com.fitconnect.android.athlete.ui.feed.SharedZenithFeed(app.athleteContainer, bell, messages, profile)
+                                        },
+                                    ) {
+                                        CoachOsApp(
                                         container = app.coachContainer,
                                         onSignedOut = {
                                             scope.launch {
@@ -357,6 +362,7 @@ fun FitConnectNavHost(
                                         },
                                         onActiveModeChange = ::onModeChanged,
                                     )
+                                    }
                                 }
                             }
                             UserRole.GUEST, UserRole.ANONYMOUS -> {
