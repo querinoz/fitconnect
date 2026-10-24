@@ -24,10 +24,17 @@ export async function GET(request: Request) {
   if (!auth.ok) return auth.response;
 
   const url = new URL(request.url);
-  const targetUserId = url.searchParams.get("userId") ?? auth.user.id;
+  // Viewer identity always comes from the verified session (auth.user.id). `userId` only selects
+  // whose sessions to list; rows of other users are filtered by canSelectWorkoutSession below
+  // (public + shareable only, mirroring the activities RLS policy).
+  const requested = url.searchParams.get("userId")?.trim();
+  const targetUserId = requested ? requested : auth.user.id;
   const prisma = getPrisma();
   if (!prisma || !isDatabaseConfigured()) {
-    return NextResponse.json({ items: [], source: "LOCAL_DEMO" });
+    return NextResponse.json(
+      { items: [], source: "unavailable", status: "UNAVAILABLE", reason: "database_not_configured" },
+      { status: 503 }
+    );
   }
 
   try {
@@ -52,7 +59,10 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ items, source: "postgres", table: "activities" });
   } catch {
-    return NextResponse.json({ items: [], source: "unavailable" });
+    return NextResponse.json(
+      { items: [], source: "unavailable", status: "UNAVAILABLE", reason: "query_failed" },
+      { status: 503 }
+    );
   }
 }
 
