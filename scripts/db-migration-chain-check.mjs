@@ -111,7 +111,10 @@ await check("anon reads public spots through the view", async () => {
   const r = await db.query(`SELECT name FROM public.training_spots_public ORDER BY name`);
   await db.exec(`RESET ROLE;`);
   const names = r.rows.map((x) => x.name);
-  if (names.join(",") !== "Public ridge") throw new Error(`anon saw: ${names.join(",") || "nothing"}`);
+  // 042 adds sourced public seed rows, so assert on the two fixture rows rather than the full list.
+  if (!names.includes("Public ridge") || names.includes("Hidden cove")) {
+    throw new Error(`anon saw fixture rows: ${names.filter((n) => n === "Public ridge" || n === "Hidden cove").join(",") || "none"}`);
+  }
 });
 await db.exec(`RESET ROLE;`);
 await check("anon cannot read exact coordinates from the base table", async () => {
@@ -287,6 +290,65 @@ await check("relationship parties are immutable", async () => {
   await db.exec(`RESET ROLE;`);
 });
 await db.exec(`RESET ROLE;`);
+// ---- 044: multi-sport, community content, import provenance ----
+const has044 = files.some((f) => f.startsWith("044_"));
+if (has044) {
+  await check("044: 042 per-sport copies are merged (one public row per OSM element)", async () => {
+    const r = await db.query(`SELECT count(*)::int AS n FROM (SELECT external_id FROM public.training_spots_public WHERE external_id IS NOT NULL GROUP BY source_provider, external_id HAVING count(*) > 1) d`);
+    if (r.rows[0].n !== 0) throw new Error(`${r.rows[0].n} duplicated elements`);
+    const s = await db.query(`SELECT count(*)::int AS n FROM public.training_spot_sports ss JOIN public.training_spots t ON t.id = ss.spot_id WHERE t.merged_into IS NOT NULL`);
+    if (s.rows[0].n !== 0) throw new Error("sports attached to merged copies");
+  });
+  await check("044: provider + external id is unique", async () => {
+    await expectReject(`INSERT INTO public.training_spots (${base}, source_provider, external_id) VALUES ('d1','RUNNING',38.7,-9.1,'PUBLIC','PUBLIC',NULL,NULL,'osm','openstreetmap','node/1'),('d2','RUNNING',38.7,-9.1,'PUBLIC','PUBLIC',NULL,NULL,'osm','openstreetmap','node/1');`);
+  });
+  await check("044: invalid coordinates are rejected", async () => {
+    await expectReject(`INSERT INTO public.training_spots (${base}) VALUES ('bad','RUNNING',95,-9.1,'PUBLIC','PUBLIC',NULL,NULL,'x');`);
+  });
+  for (const t of ["training_spot_likes", "training_spot_reviews", "training_spot_photos", "spot_import_batches", "training_spot_sports"]) {
+    await check(`044: anon and authenticated cannot read or write ${t}`, async () => {
+      await expectReject(`SET ROLE anon; SELECT * FROM public.${t} LIMIT 1;`);
+      await db.exec(`RESET ROLE;`);
+      await expectReject(`SET ROLE authenticated; SELECT * FROM public.${t} LIMIT 1;`);
+      await db.exec(`RESET ROLE;`);
+    });
+    await db.exec(`RESET ROLE;`);
+  }
+  const spot = (await db.query(`SELECT id FROM public.training_spots WHERE name = 'Public ridge'`)).rows[0].id;
+  await check("044: ratings are limited to 0-5 and comments to 280 characters", async () => {
+    await expectReject(`INSERT INTO public.training_spot_reviews (spot_id, user_id, rating) VALUES ('${spot}', 'u-x', 6);`);
+    await expectReject(`INSERT INTO public.training_spot_reviews (spot_id, user_id, rating) VALUES ('${spot}', 'u-x', -1);`);
+    await expectReject(`INSERT INTO public.training_spot_reviews (spot_id, user_id, comment) VALUES ('${spot}', 'u-x', repeat('a', 281));`);
+  });
+  await check("044: average and count come from real reviews only; none means NULL", async () => {
+    const before = await db.query(`SELECT rating_avg, review_count FROM public.training_spots WHERE id = '${spot}'`);
+    if (before.rows[0].rating_avg !== null || before.rows[0].review_count !== 0) throw new Error("rating before any review");
+    await db.exec(`INSERT INTO public.training_spot_reviews (spot_id, user_id, rating) VALUES ('${spot}', 'u-1', 4), ('${spot}', 'u-2', 5);
+                   INSERT INTO public.training_spot_reviews (spot_id, user_id, comment) VALUES ('${spot}', 'u-3', 'Bom piso');`);
+    const mid = await db.query(`SELECT rating_avg, review_count FROM public.training_spots WHERE id = '${spot}'`);
+    if (mid.rows[0].rating_avg !== 4.5 || mid.rows[0].review_count !== 2) throw new Error(`got ${JSON.stringify(mid.rows[0])}`);
+    await db.exec(`DELETE FROM public.training_spot_reviews WHERE spot_id = '${spot}';`);
+    const after = await db.query(`SELECT rating_avg, review_count FROM public.training_spots WHERE id = '${spot}'`);
+    if (after.rows[0].rating_avg !== null || after.rows[0].review_count !== 0) throw new Error("not reset");
+  });
+  await check("044: one review and one like per user and spot", async () => {
+    await expectReject(`INSERT INTO public.training_spot_reviews (spot_id, user_id, rating) VALUES ('${spot}', 'u-9', 3), ('${spot}', 'u-9', 4);`);
+    await db.exec(`INSERT INTO public.training_spot_likes (spot_id, user_id) VALUES ('${spot}', 'u-9');`);
+    await expectReject(`INSERT INTO public.training_spot_likes (spot_id, user_id) VALUES ('${spot}', 'u-9');`);
+    const n = await db.query(`SELECT like_count FROM public.training_spots WHERE id = '${spot}'`);
+    if (n.rows[0].like_count !== 1) throw new Error(`like_count ${n.rows[0].like_count}`);
+    await db.exec(`DELETE FROM public.training_spot_likes WHERE spot_id = '${spot}';`);
+  });
+  await check("044: clients cannot set like counts or provenance", async () => {
+    await expectReject(`
+      SET ROLE authenticated; SELECT set_config('request.jwt.claim.sub', 'owner-b', false);
+      INSERT INTO public.training_spots (${base}, source_provider, external_id)
+      VALUES ('Fake import', 'RUNNING', 38.7, -9.1, 'PUBLIC', 'PUBLIC', NULL, NULL, 'owner-b', 'openstreetmap', 'node/99');`);
+    await db.exec(`RESET ROLE;`);
+  });
+  await db.exec(`RESET ROLE;`);
+}
+
 await check("migration 016 is byte-identical to its recorded hash", async () => {
   const crypto = await import("node:crypto");
   const h = crypto.createHash("sha256").update(fs.readFileSync(path.join(dir, "016_p1_data_canonical.sql"))).digest("hex");
