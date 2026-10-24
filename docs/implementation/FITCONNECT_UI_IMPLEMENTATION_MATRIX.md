@@ -462,3 +462,12 @@ Counts: HARDCODED_STRING=77, DEMO=416, CLIENT_USERID=11, DANGEROUS_HTML=11, FAKE
 | Feeling rating on summary | not built: no feeling field in the workout-session contract | — | — |
 | Map | skipped (other agent) | — | — |
 Known: web /notifications stayed on "A carregar notificações…" during capture (API slow/hanging locally); remaining pt==en strings are proper nouns (sports, brands).
+
+## Zenith pass 2026-10-24 (late): Perfil v4 + notifications diagnosis
+
+- Android athlete Perfil (68dd946b): body follows mockup 18. Identity row (avatar, name, role, level/XP bar), devices card (Wearable/Saúde/Apps), menu rows (Conexões, Metas, Definições, Privacidade), experience switcher moved below. Seeded body metrics, medical and emergency fields are hidden in local demo. Captures: android-athlete-profile-v4-s1..s3, sbs-android-athlete-profile-v4.
+- Android coach Perfil (f8872b90): flat identity ZCard, workspace ZMenuRow list replaces the button stack, switcher and appearance moved below. Captures: android-coach-profile-v4-s1..s2. Open item: the Inteligência desportiva cards still show catalog sport surfaces (e.g. Readiness 72) and need a data-source check.
+- Web Perfil parity (/profile, /coach/profile): pending.
+- Web notifications: not a bug. The dev route compiles on the first hit and takes longer than the 3.5 s capture wait. /api/notifications returns 200 in 679 ms with an empty postgres list, and the page shows "Sem notificações por agora." Capture: web-mobile-notifications-v4.
+- Ajuda: blocked until Eduardo confirms its content. Map: skipped (owned by another agent).
+- Checks: Gradle coach unit tests and installDebug ran locally. CI is unavailable (GitHub Actions blocked).
