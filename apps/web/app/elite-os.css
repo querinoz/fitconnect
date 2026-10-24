@@ -91,7 +91,7 @@
   --volt-400: #d0ff33;
   --volt-500: var(--eos-voltline);
   --volt-600: #a8d700;
-  --volt-glow: rgba(200, 255, 0, 0.45);
+  --volt-glow: rgba(200, 255, 0, 0.14); /* decision 30: restrained (spec voltlineHalo) */
   --volt-dim: rgba(200, 255, 0, 0.1);
 
   /* ── Secondary: Iris ── */
@@ -208,8 +208,8 @@
   --eos-glass-scrim: rgba(7, 11, 20, 0.78);
   --eos-glass-chrome: rgba(10, 14, 24, 0.55);
   --eos-shadow-deep: rgba(0, 0, 0, 0.45);
-  --eos-glow-volt: rgba(200, 255, 0, 0.45);
-  --eos-glow-iris: rgba(108, 99, 255, 0.45);
+  --eos-glow-volt: rgba(200, 255, 0, 0.14);
+  --eos-glow-iris: rgba(108, 99, 255, 0.16);
   --eos-glow-telemetry: rgba(60, 215, 255, 0.4);
   --eos-atmosphere-iris: rgba(108, 99, 255, 0.2);
   --eos-atmosphere-telemetry: rgba(60, 215, 255, 0.12);
