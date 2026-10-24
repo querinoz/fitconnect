@@ -838,6 +838,7 @@ export type Dict = {
     usernameLabel: string;
     usernamePlaceholder: string;
     signInPasswordPlaceholder: string;
+    termsAgreement: string;
     invalidCredentials: string;
     alreadySignedIn: string;
     signedInAs: string;

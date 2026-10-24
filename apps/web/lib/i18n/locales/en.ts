@@ -995,6 +995,7 @@ export const en: Dict = {
     usernameLabel: "Username or email",
     usernamePlaceholder: "you@example.com",
     signInPasswordPlaceholder: "Your password",
+    termsAgreement: "I agree to the Terms of Service and Privacy Policy.",
     invalidCredentials: "Invalid email or password.",
     alreadySignedIn: "You already have an active session.",
     signedInAs: "Signed in as {name}",

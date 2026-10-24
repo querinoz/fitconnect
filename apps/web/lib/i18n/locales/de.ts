@@ -889,6 +889,7 @@ export const de = {
     usernameLabel: "Benutzername oder E-Mail",
     usernamePlaceholder: "du@example.com",
     signInPasswordPlaceholder: "Dein Passwort",
+    termsAgreement: "Ich stimme den Nutzungsbedingungen und der Datenschutzerklärung zu.",
     invalidCredentials: "Benutzername oder Passwort ungültig.",
     alreadySignedIn: "Du hast bereits eine aktive Sitzung.",
     signedInAs: "Angemeldet als {name}",

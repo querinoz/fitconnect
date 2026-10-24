@@ -493,7 +493,7 @@ export function AuthShell({
                     onChange={(e) => setTermsAccepted(e.target.checked)}
                     className="mt-0.5 rounded border-eos-outline accent-eos-voltline"
                   />
-                  <span>I agree to the Terms of Service and Privacy Policy.</span>
+                  <span>{t("auth", "termsAgreement")}</span>
                 </label>
               )}
 

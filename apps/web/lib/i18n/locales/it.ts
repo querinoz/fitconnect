@@ -888,6 +888,7 @@ export const it = {
     usernameLabel: "Username o e-mail",
     usernamePlaceholder: "tu@esempio.com",
     signInPasswordPlaceholder: "La tua password",
+    termsAgreement: "Accetto i Termini di servizio e l'Informativa sulla privacy.",
     invalidCredentials: "Username o password non validi.",
     alreadySignedIn: "Hai già una sessione attiva.",
     signedInAs: "Accesso come {name}",
