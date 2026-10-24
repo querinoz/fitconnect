@@ -133,7 +133,7 @@ fun PerformanceVaultScreen() {
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                     EliteSysLabel("STREAK · 7 WEEKS")
-                    EliteStreakTrendChart(
+                    if (vaultProgress.streakWeekly.isEmpty()) VaultNoData() else EliteStreakTrendChart(
                         values = vaultProgress.streakWeekly.map { it.value },
                         labels = vaultProgress.streakLabels,
                         heroDays = vaultProgress.heroStreakDays.value,
@@ -149,7 +149,7 @@ fun PerformanceVaultScreen() {
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                     EliteSysLabel("XP · 7 WEEKS")
-                    EliteXpProgressChart(
+                    if (vaultProgress.xpWeekly.isEmpty()) VaultNoData() else EliteXpProgressChart(
                         values = vaultProgress.xpWeekly.map { it.value },
                         labels = vaultProgress.xpLabels,
                         todayIndex = vaultProgress.xpTodayIndex,
@@ -174,7 +174,7 @@ fun PerformanceVaultScreen() {
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                             EliteSysLabel(
-                                if (chromeDiet) "BADGE VAULT" else "BADGE VAULT · ${AthleteDemoCatalog.MODE_LABEL}",
+                                if (chromeDiet || !vaultBadges.isDemo) "BADGE VAULT" else "BADGE VAULT · ${AthleteDemoCatalog.MODE_LABEL}",
                             )
                             snap.achievements.forEach { item ->
                                 VaultAchievementBadge(
@@ -250,4 +250,13 @@ fun PerformanceVaultScreen() {
             }
         }
     }
+}
+
+@androidx.compose.runtime.Composable
+private fun VaultNoData() {
+    Text(
+        androidx.compose.ui.res.stringResource(com.fitconnect.android.athlete.R.string.athlete_train_no_data),
+        style = MaterialTheme.typography.bodyLarge,
+        modifier = Modifier.testTag("vault_no_data"),
+    )
 }

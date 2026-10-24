@@ -436,7 +436,7 @@ fun ProfileScreen(
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
                                 EliteSysLabel(
-                                    if (chromeDiet) recentBadgesLabel else "$recentBadgesLabel · ${AthleteDemoCatalog.MODE_LABEL}",
+                                    if (chromeDiet || profileSurface?.isAnyDemo != true) recentBadgesLabel else "$recentBadgesLabel · ${AthleteDemoCatalog.MODE_LABEL}",
                                 )
                                 achievementTiles.chunked(4).forEach { row ->
                                     Row(
@@ -472,14 +472,14 @@ fun ProfileScreen(
         body?.let { metrics ->
             item {
                 EliteStack {
-                    EliteSysLabel(if (chromeDiet) bodyMetricsLabel else "$bodyMetricsLabel · ${AthleteDemoCatalog.MODE_LABEL}")
+                    EliteSysLabel(if (chromeDiet || profileSurface?.bodyMetricsDemo != true) bodyMetricsLabel else "$bodyMetricsLabel · ${AthleteDemoCatalog.MODE_LABEL}")
                     EliteMetricCard(label = stringResource(R.string.athlete_profile_weight), value = "${metrics.weightKg} kg")
                     EliteMetricCard(label = stringResource(R.string.athlete_profile_hydration), value = "${metrics.hydrationLiters} L")
                     EliteMetricCard(label = stringResource(R.string.athlete_profile_nutrition), value = "${metrics.nutritionKcal} kcal")
                 }
             }
         }
-        item { EliteSysLabel(if (chromeDiet) goalsLabel else "$goalsLabel · ${AthleteDemoCatalog.MODE_LABEL}") }
+        item { EliteSysLabel(if (chromeDiet || profileSurface?.goalsDemo != true) goalsLabel else "$goalsLabel · ${AthleteDemoCatalog.MODE_LABEL}") }
         items(goals, key = { it.id }) { goal ->
             EliteCard {
                 EliteStack(spacing = EliteSpace.Sm) {

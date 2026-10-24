@@ -277,6 +277,17 @@ object AthleteContentResolver {
     }
 
     fun vaultProgress(): VaultProgressUi {
+        if (!allowLocalDemoContent) {
+            return VaultProgressUi(
+                xpWeekly = emptyList(),
+                xpLabels = emptyList(),
+                xpTodayIndex = -1,
+                streakWeekly = emptyList(),
+                streakLabels = emptyList(),
+                heroStreakDays = missing(0),
+                isAnyDemo = false,
+            )
+        }
         val demo = AthleteDataProvenance.LOCAL_DEMO
         val label = AthleteDemoCatalog.MODE_LABEL
         return VaultProgressUi(
@@ -299,6 +310,14 @@ object AthleteContentResolver {
     }
 
     fun vaultBadges(): VaultBadgeUi {
+        if (!allowLocalDemoContent) {
+            return VaultBadgeUi(
+                shareableKm = 0.0,
+                privateKm = 0.0,
+                summary = BadgeProgressEngine.evaluate(emptyList()).emptyCopy,
+                isDemo = false,
+            )
+        }
         val workouts = AthleteDemoCatalog.VAULT_SHAREABLE_WORKOUTS +
             AthleteDemoCatalog.VAULT_PRIVATE_STRAVA_WORKOUT
         val progress = BadgeProgressEngine.evaluate(workouts)
@@ -317,7 +336,16 @@ object AthleteContentResolver {
         )
     }
 
-    fun profileSurface(displayName: String): ProfileSurfaceUi = ProfileSurfaceUi(
+    fun profileSurface(displayName: String): ProfileSurfaceUi =
+        if (!allowLocalDemoContent) {
+            ProfileSurfaceUi(
+                displayName = Provenanced(displayName, AthleteDataProvenance.MEASURED, "Account"),
+                bodyMetricsDemo = false,
+                goalsDemo = false,
+                hexatarNote = "",
+                isAnyDemo = false,
+            )
+        } else ProfileSurfaceUi(
         displayName = Provenanced(
             value = displayName,
             provenance = AthleteDataProvenance.LOCAL_DEMO,
