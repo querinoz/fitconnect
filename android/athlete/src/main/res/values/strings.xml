@@ -1179,4 +1179,23 @@ FC: %5$s</string>
     <string name="athlete_ascend_row_recovery">Recuperação</string>
     <string name="athlete_ascend_row_hrv">VFC (ms)</string>
     <string name="athlete_ascend_row_rhr">FC em repouso (bpm)</string>
+    <string name="athlete_recovery_title">Recuperação</string>
+    <string name="athlete_recovery_subtitle">VFC, FC em repouso e sono, a partir das tuas fontes.</string>
+    <string name="athlete_recovery_score">Índice de recuperação</string>
+    <string name="athlete_recovery_score_caption">Calculado a partir dos teus dados</string>
+    <string name="athlete_health_no_source">Sem dados verificados</string>
+    <string name="athlete_recovery_trend">Tendência</string>
+    <string name="athlete_recovery_trend_empty">Sem dados de tendência. Precisas de pelo menos dois dias com dados reais.</string>
+    <string name="athlete_recovery_recs">Recomendações</string>
+    <string name="athlete_recovery_warnings">Alertas</string>
+    <string name="athlete_health_connect_hint">Liga o Health Connect ou um relógio FitConnect para começares a ver os teus dados. Nada aqui é inventado.</string>
+    <string name="athlete_sleep_title">Sono</string>
+    <string name="athlete_sleep_subtitle">O teu descanso, sem estimativas clínicas.</string>
+    <string name="athlete_sleep_score">Pontuação de sono</string>
+    <string name="athlete_sleep_score_caption">A partir da última noite registada</string>
+    <string name="athlete_sleep_duration">Duração</string>
+    <string name="athlete_sleep_efficiency">Eficiência</string>
+    <string name="athlete_sleep_spo2">SpO2</string>
+    <string name="athlete_sleep_stages">Fases do sono</string>
+    <string name="athlete_sleep_stages_empty">As fases (profundo, leve, REM) só aparecem com um sensor compatível.</string>
 </resources>

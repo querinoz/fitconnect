@@ -1179,4 +1179,23 @@ HR: %5$s</string>
     <string name="athlete_ascend_row_recovery">Recovery</string>
     <string name="athlete_ascend_row_hrv">HRV (ms)</string>
     <string name="athlete_ascend_row_rhr">Resting HR (bpm)</string>
+    <string name="athlete_recovery_title">Recovery</string>
+    <string name="athlete_recovery_subtitle">HRV, resting HR and sleep from your sources.</string>
+    <string name="athlete_recovery_score">Recovery score</string>
+    <string name="athlete_recovery_score_caption">Calculated from your data</string>
+    <string name="athlete_health_no_source">No verified data</string>
+    <string name="athlete_recovery_trend">Trend</string>
+    <string name="athlete_recovery_trend_empty">No trend data yet. You need at least two days of real data.</string>
+    <string name="athlete_recovery_recs">Recommendations</string>
+    <string name="athlete_recovery_warnings">Warnings</string>
+    <string name="athlete_health_connect_hint">Connect Health Connect or a FitConnect watch to see your data. Nothing here is made up.</string>
+    <string name="athlete_sleep_title">Sleep</string>
+    <string name="athlete_sleep_subtitle">Your rest, without clinical estimates.</string>
+    <string name="athlete_sleep_score">Sleep score</string>
+    <string name="athlete_sleep_score_caption">From your last recorded night</string>
+    <string name="athlete_sleep_duration">Duration</string>
+    <string name="athlete_sleep_efficiency">Efficiency</string>
+    <string name="athlete_sleep_spo2">SpO2</string>
+    <string name="athlete_sleep_stages">Sleep stages</string>
+    <string name="athlete_sleep_stages_empty">Stages (deep, light, REM) only appear with a compatible sensor.</string>
 </resources>
