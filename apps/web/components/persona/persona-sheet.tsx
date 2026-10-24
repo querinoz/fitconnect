@@ -140,7 +140,7 @@ export function PersonaSheet() {
                 </span>
                 {devices.length === 0 ? (
                   <p className="text-sm text-eos-on-surface" data-testid="persona-devices-status">
-                    NOT_CONNECTED. Nenhum relógio ou sensor foi reportado por uma fonte real.
+                    Sem dispositivos ligados. Nenhum relógio ou sensor foi reportado por uma fonte real.
                   </p>
                 ) : (
                   devices.map((d) => (

@@ -3,20 +3,27 @@
 import { useState, useRef, useEffect } from "react";
 import { Send, Mic, Sparkles } from "lucide-react";
 import { usePersonaStore } from "@/lib/persona/store";
+import { useLanguage } from "@/lib/i18n-provider";
 import { PersonaMetricCard, PersonaActionConfirmation } from "./persona-cards";
 
-const SUGGESTIONS = [
-  "Quanto de caloria já perdi?",
-  "Bato 700 kcal hoje?",
-  "O que comer pós-treino?",
-  "Aonde tem Spot para skate?",
-  "Como está o clima no Spot?",
-  "Gravar treino em vídeo",
-  "Quais dispositivos conectados?"
-];
+type L3 = "pt" | "en" | "es";
+/** Free-text shortcuts: each one is sent as the message itself (spec 6.15), nothing is pre-answered. */
+const SUGGESTIONS: Record<L3, string[]> = {
+  pt: ["Como está a minha recuperação?", "O que comer depois do treino?", "Que dispositivos tenho ligados?"],
+  en: ["How is my recovery?", "What should I eat after training?", "Which devices are connected?"],
+  es: ["¿Cómo va mi recuperación?", "¿Qué como después de entrenar?", "¿Qué dispositivos tengo conectados?"]
+};
+const COPY: Record<L3, Record<string, string>> = {
+  pt: { noSensors: "Sem dados de sensores ligados. As respostas não usam métricas ao vivo.", live: "Ao vivo", thinking: "A pensar…", placeholder: "Escreve uma mensagem…", voice: "Abrir modo voz", send: "Enviar mensagem", kcal: "Gasto calórico atual" },
+  en: { noSensors: "No sensor data connected. Answers don't use live metrics.", live: "Live", thinking: "Thinking…", placeholder: "Type a message…", voice: "Open voice mode", send: "Send message", kcal: "Current calorie burn" },
+  es: { noSensors: "Sin datos de sensores conectados. Las respuestas no usan métricas en vivo.", live: "En vivo", thinking: "Pensando…", placeholder: "Escribe un mensaje…", voice: "Abrir modo voz", send: "Enviar mensaje", kcal: "Gasto calórico actual" }
+};
 
 export function PersonaChat() {
   const [input, setInput] = useState("");
+  const { lang } = useLanguage();
+  const l3: L3 = lang === "en" || lang === "es" ? lang : "pt";
+  const c = COPY[l3];
   const messages = usePersonaStore((s) => s.messages);
   const sendMessage = usePersonaStore((s) => s.sendMessage);
   const persona = usePersonaStore((s) => s.persona);
@@ -50,11 +57,20 @@ export function PersonaChat() {
     <div className="flex h-full flex-col justify-between">
       {/* Messages Scroll Area */}
       <div
-        className="border-b border-white/10 px-4 py-2 text-[11px] font-mono text-eos-on-surface-subtle"
+        className="border-b border-white/10 px-4 py-2 text-xs text-eos-on-surface-subtle"
         data-testid="persona-live-metrics"
       >
-        kcal {liveMetrics.calories ?? "NOT_CONNECTED"} · bpm {liveMetrics.heartRate ?? "NOT_CONNECTED"} · readiness{" "}
-        {liveMetrics.readiness ?? "NOT_CONNECTED"} · {liveMetrics.freshness}
+        {liveMetrics.calories == null && liveMetrics.heartRate == null && liveMetrics.readiness == null
+          ? c.noSensors
+          : [
+              c.live,
+              liveMetrics.calories != null ? `${liveMetrics.calories} kcal` : null,
+              liveMetrics.heartRate != null ? `${liveMetrics.heartRate} bpm` : null,
+              liveMetrics.readiness != null ? `readiness ${liveMetrics.readiness}` : null,
+              liveMetrics.freshness
+            ]
+              .filter(Boolean)
+              .join(" · ")}
       </div>
       <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4">
         {messages.map((m) => {
@@ -75,7 +91,7 @@ export function PersonaChat() {
                   <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#C8FF00]">
                     <Sparkles className="h-3 w-3" />
                     <span>{persona === "leo" ? "Leo AI" : "Maya AI"}</span>
-                    {m.freshness && (
+                    {m.freshness && m.freshness.toLowerCase() !== "unknown" && (
                       <span className="ml-auto text-[9px] text-eos-on-surface-subtle font-mono">
                         {m.freshness}
                       </span>
@@ -88,7 +104,7 @@ export function PersonaChat() {
                 {!isUser && m.content.includes("kcal") && liveMetrics.calories != null && (
                   <div className="mt-3">
                     <PersonaMetricCard
-                      title="Gasto Calórico Atual"
+                      title={c.kcal}
                       value={liveMetrics.calories}
                       unit="kcal"
                       source="Health Connect / BLE"
@@ -118,7 +134,7 @@ export function PersonaChat() {
         {orbState === "thinking" && (
           <div className="flex items-center gap-2 text-xs text-eos-on-surface-subtle bg-white/5 py-2 px-3 rounded-xl w-fit">
             <span className="h-2 w-2 rounded-full bg-[#C8FF00] animate-ping" />
-            <span>A pedir uma resposta. Sensores continuam NOT_CONNECTED se não houver fonte.</span>
+            <span>{c.thinking}</span>
           </div>
         )}
 
@@ -128,7 +144,7 @@ export function PersonaChat() {
       {/* Suggestion Chips */}
       <div className="border-t border-white/5 px-4 pt-2.5 pb-1.5">
         <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-          {SUGGESTIONS.map((chip, idx) => (
+          {SUGGESTIONS[l3].map((chip, idx) => (
             <button
               key={idx}
               type="button"
@@ -148,14 +164,14 @@ export function PersonaChat() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={`Conversar com ${persona === "leo" ? "Leo" : "Maya"}...`}
-            className="flex-1 bg-transparent text-sm text-white placeholder-eos-on-surface-subtle focus:outline-none"
+            placeholder={c.placeholder}
+            className="min-h-11 flex-1 bg-transparent text-sm text-white placeholder-eos-on-surface-subtle focus:outline-none"
           />
 
           <button
             type="button"
             onClick={() => setActiveTab("voice")}
-            aria-label="Abrir modo voz"
+            aria-label={c.voice}
             className="rounded-xl p-2 text-eos-on-surface-subtle hover:text-[#3CD7FF] transition"
           >
             <Mic className="h-4 w-4" />
@@ -164,7 +180,7 @@ export function PersonaChat() {
           <button
             type="submit"
             disabled={!input.trim() || orbState === "thinking"}
-            aria-label="Enviar mensagem"
+            aria-label={c.send}
             className="rounded-xl bg-[#C8FF00] p-2 text-[#070B14] font-bold shadow disabled:opacity-40 transition active:scale-95"
           >
             <Send className="h-4 w-4" />

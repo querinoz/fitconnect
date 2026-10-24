@@ -67,7 +67,7 @@ const DEFAULT_MESSAGES: PersonaMessage[] = [
     id: "welcome-1",
     role: "assistant",
     content:
-      "Fala, atleta! Sou o Leo. Sensores, saúde, Spots, clima e transportes estão NOT_CONNECTED até uma fonte real responder.",
+      "Olá! Sou o Leo. Ainda não tenho sensores, dados de saúde nem Spots ligados: só respondo com o que uma fonte real confirmar.",
     timestamp: new Date().toISOString(),
     freshness: "UNKNOWN"
   }
@@ -109,8 +109,8 @@ export const usePersonaStore = create<PersonaState>((set, get) => {
             id: `welcome-${Date.now()}`,
             role: "assistant",
             content: isMaya
-              ? "Oi, atleta! Sou a Maya. Sensores, saúde e rotas estão NOT_CONNECTED até uma fonte real responder."
-              : "Fala, atleta! Sou o Leo. Sensores, saúde e Spots estão NOT_CONNECTED até uma fonte real responder.",
+              ? "Olá! Sou a Maya. Ainda não tenho sensores, dados de saúde nem rotas ligados: só respondo com o que uma fonte real confirmar."
+              : "Olá! Sou o Leo. Ainda não tenho sensores, dados de saúde nem Spots ligados: só respondo com o que uma fonte real confirmar.",
             timestamp: new Date().toISOString(),
             freshness: "UNKNOWN"
           }

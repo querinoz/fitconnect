@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { ChevronRight, Search } from "lucide-react";
 import { AuthGate } from "@/components/auth-gate";
-import { BentoCard } from "@/components/elite-os/bento-card";
+import { useLanguage } from "@/lib/i18n-provider";
 
 type DiscoverCoach = {
   id: string;
@@ -15,6 +16,13 @@ type DiscoverCoach = {
   hourlyRate?: number;
 };
 
+type L3 = "pt" | "en" | "es";
+const COPY: Record<L3, Record<string, string>> = {
+  pt: { title: "Marketplace", subtitle: "Treinadores do diretório FitConnect. Só mostramos perfis reais.", search: "Procurar treinador, modalidade ou cidade", all: "Todos", loading: "A carregar treinadores…", unauth: "Inicia sessão para veres treinadores.", unavailable: "O diretório de treinadores está indisponível de momento.", failed: "Não foi possível carregar os treinadores.", retry: "Tentar outra vez", empty: "Ainda não há treinadores no diretório.", noMatch: "Nenhum treinador corresponde à pesquisa.", sessions: "Ver as minhas marcações", perHour: "/h", remote: "Remoto", open: "Ver perfil de" },
+  en: { title: "Marketplace", subtitle: "Coaches from the FitConnect directory. Real profiles only.", search: "Search coach, sport or city", all: "All", loading: "Loading coaches…", unauth: "Sign in to browse coaches.", unavailable: "The coach directory is unavailable right now.", failed: "Could not load coaches.", retry: "Try again", empty: "No coaches in the directory yet.", noMatch: "No coach matches your search.", sessions: "See my bookings", perHour: "/h", remote: "Remote", open: "Open profile of" },
+  es: { title: "Marketplace", subtitle: "Entrenadores del directorio FitConnect. Solo perfiles reales.", search: "Buscar entrenador, deporte o ciudad", all: "Todos", loading: "Cargando entrenadores…", unauth: "Inicia sesión para ver entrenadores.", unavailable: "El directorio de entrenadores no está disponible ahora.", failed: "No se pudieron cargar los entrenadores.", retry: "Reintentar", empty: "Aún no hay entrenadores en el directorio.", noMatch: "Ningún entrenador coincide con la búsqueda.", sessions: "Ver mis reservas", perHour: "/h", remote: "Remoto", open: "Abrir perfil de" }
+};
+
 export default function CoachesPage() {
   return (
     <AuthGate roles={["athlete", "admin"]}>
@@ -23,23 +31,33 @@ export default function CoachesPage() {
   );
 }
 
+function initials(name: string) {
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("") || "?";
+}
+
 function CoachesDirectory() {
+  const { lang } = useLanguage();
+  const c = COPY[lang === "en" || lang === "es" ? lang : "pt"];
   const [coaches, setCoaches] = useState<DiscoverCoach[]>([]);
   const [source, setSource] = useState<string>("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<"unauth" | "unavailable" | "failed" | null>(null);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
+  const [sport, setSport] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
+      setLoading(true);
       try {
         const res = await fetch("/api/v1/coaches/discover", { credentials: "include" });
         if (res.status === 401) {
-          if (!cancelled) setError("Sign in to browse coaches. We will not show a fake marketplace.");
+          if (!cancelled) setError("unauth");
           return;
         }
         if (res.status === 503) {
-          if (!cancelled) setError("Coach directory is unavailable until persistence is configured.");
+          if (!cancelled) setError("unavailable");
           return;
         }
         if (!res.ok) throw new Error("discover failed");
@@ -50,7 +68,7 @@ function CoachesDirectory() {
           setError(null);
         }
       } catch {
-        if (!cancelled) setError("Could not load coaches.");
+        if (!cancelled) setError("failed");
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -59,52 +77,110 @@ function CoachesDirectory() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [attempt]);
+
+  // Filter chips come only from sports the live directory actually lists.
+  const sports = useMemo(
+    () => Array.from(new Set(coaches.flatMap((x) => x.sports ?? []).filter(Boolean))).slice(0, 8),
+    [coaches]
+  );
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return coaches.filter((x) => {
+      if (sport && !(x.sports ?? []).includes(sport)) return false;
+      if (!q) return true;
+      return [x.name, x.headline, x.city, ...(x.sports ?? [])].some((v) => v?.toLowerCase().includes(q));
+    });
+  }, [coaches, query, sport]);
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-6" data-testid="coaches-directory">
-      <header className="space-y-2">
-        <p className="eos-label-caps text-eos-voltline">COACHES</p>
-        <h1 className="eos-headline text-4xl italic">Find a specialist.</h1>
-        <p className="text-sm text-eos-on-surface-muted">
-          Live directory from FitConnect. Editorial marketing cards on /discover are not bookings.
-        </p>
+    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 py-4" data-testid="coaches-directory" data-source={source || undefined}>
+      <header>
+        <h1 className="text-2xl font-bold text-ink-50">{c.title}</h1>
+        <p className="mt-1 text-sm text-ink-300">{c.subtitle}</p>
       </header>
-      {loading ? <p>Loading coaches…</p> : null}
+      <label className="flex min-h-12 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3">
+        <Search className="h-4 w-4 text-ink-300" aria-hidden />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={c.search}
+          aria-label={c.search}
+          className="h-12 flex-1 bg-transparent text-sm text-ink-50 outline-none placeholder:text-ink-400"
+          data-testid="coaches-search"
+        />
+      </label>
+      {sports.length > 0 ? (
+        <div className="flex gap-2 overflow-x-auto pb-1" role="tablist">
+          {[null, ...sports].map((s) => {
+            const active = sport === s;
+            return (
+              <button
+                key={s ?? "all"}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSport(s)}
+                className={`min-h-9 shrink-0 rounded-full px-4 text-sm font-semibold ${active ? "bg-eos-voltline text-black" : "bg-white/[0.06] text-ink-100"}`}
+              >
+                {s ?? c.all}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {loading ? <p className="text-sm text-ink-300" data-testid="coaches-loading">{c.loading}</p> : null}
       {error ? (
-        <BentoCard label="DIRECTORY">
-          <p role="alert">{error}</p>
-        </BentoCard>
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" role="alert" data-testid="coaches-error">
+          <p className="text-sm text-ink-100">{c[error]}</p>
+          {error === "failed" ? (
+            <button type="button" onClick={() => setAttempt((n) => n + 1)} className="mt-3 text-sm font-semibold text-eos-voltline">
+              {c.retry}
+            </button>
+          ) : null}
+        </div>
       ) : null}
       {!loading && !error && coaches.length === 0 ? (
-        <BentoCard label="EMPTY">
-          <p>No coaches in the live directory yet. Nothing was invented.</p>
-          <Link className="mt-3 inline-block text-eos-telemetry underline-offset-4 hover:underline" href="/sessions">
-            Open bookings
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" data-testid="coaches-empty">
+          <p className="text-sm text-ink-100">{c.empty}</p>
+          <Link className="mt-3 inline-block text-sm font-semibold text-eos-voltline" href="/sessions">
+            {c.sessions}
           </Link>
-        </BentoCard>
+        </div>
       ) : null}
-      <div className="grid gap-4 md:grid-cols-2">
-        {coaches.map((coach) => (
-          <BentoCard key={coach.id} label={coach.city ?? "COACH"}>
-            <p className="font-display text-2xl">{coach.name}</p>
-            <p className="text-sm text-eos-on-surface-muted">{coach.headline}</p>
-            <p className="mt-2 text-xs uppercase tracking-wider">
-              {(coach.sports ?? []).join(" · ") || "Sport unpublished"}
-            </p>
-            {typeof coach.hourlyRate === "number" ? (
-              <p className="mt-2 font-mono">{coach.hourlyRate} / hr</p>
-            ) : null}
+      {!loading && !error && coaches.length > 0 && visible.length === 0 ? (
+        <p className="text-sm text-ink-300">{c.noMatch}</p>
+      ) : null}
+
+      <ul className="divide-y divide-white/10">
+        {visible.map((coach) => (
+          <li key={coach.id}>
             <Link
-              className="mt-4 inline-block text-sm text-eos-telemetry underline-offset-4 hover:underline"
               href={`/trainer/${coach.id}`}
+              aria-label={`${c.open} ${coach.name}`}
+              className="flex items-center gap-3 py-3"
+              data-testid="coach-row"
             >
-              View profile
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/[0.08] text-sm font-bold text-ink-50">
+                {initials(coach.name)}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold text-ink-50">{coach.name}</span>
+                <span className="block truncate text-xs text-ink-300">
+                  {[(coach.sports ?? []).join(" · ") || coach.headline, coach.city].filter(Boolean).join(" · ")}
+                </span>
+              </span>
+              {typeof coach.hourlyRate === "number" ? (
+                <span className="shrink-0 text-sm font-semibold text-ink-50">
+                  {coach.hourlyRate}{c.perHour}
+                </span>
+              ) : null}
+              <ChevronRight className="h-4 w-4 shrink-0 text-ink-300" aria-hidden />
             </Link>
-          </BentoCard>
+          </li>
         ))}
-      </div>
-      {source ? <p className="text-xs text-eos-on-surface-muted">Source: {source}</p> : null}
+      </ul>
     </div>
   );
 }
