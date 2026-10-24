@@ -69,6 +69,7 @@ fun OverviewScreen(
 
     CoachLoad(result, ::reload) { home ->
         val attentionCount = home.athletesNeedingAttention.size
+        val localDemoTop = androidx.compose.runtime.produceState(true) { value = container.platform.sessionStore.snapshot().isLocalDemo }.value
         CoachScreenScaffold(
             title = coachGreeting(home.greeting),
             subtitle = stringResource(R.string.coach_squad_command_center),
@@ -78,31 +79,18 @@ fun OverviewScreen(
         ) {
             item {
                 val link by container.platform.productRealtime.linkState.collectAsState()
-                EosPremiumCard {
-                    EliteStack(spacing = EliteSpace.Md) {
-                        EliteZenithHeader(
-                            sysLabel = stringResource(R.string.coach_current_experience_coach),
-                            title = coachGreeting(home.greeting),
-                            subtitle = stringResource(R.string.coach_what_needs_you_now_then_today),
-                            badge = {
-                                HexBadge(
-                                    text = home.pendingBookings.coerceAtMost(99).toString().padStart(2, '0'),
-                                    tone = HexBadgeTone.Volt,
-                                )
-                            },
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
-                        ) {
-                            HexStatus(stringResource(R.string.coach_ov_realtime, CoachCopy.linkState(link)))
-                            HexStatus(pluralStringResource(R.plurals.coach_ov_upcoming_count, home.upcomingSessions.size, home.upcomingSessions.size))
-                        }
-                    }
+                androidx.compose.foundation.layout.Column(Modifier.testTag("coach_zenith_header")) {
+                    Text(coachGreeting(home.greeting), style = com.fitconnect.android.designui.zenith.ZenithType.CardTitle.copy(fontSize = androidx.compose.ui.unit.TextUnit(26f, androidx.compose.ui.unit.TextUnitType.Sp)), color = com.fitconnect.android.designui.zenith.ZenithOnSurface)
+                    Text(stringResource(R.string.coach_what_needs_you_now_then_today), style = com.fitconnect.android.designui.zenith.ZenithType.Body, color = com.fitconnect.android.designui.zenith.ZenithSpec.Muted)
+                    androidx.compose.foundation.layout.Spacer(Modifier.height(6.dp))
+                    Text(
+                        stringResource(R.string.coach_ov_realtime, CoachCopy.linkState(link)) + " · " + pluralStringResource(R.plurals.coach_ov_upcoming_count, home.upcomingSessions.size, home.upcomingSessions.size),
+                        style = com.fitconnect.android.designui.zenith.ZenithType.Meta, color = com.fitconnect.android.designui.zenith.ZenithVolt,
+                    )
                 }
             }
             item {
-                EosPremiumCard(modifier = Modifier.testTag("coach_what_now")) {
+                com.fitconnect.android.coach.ui.components.ZCard(Modifier.testTag("coach_what_now")) {
                     EliteStack(spacing = EliteSpace.Sm) {
                         com.fitconnect.android.designui.components.EliteSysLabel(stringResource(R.string.coach_what_now))
                         Text(
@@ -171,7 +159,7 @@ fun OverviewScreen(
                     ) { idx -> when (idx) { 0 -> onOpenAthletes(); 1 -> onOpenBookings(); 2 -> onOpenInbox(); else -> onOpenRevenue() } }
                 }
             }
-            item {
+            if (!localDemoTop) item {
                 EosPremiumCard {
                     com.fitconnect.android.designui.components.EliteSectionHeader(
                         title = stringResource(R.string.coach_ai_command_brief),
