@@ -297,7 +297,7 @@ private fun WorkoutHeroSection(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
             ) {
-                HexStatus(stringResource(R.string.athlete_workout_phase, snap.phase.name))
+                HexStatus(stringResource(R.string.athlete_workout_phase, stringResource(workoutPhaseRes(snap.phase))))
                 HexStatus(syncLabel)
             }
             Text(
@@ -349,11 +349,6 @@ private fun SyncChip(status: SyncUiStatus) {
         modifier = Modifier
             .testTag("workout_sync_status")
             .semantics { contentDescription = syncA11y },
-    )
-    Text(
-        text = stringResource(R.string.athlete_workout_effort_note),
-        style = MaterialTheme.typography.bodySmall,
-        color = EliteChartPalette.zone(zone),
     )
 }
 
@@ -832,8 +827,15 @@ private fun CompletionPhase(
             Text(text = formatMs(summary.durationMs), style = EliteMetricHeroTextStyle)
             Text(text = stringResource(R.string.athlete_workout_totals, summary.totalSets, summary.exercisesCompleted))
             Text(text = stringResource(R.string.athlete_workout_volume, "%.1f".format(summary.volumeKg)))
-            snap.progressionRationale?.let {
-                Text(text = it, color = EliteChartPalette.zone(3))
+            snap.progressionRationale?.let { raw ->
+                val m = parseRationale(raw)
+                val text = when (m?.first) {
+                    "up" -> stringResource(R.string.athlete_prog_up, m.second[0], m.second[1])
+                    "hold" -> stringResource(R.string.athlete_prog_hold)
+                    "rep" -> stringResource(R.string.athlete_prog_rep, m.second[0], m.second[1], m.second[2])
+                    else -> null
+                }
+                text?.let { Text(text = it, color = com.fitconnect.android.designui.zenith.ZenithVolt) }
             }
             Text(
                 text = snap.xpEarned?.let { xp ->
@@ -864,4 +866,25 @@ private fun formatMs(ms: Long): String {
     val m = totalSec / 60
     val s = totalSec % 60
     return "%d:%02d".format(m, s)
+}
+
+/** pt-PT label for the engine phase; never render the raw enum. */
+internal fun workoutPhaseRes(p: WorkoutPhase): Int = when (p) {
+    WorkoutPhase.IDLE, WorkoutPhase.PREP -> R.string.athlete_wph_prep
+    WorkoutPhase.WARMUP -> R.string.athlete_wph_warmup
+    WorkoutPhase.ACTIVE, WorkoutPhase.SUBSTITUTING -> R.string.athlete_wph_active
+    WorkoutPhase.REST -> R.string.athlete_wph_rest
+    WorkoutPhase.PAUSED -> R.string.athlete_wph_paused
+    WorkoutPhase.INTERRUPTED -> R.string.athlete_wph_interrupted
+    WorkoutPhase.COMPLETING, WorkoutPhase.COMPLETED, WorkoutPhase.SYNC_PENDING, WorkoutPhase.SYNCED -> R.string.athlete_wph_done
+    WorkoutPhase.FAILED -> R.string.athlete_wph_failed
+    WorkoutPhase.RECOVERING -> R.string.athlete_wph_recovering
+}
+
+/** Maps the engine's English rationale to a localized key + args; unknown text is hidden. */
+internal fun parseRationale(raw: String): Pair<String, List<String>>? {
+    Regex("""hit top of rep range \((\d+)\) — \+([\d.]+)kg""").find(raw)?.let { return "up" to listOf(it.groupValues[1], it.groupValues[2]) }
+    if (raw.contains("missed reps")) return "hold" to emptyList()
+    Regex("""add rep within range \((\d+)–(\d+)\) at ([\d.]+)kg""").find(raw)?.let { return "rep" to it.groupValues.drop(1) }
+    return null
 }

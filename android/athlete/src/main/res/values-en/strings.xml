@@ -645,7 +645,7 @@ HR: %5$s</string>
     <string name="athlete_workout_finish_workout">Finish workout</string>
     <string name="athlete_workout_start_new">Start new workout</string>
     <string name="athlete_workout_hero">WORKOUT HERO</string>
-    <string name="athlete_workout_phase">PHASE %1$s</string>
+    <string name="athlete_workout_phase">%1$s</string>
     <string name="athlete_workout_summary">~%1$d min · %2$d exercises</string>
     <string name="athlete_workout_current_block">Current block · %1$s · set %2$d</string>
     <string name="athlete_workout_start_workout">Start workout</string>
@@ -1217,4 +1217,16 @@ HR: %5$s</string>
     <string name="athlete_conn_detail_strava">Personal sync only, never social</string>
     <string name="athlete_conn_detail_spotify">Metadata and links only</string>
     <string name="athlete_conn_detail_zapier">Distribution orchestration</string>
+    <string name="athlete_wph_prep">Prep</string>
+    <string name="athlete_wph_warmup">Warm-up</string>
+    <string name="athlete_wph_active">In progress</string>
+    <string name="athlete_wph_rest">Rest</string>
+    <string name="athlete_wph_paused">Paused</string>
+    <string name="athlete_wph_interrupted">Interrupted</string>
+    <string name="athlete_wph_done">Done</string>
+    <string name="athlete_wph_failed">Failed</string>
+    <string name="athlete_wph_recovering">Recovering</string>
+    <string name="athlete_prog_up">Double progression: you hit the top of the range (%1$s reps). Next time +%2$s kg and reset reps.</string>
+    <string name="athlete_prog_hold">Double progression: missed reps. Hold the weight and rebuild the range.</string>
+    <string name="athlete_prog_rep">Double progression: add a rep (%1$s–%2$s) at %3$s kg.</string>
 </resources>

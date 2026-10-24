@@ -27,4 +27,16 @@
     <string name="athlete_conn_detail_strava">Solo sincronización personal, nunca social</string>
     <string name="athlete_conn_detail_spotify">Solo metadatos y enlaces</string>
     <string name="athlete_conn_detail_zapier">Orquestación de la distribución</string>
+    <string name="athlete_wph_prep">Preparación</string>
+    <string name="athlete_wph_warmup">Calentamiento</string>
+    <string name="athlete_wph_active">En curso</string>
+    <string name="athlete_wph_rest">Descanso</string>
+    <string name="athlete_wph_paused">En pausa</string>
+    <string name="athlete_wph_interrupted">Interrumpido</string>
+    <string name="athlete_wph_done">Completado</string>
+    <string name="athlete_wph_failed">Falló</string>
+    <string name="athlete_wph_recovering">Recuperando</string>
+    <string name="athlete_prog_up">Progresión doble: llegaste al tope (%1$s reps). La próxima vez +%2$s kg y reinicia las reps.</string>
+    <string name="athlete_prog_hold">Progresión doble: fallaste reps. Mantén la carga y reconstruye el rango.</string>
+    <string name="athlete_prog_rep">Progresión doble: suma una rep (%1$s–%2$s) a %3$s kg.</string>
 </resources>
