@@ -1,3 +1,4 @@
+import { isDemoFlagOn } from "@/lib/env/demo-production-guard.mjs";
 import { isRuntimeSafeDatabaseUrl } from "@/lib/db/runtime-hosts";
 import { isFirebaseWebConfigured } from "@/lib/firebase/config";
 import { resolveRateLimitBackend } from "@/lib/security/rate-limit";
@@ -24,7 +25,7 @@ function configured(env: NodeJS.ProcessEnv, key: string): boolean {
 export function buildHealthReport(env: NodeJS.ProcessEnv = process.env): HealthReport {
   const deps: HealthDependency[] = [];
 
-  const demoMode = env.NEXT_PUBLIC_DEMO_MODE === "true";
+  const demoMode = isDemoFlagOn(env);
   const firebaseReady = isFirebaseWebConfigured(env);
 
   // Auth authority is Firebase IdP — not Supabase Auth.

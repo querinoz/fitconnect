@@ -1,3 +1,4 @@
+import { isDemoModeEnv } from "@/lib/auth/middleware-auth";
 import { NextResponse } from "next/server";
 import {
   connectionFromPrisma,
@@ -45,7 +46,7 @@ export async function GET(request: Request) {
   let connections = listConnections(athleteId);
   const useDb = isStravaDbEnabled();
 
-  if (connections.length === 0 && process.env.NEXT_PUBLIC_DEMO_MODE === "true") {
+  if (connections.length === 0 && isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE)) {
     seedDemoStrava(athleteId);
     connections = listConnections(athleteId);
   }

@@ -1,3 +1,4 @@
+import { isDemoModeEnv } from "@/lib/auth/middleware-auth";
 import { createBrowserClient } from "@supabase/ssr";
 
 export function createSupabaseBrowserClient() {
@@ -18,5 +19,5 @@ export function isSupabaseConfigured(): boolean {
 export function isDemoMode(): boolean {
   // Hard prod guard: never demo on a production deployment, even if the flag leaks.
   if (process.env.VERCEL_ENV === "production" || process.env.NEXT_PUBLIC_VERCEL_ENV === "production") return false;
-  return process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+  return isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE);
 }

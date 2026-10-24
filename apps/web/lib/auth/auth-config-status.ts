@@ -1,3 +1,4 @@
+import { isDemoFlagOn } from "@/lib/env/demo-production-guard.mjs";
 /**
  * Safe auth configuration status for diagnostics (P1-AUTH).
  * Never includes API keys, private keys, tokens, or service-account JSON.
@@ -42,7 +43,7 @@ export function buildAuthConfigDiagnostic(input?: {
     path.resolve(process.cwd(), "../../android/app/google-services.json");
 
   const firebaseWeb = isFirebaseWebConfigured(env);
-  const demo = env.NEXT_PUBLIC_DEMO_MODE === "true";
+  const demo = isDemoFlagOn(env);
   const androidGs = existsSync(googlePath);
   const supabaseData =
     envPresent(env, "NEXT_PUBLIC_SUPABASE_URL") &&

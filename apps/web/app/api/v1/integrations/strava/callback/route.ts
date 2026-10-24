@@ -1,3 +1,4 @@
+import { isDemoModeEnv } from "@/lib/auth/middleware-auth";
 import { NextResponse } from "next/server";
 import { exchangeStravaCode, fetchStravaActivities, mapStravaActivity } from "@/lib/integrations/strava/client";
 import { stravaRedirectUri } from "@/lib/integrations/strava/oauth";
@@ -8,7 +9,7 @@ import { saveConnection, syncRecentActivities } from "@/lib/integrations/strava/
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
 
-  if (searchParams.get("format") === "json" && process.env.NEXT_PUBLIC_DEMO_MODE === "true") {
+  if (searchParams.get("format") === "json" && isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE)) {
     const expiresAt = Math.floor(Date.now() / 1000) + 3600;
     return NextResponse.json({
       accessToken: "demo-access-token",

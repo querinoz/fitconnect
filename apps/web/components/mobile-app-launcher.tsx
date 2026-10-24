@@ -1,4 +1,5 @@
 "use client";
+import { isDemoModeEnv } from "@/lib/auth/middleware-auth";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -37,7 +38,7 @@ export function MobileAppLauncher() {
   const router = useRouter();
   const entrance = useEntrance();
   const l = useLocale().mobileApp.launcher;
-  const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+  const isDemoMode = isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE);
 
   const demos: DemoCard[] = [
     {

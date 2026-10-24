@@ -1,3 +1,4 @@
+import { isDemoModeEnv } from "@/lib/auth/middleware-auth";
 import { NextResponse } from "next/server";
 import {
   ingestOuraWebhook,
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
 
   const secret = ingestionSecret();
   if (!secret) {
-    if (isProductionSecurityMode() || process.env.NEXT_PUBLIC_DEMO_MODE !== "true") {
+    if (isProductionSecurityMode() || !isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE)) {
       return NextResponse.json({ error: "ingestion_not_configured" }, { status: 503 });
     }
   } else {

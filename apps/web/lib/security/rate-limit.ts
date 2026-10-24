@@ -1,3 +1,4 @@
+import { isDemoFlagOn } from "@/lib/env/demo-production-guard.mjs";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { NextResponse } from "next/server";
@@ -46,7 +47,7 @@ function redisFromEnv(env: NodeJS.ProcessEnv = process.env): Redis | null {
 }
 
 export function resolveRateLimitBackend(env: NodeJS.ProcessEnv = process.env): RateLimitBackend {
-  if (env.NEXT_PUBLIC_DEMO_MODE === "true") return "skipped";
+  if (isDemoFlagOn(env)) return "skipped";
   return redisFromEnv(env) ? "upstash" : "memory";
 }
 
@@ -125,7 +126,7 @@ export async function enforceRateLimit(
   bucket: RateLimitBucket,
   env: NodeJS.ProcessEnv = process.env
 ): Promise<NextResponse | null> {
-  if (env.NEXT_PUBLIC_DEMO_MODE === "true" && env.VERCEL_ENV !== "production") return null;
+  if (isDemoFlagOn(env) && env.VERCEL_ENV !== "production") return null;
 
   const key = clientKey(request, bucket);
   const policy = RATE_LIMIT_POLICY[bucket];

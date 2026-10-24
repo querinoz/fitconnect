@@ -1,4 +1,5 @@
 "use client";
+import { isDemoModeEnv } from "@/lib/auth/middleware-auth";
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { useRouter } from "next/navigation";
@@ -126,7 +127,7 @@ export function CommandPalette({ role, open, onOpenChange }: CommandPaletteProps
     }
 
     const actions: CommandItem[] = [];
-    if (process.env.NEXT_PUBLIC_DEMO_MODE === "true") {
+    if (isDemoModeEnv(process.env.NEXT_PUBLIC_DEMO_MODE)) {
       actions.push({
         id: "demo",
         label: cp.openDemo,

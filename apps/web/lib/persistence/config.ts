@@ -1,3 +1,4 @@
+import { isDemoFlagOn } from "@/lib/env/demo-production-guard.mjs";
 import { isSupabasePersistenceConfigured } from "@/lib/db/supabase-admin";
 
 /**
@@ -11,7 +12,7 @@ export function isMemoryPersistence(
   if (env.PERSISTENCE_BACKEND === "supabase") return false;
   if (env.PERSISTENCE_BACKEND === "memory") return true;
   if (env.VITEST === "true") return true;
-  if (env.NEXT_PUBLIC_DEMO_MODE === "true" && !isSupabasePersistenceConfigured(env)) return true;
+  if (isDemoFlagOn(env) && !isSupabasePersistenceConfigured(env)) return true;
   return false;
 }
 
