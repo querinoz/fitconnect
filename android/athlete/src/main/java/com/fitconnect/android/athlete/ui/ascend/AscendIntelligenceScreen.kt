@@ -165,23 +165,53 @@ fun AscendIntelligenceScreen(
         )
     }
 
+    var tab by remember { mutableStateOf(AscendTab.OVERVIEW) }
     LazyColumn(
         modifier = Modifier.fillMaxSize().testTag("ascend_intelligence"),
         contentPadding = PaddingValues(start = ZenithSpec.Gutter - 8.dp, end = ZenithSpec.Gutter - 8.dp, bottom = ZenithPersonaClearance),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         item { AscendHeader(onOpenAi) }
-        item { Section(stringResource(R.string.athlete_ascend_glance), stringResource(R.string.athlete_ascend_edit), onEdit) }
-        item { GlanceCard(state, onOpenRecovery, onOpenSleep) }
-        item { Section(stringResource(R.string.athlete_ascend_ai_insight), stringResource(R.string.athlete_ascend_new), null, actionColor = EliteSurfaceColors.TELEMETRY.toColor()) }
-        item { InsightCard(insightKind(state.readiness?.value, state.load?.value), onOpenAi) }
-        item { Section(stringResource(R.string.athlete_ascend_nutrition), stringResource(R.string.athlete_ascend_view_nutrition), onOpenNutrition) }
-        item { NutritionCard(state) }
-        item { Section(stringResource(R.string.athlete_ascend_achievements), stringResource(R.string.athlete_ascend_view_all), onOpenProgress) }
-        item { AchievementsCard(state.achievements) }
-        item { Section(stringResource(R.string.athlete_ascend_devices), stringResource(R.string.athlete_ascend_manage), onOpenDevices) }
-        item { DevicesCard(state.devices) }
-        item { VitalsRow(state) }
+        // Zenith 16: Visão geral / Sono / Recuperação.
+        item { AscendTabsRow(tab) { tab = it } }
+        when (tab) {
+            AscendTab.OVERVIEW -> {
+                item { AscendOverallCard(state.readiness?.value, state.readiness?.demo == true, onOpenRecovery) }
+                item { AscendTileGrid(loadLabel = state.load?.value?.let { String.format(java.util.Locale.getDefault(), "%.0f", it) }, onPerformance = onOpenProgress, onLoad = onOpenRecovery, onTrends = onOpenAi, onGoals = onOpenProgress) }
+                item { AscendNextStepCard(hasData = state.readiness != null, onClick = onOpenAi) }
+                item { Section(stringResource(R.string.athlete_ascend_ai_insight), stringResource(R.string.athlete_ascend_new), null, actionColor = EliteSurfaceColors.TELEMETRY.toColor()) }
+                item { InsightCard(insightKind(state.readiness?.value, state.load?.value), onOpenAi) }
+                item { Section(stringResource(R.string.athlete_ascend_nutrition), stringResource(R.string.athlete_ascend_view_nutrition), onOpenNutrition) }
+                item { NutritionCard(state) }
+                item { Section(stringResource(R.string.athlete_ascend_achievements), stringResource(R.string.athlete_ascend_view_all), onOpenProgress) }
+                item { AchievementsCard(state.achievements) }
+                item { Section(stringResource(R.string.athlete_ascend_devices), stringResource(R.string.athlete_ascend_manage), onOpenDevices) }
+                item { DevicesCard(state.devices) }
+                item { VitalsRow(state) }
+            }
+            AscendTab.SLEEP -> item {
+                AscendDetailPanel(
+                    title = stringResource(R.string.athlete_ascend_tab_sleep),
+                    rows = listOf(stringResource(R.string.athlete_ascend_row_sleep) to state.sleep?.value),
+                    cta = stringResource(R.string.athlete_ascend_open_sleep),
+                    onCta = onOpenSleep,
+                    tag = "ascend_sleep_panel",
+                )
+            }
+            AscendTab.RECOVERY -> item {
+                AscendDetailPanel(
+                    title = stringResource(R.string.athlete_ascend_tab_recovery),
+                    rows = listOf(
+                        stringResource(R.string.athlete_ascend_row_recovery) to state.recovery?.value?.toString(),
+                        stringResource(R.string.athlete_ascend_row_hrv) to state.hrv?.value?.toString(),
+                        stringResource(R.string.athlete_ascend_row_rhr) to state.restingHr?.value?.toString(),
+                    ),
+                    cta = stringResource(R.string.athlete_ascend_open_recovery),
+                    onCta = onOpenRecovery,
+                    tag = "ascend_recovery_panel",
+                )
+            }
+        }
     }
 }
 
@@ -195,7 +225,7 @@ private fun AscendHeader(onOpenAi: () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth().padding(start = 8.dp, top = 8.dp, bottom = 4.dp).testTag("ascend_header"), verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f)) {
             Text(stringResource(R.string.athlete_ascend_title), style = ZenithType.ScreenTitleLarge.copy(fontSize = 22.sp), color = ZenithOnSurface)
-            Text(stringResource(R.string.athlete_ascend_subtitle), style = ZenithType.Label.copy(fontSize = 11.sp), color = ZenithSpec.Muted)
+            Text(stringResource(R.string.athlete_ascend_subtitle), style = ZenithType.Body, color = ZenithSpec.Muted)
         }
         ZenithIconButton(DesignR.drawable.ph_sparkle, stringResource(R.string.athlete_ascend_open_ai), onOpenAi, iconSize = 24.dp, modifier = Modifier.testTag("ascend_open_ai"))
     }

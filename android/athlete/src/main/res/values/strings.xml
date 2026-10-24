@@ -1096,7 +1096,7 @@ FC: %5$s</string>
         <item quantity="other">%d treinos</item>
     </plurals>
     <string name="athlete_ascend_title">ASCEND</string>
-    <string name="athlete_ascend_subtitle">INTELLIGENCE</string>
+    <string name="athlete_ascend_subtitle">A tua evolução, em destaque.</string>
     <string name="athlete_ascend_open_ai">Abrir a Persona</string>
     <string name="athlete_ascend_glance">Em resumo</string>
     <string name="athlete_ascend_edit">Editar</string>
@@ -1160,4 +1160,23 @@ FC: %5$s</string>
     <string name="athlete_train_free_title">Escolhe um desporto para uma sessão livre</string>
     <string name="athlete_train_programs_body">Os teus programas e planos guiados vivem no Plano de treino.</string>
     <string name="athlete_train_open_programs">Abrir programas</string>
+    <string name="athlete_ascend_tab_overview">Visão geral</string>
+    <string name="athlete_ascend_tab_sleep">Sono</string>
+    <string name="athlete_ascend_tab_recovery">Recuperação</string>
+    <string name="athlete_ascend_overall">Estado geral</string>
+    <string name="athlete_ascend_no_verified">Sem dados verificados</string>
+    <string name="athlete_ascend_overall_readiness">Prontidão de hoje</string>
+    <string name="athlete_ascend_tile_performance">Performance</string>
+    <string name="athlete_ascend_tile_load">Carga de treino</string>
+    <string name="athlete_ascend_tile_trends">Tendências</string>
+    <string name="athlete_ascend_tile_goals">Objetivos</string>
+    <string name="athlete_ascend_next_step">O teu próximo passo</string>
+    <string name="athlete_ascend_next_step_empty">Completa o teu primeiro treino para veres as tuas tendências.</string>
+    <string name="athlete_ascend_next_step_data">Vê a recomendação de hoje com base nos teus dados.</string>
+    <string name="athlete_ascend_open_sleep">Abrir Sono</string>
+    <string name="athlete_ascend_open_recovery">Abrir Recuperação</string>
+    <string name="athlete_ascend_row_sleep">Última noite</string>
+    <string name="athlete_ascend_row_recovery">Recuperação</string>
+    <string name="athlete_ascend_row_hrv">VFC (ms)</string>
+    <string name="athlete_ascend_row_rhr">FC em repouso (bpm)</string>
 </resources>

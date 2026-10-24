@@ -1096,7 +1096,7 @@ HR: %5$s</string>
         <item quantity="other">%d workouts</item>
     </plurals>
     <string name="athlete_ascend_title">ASCEND</string>
-    <string name="athlete_ascend_subtitle">INTELLIGENCE</string>
+    <string name="athlete_ascend_subtitle">Your progress, at a glance.</string>
     <string name="athlete_ascend_open_ai">Open Persona</string>
     <string name="athlete_ascend_glance">At a glance</string>
     <string name="athlete_ascend_edit">Edit</string>
@@ -1160,4 +1160,23 @@ HR: %5$s</string>
     <string name="athlete_train_free_title">Pick a sport for a free session</string>
     <string name="athlete_train_programs_body">Your programs and guided plans live in the Training plan.</string>
     <string name="athlete_train_open_programs">Open programs</string>
+    <string name="athlete_ascend_tab_overview">Overview</string>
+    <string name="athlete_ascend_tab_sleep">Sleep</string>
+    <string name="athlete_ascend_tab_recovery">Recovery</string>
+    <string name="athlete_ascend_overall">Overall state</string>
+    <string name="athlete_ascend_no_verified">No verified data</string>
+    <string name="athlete_ascend_overall_readiness">Today\'s readiness</string>
+    <string name="athlete_ascend_tile_performance">Performance</string>
+    <string name="athlete_ascend_tile_load">Training load</string>
+    <string name="athlete_ascend_tile_trends">Trends</string>
+    <string name="athlete_ascend_tile_goals">Goals</string>
+    <string name="athlete_ascend_next_step">Your next step</string>
+    <string name="athlete_ascend_next_step_empty">Complete your first workout to see your trends.</string>
+    <string name="athlete_ascend_next_step_data">See today\'s recommendation based on your data.</string>
+    <string name="athlete_ascend_open_sleep">Open Sleep</string>
+    <string name="athlete_ascend_open_recovery">Open Recovery</string>
+    <string name="athlete_ascend_row_sleep">Last night</string>
+    <string name="athlete_ascend_row_recovery">Recovery</string>
+    <string name="athlete_ascend_row_hrv">HRV (ms)</string>
+    <string name="athlete_ascend_row_rhr">Resting HR (bpm)</string>
 </resources>
