@@ -288,11 +288,11 @@ export function AuthShell({
         <>
           <div
             aria-hidden
-            className="pointer-events-none absolute -left-[10%] -top-[20%] h-[70vw] w-[70vw] rounded-full bg-eos-voltline/20 blur-[120px]"
+            className="pointer-events-none absolute -left-[10%] -top-[20%] hidden h-[70vw] lg:block w-[70vw] rounded-full bg-eos-voltline/20 blur-[120px]"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-[20%] top-[40%] h-[60vw] w-[60vw] rounded-full bg-eos-telemetry/30 blur-[120px]"
+            className="pointer-events-none absolute -right-[20%] top-[40%] hidden h-[60vw] lg:block w-[60vw] rounded-full bg-eos-telemetry/30 blur-[120px]"
           />
         </>
       ) : null}
@@ -306,7 +306,7 @@ export function AuthShell({
           initial={fadeUp.initial}
           animate={fadeUp.animate}
           transition={uiTransition}
-          className={cn(embedded && "hidden")}
+          className={cn(embedded ? "hidden" : "hidden lg:block")}
         >
           <EliteChip tone="iris" as="span" className="gap-1.5">
             <Sparkles className="h-3 w-3" />

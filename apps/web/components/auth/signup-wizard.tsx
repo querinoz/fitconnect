@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowLeft, ArrowRight, Brain, Target, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, Target, User } from "lucide-react";
 import {
   createDemoUserFromSignup,
   onboardingPathForRole
@@ -15,15 +15,13 @@ import {
 } from "@/lib/auth/supabase-browser-auth";
 import { useAuthStore } from "@/lib/auth-store";
 import { useOnboardingStore } from "@/lib/onboarding/store";
-import { useT } from "@/lib/i18n-provider";
+import { useLanguage, useT } from "@/lib/i18n-provider";
 import { OAuthRow } from "@/components/oauth-row";
 import {
   EliteAuthAlert,
   EliteAuthField,
   EliteAuthPanel
 } from "@/components/auth/elite";
-import { AiInsightCard } from "@/components/elite-os/layout-primitives";
-import { BentoCard } from "@/components/elite-os/bento-card";
 import { EliteButton } from "@/components/elite-os/elite-button";
 import { EliteChip } from "@/components/elite-os/elite-chip";
 import { Headline, LabelCaps } from "@/components/elite-os/typography";
@@ -43,7 +41,19 @@ const GOALS = [
  * Athlete-first: there is no role step. Every account starts as an Athlete;
  * Coach is a paid capability added later from Profile → Become a Coach.
  */
-const STEPS = ["Goals", "Experience", "AI profile", "Account"] as const;
+const STEPS = ["Goals", "Experience", "Account"] as const;
+
+type L3 = "pt" | "en" | "es";
+const GOAL_LABELS: Record<L3, Record<(typeof GOALS)[number], string>> = {
+  pt: { Performance: "Performance", Strength: "Força", Endurance: "Resistência", "Weight loss": "Perda de peso", Recovery: "Recuperação", "Competition prep": "Preparar competição" },
+  en: { Performance: "Performance", Strength: "Strength", Endurance: "Endurance", "Weight loss": "Weight loss", Recovery: "Recovery", "Competition prep": "Competition prep" },
+  es: { Performance: "Rendimiento", Strength: "Fuerza", Endurance: "Resistencia", "Weight loss": "Pérdida de peso", Recovery: "Recuperación", "Competition prep": "Preparar competición" }
+};
+const COPY: Record<L3, Record<string, string>> = {
+  pt: { badge: "Registo", goals: "Os teus objetivos", goalsBody: "Começas como Atleta. Escolhe até 3 objetivos.", level: "Nível de experiência", beginner: "Iniciante", intermediate: "Intermédio", advanced: "Avançado", create: "Cria a tua conta", createBody: "É rápido e fácil.", name: "Nome", creating: "A criar…", back: "Voltar", next: "Seguinte", terms: "Aceita os termos para criares conta.", unconfigured: "A autenticação não está configurada." },
+  en: { badge: "Sign up", goals: "Your goals", goalsBody: "You start as an Athlete. Pick up to 3 goals.", level: "Experience level", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced", create: "Create your account", createBody: "Quick and easy.", name: "Name", creating: "Creating…", back: "Back", next: "Next", terms: "Accept the terms to create an account.", unconfigured: "Authentication is not configured." },
+  es: { badge: "Registro", goals: "Tus objetivos", goalsBody: "Empiezas como Atleta. Elige hasta 3 objetivos.", level: "Nivel de experiencia", beginner: "Principiante", intermediate: "Intermedio", advanced: "Avanzado", create: "Crea tu cuenta", createBody: "Rápido y fácil.", name: "Nombre", creating: "Creando…", back: "Atrás", next: "Siguiente", terms: "Acepta los términos para crear una cuenta.", unconfigured: "La autenticación no está configurada." }
+};
 const SIGNUP_ROLE = "athlete" as const;
 
 type SignupWizardProps = {
@@ -52,6 +62,9 @@ type SignupWizardProps = {
 
 export function SignupWizard({ embedded = false }: SignupWizardProps) {
   const t = useT();
+  const { lang } = useLanguage();
+  const l3: L3 = lang === "en" || lang === "es" ? lang : "pt";
+  const c = COPY[l3];
   const router = useRouter();
   const registerDemo = useAuthStore((s) => s.registerDemo);
   const setOnboardingRole = useOnboardingStore((s) => s.setRole);
@@ -61,7 +74,6 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
   const role = SIGNUP_ROLE;
   const [goals, setGoals] = useState<string[]>([]);
   const [experience, setExperience] = useState<"beginner" | "intermediate" | "advanced">("intermediate");
-  const [aiReady, setAiReady] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -76,12 +88,6 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
   }
 
   function nextStep() {
-    if (step === 1) {
-      setStep(2);
-      setAiReady(false);
-      setTimeout(() => setAiReady(true), 1200);
-      return;
-    }
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   }
 
@@ -92,7 +98,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!termsAccepted) {
-      setError("Accept the terms to create an account.");
+      setError(c.terms);
       return;
     }
     setError(null);
@@ -126,7 +132,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
 
     if (authBackend() !== "demo") {
       setSubmitting(false);
-      setError("Authentication is not configured.");
+      setError(c.unconfigured);
       return;
     }
 
@@ -157,13 +163,12 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
   const canContinue =
     (step === 0 && goals.length > 0) ||
     step === 1 ||
-    (step === 2 && aiReady) ||
-    step === 3;
+    step === 2;
 
   return (
     <div className={cn("w-full", !embedded && "eos-floor fc-marketing-hero fc-marketing-container pb-16")}>
       <EliteAuthPanel
-        badge="Onboarding"
+        badge={c.badge}
         headerAction={
           <LabelCaps className="text-eos-on-surface-subtle">
             {step + 1} / {STEPS.length}
@@ -195,10 +200,10 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
             {step === 0 && (
               <div className="space-y-4" data-testid="signup-step-goals">
                 <Headline className="flex items-center gap-2">
-                  <Target className="h-6 w-6 text-eos-voltline" /> Your goals
+                  <Target className="h-6 w-6 text-eos-voltline" /> {c.goals}
                 </Headline>
                 <p className="text-sm text-eos-on-surface-muted">
-                  You start as an Athlete. Pick up to 3 goals — we personalize from here.
+                  {c.goalsBody}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {GOALS.map((g) => (
@@ -209,7 +214,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
                       type="button"
                       onClick={() => toggleGoal(g)}
                     >
-                      {g}
+                      {GOAL_LABELS[l3][g]}
                     </EliteChip>
                   ))}
                 </div>
@@ -217,8 +222,8 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
             )}
 
             {step === 1 && (
-              <div className="space-y-4">
-                <Headline>Experience level</Headline>
+              <div className="space-y-4" data-testid="signup-step-level">
+                <Headline>{c.level}</Headline>
                 <div className="grid gap-2">
                   {(["beginner", "intermediate", "advanced"] as const).map((lvl) => (
                     <button
@@ -232,7 +237,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
                           : "border-eos-outline text-eos-on-surface-muted hover:border-eos-outline-strong"
                       )}
                     >
-                      {lvl}
+                      {c[lvl]}
                     </button>
                   ))}
                 </div>
@@ -240,35 +245,18 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
             )}
 
             {step === 2 && (
-              <div className="space-y-4 text-center">
-                <Brain className="mx-auto h-10 w-10 text-eos-voltline" />
-                <Headline>Building your AI profile</Headline>
-                <BentoCard elevation="glass" padding="md" className="text-left">
-                  <AiInsightCard
-                    title="AI insight"
-                    body={
-                      aiReady
-                        ? `Optimized for your ${experience} level · ${goals.join(", ") || "general fitness"}. Recovery-aware scheduling enabled.`
-                        : "Analyzing goals, experience, and readiness patterns…"
-                    }
-                    className="border-0 bg-transparent p-0"
-                  />
-                </BentoCard>
-              </div>
-            )}
-
-            {step === 3 && (
               <form onSubmit={onSubmit} className="space-y-4">
-                <Headline>Create account</Headline>
+                <Headline>{c.create}</Headline>
+                <p className="text-sm text-eos-on-surface-muted">{c.createBody}</p>
                 <OAuthRow mode="signup" signupRole={SIGNUP_ROLE} onDemoComplete={handleDemoOAuth} />
                 <EliteAuthField
                   id="name"
-                  label="Full name"
+                  label={c.name}
                   icon={User}
                   required
                   value={name}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
-                  placeholder="Full name"
+                  placeholder={c.name}
                 />
                 <EliteAuthField
                   id="email"
@@ -300,7 +288,7 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
                 </label>
                 {error ? <EliteAuthAlert tone="error">{error}</EliteAuthAlert> : null}
                 <EliteButton type="submit" disabled={submitting} className="w-full">
-                  {submitting ? "Creating…" : t("auth", "submitSignUp")}
+                  {submitting ? c.creating : t("auth", "submitSignUp")}
                 </EliteButton>
               </form>
             )}
@@ -314,11 +302,11 @@ export function SignupWizard({ embedded = false }: SignupWizardProps) {
             disabled={step === 0}
             className="inline-flex items-center gap-1 text-sm text-eos-on-surface-muted disabled:opacity-40 hover:text-eos-on-surface"
           >
-            <ArrowLeft className="h-4 w-4" /> Back
+            <ArrowLeft className="h-4 w-4" /> {c.back}
           </button>
           {step < STEPS.length - 1 ? (
-            <EliteButton type="button" onClick={nextStep} disabled={!canContinue} size="sm">
-              Continue <ArrowRight className="h-4 w-4" />
+            <EliteButton type="button" onClick={nextStep} disabled={!canContinue} size="sm" data-testid="signup-next">
+              {c.next} <ArrowRight className="h-4 w-4" />
             </EliteButton>
           ) : null}
         </div>

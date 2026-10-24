@@ -62,7 +62,7 @@ describe("negative: no Athlete/Coach choice at sign-up, login or onboarding", ()
 
   it("the sign-up wizard has no role step", () => {
     const src = fs.readFileSync(path.join(WEB, "components/auth/signup-wizard.tsx"), "utf8");
-    expect(src).toMatch(/const STEPS = \["Goals", "Experience", "AI profile", "Account"\]/);
+    expect(src).toMatch(/const STEPS = \["Goals", "Experience", "Account"\]/);
     expect(src).not.toMatch(/setRole\(/);
   });
 
