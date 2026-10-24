@@ -14,7 +14,7 @@
     <string name="athlete_dest_workout">Treino guiado</string>
     <string name="athlete_dest_training">Sessões</string>
     <string name="athlete_dest_session">Sessão</string>
-    <string name="athlete_dest_fight">Fight Mode</string>
+    <string name="athlete_dest_fight">Modo combate</string>
     <string name="athlete_dest_nutrition">Nutrição</string>
     <string name="athlete_dest_discover">Descobrir</string>
     <string name="athlete_dest_programs">Programas</string>
@@ -40,10 +40,10 @@
     <string name="athlete_menu_group_account">Conta</string>
     <string name="athlete_menu_dashboard">Ascend · Painel</string>
     <string name="athlete_menu_train">Treinar</string>
-    <string name="athlete_menu_fight_mode">Fight Mode</string>
+    <string name="athlete_menu_fight_mode">Modo combate</string>
     <string name="athlete_menu_feed">Feed</string>
     <string name="athlete_menu_map">Mapa</string>
-    <string name="athlete_menu_insights">Insights</string>
+    <string name="athlete_menu_insights">Análises</string>
     <string name="athlete_menu_daily">Diário</string>
     <string name="athlete_menu_nutrition">Nutrição</string>
     <string name="athlete_menu_sport_identity">Identidade desportiva</string>
@@ -914,7 +914,7 @@ FC: %5$s</string>
     <string name="zenith_radial_train">Treino</string>
     <string name="zenith_radial_nutrition">Nutrição</string>
     <string name="zenith_radial_sleep">Sono</string>
-    <string name="zenith_radial_insights">Insights</string>
+    <string name="zenith_radial_insights">Análises</string>
     <string name="zenith_radial_recovery">Recuperação</string>
     <!-- Phase 1 bug fixes: human labels instead of raw enums -->
     <string name="athlete_source_demo">demonstração</string>

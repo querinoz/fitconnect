@@ -6,4 +6,8 @@
     <string name="zenith_bar_map">Mapa</string>
     <string name="athlete_profile_full_menu">Menú completo</string>
     <string name="athlete_train_no_data">Sin datos</string>
+    <string name="athlete_dest_fight">Modo combate</string>
+    <string name="athlete_menu_fight_mode">Modo combate</string>
+    <string name="athlete_menu_insights">Análisis</string>
+    <string name="zenith_radial_insights">Análisis</string>
 </resources>
