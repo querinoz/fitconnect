@@ -4,9 +4,11 @@ import {
   requireCoachId,
   type AuthFailure
 } from "@/lib/api/require-auth";
+import { isDemoMode as isGuardedDemoMode } from "@/lib/auth/supabase/client";
 
+/** Delegates to the guarded helper (never demo on a production deployment). */
 export function isDemoMode(): boolean {
-  return process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+  return isGuardedDemoMode();
 }
 
 function fromAuthFailure(

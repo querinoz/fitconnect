@@ -2,6 +2,7 @@
 export function isProductionSecurityMode(
   env: NodeJS.ProcessEnv = process.env
 ): boolean {
+  if (env.VERCEL_ENV === "production" || env.NEXT_PUBLIC_VERCEL_ENV === "production") return true;
   return env.NODE_ENV === "production" && env.NEXT_PUBLIC_DEMO_MODE !== "true";
 }
 
