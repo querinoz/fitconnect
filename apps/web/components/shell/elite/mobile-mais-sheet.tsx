@@ -91,7 +91,7 @@ export function MobileMaisSheet({
             aria-label={copy.sheetTitle}
             data-testid="athlete-mais-sheet"
             className="zn-glass-sheet absolute inset-x-0 flex max-h-[min(32rem,70dvh)] flex-col overflow-hidden rounded-t-[var(--eos-radius-modal)] border border-white/10"
-            style={{ bottom: hideTrigger ? "calc(5.5rem + env(safe-area-inset-bottom))" : "calc(4.75rem + env(safe-area-inset-bottom))" }}
+            style={{ bottom: hideTrigger ? "calc(4.25rem + 1px + env(safe-area-inset-bottom))" : "calc(4.75rem + env(safe-area-inset-bottom))" }}
           >
             <div className="flex items-center justify-between border-b border-eos-outline px-4 py-3">
               <h2 className="text-sm font-semibold text-eos-on-surface">{copy.sheetTitle}</h2>

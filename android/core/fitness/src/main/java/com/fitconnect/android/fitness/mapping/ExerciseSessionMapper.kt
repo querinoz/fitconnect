@@ -91,6 +91,9 @@ object SportCatalog {
         "basketball" to Sport.TEAM,
         "football_american" to Sport.TEAM,
         "golf" to Sport.GOLF,
+        // Health Connect EXERCISE_TYPE_MARTIAL_ARTS / BOXING (Sport.MARTIAL_ARTS had no mapping).
+        "martial_arts" to Sport.MARTIAL_ARTS,
+        "boxing" to Sport.MARTIAL_ARTS,
         "other_workout" to Sport.OTHER,
     )
 

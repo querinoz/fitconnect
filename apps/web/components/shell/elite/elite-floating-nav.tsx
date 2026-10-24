@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { BrandLockup } from "@/components/brand/brand-lockup";
-import { EliteChip, EliteGlass } from "@/components/elite-os";
+import { EliteChip } from "@/components/elite-os";
 import type { UserRole } from "@/lib/auth";
 import { useShellStore } from "@/lib/shell/shell-store";
 import { cn } from "@/lib/utils";
@@ -29,10 +29,10 @@ export function EliteFloatingNav({
   return (
     <header className="eos-floating-nav sticky top-0 z-30 shrink-0">
       <div className="px-3 pt-[calc(env(safe-area-inset-top)+12px)] pb-3 sm:px-4 lg:px-eos-gutter">
-        <EliteGlass
-          padding="none"
-          radius="control"
-          className="rounded-[var(--eos-radius-modal)] px-3 py-2.5 sm:px-4"
+        {/* Decision 30: persistent chrome is opaque (glass only on overlays/sheets). */}
+        <div
+          data-zenith-chrome="opaque"
+          className="rounded-[var(--eos-radius-modal)] border border-[#1A293B] bg-[#090F19] px-3 py-2.5 sm:px-4"
         >
           <div className="flex items-center gap-3">
             <button
@@ -104,7 +104,7 @@ export function EliteFloatingNav({
               )}
             />
           </div>
-        </EliteGlass>
+        </div>
       </div>
     </header>
   );

@@ -101,4 +101,13 @@ describe("authenticated athlete navigation", () => {
     await user.click(sheet.querySelector('[data-testid="athlete-ia-persona"]')!);
     expect(usePersonaStore.getState().isOpen).toBe(true);
   });
+
+  it("coach full menu keeps Persona reachable (decision 30 removed the floating button)", async () => {
+    const user = userEvent.setup();
+    render(<MobileMaisSheet role="coach" />);
+    await user.click(screen.getByTestId("athlete-mais-trigger"));
+    const sheet = screen.getByTestId("athlete-mais-sheet");
+    await user.click(sheet.querySelector('[data-testid="athlete-ia-persona"]')!);
+    expect(usePersonaStore.getState().isOpen).toBe(true);
+  });
 });
