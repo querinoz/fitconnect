@@ -343,10 +343,9 @@ private fun SyncChip(status: SyncUiStatus) {
         SyncUiStatus.LOCAL -> 1
     }
     val syncA11y = stringResource(R.string.athlete_workout_sync_a11y, label)
-    EliteChip(
-        label = label,
-        selected = true,
-        onClick = {},
+    // Status only (not an action): rendered as a non-clickable tag so TalkBack does not announce a button.
+    com.fitconnect.android.designui.components.EliteTag(
+        text = label,
         modifier = Modifier
             .testTag("workout_sync_status")
             .semantics { contentDescription = syncA11y },

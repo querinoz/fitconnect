@@ -81,10 +81,9 @@ fun FitConnectRouteMap(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            EliteChip(
-                label = qualityLabel,
-                selected = true,
-                onClick = {},
+            // Status only (not an action): non-clickable tag.
+            com.fitconnect.android.designui.components.EliteTag(
+                text = qualityLabel,
                 modifier = Modifier
                     .testTag("route_gps_quality")
                     .semantics { contentDescription = gpsQualityA11y },
