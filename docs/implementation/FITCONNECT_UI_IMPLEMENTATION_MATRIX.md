@@ -270,7 +270,7 @@ Runtime/visual verification of each route was NOT done in Phase A. Acceptance cr
 
 | # | Severity | Item | Evidence | Category |
 |---|---|---|---|---|
-| 1 | High (security) | `GET /api/v1/workout-sessions?userId=<other>` returns another user's activity rows (id, provider, visibility, shareable), including `private`, to any signed-in user. No ownership/visibility filter. | `apps/web/app/api/v1/workout-sessions/route.ts:27,42` | Client-supplied userId trusted |
+| 1 | ~~High (security)~~ **Retracted 2026-10-24 — false positive** | `GET /api/v1/workout-sessions?userId=<other>` was reported as leaking private rows. Re-review: the route filters every row with `canSelectWorkoutSession` (owner sees all; others only `public`+`shareable`). Regression tests added in f003bb0b (`tests/api/workout-sessions-visibility.test.ts`). | `apps/web/app/api/v1/workout-sessions/route.ts` | No vulnerability |
 | 2 | High (security/cost) | `POST /api/persona/voice` has no auth and no rate limit; calls the TTS provider when `ELEVENLABS_API_KEY` is set and echoes raw `error.message`. | `apps/web/app/api/persona/voice/route.ts:17-30` | Persona route auth |
 | 3 | High (fake data) | Live workout engine synthesises heart rate (`simHr = 148 + 12*sin(t/18)`) whenever no sensor reading exists, feeding `hrSamples` and HR zones. | `android/core-capture/.../LiveActivityEngine.kt:394-397` | Fabricated metric |
 | 4 | High (fake data) | Android Activity/Ascend/Discover readiness uses `AthleteContentResolver` (package `demo`) which fills missing HRV/sleep/steps with `AthleteDemoCatalog` fallbacks and a readiness chart template. Labelled `LOCAL_DEMO`, but values are still rendered in the real app. | `android/athlete/.../demo/AthleteContentResolver.kt:29-125`; callers `ActivityScreen.kt:130,319`, `AscendIntelligenceScreen.kt:141`, `DiscoverScreen.kt` | Demo path in prod |
@@ -301,7 +301,7 @@ Runtime/visual verification of each route was NOT done in Phase A. Acceptance cr
 | Readiness/HRV placeholders | Web `/api/v1/readiness` returns `null` for missing HRV/score (honest). Android still fabricates (items 3, 4). | `app/api/v1/readiness/route.ts:26,55,61` |
 | SOS locale default | No hardcoded Brazil found. Web `PersonaSOSCard` defaults to `NOT_CONFIGURED` with no number and no auto-call. Wear SOS glance unreachable (item 8). | `components/persona/persona-cards.tsx:288-315` |
 | RLS / Firebase identity mismatch | Partially mitigated by server-only grants (027-033); legacy `auth.uid()` policies remain; live state unverified (item 9). | migrations grep |
-| Client userId elsewhere | `reactions`, `push/register` reject mismatched `userId` (OK). `notifications` POST allows a different target only for admin or entitled coach with consented link (OK). `workout-sessions` GET is open (item 1). | route files |
+| Client userId elsewhere | `reactions`, `push/register` reject mismatched `userId` (OK). `notifications` POST allows a different target only for admin or entitled coach with consented link (OK). `workout-sessions` GET filters by ownership/visibility (item 1 retracted, false positive). | route files |
 
 
 ## 5. Static flags (raw)
