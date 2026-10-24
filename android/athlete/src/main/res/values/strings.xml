@@ -216,7 +216,7 @@
     <string name="athlete_profile_hydration">Hidratação</string>
     <string name="athlete_profile_nutrition">Nutrição</string>
     <string name="athlete_profile_goals_label">METAS</string>
-    <string name="athlete_profile_vault_label">PERFORMANCE VAULT</string>
+    <string name="athlete_profile_vault_label">COFRE DE PERFORMANCE</string>
     <string name="athlete_profile_open_vault">Abrir Performance Vault</string>
     <string name="athlete_profile_connected_label">DISPOSITIVOS / APPS LIGADOS</string>
     <string name="athlete_profile_settings_language">Definições · idioma</string>
@@ -502,7 +502,7 @@
     <string name="athlete_activity_hr_unavailable">DADOS INDISPONÍVEIS</string>
     <string name="athlete_activity_start_failed">FALHA AO INICIAR: preparação exterior indisponível. Verifica a permissão de GPS e tenta de novo.</string>
     <string name="athlete_activity_outdoor_status">Exterior %1$s · pts %2$d</string>
-    <string name="athlete_activity_dist">dist %1$s m</string>
+    <string name="athlete_activity_dist">dist. %1$s m</string>
     <string name="athlete_activity_sync">sinc. %1$s</string>
     <string name="athlete_activity_location_required">É necessária a permissão de localização para gravar GPS no exterior. O FitConnect não inventa coordenadas.</string>
     <string name="athlete_activity_start">Iniciar</string>
@@ -533,7 +533,7 @@
     <string name="athlete_activity_gps_emulator">EMULADOR</string>
     <string name="athlete_activity_gps_denied">NEGADO</string>
     <string name="athlete_activity_gps_waiting">EM ESPERA</string>
-    <string name="athlete_activity_gps_demo">DEMO</string>
+    <string name="athlete_activity_gps_demo">DEMONSTRAÇÃO</string>
     <string name="athlete_activity_profile_evolved">O teu perfil de desempenho evoluiu.</string>
     <string name="athlete_activity_why">PORQUÊ: %1$s</string>
     <string name="athlete_activity_result">RESULTADO: nível %1$d · %2$s</string>
@@ -653,7 +653,7 @@ FC: %5$s</string>
     <string name="athlete_workout_start_hero_a11y">Começar treino a partir do destaque</string>
     <string name="athlete_workout_sync_a11y">Estado de sincronização %1$s</string>
     <string name="athlete_workout_effort_note">As zonas de esforço mantêm o seu significado: a cor da marca não indica intensidade.</string>
-    <string name="athlete_workout_sync_local">LOCAL</string>
+    <string name="athlete_workout_sync_local">NO DISPOSITIVO</string>
     <string name="athlete_workout_sync_syncing">A SINCRONIZAR</string>
     <string name="athlete_workout_sync_synced">SINCRONIZADO</string>
     <string name="athlete_workout_sync_error">ERRO DE SINC.</string>
@@ -666,7 +666,7 @@ FC: %5$s</string>
     <string name="athlete_workout_prep_title">TREINAR</string>
     <string name="athlete_workout_prep_headline">A TUA SESSÃO ESTÁ PRESTES A COMEÇAR.</string>
     <string name="athlete_workout_prep_image_a11y">Treino multidesporto</string>
-    <string name="athlete_workout_briefing">BRIEFING</string>
+    <string name="athlete_workout_briefing">RESUMO</string>
     <string name="athlete_workout_minutes">%1$d MIN</string>
     <string name="athlete_workout_duration">DURAÇÃO</string>
     <string name="athlete_workout_planned">PLANEADO</string>
@@ -1042,7 +1042,7 @@ FC: %5$s</string>
     <string name="athlete_home_readiness_demo">Prontidão %1$d · demonstração</string>
     <string name="athlete_feed_title">FEED</string>
     <string name="athlete_feed_people">Pessoas</string>
-    <string name="athlete_feed_stories">Stories</string>
+    <string name="athlete_feed_stories">Histórias</string>
     <string name="athlete_feed_view_all">VER TUDO</string>
     <string name="athlete_feed_story_you">Tu</string>
     <string name="athlete_feed_save">Guardar publicação</string>
@@ -1083,7 +1083,7 @@ FC: %5$s</string>
     <string name="athlete_train_recovery_hint_partial">Reduz a intensidade hoje.</string>
     <string name="athlete_train_recovery_hint_low">Dá prioridade ao descanso.</string>
     <string name="athlete_train_no_data">Sem dados</string>
-    <string name="athlete_train_demo">Demo</string>
+    <string name="athlete_train_demo">Demonstração</string>
     <string name="athlete_train_progress">Progresso</string>
     <string name="athlete_train_this_week">Esta semana</string>
     <string name="athlete_train_weekdays">S,T,Q,Q,S,S,D</string>
@@ -1100,7 +1100,7 @@ FC: %5$s</string>
     <string name="athlete_ascend_open_ai">Abrir a Persona</string>
     <string name="athlete_ascend_glance">Em resumo</string>
     <string name="athlete_ascend_edit">Editar</string>
-    <string name="athlete_ascend_ai_insight">AI Insight</string>
+    <string name="athlete_ascend_ai_insight">Análise IA</string>
     <string name="athlete_ascend_new">Novo</string>
     <string name="athlete_ascend_sleep">Sono</string>
     <string name="athlete_ascend_load">Carga</string>
@@ -1166,7 +1166,7 @@ FC: %5$s</string>
     <string name="athlete_ascend_overall">Estado geral</string>
     <string name="athlete_ascend_no_verified">Sem dados verificados</string>
     <string name="athlete_ascend_overall_readiness">Prontidão de hoje</string>
-    <string name="athlete_ascend_tile_performance">Performance</string>
+    <string name="athlete_ascend_tile_performance">Desempenho</string>
     <string name="athlete_ascend_tile_load">Carga de treino</string>
     <string name="athlete_ascend_tile_trends">Tendências</string>
     <string name="athlete_ascend_tile_goals">Objetivos</string>

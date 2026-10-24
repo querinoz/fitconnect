@@ -99,7 +99,7 @@
     <string name="coach_recovery_alerts">Alertas de recuperação</string>
     <string name="coach_physio">FISIO</string>
     <string name="coach_quick_actions">Ações rápidas</string>
-    <string name="coach_nav">NAV</string>
+    <string name="coach_nav">NAVEGAÇÃO</string>
     <string name="coach_live_activity">Atividade ao vivo</string>
     <string name="coach_feed">FEED</string>
     <string name="coach_open_athletes_roster">Abrir plantel de atletas</string>
@@ -263,7 +263,7 @@
     <string name="coach_rev_transfers">Transferências pendentes: %1$s</string>
     <string name="coach_rev_payout">Pagamento: %1$s</string>
     <string name="coach_rev_rail">Canal: %1$s</string>
-    <string name="coach_rev_connect">Connect: %1$s</string>
+    <string name="coach_rev_connect">Ligar: %1$s</string>
     <string name="coach_ses_athletes">Atletas: %1$s</string>
     <string name="coach_ses_duration">Duração: %1$d min</string>
     <string name="coach_ses_location">Local: %1$s</string>
@@ -344,4 +344,5 @@
     <string name="coach_z_demo_hidden">Na conta de demonstração os indicadores ficam vazios: não mostramos números inventados.</string>
     <string name="coach_z_no_upcoming">Sem sessões agendadas.</string>
     <string name="coach_z_no_past">Ainda sem sessões passadas.</string>
+    <string name="coach_z_profile_title">Perfil</string>
 </resources>

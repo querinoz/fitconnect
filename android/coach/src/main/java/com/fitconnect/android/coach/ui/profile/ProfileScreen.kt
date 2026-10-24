@@ -87,22 +87,18 @@ fun ProfileScreen(
         testTag = "coach_profile",
         showTitle = false,
     ) {
+        // Zenith 18 (coach): same calm header as the athlete Perfil.
         item {
-            EosPremiumCard {
-                EliteStack(spacing = EliteSpace.Md) {
-                    EliteZenithHeader(
-                        sysLabel = stringResource(R.string.coach_profile_command),
-                        title = profile?.displayName ?: stringResource(R.string.coach_profile_coach),
-                        subtitle = stringResource(R.string.coach_identity_specialties_documents_and_workspace_actions),
-                        badge = {
-                            HexBadge(
-                                text = docs.size.coerceAtMost(99).toString().padStart(2, '0'),
-                                tone = HexBadgeTone.Iris,
-                            )
-                        },
-                    )
-                    HexStatus(if (profile?.verificationBadge == true) stringResource(R.string.coach_profile_verified) else stringResource(R.string.coach_profile_badge))
-                }
+            androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.testTag("coach_profile_zenith_header")) {
+                Text(stringResource(R.string.coach_z_profile_title), style = com.fitconnect.android.designui.zenith.ZenithType.CardTitle.copy(fontSize = androidx.compose.ui.unit.TextUnit(26f, androidx.compose.ui.unit.TextUnitType.Sp)), color = com.fitconnect.android.designui.zenith.ZenithOnSurface)
+                Text(
+                    listOfNotNull(
+                        profile?.displayName,
+                        if (profile?.verificationBadge == true) stringResource(R.string.coach_profile_verified) else null,
+                    ).joinToString(" · "),
+                    style = com.fitconnect.android.designui.zenith.ZenithType.Body,
+                    color = com.fitconnect.android.designui.zenith.ZenithSpec.Muted,
+                )
             }
         }
         item {

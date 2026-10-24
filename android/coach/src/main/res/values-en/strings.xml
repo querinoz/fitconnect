@@ -339,4 +339,5 @@
     <string name="coach_z_demo_hidden">In the demo account KPIs stay empty: we never show made-up numbers.</string>
     <string name="coach_z_no_upcoming">No sessions scheduled.</string>
     <string name="coach_z_no_past">No past sessions yet.</string>
+    <string name="coach_z_profile_title">Profile</string>
 </resources>

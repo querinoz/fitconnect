@@ -68,7 +68,7 @@
     <string name="notification_channel_session">Sessões</string>
     <string name="notification_channel_training">Treino</string>
     <string name="notification_channel_social">Social</string>
-    <string name="notification_channel_marketing">Marketing</string>
+    <string name="notification_channel_marketing">Promoções</string>
     <string name="notification_channel_progression">Progressão de performance</string>
     <string name="nav_back">Voltar</string>
     <string name="nav_home_title">Inicia sessão para continuar</string>
