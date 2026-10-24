@@ -192,7 +192,7 @@ fun AscendIntelligenceScreen(
             AscendTab.SLEEP -> item {
                 AscendDetailPanel(
                     title = stringResource(R.string.athlete_ascend_tab_sleep),
-                    rows = listOf(stringResource(R.string.athlete_ascend_row_sleep) to state.sleep?.value),
+                    rows = listOf(stringResource(R.string.athlete_ascend_row_sleep) to state.sleep?.takeUnless { it.demo }?.value),
                     cta = stringResource(R.string.athlete_ascend_open_sleep),
                     onCta = onOpenSleep,
                     tag = "ascend_sleep_panel",
@@ -202,9 +202,9 @@ fun AscendIntelligenceScreen(
                 AscendDetailPanel(
                     title = stringResource(R.string.athlete_ascend_tab_recovery),
                     rows = listOf(
-                        stringResource(R.string.athlete_ascend_row_recovery) to state.recovery?.value?.toString(),
-                        stringResource(R.string.athlete_ascend_row_hrv) to state.hrv?.value?.toString(),
-                        stringResource(R.string.athlete_ascend_row_rhr) to state.restingHr?.value?.toString(),
+                        stringResource(R.string.athlete_ascend_row_recovery) to state.recovery?.takeUnless { it.demo }?.value?.toString(),
+                        stringResource(R.string.athlete_ascend_row_hrv) to state.hrv?.takeUnless { it.demo }?.value?.toString(),
+                        stringResource(R.string.athlete_ascend_row_rhr) to state.restingHr?.takeUnless { it.demo }?.value?.toString(),
                     ),
                     cta = stringResource(R.string.athlete_ascend_open_recovery),
                     onCta = onOpenRecovery,
