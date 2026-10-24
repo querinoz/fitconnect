@@ -101,6 +101,34 @@ fun ProfileScreen(
                 )
             }
         }
+        profile?.let { p ->
+            item {
+                com.fitconnect.android.coach.ui.components.ZCard(Modifier.testTag("coach_profile_identity")) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
+                        EliteAvatar(initials = initialsOf(p.displayName))
+                        androidx.compose.foundation.layout.Column {
+                            Text(p.displayName, style = com.fitconnect.android.designui.zenith.ZenithType.CardTitle, color = com.fitconnect.android.designui.zenith.ZenithOnSurface)
+                            Text(p.specialties.joinToString(), style = com.fitconnect.android.designui.zenith.ZenithType.Meta, color = com.fitconnect.android.designui.zenith.ZenithSpec.Muted)
+                            Text(listOf(p.timezone, p.languages.joinToString()).filter { it.isNotBlank() }.joinToString(" · "), style = com.fitconnect.android.designui.zenith.ZenithType.Meta, color = com.fitconnect.android.designui.zenith.ZenithSpec.Muted)
+                        }
+                    }
+                }
+            }
+            if (p.bio.isNotBlank()) item { Text(p.bio, style = com.fitconnect.android.designui.zenith.ZenithType.Body, color = com.fitconnect.android.designui.zenith.ZenithSpec.Muted) }
+        }
+        item { com.fitconnect.android.coach.ui.components.ZSection(stringResource(R.string.coach_workspace)) }
+        item {
+            androidx.compose.foundation.layout.Column {
+                com.fitconnect.android.coach.ui.components.ZMenuRow(stringResource(R.string.coach_profile_programs_builder), "coach_row_programs", onOpenPrograms)
+                com.fitconnect.android.coach.ui.components.ZMenuRow(stringResource(R.string.coach_dest_sessions), "coach_row_sessions", onOpenSessions)
+                com.fitconnect.android.coach.ui.components.ZMenuRow(stringResource(R.string.coach_dest_bookings), "coach_row_bookings", onOpenBookings)
+                com.fitconnect.android.coach.ui.components.ZMenuRow(stringResource(R.string.coach_dest_analytics), "coach_row_analytics", onOpenAnalytics)
+                com.fitconnect.android.coach.ui.components.ZMenuRow(stringResource(R.string.coach_dest_revenue), "coach_row_revenue", onOpenRevenue)
+                com.fitconnect.android.coach.ui.components.ZMenuRow(stringResource(R.string.coach_coach_ai), "coach_row_ai", onOpenAi)
+                com.fitconnect.android.coach.ui.components.ZMenuRow(stringResource(R.string.coach_notifications), "coach_row_notifications", onOpenNotifications)
+                com.fitconnect.android.coach.ui.components.ZMenuRow(stringResource(R.string.coach_profile_settings_language), "coach_row_settings", onOpenSettings)
+            }
+        }
         item {
             ActiveExperienceSwitcher(
                 capabilities = capabilities,
@@ -148,36 +176,6 @@ fun ProfileScreen(
                 },
             )
         }
-        profile?.let { p ->
-            item {
-                EosPremiumCard {
-                    EliteStack(spacing = EliteSpace.Md) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(EliteSpace.Md),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            EliteAvatar(initials = initialsOf(p.displayName))
-                            EliteStack(spacing = EliteSpace.Xxs) {
-                                EliteSysLabel(if (p.verificationBadge) stringResource(R.string.coach_profile_verified) else stringResource(R.string.coach_profile_coach_label))
-                                Text(p.displayName, style = MaterialTheme.typography.titleLarge)
-                                Text(
-                                    p.specialties.joinToString(),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                        if (p.bio.isNotBlank()) Text(p.bio, style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            "${p.timezone} · ${p.languages.joinToString()}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-        }
         item {
             EosPremiumCard {
                 EliteAppearancePicker(
@@ -210,19 +208,6 @@ fun ProfileScreen(
                         Text(surface.riskAlerts.first(), color = MaterialTheme.colorScheme.error)
                     }
                 }
-            }
-        }
-        item { Text(stringResource(R.string.coach_workspace), style = MaterialTheme.typography.titleMedium) }
-        item {
-            EliteStack {
-                EliteButton(stringResource(R.string.coach_profile_settings_language), onClick = onOpenSettings, variant = EliteButtonVariant.Secondary)
-                EliteButton(stringResource(R.string.coach_profile_programs_builder), onClick = onOpenPrograms, variant = EliteButtonVariant.Primary)
-                EliteButton(stringResource(R.string.coach_dest_sessions), onClick = onOpenSessions, variant = EliteButtonVariant.Ghost)
-                EliteButton(stringResource(R.string.coach_dest_bookings), onClick = onOpenBookings, variant = EliteButtonVariant.Ghost)
-                EliteButton(stringResource(R.string.coach_dest_analytics), onClick = onOpenAnalytics, variant = EliteButtonVariant.Ghost)
-                EliteButton(stringResource(R.string.coach_dest_revenue), onClick = onOpenRevenue, variant = EliteButtonVariant.Ghost)
-                EliteButton(stringResource(R.string.coach_coach_ai), onClick = onOpenAi, variant = EliteButtonVariant.Secondary)
-                EliteButton(stringResource(R.string.coach_notifications), onClick = onOpenNotifications, variant = EliteButtonVariant.Ghost)
             }
         }
         item { Text(stringResource(R.string.coach_documents_exercise_library), style = MaterialTheme.typography.titleMedium) }

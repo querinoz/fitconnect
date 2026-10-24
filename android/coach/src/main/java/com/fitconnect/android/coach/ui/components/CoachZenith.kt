@@ -125,3 +125,14 @@ fun ZSessionRow(title: String, meta: String, lifecycle: SessionLifecycle, tag: S
         }
     }
 }
+
+@Composable
+fun ZMenuRow(title: String, tag: String, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(vertical = 14.dp).testTag(tag),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(title, style = ZenithType.CardTitle, color = ZenithOnSurface, modifier = Modifier.weight(1f))
+        Text("›", style = ZenithType.CardTitle, color = ZenithSpec.Muted)
+    }
+}
