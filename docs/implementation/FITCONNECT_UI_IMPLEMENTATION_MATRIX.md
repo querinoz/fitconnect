@@ -440,3 +440,9 @@ Counts: HARDCODED_STRING=77, DEMO=416, CLIENT_USERID=11, DANGEROUS_HTML=11, FAKE
 | Sono (17) | Ring + tiles + stages empty state, pt-PT | — | telemetry only; seeded 7h 18m no longer shown | 68251d14 | android-athlete-sleep-v2 |
 | Painel (coach) | — | KPI tiles 2×2; revenue hidden in demo | demo revenue → Sem dados | ede6f81a | android-coach-dashboard-v2 |
 | Map, Perfil, Conexões, Notificações, Definições, Ajuda | pending | pending | — | — | — |
+
+### Update 2026-10-24 17:00 (Europe/Lisbon)
+- Coach Painel: Zenith header + Agora card; seeded AI brief hidden in demo (590c22e5). Capture android-coach-dashboard-v3.
+- Perfil (18) Android athlete: Zenith header "Perfil" + name/sessions/goals meta + volt "Menu completo" pill (62f9454b). Capture android-athlete-profile-v2. Hero/switcher sections below still legacy style; coach Perfil and web parity pending.
+- Full menu re-captured opaque above the bar; Fight Mode/Insights → Modo combate/Análises (pt-PT, es) (49f85749). Capture android-athlete-full-menu-v4.
+- Pending: Agora card buttons, Conexões, Notificações, Definições, Ajuda, TREINO live/summary. Map intentionally skipped (other agent).
