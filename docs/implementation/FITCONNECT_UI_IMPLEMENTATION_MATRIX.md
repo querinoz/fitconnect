@@ -428,3 +428,15 @@ Counts: HARDCODED_STRING=77, DEMO=416, CLIENT_USERID=11, DANGEROUS_HTML=11, FAKE
 - `apps/web/components/trainer/coach-cockpit-preview.tsx:52` — `action={<RealtimeBadge>Live cockpit</RealtimeBadge>}`
 - `apps/web/components/trainer/coach-cockpit-preview.tsx:78` — `<p className="font-display text-lg font-bold">Performance telemetry</p>`
 - `apps/web/components/ui-glass/premium-system.test.tsx:18` — `<RealtimeBadge>Live sync</RealtimeBadge>`
+
+## Android Zenith pass — 2026-10-24 (afternoon)
+
+| Screen | Android athlete | Android coach | Data honesty | Commit | Capture |
+|---|---|---|---|---|---|
+| Feed (10) | Zenith greeting, tabs, FAB | Same Zenith feed (shared slot), inbox in header | real feed only | earlier today | android-*-feed-v2/v3 |
+| TREINO (13) | Plano/Livre/Programas tabs, recommended hero | Sessões list (Zenith rows, pt-PT lifecycle) | real sessions | ede6f81a | android-athlete-train-v2, android-coach-sessions-v2 |
+| Ascend (16) | Tabs, overall ring, tile grid, next step | Zenith KPI tiles; seeded 91/78/86/34%/€7420 hidden in demo | demo values → Sem dados | 48678fbc, f1b1de52, ede6f81a | android-athlete-ascend-*-v2, android-coach-ascend-v2 |
+| Recuperação | Ring + tiles + styled trend, pt-PT; demo vitals/recs removed | — | measured or real API only | 68251d14 | android-athlete-recovery-v2 |
+| Sono (17) | Ring + tiles + stages empty state, pt-PT | — | telemetry only; seeded 7h 18m no longer shown | 68251d14 | android-athlete-sleep-v2 |
+| Painel (coach) | — | KPI tiles 2×2; revenue hidden in demo | demo revenue → Sem dados | ede6f81a | android-coach-dashboard-v2 |
+| Map, Perfil, Conexões, Notificações, Definições, Ajuda | pending | pending | — | — | — |
