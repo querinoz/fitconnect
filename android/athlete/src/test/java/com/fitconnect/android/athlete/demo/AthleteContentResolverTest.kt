@@ -19,6 +19,32 @@ import org.junit.Test
 
 class AthleteContentResolverTest {
 
+    @org.junit.Before
+    fun enableDemoForCatalogTests() {
+        AthleteContentResolver.allowLocalDemoContent = true
+    }
+
+    @org.junit.After
+    fun restoreFailClosed() {
+        AthleteContentResolver.allowLocalDemoContent = false
+    }
+
+    @Test
+    fun realBuildNeverRendersCatalogMetrics() = runBlocking {
+        AthleteContentResolver.allowLocalDemoContent = false
+        val ui = AthleteContentResolver.todayReadiness(athleteId, homeSnapshot(readiness()), emptyFacade)
+        assertTrue(!ui.isAnyDemo)
+        assertTrue(ui.readinessUnavailable)
+        assertEquals(AthleteDataProvenance.INSUFFICIENT_DATA, ui.hrvMs.provenance)
+        assertEquals(AthleteDataProvenance.INSUFFICIENT_DATA, ui.steps.provenance)
+        assertEquals("", ui.sleepLabel.value)
+        val analysis = AthleteContentResolver.analysisSurface()
+        assertTrue(analysis.weeklyLoad.isEmpty() && analysis.hrvTrendMs.isEmpty() && !analysis.isAnyDemo)
+        val map = AthleteContentResolver.discoverMapPreview(null, null)
+        assertTrue(!map.isAnyDemo)
+        assertEquals(AthleteDataProvenance.INSUFFICIENT_DATA, map.heartRateBpm.provenance)
+    }
+
     private val athleteId = "ath-test"
 
     private fun homeSnapshot(readiness: DailyReadiness) = HomeSnapshot(

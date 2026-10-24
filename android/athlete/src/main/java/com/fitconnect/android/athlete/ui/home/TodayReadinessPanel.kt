@@ -26,7 +26,7 @@ fun TodayReadinessPanel(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(EliteSpace.Xs),
     ) {
-        EliteReadinessNeumorphicCard(
+        if (!ui.readinessUnavailable) EliteReadinessNeumorphicCard(
             telemetry = ReadinessTelemetry(
                 readinessPercent = ui.readinessPercent.value,
                 hrvMs = ui.hrvMs.value,

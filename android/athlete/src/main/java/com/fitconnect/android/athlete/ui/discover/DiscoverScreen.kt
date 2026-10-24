@@ -75,6 +75,7 @@ import com.fitconnect.android.geo.domain.BookingLifecycle
 import com.fitconnect.android.geo.domain.BookingTargetKind
 import com.fitconnect.android.geo.domain.MapStyleKind
 import com.fitconnect.android.geo.domain.SessionMode
+import com.fitconnect.android.athlete.domain.AthleteDataProvenance
 import com.fitconnect.android.geo.maps.DiscoverMapUiLogic
 import com.fitconnect.android.geo.maps.DiscoverMapUiState
 import com.fitconnect.android.geo.maps.MapCamera
@@ -792,7 +793,13 @@ private fun LocalMapPreview(
                 },
             )
             EliteSysLabel(copy.sysLabel)
-            Text(
+            if (!preview.isAnyDemo && preview.heartRateBpm.provenance == AthleteDataProvenance.INSUFFICIENT_DATA) {
+                Text(
+                    stringResource(R.string.athlete_train_no_data),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.testTag("discover_map_no_data"),
+                )
+            } else Text(
                 "Route · ${"%.1f".format(preview.distanceKm.value)} km · ${preview.durationMin.value} min",
                 style = MaterialTheme.typography.titleMedium,
             )

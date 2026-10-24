@@ -31,4 +31,10 @@ class DemoDataReleaseGateTest {
         val geo = File(androidRoot, "geo/src/main/java/com/fitconnect/android/geo/di/GeoContainer.kt").readText()
         assertTrue(geo.contains("seedDemoPlaces: Boolean = false"))
     }
+
+    @Test
+    fun athleteMetricFallbacksAreGatedOnDebugLocalAuth() {
+        val app = File(androidRoot, "app/src/main/java/com/fitconnect/android/FitConnectApplication.kt").readText()
+        assertTrue(app.contains("AthleteContentResolver.allowLocalDemoContent =\n            BuildConfig.DEBUG && BuildConfig.ALLOW_LOCAL_AUTH"))
+    }
 }

@@ -250,6 +250,9 @@ class FitConnectApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // LOCAL_DEMO metric fallbacks only in debug + local demo auth (release forces ALLOW_LOCAL_AUTH=false).
+        com.fitconnect.android.athlete.demo.AthleteContentResolver.allowLocalDemoContent =
+            BuildConfig.DEBUG && BuildConfig.ALLOW_LOCAL_AUTH
         val config = AppConfig(
             environment = if (BuildConfig.DEBUG) AppEnvironment.DEBUG else AppEnvironment.PRODUCTION,
             apiBaseUrl = BuildConfig.API_BASE_URL,

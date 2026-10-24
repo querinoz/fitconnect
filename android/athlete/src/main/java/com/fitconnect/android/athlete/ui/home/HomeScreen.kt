@@ -196,7 +196,7 @@ fun HomeScreen(
                         }
                     }
                 }
-                item {
+                if (!ui.readinessUnavailable) item {
                     TodayDualRingSection(
                         readinessPercent = ui.readinessPercent.value,
                         loadNormalized = ui.load.value,
@@ -208,7 +208,15 @@ fun HomeScreen(
                 }
                 item {
                     val readiness = ui.readinessPercent.value.coerceIn(0, 100)
-                    EliteTelemetryInsight(
+                    if (ui.readinessUnavailable) {
+                        EliteTelemetryInsight(
+                            label = stringResource(R.string.athlete_home_readiness_label),
+                            value = stringResource(R.string.athlete_train_no_data),
+                            context = stringResource(R.string.athlete_honesty_unavailable),
+                            actionLabel = stringResource(R.string.athlete_home_open_recovery),
+                            onAction = onOpenRecovery,
+                        )
+                    } else EliteTelemetryInsight(
                         label = stringResource(R.string.athlete_home_readiness_label),
                         value = "$readiness",
                         unit = "/100",

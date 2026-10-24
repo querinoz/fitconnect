@@ -36,7 +36,11 @@ data class TodayReadinessUi(
     val sleepLabel: Provenanced<String>,
     val steps: Provenanced<Int>,
     val isAnyDemo: Boolean,
-)
+) {
+    /** True when readiness inputs are missing in a real build: render "Sem dados", never a number. */
+    val readinessUnavailable: Boolean
+        get() = readinessPercent.provenance == AthleteDataProvenance.INSUFFICIENT_DATA
+}
 
 /** Analysis tab — performance charts + coach marketplace map strip. */
 data class AnalysisSurfaceUi(

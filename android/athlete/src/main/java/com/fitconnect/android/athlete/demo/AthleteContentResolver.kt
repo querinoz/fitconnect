@@ -26,6 +26,17 @@ object AthleteContentResolver {
     private const val TELEMETRY_SOURCE = "Telemetry"
     private const val SPORTS_ENGINE_SOURCE = "Sports engine"
 
+    /**
+     * LOCAL_DEMO catalog fallbacks are allowed only in debug builds with local demo auth
+     * (FitConnectApplication sets BuildConfig.DEBUG && BuildConfig.ALLOW_LOCAL_AUTH; release forces
+     * ALLOW_LOCAL_AUTH=false). Fail-closed default: real builds get INSUFFICIENT_DATA, never catalog numbers.
+     */
+    @Volatile
+    var allowLocalDemoContent: Boolean = false
+
+    private fun <T> missing(value: T): Provenanced<T> =
+        Provenanced(value, AthleteDataProvenance.INSUFFICIENT_DATA, TELEMETRY_SOURCE)
+
     suspend fun todayReadiness(
         athleteId: String,
         home: HomeSnapshot,
@@ -43,6 +54,8 @@ object AthleteContentResolver {
                 provenance = AthleteDataProvenance.MEASURED,
                 sourceLabel = TELEMETRY_SOURCE,
             )
+        } else if (!allowLocalDemoContent) {
+            missing(0)
         } else {
             Provenanced(
                 value = home.readiness.hrvMs,
@@ -58,6 +71,8 @@ object AthleteContentResolver {
                 provenance = AthleteDataProvenance.MEASURED,
                 sourceLabel = TELEMETRY_SOURCE,
             )
+        } else if (!allowLocalDemoContent) {
+            missing("")
         } else {
             Provenanced(
                 value = AthleteDemoCatalog.FALLBACK_SLEEP_LABEL,
@@ -66,7 +81,7 @@ object AthleteContentResolver {
             )
         }
 
-        val readinessPercent = Provenanced(
+        val readinessPercent = if (anyInputDemo && !allowLocalDemoContent) missing(0) else Provenanced(
             value = home.readiness.recoveryScore,
             provenance = if (anyInputDemo) {
                 AthleteDataProvenance.LOCAL_DEMO
@@ -76,7 +91,7 @@ object AthleteContentResolver {
             sourceLabel = if (anyInputDemo) AthleteDemoCatalog.MODE_LABEL else SPORTS_ENGINE_SOURCE,
         )
 
-        val load = Provenanced(
+        val load = if (anyInputDemo && !allowLocalDemoContent) missing(0f) else Provenanced(
             value = home.readiness.trainingLoad.toFloat(),
             provenance = if (anyInputDemo) {
                 AthleteDataProvenance.LOCAL_DEMO
@@ -93,6 +108,8 @@ object AthleteContentResolver {
                 provenance = AthleteDataProvenance.MEASURED,
                 sourceLabel = TELEMETRY_SOURCE,
             )
+        } else if (!allowLocalDemoContent) {
+            missing(0)
         } else {
             Provenanced(
                 value = AthleteDemoCatalog.FALLBACK_STEPS,
@@ -121,6 +138,7 @@ object AthleteContentResolver {
     }
 
     fun analysisSurface(): AnalysisSurfaceUi {
+        if (!allowLocalDemoContent) return emptyAnalysis()
         val demo = AthleteDataProvenance.LOCAL_DEMO
         val label = AthleteDemoCatalog.MODE_LABEL
         val weeklyLoad = AthleteDemoCatalog.ANALYSIS_WEEKLY_LOAD.map {
@@ -172,21 +190,7 @@ object AthleteContentResolver {
         val zoneMinutesRaw = HeartRateZones.timeInZonesMinutes(hrSamples, lthr)
         val hasZones = zoneMinutesRaw != null
 
-        if (!hasLoad && !hasHrv && !hasZones) {
-            return AnalysisSurfaceUi(
-                weeklyLoad = emptyList(),
-                weeklyLabels = emptyList(),
-                todayIndex = -1,
-                hrvTrendMs = emptyList(),
-                hrvDeltaPercent = Provenanced(
-                    0f,
-                    AthleteDataProvenance.INSUFFICIENT_DATA,
-                    TELEMETRY_SOURCE,
-                ),
-                zoneMinutes = emptyList(),
-                isAnyDemo = false,
-            )
-        }
+        if (!hasLoad && !hasHrv && !hasZones) return emptyAnalysis()
 
         val labels = listOf("D-6", "D-5", "D-4", "D-3", "D-2", "D-1", "Today")
         val measured = AthleteDataProvenance.MEASURED
@@ -217,12 +221,24 @@ object AthleteContentResolver {
         )
     }
 
+    private fun emptyAnalysis() = AnalysisSurfaceUi(
+        weeklyLoad = emptyList(),
+        weeklyLabels = emptyList(),
+        todayIndex = -1,
+        hrvTrendMs = emptyList(),
+        hrvDeltaPercent = missing(0f),
+        zoneMinutes = emptyList(),
+        isAnyDemo = false,
+    )
+
     fun discoverMapPreview(
         routeDistanceKm: Double?,
         routeDurationMin: Int?,
     ): DiscoverMapPreviewUi {
         val distance = if (routeDistanceKm != null) {
             Provenanced(routeDistanceKm, AthleteDataProvenance.CALCULATED, "Geo routes")
+        } else if (!allowLocalDemoContent) {
+            missing(0.0)
         } else {
             Provenanced(
                 AthleteDemoCatalog.DISCOVER_MAP_DISTANCE_KM,
@@ -232,6 +248,8 @@ object AthleteContentResolver {
         }
         val duration = if (routeDurationMin != null) {
             Provenanced(routeDurationMin, AthleteDataProvenance.CALCULATED, "Geo routes")
+        } else if (!allowLocalDemoContent) {
+            missing(0)
         } else {
             Provenanced(
                 AthleteDemoCatalog.DISCOVER_MAP_DURATION_MIN,
@@ -239,12 +257,12 @@ object AthleteContentResolver {
                 AthleteDemoCatalog.MODE_LABEL,
             )
         }
-        val hr = Provenanced(
+        val hr = if (!allowLocalDemoContent) missing(0) else Provenanced(
             AthleteDemoCatalog.DISCOVER_MAP_HR_BPM,
             AthleteDataProvenance.LOCAL_DEMO,
             AthleteDemoCatalog.MODE_LABEL,
         )
-        val pace = Provenanced(
+        val pace = if (!allowLocalDemoContent) missing("") else Provenanced(
             AthleteDemoCatalog.DISCOVER_MAP_PACE_LABEL,
             AthleteDataProvenance.LOCAL_DEMO,
             AthleteDemoCatalog.MODE_LABEL,
