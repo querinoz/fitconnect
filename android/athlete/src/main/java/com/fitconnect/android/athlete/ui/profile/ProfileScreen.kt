@@ -1,5 +1,10 @@
 package com.fitconnect.android.athlete.ui.profile
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -217,41 +222,34 @@ fun ProfileScreen(
                 )
             }
         }
+        // Zenith 18: calm header (name + meta) and a full-menu pill; no hex chrome.
         item {
-            EosPremiumCard(modifier = Modifier.fillMaxWidth()) {
-                EliteStack(spacing = EliteSpace.Md) {
-                    EliteZenithHeader(
-                        sysLabel = stringResource(R.string.athlete_profile_sys),
-                        title = profile?.displayName ?: stringResource(R.string.athlete_profile_fallback_name),
-                        subtitle = stringResource(R.string.athlete_profile_header_body),
-                        badge = {
-                            HexBadge(
-                                text = (sessionCount ?: 0).coerceAtMost(99).toString().padStart(2, '0'),
-                                tone = HexBadgeTone.Iris,
-                            )
-                        },
+            androidx.compose.foundation.layout.Row(
+                Modifier.fillMaxWidth().testTag("profile_zenith_header"),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.athlete_profile_zenith_title), style = com.fitconnect.android.designui.zenith.ZenithType.CardTitle.copy(fontSize = androidx.compose.ui.unit.TextUnit(26f, androidx.compose.ui.unit.TextUnitType.Sp)), color = com.fitconnect.android.designui.zenith.ZenithOnSurface)
+                    Text(
+                        listOfNotNull(
+                            profile?.displayName,
+                            sessionCount?.takeIf { it > 0 }?.let { stringResource(R.string.athlete_profile_sessions_count, it) },
+                            goals.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.athlete_profile_goals_count, it.size) },
+                        ).joinToString(" · "),
+                        style = com.fitconnect.android.designui.zenith.ZenithType.Body,
+                        color = com.fitconnect.android.designui.zenith.ZenithSpec.Muted,
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        HexStatus(stringResource(R.string.athlete_profile_on_device_privacy))
-                        if (goals.isNotEmpty()) {
-                            HexStatus(stringResource(R.string.athlete_profile_goals_count, goals.size))
-                        }
-                    }
+                }
+                androidx.compose.foundation.layout.Box(
+                    Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(50))
+                        .background(com.fitconnect.android.designui.zenith.ZenithVolt)
+                        .clickable { com.fitconnect.android.athlete.ui.AthleteFullMenu.open.value = true }
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
+                        .testTag("profile_full_menu"),
+                ) {
+                    Text(stringResource(R.string.athlete_profile_full_menu), style = com.fitconnect.android.designui.zenith.ZenithType.Meta.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color(0xFF090F19))
                 }
             }
-        }
-        // Decision 30: the full menu (former Mais) is the first action in Perfil, easy to reach.
-        item {
-            EliteButton(
-                label = stringResource(R.string.athlete_profile_full_menu),
-                variant = EliteButtonVariant.Secondary,
-                onClick = { com.fitconnect.android.athlete.ui.AthleteFullMenu.open.value = true },
-                modifier = Modifier.testTag("profile_full_menu"),
-            )
         }
         item {
             ActiveExperienceSwitcher(

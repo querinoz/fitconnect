@@ -1198,4 +1198,6 @@ FC: %5$s</string>
     <string name="athlete_sleep_spo2">SpO2</string>
     <string name="athlete_sleep_stages">Fases do sono</string>
     <string name="athlete_sleep_stages_empty">As fases (profundo, leve, REM) só aparecem com um sensor compatível.</string>
+    <string name="athlete_profile_zenith_title">Perfil</string>
+    <string name="athlete_profile_sessions_count">%1$d sessões</string>
 </resources>

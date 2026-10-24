@@ -1198,4 +1198,6 @@ HR: %5$s</string>
     <string name="athlete_sleep_spo2">SpO2</string>
     <string name="athlete_sleep_stages">Sleep stages</string>
     <string name="athlete_sleep_stages_empty">Stages (deep, light, REM) only appear with a compatible sensor.</string>
+    <string name="athlete_profile_zenith_title">Profile</string>
+    <string name="athlete_profile_sessions_count">%1$d sessions</string>
 </resources>
