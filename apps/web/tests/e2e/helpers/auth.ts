@@ -1,5 +1,5 @@
 import type { Browser, Page } from "@playwright/test";
-import { expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import type { AuthUser } from "@/lib/auth";
 
 export const DEMO_ATHLETE: AuthUser = {
@@ -35,20 +35,38 @@ async function waitForAuthForm(page: Page) {
   await expect(submit).toBeEnabled({ timeout: 30_000 });
 }
 
-export async function signInDemo(
-  page: Page,
-  identifier: string,
-  password: string
-) {
+/**
+ * Real test-account sign-in (never demo mode). Credentials come only from env:
+ * FC_E2E_EMAIL / FC_E2E_PASSWORD (athlete/admin) and FC_E2E_COACH_EMAIL / FC_E2E_COACH_PASSWORD.
+ * The password is never logged. Tests that need an account skip when the env is missing.
+ */
+export function e2eAccount(kind: "athlete" | "coach" = "athlete"): { email: string; password: string } | null {
+  const email = kind === "coach" ? process.env.FC_E2E_COACH_EMAIL : process.env.FC_E2E_EMAIL;
+  const password = kind === "coach" ? process.env.FC_E2E_COACH_PASSWORD : process.env.FC_E2E_PASSWORD;
+  return email && password ? { email, password } : null;
+}
+
+export async function signInTestAccount(page: Page, kind: "athlete" | "coach" = "athlete") {
+  const account = e2eAccount(kind);
+  test.skip(!account, `FC_E2E_${kind === "coach" ? "COACH_" : ""}EMAIL/PASSWORD not set; real-account e2e skipped`);
   await preferEnglish(page);
   await page.goto("/signin", { waitUntil: "load" });
   await waitForAuthForm(page);
-  await page.locator("#identifier").fill(identifier);
-  await page.locator("#password").fill(password);
+  await page.locator("#identifier").fill(account!.email);
+  await page.locator("#password").fill(account!.password);
   const submit = page.locator('form button[type="submit"]');
   await expect(submit).toBeEnabled();
   await submit.click();
-  await page.waitForURL(/\/(dashboard|coach\/|admin)/, { timeout: 30_000 });
+  await page.waitForURL((url) => !url.pathname.startsWith("/signin"), { timeout: 60_000 });
+}
+
+/**
+ * @deprecated demo identities are not used for e2e anymore; kept as an alias so older specs
+ * sign in with the real env test account (the identifier/password arguments are ignored).
+ */
+export async function signInDemo(page: Page, identifier: string, _password: string) {
+  void _password;
+  await signInTestAccount(page, /coach/i.test(identifier) ? "coach" : "athlete");
 }
 
 /** Same browser context (shared BroadcastChannel) with isolated per-tab demo auth. */

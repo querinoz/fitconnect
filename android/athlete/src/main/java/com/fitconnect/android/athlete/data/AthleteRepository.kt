@@ -282,7 +282,7 @@ class LocalAthleteRepository(
         AppResult.Ok(
             listOf(
                 AthleteGoal("g1", "Sub-40 10K", 62),
-                AthleteGoal("g2", "Consistency · 5 sessions/week", 80),
+                AthleteGoal("g2", "Consistência · 5 sessões/semana", 80),
             ),
         )
 

@@ -13,6 +13,9 @@ import { useAuthStore } from "@/lib/auth-store";
 import { useLanguage, useT } from "@/lib/i18n-provider";
 import { nextActionFromToday } from "@/lib/train/today-training";
 import { useTodayTraining } from "@/lib/train/use-today-training";
+import { FeedCreateFab, FeedEmptyState, FeedTabs, feedTabsCopy, type FeedTab } from "@/components/community/feed-tabs";
+import { resolveDashboardAthleteId } from "@/lib/dashboard/resolve-scope";
+import { selectAthlete, useDashboardStore } from "@/lib/dashboard-store";
 
 function initials(name?: string | null) {
   const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
@@ -26,11 +29,17 @@ function FeedScreen() {
   const today = useTodayTraining();
   const action = today.status === "AVAILABLE" ? nextActionFromToday(today.data, lang) : null;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [tab, setTab] = useState<FeedTab>("explore");
+  const tabsCopy = feedTabsCopy(lang);
+  const athlete = useDashboardStore((s) => selectAthlete(s, resolveDashboardAthleteId(user)));
+  const mySport = athlete?.sports?.filter(Boolean)[0] ?? null;
+  const firstName = (user?.name ?? "").trim().split(/\s+/)[0] ?? "";
+  const openComposer = () => window.dispatchEvent(new Event(COMPOSE_EVENT));
 
   return (
     <div className="relative mx-auto w-full max-w-2xl pb-6" data-zenith-screen="feed">
       {/* Canva 01 FEED header: avatar, FEED, discover, notifications. */}
-      <header className="flex h-12 items-center gap-2.5 px-4" data-testid="feed_masthead">
+      <header className="flex h-14 items-center gap-2.5 px-4" data-testid="feed_masthead">
         <Link
           href="/profile"
           aria-label={user?.name ?? t("zenith", "you")}
@@ -39,7 +48,14 @@ function FeedScreen() {
         >
           {initials(user?.name)}
         </Link>
-        <h1 className="flex-1 text-[15px] font-bold uppercase tracking-[0.08em] text-white">{t("zenith", "feedTitle")}</h1>
+        <div className="min-w-0 flex-1">
+          {/* Mockup 10: greeting + subtitle (the screen title "Feed" stays for assistive tech). */}
+          <h1 className="truncate text-[17px] font-bold text-white" data-testid="feed_greeting">
+            <span className="sr-only">{t("zenith", "feedTitle")} · </span>
+            {firstName ? tabsCopy.hello(firstName) : tabsCopy.helloAnon}
+          </h1>
+          <p className="truncate text-xs text-[#8593A8]">{tabsCopy.subtitle}</p>
+        </div>
         <Link
           href="/coaches"
           aria-label={feedCopy(lang).discover}
@@ -60,16 +76,30 @@ function FeedScreen() {
       <div className="px-4 pt-1">
         <FeedStoriesRow
           viewerName={user?.name}
-          onAddStory={() => window.dispatchEvent(new Event(COMPOSE_EVENT))}
+          onAddStory={openComposer}
         />
       </div>
 
-      <div className="px-4 pt-3">
-        <CommunityFeed
-          filteredIds={null}
-          afterFirst={<FeedNextAction action={action} loading={today.status === "LOADING"} />}
-        />
+      <div className="pt-3">
+        <FeedTabs lang={lang} value={tab} onChange={setTab} />
       </div>
+
+      <div className="px-4 pt-3" id="feed-tabpanel" role="tabpanel" aria-labelledby={`feed-tab-${tab}`}>
+        {tab === "following" ? (
+          // No follow graph contract exists yet: honest empty state, never sample posts.
+          <FeedEmptyState title={tabsCopy.followingEmptyTitle} body={tabsCopy.followingEmptyBody} cta={tabsCopy.followingEmptyCta} href="/coaches" />
+        ) : tab === "forYou" && !mySport ? (
+          <FeedEmptyState title={tabsCopy.forYouNoSportsTitle} body={tabsCopy.forYouNoSportsBody} cta={tabsCopy.forYouNoSportsCta} href="/profile" />
+        ) : (
+          <CommunityFeed
+            filteredIds={null}
+            sportFilter={tab === "forYou" && mySport ? mySport : "All"}
+            afterFirst={<FeedNextAction action={action} loading={today.status === "LOADING"} />}
+          />
+        )}
+      </div>
+
+      <FeedCreateFab label={tabsCopy.create} onPress={() => { const hidden = tab === "following" || (tab === "forYou" && !mySport); if (hidden) setTab("explore"); window.setTimeout(openComposer, hidden ? 80 : 0); }} />
 
       <button
         type="button"
