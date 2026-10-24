@@ -1,25 +1,38 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/api/require-auth";
 import {
-  createNotification,
-  listNotifications,
-  markNotificationRead
+  createNotificationPersisted,
+  listNotificationsPersisted,
+  markNotificationReadPersisted,
+  NotificationsUnavailableError
 } from "@/lib/db/user-notifications";
+
+function unavailable(e: unknown) {
+  if (e instanceof NotificationsUnavailableError) {
+    return NextResponse.json({ error: "notifications_unavailable", status: "UNAVAILABLE" }, { status: 503 });
+  }
+  return NextResponse.json({ error: "notifications_failed", status: "UNAVAILABLE" }, { status: 503 });
+}
 import { hasEntitlement } from "@/lib/identity/access";
 import { coachCanAccessAthlete } from "@/lib/coach/roster-repository";
 
 export async function GET(req: Request) {
   const auth = await requireAuth(req);
   if (!auth.ok) return auth.response;
-  const notifications = listNotifications(auth.user.id).map((n) => ({
-    id: n.id,
-    title: n.title,
-    body: n.body,
-    deepLink: n.deepLink,
-    read: n.read,
-    createdAt: n.createdAt
-  }));
-  return NextResponse.json({ notifications, source: "memory" });
+  try {
+    const { items, source } = await listNotificationsPersisted(auth.user.id);
+    const notifications = items.map((n) => ({
+      id: n.id,
+      title: n.title,
+      body: n.body,
+      deepLink: n.deepLink,
+      read: n.read,
+      createdAt: n.createdAt
+    }));
+    return NextResponse.json({ notifications, source });
+  } catch (e) {
+    return unavailable(e);
+  }
 }
 
 /** Test/dev helper + coach→athlete fanout may POST; production push uses FCM. */
@@ -46,13 +59,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "forbidden", reason: link.reason }, { status: 403 });
     }
   }
-  const row = createNotification({
-    userId: targetUserId,
-    title: body.title,
-    body: body.body,
-    deepLink: body.deepLink
-  });
-  return NextResponse.json({ notification: row, source: "memory" }, { status: 201 });
+  try {
+    const { row, source } = await createNotificationPersisted({
+      userId: targetUserId,
+      title: body.title,
+      body: body.body,
+      deepLink: body.deepLink
+    });
+    return NextResponse.json({ notification: row, source }, { status: 201 });
+  } catch (e) {
+    return unavailable(e);
+  }
 }
 
 export async function PUT(req: Request) {
@@ -66,9 +83,13 @@ export async function PATCH(req: Request) {
   if (!body?.id?.trim()) {
     return NextResponse.json({ error: "id_required" }, { status: 400 });
   }
-  const updated = markNotificationRead(auth.user.id, body.id);
-  if (!updated) {
-    return NextResponse.json({ error: "not_found" }, { status: 404 });
+  try {
+    const { row: updated, source } = await markNotificationReadPersisted(auth.user.id, body.id);
+    if (!updated) {
+      return NextResponse.json({ error: "not_found" }, { status: 404 });
+    }
+    return NextResponse.json({ notification: updated, source });
+  } catch (e) {
+    return unavailable(e);
   }
-  return NextResponse.json({ notification: updated, source: "memory" });
 }
