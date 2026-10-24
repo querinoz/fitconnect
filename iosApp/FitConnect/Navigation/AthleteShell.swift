@@ -1,10 +1,11 @@
 import SwiftUI
 
+/// Owner decision 30 (2026-10-24): Feed · Mapa · TRAIN (centre) · Ascend · Perfil.
 enum AthleteTab: String, Hashable {
     case feed
-    case ascend
+    case map
     case train
-    case dashboard
+    case ascend
     case profile
 }
 
@@ -23,6 +24,7 @@ enum AthleteRoute: Hashable {
     case recovery
     case connections
     case zenith
+    case dashboard
 }
 
 struct AthleteShell: View {
@@ -43,31 +45,28 @@ struct AthleteShell: View {
                         .tag(AthleteTab.feed)
                         .tabItem { Label("Feed", systemImage: "rectangle.stack") }
 
-                    AthleteAscendView { route in path.append(route) }
-                        .tag(AthleteTab.ascend)
-                        .tabItem { Label("Ascend", systemImage: "chart.line.uptrend.xyaxis") }
+                    AthleteMapActivityView(snapshot: services.map.athleteRoute())
+                        .tag(AthleteTab.map)
+                        .tabItem { Label("Mapa", systemImage: "map") }
 
                     AthleteTrainHomeView { route in path.append(route) }
                         .tag(AthleteTab.train)
                         .tabItem { Label("TRAIN", systemImage: "figure.run") }
+                        .accessibilityLabel(Text("Treinar: iniciar ou continuar treino"))
 
-                    AthleteDashboardView(
-                        snapshot: services.api.athleteDashboard(),
-                        realtime: services.realtime,
-                        offlineQueue: services.offlineQueue,
-                        healthKit: services.healthKit
-                    ) { route in path.append(route) }
-                        .tag(AthleteTab.dashboard)
-                        .tabItem { Label("Dashboard", systemImage: "square.grid.2x2") }
+                    AthleteAscendView { route in path.append(route) }
+                        .tag(AthleteTab.ascend)
+                        .tabItem { Label("Ascend", systemImage: "chart.line.uptrend.xyaxis") }
 
                     AthleteProfileView(session: session, notifications: services.api.athleteNotifications()) { route in
                         path.append(route)
                     }
                     .tag(AthleteTab.profile)
-                    .tabItem { Label("Profile", systemImage: "person.crop.circle") }
+                    .tabItem { Label("Perfil", systemImage: "person.crop.circle") }
                 }
+                // Opaque bar #090F19 (decision 30: no glass on the bar).
                 .toolbarBackground(.visible, for: .tabBar)
-                .toolbarBackground(EosColors.floor.opacity(0.96), for: .tabBar)
+                .toolbarBackground(Color(red: 9 / 255, green: 15 / 255, blue: 25 / 255), for: .tabBar)
             }
             .navigationDestination(for: AthleteRoute.self) { route in
                 switch route {
@@ -101,6 +100,13 @@ struct AthleteShell: View {
                     ConnectionsView()
                 case .zenith:
                     ZenithNativeView()
+                case .dashboard:
+                    AthleteDashboardView(
+                        snapshot: services.api.athleteDashboard(),
+                        realtime: services.realtime,
+                        offlineQueue: services.offlineQueue,
+                        healthKit: services.healthKit
+                    ) { next in path.append(next) }
                 }
             }
         }
@@ -121,7 +127,7 @@ struct AthleteShell: View {
     private func applyDeepLink(_ value: String) {
         switch value {
         case "recovery":
-            selection = .dashboard
+            selection = .ascend
             path.append(.recovery)
         case "martial-arts":
             selection = .train
@@ -134,8 +140,10 @@ struct AthleteShell: View {
         case "feed":
             selection = .feed
         case "booking":
-            selection = .dashboard
+            selection = .profile
             path.append(.bookings)
+        case "map":
+            selection = .map
         case "coach":
             // Coach is a paid capability: without it, land on Profile (Become a Coach).
             if session.identity?.modes.contains(.coach) == true {
