@@ -244,6 +244,15 @@ fun ProfileScreen(
                 }
             }
         }
+        // Decision 30: the full menu (former Mais) is the first action in Perfil, easy to reach.
+        item {
+            EliteButton(
+                label = stringResource(R.string.athlete_profile_full_menu),
+                variant = EliteButtonVariant.Secondary,
+                onClick = { com.fitconnect.android.athlete.ui.AthleteFullMenu.open.value = true },
+                modifier = Modifier.testTag("profile_full_menu"),
+            )
+        }
         item {
             ActiveExperienceSwitcher(
                 capabilities = capabilities,
@@ -487,14 +496,6 @@ fun ProfileScreen(
                     EliteProgress(progress = goal.progressPercent / 100f)
                 }
             }
-        }
-        item {
-            EliteButton(
-                label = stringResource(R.string.athlete_profile_full_menu),
-                variant = EliteButtonVariant.Secondary,
-                onClick = { com.fitconnect.android.athlete.ui.AthleteFullMenu.open.value = true },
-                modifier = Modifier.testTag("profile_full_menu"),
-            )
         }
         item { EliteSysLabel(stringResource(R.string.athlete_profile_vault_label)) }
         item {

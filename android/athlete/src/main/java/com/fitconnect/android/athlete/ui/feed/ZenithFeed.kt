@@ -550,7 +550,7 @@ internal fun ZenithFeedBody(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().testTag("feed_list"),
-        contentPadding = PaddingValues(top = 10.dp, bottom = ZenithPersonaClearance),
+        contentPadding = PaddingValues(top = 10.dp, bottom = maxOf(ZenithPersonaClearance, 96.dp)),
         verticalArrangement = Arrangement.spacedBy(ZenithSpec.CardGap),
     ) {
         item(key = "stories") {
@@ -589,7 +589,8 @@ internal fun ZenithFeedBody(
                     },
                 )
             }
-            if (index == 0) {
+            // After the second post so the create button never rests on the card's CTA.
+            if (index == minOf(1, cards.lastIndex)) {
                 nextAction?.let { action ->
                     item(key = "next_action") {
                         val typeLabel = action.typeLabel

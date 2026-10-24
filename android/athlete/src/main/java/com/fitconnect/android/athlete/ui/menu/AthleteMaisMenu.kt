@@ -224,7 +224,7 @@ internal fun AthleteMaisSheet(
                     .fillMaxWidth()
                     .heightIn(max = 600.dp)
                     .clip(RoundedCornerShape(topStart = EliteRadius.Modal, topEnd = EliteRadius.Modal))
-                    .background(EliteSurfaceColors.GLASS_SCRIM.toColor())
+                    .background(androidx.compose.ui.graphics.Color(0xFF0B121D))
                     .padding(top = EliteSpace.Md)
                     .testTag("athlete_mais_sheet"),
                 content = body,
