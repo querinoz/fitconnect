@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
-    setupFiles: ["./tests/setup/vitest.setup.ts"],
+    setupFiles: ["./tests/setup/db-guard.ts", "./tests/setup/vitest.setup.ts"],
     include: [
       "lib/**/*.test.{ts,tsx}",
       "components/**/*.test.{ts,tsx}",
