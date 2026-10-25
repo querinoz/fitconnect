@@ -1,5 +1,11 @@
 package com.fitconnect.android.designui.zenith
 
+import androidx.compose.ui.graphics.nativeCanvas
+
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+
+import androidx.compose.ui.draw.drawBehind
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -66,6 +72,7 @@ fun Modifier.zenithGlass(
     )
     val shadowColor = glow?.argb?.toColor() ?: Color.Black.copy(alpha = 0.6f)
     return this
+        .zenithNeumorph(glow)
         .shadow(elevation = elevation, shape = shape, clip = false, ambientColor = shadowColor, spotColor = shadowColor)
         .clip(shape)
         .background(fill)
@@ -156,4 +163,26 @@ fun GlassCard(
             .padding(contentPadding),
         content = content,
     )
+}
+
+/**
+ * Neumorphic depth (owner t74s597/t75u): a soft dark shadow to the bottom-right and a faint cool
+ * highlight to the top-left, drawn with blurred shadow layers behind the glass, plus an optional glow.
+ */
+fun Modifier.zenithNeumorph(glow: ZenithGlow? = null, radius: Dp = ZenithSpec.CardRadius): Modifier = this.drawBehind {
+    val r = radius.toPx()
+    drawIntoCanvas { canvas ->
+        val p = androidx.compose.ui.graphics.Paint().asFrameworkPaint()
+        p.isAntiAlias = true
+        p.color = android.graphics.Color.argb(1, 0, 0, 0)
+        p.setShadowLayer(14.dp.toPx(), 6.dp.toPx(), 8.dp.toPx(), android.graphics.Color.argb(150, 0, 0, 0))
+        canvas.nativeCanvas.drawRoundRect(0f, 0f, size.width, size.height, r, r, p)
+        p.setShadowLayer(12.dp.toPx(), -4.dp.toPx(), -4.dp.toPx(), android.graphics.Color.argb(28, 150, 190, 255))
+        canvas.nativeCanvas.drawRoundRect(0f, 0f, size.width, size.height, r, r, p)
+        if (glow != null) {
+            val g = glow.argb.toInt()
+            p.setShadowLayer(22.dp.toPx(), 0f, 0f, android.graphics.Color.argb(90, (g shr 16) and 0xFF, (g shr 8) and 0xFF, g and 0xFF))
+            canvas.nativeCanvas.drawRoundRect(0f, 0f, size.width, size.height, r, r, p)
+        }
+    }
 }

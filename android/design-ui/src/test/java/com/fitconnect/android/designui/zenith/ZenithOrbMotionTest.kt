@@ -35,6 +35,6 @@ class ZenithOrbMotionTest {
     fun orbIs56dpLikeTheCanvaSpec() {
         assertEquals(56f, ZenithSpec.OrbDiameter.value, 0.0001f)
         assertEquals(24f, ZenithSpec.Gutter.value, 0.0001f)
-        assertEquals(16f, ZenithSpec.CardRadius.value, 0.0001f)
+        assertEquals(20f, ZenithSpec.CardRadius.value, 0.0001f)
     }
 }

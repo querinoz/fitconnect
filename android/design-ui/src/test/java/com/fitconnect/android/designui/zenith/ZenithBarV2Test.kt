@@ -15,18 +15,18 @@ class ZenithBarV2Test {
         assertTrue(ZenithBarV2.Height in 64.dp..72.dp)
         assertTrue(ZenithBarV2.TrainDisc in 52.dp..56.dp)
         assertTrue(ZenithBarV2.TrainHit >= 56.dp)
-        assertEquals(Color(0xFF090F19), ZenithBarV2.Background)
+        assertEquals(Color(0x99101A2A), ZenithBarV2.Background)
         assertEquals(ZenithBarV2.Height + ZenithBarV2.BottomMargin, ZenithBottomBarReserve)
         assertTrue(ZenithPersonaClearance in 16.dp..24.dp)
     }
 
     @Test
-    fun barIsOpaqueWithoutGlassOrOrb() {
+    fun barIsFrostedGlassWithoutOrb() {
         val root = generateSequence(File("").absoluteFile) { it.parentFile }.first { File(it, "settings.gradle.kts").exists() }
         val src = File(root, "design-ui/src/main/java/com/fitconnect/android/designui/zenith/ZenithBottomBar.kt").readText()
         val bar = src.substringAfter("fun ZenithBottomBar(").substringBefore("private fun TrainTab(")
         assertFalse(bar.contains("ZenithOrb("))
-        assertFalse(bar.contains("zenithBackdropGlass"))
+        assertTrue(bar.contains("zenithBackdropGlass"))
         assertTrue(bar.contains("ZenithBarV2.Background"))
     }
 }

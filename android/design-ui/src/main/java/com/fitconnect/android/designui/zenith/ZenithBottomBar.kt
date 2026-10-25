@@ -69,20 +69,19 @@ data class ZenithBarItem(
 )
 
 /**
- * Bar v3 geometry (owner decision 30, 2026-10-24 15:04 PT; supersedes decision 28):
- * an opaque bar (#090F19, 1dp #1A293B top divider), 68dp content row + navigation inset,
- * centre TRAIN disc 52dp with a 56dp hit area. No floating Persona.
+ * Bar v4 geometry (owner t74s597 / t75u; supersedes decision 30): floating frosted-glass pill,
+ * 12dp side and 8dp bottom margin, 26dp corners, translucent fill, centre TRAIN disc 52dp (56dp hit).
  */
 object ZenithBarV2 {
     val Height: Dp = 68.dp
-    val SideMargin: Dp = 0.dp
-    val BottomMargin: Dp = 0.dp
-    val Corner: Dp = 0.dp
+    val SideMargin: Dp = 12.dp
+    val BottomMargin: Dp = 8.dp
+    val Corner: Dp = 26.dp
     val ActiveCorner: Dp = 12.dp
     val TrainDisc: Dp = 52.dp
     val TrainHit: Dp = 56.dp
-    val Background: Color = Color(0xFF090F19)
-    val Divider: Color = Color(0xFF1A293B)
+    val Background: Color = Color(0x99101A2A)
+    val Divider: Color = Color(0x331A293B)
 
     /** Legacy Persona orb size (the floating button is no longer placed by the scaffolds). */
     val PersonaSize: Dp = 48.dp
@@ -99,23 +98,28 @@ val ZenithBottomBarReserve: Dp get() = ZenithBarV2.Height + ZenithBarV2.BottomMa
 val ZenithPersonaClearance: Dp get() = ZenithBarV2.PersonaClearance
 
 /**
- * Bar v3 (owner decision 30): opaque, no glass, subtle top divider. Feed · Mapa · TRAIN · Ascend · Perfil.
- * [backdrop] is ignored (kept for source compatibility): glass is reserved for overlays and sheets.
+ * Bar v4 (owner t74s597, supersedes decision 30): floating frosted-glass pill with a soft
+ * neumorphic drop shadow and a top specular highlight. Feed, Mapa, TRAIN, Ascend, Perfil.
+ * When a [backdrop] is supplied the content behind is blurred; otherwise a translucent tint is used.
  */
 @Composable
 fun ZenithBottomBar(
     items: List<ZenithBarItem>,
     modifier: Modifier = Modifier,
-    @Suppress("UNUSED_PARAMETER") backdrop: ZenithBackdropState? = null,
+    backdrop: ZenithBackdropState? = null,
 ) {
+    val shape = RoundedCornerShape(ZenithBarV2.Corner)
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(ZenithBarV2.Background)
-            .drawBehind {
-                drawRect(color = ZenithBarV2.Divider, size = Size(size.width, 1.dp.toPx()))
-            }
             .navigationBarsPadding()
+            .padding(start = ZenithBarV2.SideMargin, end = ZenithBarV2.SideMargin, bottom = ZenithBarV2.BottomMargin)
+            .shadow(18.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
+            .clip(shape)
+            .zenithBackdropGlass(backdrop)
+            .background(ZenithBarV2.Background)
+            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f), Color.Transparent)))
+            .border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.22f), ZenithBarV2.Divider)), shape)
             .testTag("zenith_bottom_bar"),
     ) {
         Row(

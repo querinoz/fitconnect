@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.sp
  */
 object ZenithSpec {
     val Gutter = 24.dp
-    val CardRadius = 16.dp
+    val CardRadius = 20.dp
     val CardPadding = 16.dp
     val CardGap = 12.dp
     val SectionGap = 20.dp
@@ -23,11 +23,11 @@ object ZenithSpec {
     val StoryDiameter = 56.dp
 
     /** Card fill: dark translucent (#0F141F at 88%) so the Floor barely shows through. */
-    val CardFill = Color(0xE00F141F)
-    val CardFillRaised = Color(0xF0121826)
+    val CardFill = Color(0x8C141B2B)
+    val CardFillRaised = Color(0xA6182136)
     val CardRim = Color(0x1FFFFFFF)
     val CardRimFaint = Color(0x0FFFFFFF)
-    val CardHighlight = Color(0x0DFFFFFF)
+    val CardHighlight = Color(0x17FFFFFF)
     val Muted = Color(0xFF8A93A6)
     val Subtle = Color(0xFF5D6577)
     val Track = Color(0x1AFFFFFF)
