@@ -570,5 +570,115 @@
     "publicRows": 6466,
     "duplicateExternalIds": 0,
     "batches": 18
+  },
+  "productionImport": {
+    "approvedBy": "Eduardo Querino (cards t68s540, t69s549)",
+    "target": "hosted Supabase beuiammeedpovdkmhluw",
+    "source": "Geofabrik portugal-latest.osm.pbf (downloaded 2026-10-25)",
+    "sourceMd5": "853292b083bea65a73d50c5d1e769e87",
+    "osmBaseTimestamp": "2026-10-24T20:20:51Z",
+    "extractedElements": 65793,
+    "migrationsApplied": [
+      "042_portugal_training_spots (2026-10-25 01:06:19 Europe/Lisbon UTC+1)",
+      "044_spots_community_and_import (2026-10-25 01:06:30 Europe/Lisbon UTC+1)"
+    ],
+    "applyRun": {
+      "startedLisbon": "2026-10-25 01:22:54 (UTC+1)",
+      "endedLisbon": "2026-10-25 01:41:02 (UTC+1)",
+      "regions": [
+        {
+          "region": "pt-lisboa",
+          "accepted": 1131,
+          "inserted": 577,
+          "updated": 554,
+          "unchanged": 0,
+          "markedMissing": 7
+        },
+        {
+          "region": "pt-porto",
+          "accepted": 1196,
+          "inserted": 1184,
+          "updated": 12,
+          "unchanged": 0,
+          "markedMissing": 0
+        },
+        {
+          "region": "pt-algarve",
+          "accepted": 449,
+          "inserted": 83,
+          "updated": 366,
+          "unchanged": 0,
+          "markedMissing": 7
+        },
+        {
+          "region": "pt-centro",
+          "accepted": 1708,
+          "inserted": 1510,
+          "updated": 198,
+          "unchanged": 0,
+          "markedMissing": 19
+        },
+        {
+          "region": "pt-norte-interior",
+          "accepted": 667,
+          "inserted": 605,
+          "updated": 62,
+          "unchanged": 0,
+          "markedMissing": 28
+        },
+        {
+          "region": "pt-minho-litoral",
+          "accepted": 221,
+          "inserted": 221,
+          "updated": 0,
+          "unchanged": 0,
+          "markedMissing": 1
+        },
+        {
+          "region": "pt-alentejo",
+          "accepted": 526,
+          "inserted": 218,
+          "updated": 216,
+          "unchanged": 92,
+          "markedMissing": 2
+        },
+        {
+          "region": "pt-madeira",
+          "accepted": 265,
+          "inserted": 265,
+          "updated": 0,
+          "unchanged": 0,
+          "markedMissing": 0
+        },
+        {
+          "region": "pt-acores",
+          "accepted": 312,
+          "inserted": 312,
+          "updated": 0,
+          "unchanged": 0,
+          "markedMissing": 0
+        }
+      ]
+    },
+    "idempotencyRun": {
+      "startedLisbon": "2026-10-25 01:41:13 (UTC+1)",
+      "endedLisbon": "2026-10-25 01:04:36 (UTC+0, after DST change)",
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 6475,
+      "markedMissing": 0
+    },
+    "verifiedState": {
+      "active": 6401,
+      "missingAtSource": 64,
+      "publicViewRows": 6465,
+      "duplicateExternalIds": 0,
+      "sports": 36,
+      "batches": 10,
+      "likes": 0,
+      "reviews": 0,
+      "photos": 0
+    },
+    "openDecision": "training_spots_public still lists the 64 MISSING_AT_SOURCE rows; awaiting Eduardo."
   }
 }
