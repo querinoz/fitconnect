@@ -34,3 +34,18 @@ Scope: bring the app to the Zenith design (spec section 6), web and Android, ath
 
 ## Checks (latest)
 Web tsc clean; full vitest measured 2026-10-25: 1222 passed, 11 skipped, 0 failed (292 files passed, 2 skipped). Android design-ui, athlete, coach and app unit tests pass; installDebug OK.
+
+## Hosted database: migrations 042 and 044 applied (2026-10-25)
+
+Approved by Eduardo (card t68s532). Project `beuiammeedpovdkmhluw`. 041 NOT applied.
+
+| Migration | Applied (Europe/Lisbon) | Version |
+|---|---|---|
+| 042_portugal_training_spots | 2026-10-25 01:06:19 (UTC+1) | 20261025000619 |
+| 044_spots_community_and_import | 2026-10-25 01:06:30 (UTC+1) | 20261025000630 |
+
+Verified with list_migrations and SQL:
+- After 042: training_spots = 1509 (all creator_id fitconnect-osm-seed); training_spots_public = 1509; 042 provenance columns present.
+- After 044: all 13 new training_spots columns present; 19 per-sport OSM copies archived via merged_into (nothing deleted); 1490 canonical spots (1486 OSM with external_id); public view = 1490; training_spot_sports = 1509 links.
+- training_spot_likes / reviews / photos / spot_import_batches: RLS enabled + FORCED, 0 policies, no anon SELECT / authenticated INSERT. All 0 rows (no invented community data).
+- No full OSM import (6,462-spot local dataset) was run against production. No Vercel deploy.
