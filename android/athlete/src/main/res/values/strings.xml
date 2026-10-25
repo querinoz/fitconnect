@@ -1338,4 +1338,5 @@ FC: %5$s</string>
     <string name="ath_prog_week">Semana %1$d / %2$d</string>
     <string name="athlete_feed_empty_title">Ainda não há publicações</string>
     <string name="athlete_feed_empty_find_people">Encontrar pessoas</string>
+    <string name="athlete_map_demo_title">Mapa precisa de sessão real: o modo demo não carrega spots</string>
 </resources>

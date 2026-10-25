@@ -150,4 +150,5 @@
     <string name="athlete_settings_honeycomb_body">Una textura sutil de fondo. Desactivada, el fondo queda liso.</string>
     <string name="athlete_feed_empty_title">Aún no hay publicaciones</string>
     <string name="athlete_feed_empty_find_people">Encontrar personas</string>
+    <string name="athlete_map_demo_title">El mapa necesita una sesión real: el modo demo no carga spots</string>
 </resources>

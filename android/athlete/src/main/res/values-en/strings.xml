@@ -1338,4 +1338,5 @@ HR: %5$s</string>
     <string name="ath_prog_week">Week %1$d / %2$d</string>
     <string name="athlete_feed_empty_title">No posts yet</string>
     <string name="athlete_feed_empty_find_people">Find people</string>
+    <string name="athlete_map_demo_title">The map needs a real sign-in: demo mode does not load spots</string>
 </resources>

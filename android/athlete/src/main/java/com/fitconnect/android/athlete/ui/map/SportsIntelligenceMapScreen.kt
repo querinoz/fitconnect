@@ -352,6 +352,7 @@ fun SportsIntelligenceMapScreen(
                                 when (loadState) {
                                     "LOADING" -> copy.loading
                                     "ERROR" -> copy.loadError
+                                    "DEMO" -> stringResource(R.string.athlete_map_demo_title)
                                     else -> stringResource(R.string.athlete_map_empty_title)
                                 },
                                 style = ZenithType.CardTitle.copy(fontSize = 18.sp),
