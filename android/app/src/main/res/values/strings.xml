@@ -96,14 +96,14 @@
     <string name="onb_step_sport">Desporto</string>
     <string name="onb_step_goals">Objetivos</string>
     <string name="onb_step_wearables">Dispositivos</string>
-    <string name="onb_step_plan">Plano</string>
+    <string name="onb_step_plan">Treino</string>
     <string name="onb_step_complete">Concluído</string>
-    <string name="onb_welcome_title">Bem-vindo ao FitConnect Elite OS</string>
-    <string name="onb_welcome_body">Liga. Treina. Evolui. Configura o teu painel uma vez; podes mudar quando quiseres no Perfil.</string>
+    <string name="onb_welcome_title">Bem-vindo à FitConnect</string>
+    <string name="onb_welcome_body">Vamos ajustar a app a ti em poucos passos. Podes mudar tudo mais tarde no Perfil.</string>
     <string name="onb_continue">Continuar</string>
     <string name="onb_back">Voltar</string>
     <string name="onb_skip">Saltar</string>
-    <string name="onb_finish">Entrar no Athlete OS</string>
+    <string name="onb_finish">Começar</string>
     <string name="onb_sport_title">Escolhe o teu desporto principal</string>
     <string name="onb_sport_running">Corrida</string>
     <string name="onb_sport_cycling">Ciclismo</string>
@@ -118,12 +118,12 @@
     <string name="onb_goal_strength">Base de força</string>
     <string name="onb_goal_label">Objetivo</string>
     <string name="onb_wearables_title">Dispositivos</string>
-    <string name="onb_wearables_body">Liga dispositivos mais tarde em Perfil → Telemetria.</string>
+    <string name="onb_wearables_body">Podes ligar dispositivos mais tarde em Perfil → Conexões.</string>
     <string name="onb_wearable_apple">Apple Watch / Saúde</string>
     <string name="onb_wearable_garmin">Garmin</string>
     <string name="onb_wearable_whoop">Whoop</string>
     <string name="onb_wearable_skip">Saltar por agora</string>
-    <string name="onb_plan_title">Pré-visualização do plano</string>
+    <string name="onb_plan_title">Como queres treinar?</string>
     <string name="onb_plan_name">Athlete Pro</string>
     <string name="onb_plan_features">Anéis de recuperação · diretiva de IA · marketplace de coaches · painel de telemetria</string>
     <string name="onb_plan_demo_billing">Faturação simulada, sem cobrança no Stripe.</string>
@@ -193,4 +193,7 @@
     <string name="auth_or">ou</string>
     <string name="auth_show_password">Mostrar palavra-passe</string>
     <string name="auth_hide_password">Ocultar palavra-passe</string>
+    <string name="onb_step_counter">Passo %1$d de %2$d</string>
+    <string name="onb_plan_body">É só uma preferência; podes mudar quando quiseres.</string>
+    <string name="onb_ready_body">Só mostramos dados reais. Sem fontes ligadas, verás “Sem dados”.</string>
 </resources>
