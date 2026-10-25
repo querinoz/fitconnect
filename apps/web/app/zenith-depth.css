@@ -491,3 +491,13 @@ html .zn-bottom-bar {
 html .zn-bar-train__disc {
   box-shadow: 0 0 24px -4px rgba(200, 255, 0, 0.55), 0 8px 18px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
+
+/* t75u/t76u: utility that replaces hard-coded dark solid fills with glass + soft depth. */
+.zn-glass-fill {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 45%, transparent 75%),
+    rgba(20, 27, 43, 0.55);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}

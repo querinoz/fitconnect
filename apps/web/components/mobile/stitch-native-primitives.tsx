@@ -119,14 +119,14 @@ export function StitchNativeHeader({
   onSensorsClick?: () => void;
 }) {
   return (
-    <header className="sticky top-0 z-50 flex w-full items-center justify-between border-b border-white/[0.05] bg-[#13121b]/60 px-6 py-4 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 flex w-full items-center justify-between border-b border-white/[0.05] zn-glass-fill/60 px-6 py-4 backdrop-blur-xl">
       <div className="flex w-10 items-center justify-start">
         <div className="relative h-10 w-10 overflow-hidden rounded-full border border-white/10">
           {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={avatarUrl} alt="" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-[#2a2933] font-mono text-[10px] font-bold text-[#c0f500]">
+            <div className="flex h-full w-full items-center justify-center zn-glass-fill font-mono text-[10px] font-bold text-[#c0f500]">
               {initials}
             </div>
           )}
@@ -151,7 +151,7 @@ export function StitchAiFab({ onClick }: { onClick?: () => void }) {
       type="button"
       aria-label="AI Coach"
       onClick={onClick}
-      className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-[#c0f500]/30 bg-[rgba(21,27,45,0.4)] shadow-2xl backdrop-blur-xl transition hover:bg-[#1f1f28]"
+      className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-[#c0f500]/30 bg-[rgba(21,27,45,0.4)] shadow-2xl backdrop-blur-xl transition hover:zn-glass-fill"
     >
       <span className="absolute inset-0 animate-ping rounded-full border border-[#c0f500]/50 opacity-20" />
       <Sparkles className="relative h-7 w-7 text-[#c0f500]" aria-hidden />
@@ -225,7 +225,7 @@ export function StitchStrainCard({
             <span className="font-mono text-[2rem] font-bold text-white">{value.toFixed(1)}</span>
             <span className="font-mono text-[10px] text-ink-400">/ {max}</span>
           </div>
-          <div className="mt-3 h-1 overflow-hidden rounded-full bg-[#1f1f28]">
+          <div className="mt-3 h-1 overflow-hidden rounded-full zn-glass-fill">
             <div
               className="h-full rounded-full bg-[#3cd7ff] shadow-[0_0_8px_rgba(60,215,255,0.5)]"
               style={{ width: `${pct}%` }}

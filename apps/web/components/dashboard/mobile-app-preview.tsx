@@ -121,7 +121,7 @@ export function MobileAppPreview({
 
       <nav
         aria-label={m.nav.ariaLabel}
-        className="mx-auto mb-2 mt-auto w-[calc(100%-3rem)] max-w-md shrink-0 rounded-full border border-white/10 bg-eos-surface-container/80 p-2 shadow-[0_20px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl safe-area-pb"
+        className="mx-auto mb-2 mt-auto w-[calc(100%-3rem)] max-w-md shrink-0 rounded-full border border-white/10 zn-glass-fill/80 p-2 shadow-[0_20px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl safe-area-pb"
       >
         <ul className="flex items-center justify-around">
           {nav.map((item) => {

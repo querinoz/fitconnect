@@ -409,7 +409,7 @@ export function CommunityFeed({
                 {menuOpen ? (
                   <div
                     role="menu"
-                    className="absolute right-0 top-10 z-20 min-w-40 overflow-hidden rounded-2xl bg-[#121826] py-1 shadow-xl ring-1 ring-white/10"
+                    className="absolute right-0 top-10 z-20 min-w-40 overflow-hidden rounded-2xl zn-glass-fill py-1 shadow-xl ring-1 ring-white/10"
                   >
                     <button
                       type="button"
@@ -479,7 +479,7 @@ export function CommunityFeed({
                   >
                     <span
                       aria-hidden
-                      className="grid size-7 place-items-center rounded-full bg-[#1A2131] text-[13px] ring-2 ring-[#0F141F]"
+                      className="grid size-7 place-items-center rounded-full zn-glass-fill text-[13px] ring-2 ring-[#0F141F]"
                     >
                       {emoji}
                     </span>

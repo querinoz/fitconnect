@@ -126,7 +126,7 @@ export function FeedTabs({ lang, value, onChange }: { lang: Lang; value: FeedTab
 
 export function FeedEmptyState({ title, body, cta, href }: { title: string; body: string; cta: string; href: string }) {
   return (
-    <div className="rounded-eos-card border border-[#1A293B] bg-[#0D1522] p-5 text-center" data-testid="feed_tab_empty">
+    <div className="rounded-eos-card border border-[#1A293B] zn-glass-fill p-5 text-center" data-testid="feed_tab_empty">
       <p className="text-base font-semibold text-white">{title}</p>
       <p className="mt-1 text-sm text-[#B5C0D0]">{body}</p>
       <Link href={href} className="mt-4 inline-flex min-h-11 items-center rounded-eos-card border border-[#26384D] px-4 text-sm font-semibold text-white">

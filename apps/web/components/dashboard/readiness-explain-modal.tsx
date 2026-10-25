@@ -41,7 +41,7 @@ export function ReadinessCardWithExplain(props: Props) {
           aria-modal="true"
           aria-label="Readiness explanation"
         >
-          <div className="max-w-md rounded-2xl border border-eos-outline bg-eos-surface-container p-6">
+          <div className="max-w-md rounded-2xl border border-eos-outline zn-glass-fill p-6">
             <h3 className="font-display text-lg font-bold text-eos-on-surface">
               Readiness Score
             </h3>

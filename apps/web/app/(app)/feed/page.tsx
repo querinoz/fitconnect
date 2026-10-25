@@ -43,7 +43,7 @@ function FeedScreen() {
         <Link
           href="/profile"
           aria-label={user?.name ?? t("zenith", "you")}
-          className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-[#1a2232] text-[12px] font-bold text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+          className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 zn-glass-fill text-[12px] font-bold text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
           data-testid="feed_avatar"
         >
           {initials(user?.name)}

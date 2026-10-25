@@ -57,7 +57,7 @@ export function Pricing() {
             role="switch"
             aria-checked={annual}
             onClick={() => setAnnual((v) => !v)}
-            className="relative h-8 w-16 rounded-full border border-eos-surface-container-high bg-eos-surface-container transition-colors"
+            className="relative h-8 w-16 rounded-full border border-eos-surface-container-high zn-glass-fill transition-colors"
           >
             <span
               className={cn(
@@ -113,7 +113,7 @@ export function Pricing() {
                   "mt-8 block w-full rounded-[18px] py-4 text-center eos-label-caps transition active:scale-95",
                   p.highlight
                     ? "bg-eos-voltline text-[#070b14] hover:shadow-[0_0_20px_rgba(200,255,0,0.4)]"
-                    : "border border-eos-iris/40 bg-eos-surface-container text-eos-on-surface hover:border-eos-iris hover:bg-eos-iris/10"
+                    : "border border-eos-iris/40 zn-glass-fill text-eos-on-surface hover:border-eos-iris hover:bg-eos-iris/10"
                 )}
               >
                 {p.highlight ? "ACTIVATE ATHLETE OS" : "DEPLOY COACH OS"}

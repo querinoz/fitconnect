@@ -81,7 +81,7 @@ export function EliteMobileCockpit({ embedded = false }: { embedded?: boolean })
         data-testid="elite-mobile-frame"
         data-frame={frame}
         className={cn(
-          "mt-6 overflow-hidden rounded-[2rem] border border-eos-voltline/25 bg-[#0b101c] shadow-[0_0_80px_rgba(200,255,0,0.08)]",
+          "mt-6 overflow-hidden rounded-[2rem] border border-eos-voltline/25 zn-glass-fill shadow-[0_0_80px_rgba(200,255,0,0.08)]",
           embedded ? "mt-0 w-full max-w-[min(100%,340px)]" : "max-w-full"
         )}
         style={

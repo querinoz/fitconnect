@@ -59,7 +59,7 @@ export function RouteLoading() {
     <div role="status" aria-live="polite" data-testid="route-loading" className="mx-auto w-full max-w-2xl space-y-3 px-4 py-6">
       <span className="sr-only">{routeBoundaryCopy(lang).loading}</span>
       {[0, 1, 2].map((i) => (
-        <div key={i} className="h-28 animate-pulse rounded-eos-card bg-[#0D1522] motion-reduce:animate-none" aria-hidden />
+        <div key={i} className="h-28 animate-pulse rounded-eos-card zn-glass-fill motion-reduce:animate-none" aria-hidden />
       ))}
     </div>
   );
