@@ -49,3 +49,18 @@ Verified with list_migrations and SQL:
 - After 044: all 13 new training_spots columns present; 19 per-sport OSM copies archived via merged_into (nothing deleted); 1490 canonical spots (1486 OSM with external_id); public view = 1490; training_spot_sports = 1509 links.
 - training_spot_likes / reviews / photos / spot_import_batches: RLS enabled + FORCED, 0 policies, no anon SELECT / authenticated INSERT. All 0 rows (no invented community data).
 - No full OSM import (6,462-spot local dataset) was run against production. No Vercel deploy.
+
+## Production OSM Portugal import (2026-10-25)
+
+Approved by Eduardo (cards t68s540, t69s549). Project `beuiammeedpovdkmhluw`. Importer `scripts/spots/import-osm.mts --region pt-all --target postgres`.
+Source: Geofabrik portugal-latest.osm.pbf (md5 853292b0...9e87 verified), OSM base 2026-10-24 21:20 Europe/Lisbon; 65,793 elements extracted.
+
+| Run | Europe/Lisbon | Result |
+|---|---|---|
+| Dry-run | 2026-10-25 ~01:21 (UTC+1) | accepted 6,475 |
+| Apply 1 | 01:22-01:41 (UTC+1) | inserted 4,975, updated 1,408, unchanged 92 |
+| Apply 2 (idempotency) | 01:41 (UTC+1) - 01:04 (UTC+0, after DST change) | inserted 0, updated 0, unchanged 6,475 |
+
+Verified (SQL): 6,401 active canonical spots; 0 duplicate (provider, external_id); 64 old 042 seed rows no longer in OSM marked MISSING_AT_SOURCE (not deleted); 36 sports in training_spot_sports; 10 import batches; 0 likes/reviews/photos.
+Per region (by last batch): lisboa 1131, porto 1196, algarve 449, centro 1708, norte-interior 667, minho-litoral 221, alentejo 434 (+92 last seen in an overlapping region), madeira 265, acores 312, 042 seed still active 18.
+Open: training_spots_public still lists MISSING_AT_SOURCE rows (6,465 vs 6,401 active).
