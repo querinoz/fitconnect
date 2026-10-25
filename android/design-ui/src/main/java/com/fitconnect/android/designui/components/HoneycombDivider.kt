@@ -45,6 +45,9 @@ fun HoneycombDivider(
             strokeWidth = stroke,
         )
 
+        // Zenith calm: a plain hairline, no hex ornament.
+        drawLine(color = tint.copy(alpha = 0.18f), start = Offset((centerX - gap).coerceAtLeast(0f), y), end = Offset((centerX + gap).coerceAtMost(size.width), y), strokeWidth = stroke)
+        if (true) return@Canvas
         val verts = HoneycombMesh.hexVertices(centerX, y, radius)
         val path = Path().apply {
             moveTo(verts[0], verts[1])

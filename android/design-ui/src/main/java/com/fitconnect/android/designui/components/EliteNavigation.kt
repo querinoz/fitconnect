@@ -284,14 +284,27 @@ fun EliteSysLabel(
     text: String,
     modifier: Modifier = Modifier,
 ) {
+    // Zenith calm (t71u/t72u): system-code labels (SYS.*, "... COMMAND", "... LANE") are not shown;
+    // remaining overlines render as a quiet label, not instrument mono.
+    if (isSystemCodeLabel(text)) return
     Text(
         text = text.uppercase(),
-        style = EliteMonoTextStyle,
-        color = com.fitconnect.android.design.EliteSurfaceColors.INSTRUMENT_MUTED.toColor(),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier,
     )
+}
+
+/** True for engineering-style chrome labels that Zenith hides. */
+fun isSystemCodeLabel(text: String): Boolean {
+    val t = text.trim().uppercase()
+    if (t.isEmpty()) return true
+    return t.startsWith("SYS.") || t.contains(" SYS.") || t.contains("SYS_") ||
+        t.endsWith(" COMMAND") || t == "COMMAND" || t.contains("COMMAND ") ||
+        t.endsWith(" LANE") || t.contains("MODULE") || t.contains("PROTOCOL") ||
+        t.startsWith("ELITE OS") || t.endsWith(" OS") || t.contains("TELEMETRY.") || t.contains("::")
 }
 
 @Composable
@@ -340,7 +353,7 @@ fun EliteOnboardingProgress(
 ) {
     val clamped = step.coerceIn(0, (total - 1).coerceAtLeast(0))
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
-        EliteSysLabel("SYS.INIT · STEP ${clamped + 1}/$total")
+        Text("${clamped + 1}/$total", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs),

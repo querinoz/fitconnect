@@ -86,7 +86,7 @@
     <string name="widget_device_description">Estado del dispositivo y la sincronización</string>
     <string name="a11y_sign_in_to_fitconnect">Iniciar sesión en FitConnect</string>
     <string name="onb_title">Configuración de atleta</string>
-    <string name="onb_step_format">Inicialización del sistema · %1$s</string>
+    <string name="onb_step_format">%1$s</string>
     <string name="onb_step_welcome">Bienvenida</string>
     <string name="onb_step_sport">Deporte</string>
     <string name="onb_step_goals">Objetivos</string>
@@ -137,7 +137,7 @@
     <string name="onb_coach_step_stripe">Stripe Connect</string>
     <string name="onb_coach_step_review">Revisión</string>
     <string name="onb_coach_title">Configuración de coach</string>
-    <string name="onb_coach_subtitle">Iniciar centro de mando · %1$s</string>
+    <string name="onb_coach_subtitle">%1$s</string>
     <string name="onb_coach_profile_title">Perfil de coach</string>
     <string name="onb_coach_display_name">Nombre visible</string>
     <string name="onb_coach_continue">Continuar</string>

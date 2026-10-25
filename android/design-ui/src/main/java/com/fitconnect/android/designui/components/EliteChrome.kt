@@ -265,7 +265,9 @@ fun EliteLoading(
             contentDescription = "FitConnect",
         )
         EosFitConnectWordmark(fontSize = 16.sp)
-        EliteSysLabel(label)
+        if (!isSystemCodeLabel(label)) {
+            Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

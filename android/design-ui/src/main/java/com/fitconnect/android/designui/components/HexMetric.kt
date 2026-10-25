@@ -154,13 +154,9 @@ fun HexBadge(
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val radius = min(this.size.width, this.size.height) * 0.42f
-            val path = hexPath(this.size.width / 2f, this.size.height / 2f, radius)
-            drawPath(path = path, color = palette.fill)
-            drawPath(
-                path = path,
-                color = palette.stroke,
-                style = Stroke(width = 1.5.dp.toPx()),
-            )
+            // Zenith calm: round badge instead of the hex ornament.
+            drawCircle(color = palette.fill, radius = radius)
+            drawCircle(color = palette.stroke, radius = radius, style = Stroke(width = 1.dp.toPx()))
         }
         Text(
             text = text.uppercase(),
@@ -176,9 +172,9 @@ fun HexStatus(
     modifier: Modifier = Modifier,
 ) {
     Text(
-        text = text.uppercase(),
-        style = EliteMonoTextStyle,
-        color = EliteSurfaceColors.VOLTLINE.toColor(),
+        text = text,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.primary,
         modifier = modifier.testTag("hex_status"),
     )
 }
