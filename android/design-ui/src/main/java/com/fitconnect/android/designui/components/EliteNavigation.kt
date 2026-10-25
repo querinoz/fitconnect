@@ -1,5 +1,7 @@
 package com.fitconnect.android.designui.components
 
+import com.fitconnect.android.designui.zenith.zenithGlass
+
 import com.fitconnect.android.designui.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
@@ -113,14 +115,10 @@ fun EliteNavRail(
         modifier = modifier
             .statusBarsPadding()
             .navigationBarsPadding()
-            .widthIn(
-                min = if (expanded) {
-                    196.dp
-                } else {
-                    Accessibility.MIN_TOUCH_TARGET_DP.dp + EliteSpace.Lg * 2
-                },
-            )
+            .width(if (expanded) 212.dp else Accessibility.MIN_TOUCH_TARGET_DP.dp + EliteSpace.Lg * 2 + 16.dp)
             .fillMaxHeight()
+            .padding(8.dp)
+            .zenithGlass(shape = RoundedCornerShape(26.dp))
             .padding(horizontal = EliteSpace.Sm, vertical = EliteSpace.Md),
         verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm),
         horizontalAlignment = if (expanded) Alignment.Start else Alignment.CenterHorizontally,

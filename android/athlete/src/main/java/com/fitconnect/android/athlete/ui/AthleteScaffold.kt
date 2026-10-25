@@ -1,5 +1,9 @@
 package com.fitconnect.android.athlete.ui
 
+import androidx.compose.material.icons.outlined.ShowChart
+
+import androidx.compose.material.icons.outlined.FitnessCenter
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -280,34 +284,53 @@ fun AthleteOsApp(
     val trainFabLabel = stringResource(R.string.athlete_nav_train_fab)
     val trainA11y = stringResource(R.string.athlete_nav_train_a11y)
     val notificationsA11y = stringResource(R.string.athlete_a11y_notifications)
-    val navItems = AthleteDest.bottomTabs.map { dest ->
-        val selected = current?.startsWith(dest.route) == true ||
-            (dest == AthleteDest.PROFILE && current == AthleteDest.SETTINGS.route) ||
-            (dest == AthleteDest.DASHBOARD && current == AthleteDest.HOME.route) ||
-            (dest == AthleteDest.MAP && current == AthleteDest.DISCOVER.route) ||
-            (dest == AthleteDest.FEED && current == AthleteDest.COMMUNITY.route)
-        EliteNavItem(
-            label = tabLabels.getValue(dest),
-            icon = when (dest) {
-                AthleteDest.FEED -> if (selected) Icons.Filled.DynamicFeed else Icons.Outlined.DynamicFeed
-                AthleteDest.MAP -> if (selected) Icons.Filled.Map else Icons.Outlined.Map
-                AthleteDest.DASHBOARD -> if (selected) Icons.Filled.Dashboard else Icons.Outlined.Dashboard
-                AthleteDest.PROFILE -> if (selected) Icons.Filled.Person else Icons.Outlined.Person
-                else -> Icons.Outlined.DynamicFeed
-            },
-            selected = selected,
-            onClick = {
-                navController.navigate(dest.route) {
-                    popUpTo(navController.graph.findStartDestination().id) {
-                        saveState = true
-                    }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-            },
-            testTag = "athlete_tab_${dest.name.lowercase()}",
-        )
+    // Rail (tablet / landscape) mirrors the Zenith bar (t72u): Feed, Mapa, TRAIN, Ascend, Perfil.
+    val railTrainLabel = stringResource(R.string.zenith_bar_train)
+    val railMapLabel = stringResource(R.string.zenith_bar_map)
+    fun railNav(route: String) {
+        navController.navigate(route) {
+            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
     }
+    val navItems = listOf(
+        EliteNavItem(
+            label = tabLabels.getValue(AthleteDest.FEED),
+            icon = Icons.Outlined.DynamicFeed,
+            selected = current == AthleteDest.FEED.route || current == AthleteDest.COMMUNITY.route,
+            onClick = { railNav(AthleteDest.FEED.route) },
+            testTag = "athlete_tab_feed",
+        ),
+        EliteNavItem(
+            label = railMapLabel,
+            icon = Icons.Outlined.Map,
+            selected = current == AthleteDest.MAP.route || current == AthleteDest.DISCOVER.route,
+            onClick = { railNav(AthleteDest.MAP.route) },
+            testTag = "athlete_tab_map",
+        ),
+        EliteNavItem(
+            label = railTrainLabel,
+            icon = Icons.Outlined.FitnessCenter,
+            selected = current == AthleteDest.ACTIVITY.route,
+            onClick = { navController.navigate(AthleteDest.ACTIVITY.route) { launchSingleTop = true } },
+            testTag = "athlete_tab_train",
+        ),
+        EliteNavItem(
+            label = tabLabels.getValue(AthleteDest.DASHBOARD),
+            icon = Icons.Outlined.ShowChart,
+            selected = current == AthleteDest.DASHBOARD.route || current == AthleteDest.ASCEND.route || current == AthleteDest.HOME.route,
+            onClick = { railNav(AthleteDest.DASHBOARD.route) },
+            testTag = "athlete_tab_ascend",
+        ),
+        EliteNavItem(
+            label = tabLabels.getValue(AthleteDest.PROFILE),
+            icon = Icons.Outlined.Person,
+            selected = current == AthleteDest.PROFILE.route || current == AthleteDest.SETTINGS.route,
+            onClick = { railNav(AthleteDest.PROFILE.route) },
+            testTag = "athlete_tab_profile",
+        ),
+    )
 
     val backdrop = rememberZenithBackdrop()
     var maisOpen by AthleteFullMenu.open
