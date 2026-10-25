@@ -562,7 +562,7 @@ internal fun ZenithFeedBody(
         item(key = "tabs") { FeedTabsRow(tab) { tab = it } }
         if (!loading && cards.isEmpty()) {
             item(key = "empty") {
-                FeedEmptyState(tab)
+                FeedEmptyState(tab, onOpenPeople)
             }
         }
         cards.forEachIndexed { index, card ->

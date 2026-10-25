@@ -125,7 +125,7 @@ fun ProgramsScreen() {
                 }
             }
             if (catalog.isNotEmpty()) {
-                item { EliteSysLabel("TRAINING LIBRARY · CATALOG") }
+                item { EliteSysLabel(stringResource(R.string.ath_prog_catalog)) }
                 items(catalog, key = { "cat_${it.id}" }) { prog ->
                     EliteCard(modifier = Modifier.testTag("program_catalog_${prog.id}")) {
                         Text(prog.title, style = MaterialTheme.typography.titleLarge)
@@ -134,7 +134,7 @@ fun ProgramsScreen() {
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         EliteButton(
-                            label = "Enroll",
+                            label = stringResource(R.string.ath_prog_enroll),
                             onClick = {
                                 scope.launch {
                                     when (val enroll = container.athleteRepository.enrollProgram(prog.id)) {
@@ -150,13 +150,13 @@ fun ProgramsScreen() {
                     }
                 }
             }
-            item { EliteSysLabel("MY ENROLLMENTS") }
+            item { EliteSysLabel(stringResource(R.string.ath_prog_mine)) }
             if (programs.isEmpty()) {
                 item {
                     EliteEmptyState(
                         title = stringResource(R.string.ath_prog_empty),
-                        body = "Enroll from the catalog to track weekly progress and your next workout.",
-                        actionLabel = "Refresh",
+                        body = stringResource(R.string.ath_prog_empty_body),
+                        actionLabel = stringResource(R.string.ath_tel_refresh),
                         onAction = ::reload,
                     )
                 }
@@ -169,11 +169,11 @@ fun ProgramsScreen() {
                 ) {
                     Text(program.title, style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "Week ${program.currentWeek} / ${program.totalWeeks}",
+                        stringResource(R.string.ath_prog_week, program.currentWeek, program.totalWeeks),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     EliteProgress(progress = program.progressPercent / 100f)
-                    Text("Next: ${program.nextWorkoutTitle}", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.ath_prog_next, program.nextWorkoutTitle), style = MaterialTheme.typography.bodyLarge)
                     if (expanded) {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
                             Text(stringResource(R.string.ath_prog_detail), style = MaterialTheme.typography.titleMedium)
@@ -181,13 +181,13 @@ fun ProgramsScreen() {
                                 "Progress ${program.progressPercent}% · complete when week ${program.totalWeeks} finishes.",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
-                            Text("Milestones", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.ath_prog_milestones), style = MaterialTheme.typography.titleMedium)
                             program.milestones.forEach {
                                 Text("· $it", style = MaterialTheme.typography.bodyMedium)
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Xs)) {
                                 EliteButton(
-                                    label = "Sync",
+                                    label = stringResource(R.string.ath_tel_sync_short),
                                     onClick = {
                                         scope.launch {
                                             when (val enroll = container.athleteRepository.enrollProgram(program.id)) {
@@ -201,7 +201,7 @@ fun ProgramsScreen() {
                                     },
                                 )
                                 EliteButton(
-                                    label = "Collapse",
+                                    label = stringResource(R.string.ath_prog_collapse),
                                     variant = EliteButtonVariant.Ghost,
                                     onClick = { expandedId = null },
                                 )

@@ -94,24 +94,17 @@ fun TelemetryScreen() {
     )
 
     AthleteScreenScaffold(
-        title = "Telemetry",
+        title = stringResource(R.string.ath_tel_title),
         subtitle = stringResource(R.string.ath_tel_sub),
         testTag = "athlete_telemetry",
         showTitle = true,
     ) {
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                HexBadge(text = freshness.name)
-                HexStatus(text = "STREAM · ${freshness.name}")
-            }
-            HoneycombDivider()
-        }
         if (freshness == TelemetryUiLabel.UNAVAILABLE || freshness == TelemetryUiLabel.OFFLINE) {
             item {
                 com.fitconnect.android.designui.components.EliteEmptyState(
                     title = stringResource(R.string.ath_tel_empty),
-                    body = "Connect a device or sync DEMO fixtures to populate HR, HRV, and sleep.",
-                    actionLabel = "Refresh",
+                    body = stringResource(R.string.ath_tel_empty_body),
+                    actionLabel = stringResource(R.string.ath_tel_refresh),
                     onAction = { scope.launch { reload() } },
                 )
             }
@@ -134,52 +127,23 @@ fun TelemetryScreen() {
                     )
                 }
             }
-            item {
-                Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
-                    HexMetric(value = "${o.sampleCount}", label = "Samples")
-                    o.latestHeartRate?.let { HexMetric(value = "${it.value.toInt()}", label = "HR") }
-                    HexProgress(
-                        progress = (o.coveredMetrics.size * 12).coerceIn(0, 100),
-                        label = "COV",
-                    )
-                }
-            }
-            item {
-                val hr = o.latestHeartRate?.value
-                val lthr = HeartRateZones.DEFAULT_LTHR_BPM
-                val zone = hr?.let { EliteCoreBridge.heartRateZone(it, lthr) } ?: 0
-                EliteCard {
-                    Text(
-                        "LTHR zones · elite-core (${EliteCoreBridge.backend})",
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        if (zone > 0 && hr != null) {
-                            "HR ${hr.toInt()} bpm → Zone $zone / 5 · LTHR ${lthr.toInt()}"
-                        } else {
-                            "No HR sample for zone probe · engine wired via UniFFI-compatible bridge"
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
             o.latestSleep?.let { sleep ->
                 item {
                     EliteMetricCard(
-                        label = "Sleep",
+                        label = stringResource(R.string.ath_tel_sleep),
                         value = "${(sleep.value / 60).toInt()}h ${(sleep.value % 60).toInt()}m",
                     )
                 }
             }
             o.latestWeight?.let { weight ->
                 item {
-                    EliteMetricCard(label = "Weight", value = "${weight.value} ${weight.unit.symbol}")
+                    EliteMetricCard(label = stringResource(R.string.ath_tel_weight), value = "${weight.value} ${weight.unit.symbol}")
                 }
             }
         }
         hrvTrend?.takeIf { it.points.isNotEmpty() }?.let { series ->
             item {
-                Text("HRV · 14 days", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.ath_tel_hrv14), style = MaterialTheme.typography.titleMedium)
                 EliteChart(
                     model = EliteChartModel(
                         kind = EliteChartKind.HRV,
@@ -191,7 +155,7 @@ fun TelemetryScreen() {
         }
         sleepTrend?.takeIf { it.points.isNotEmpty() }?.let { series ->
             item {
-                Text("Sleep · 14 days", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.ath_tel_sleep14), style = MaterialTheme.typography.titleMedium)
                 EliteChart(
                     model = EliteChartModel(
                         kind = EliteChartKind.SLEEP,
@@ -244,7 +208,7 @@ fun TelemetryScreen() {
                 )
                 if (connected) {
                     EliteButton(
-                        label = "Disconnect",
+                        label = stringResource(R.string.ath_tel_disconnect),
                         variant = EliteButtonVariant.Ghost,
                         onClick = {
                             scope.launch {
@@ -275,20 +239,8 @@ private fun WatchLinkCard(container: AthleteContainer) {
         pending = container.telemetry.wearSessionLink.pendingCount()
     }
     EliteCard {
-        Text("FITCONNECT WATCH", style = MaterialTheme.typography.titleMedium)
-        Text("${companion.name} · $transport", style = MaterialTheme.typography.bodyMedium)
-        Text(stringResource(R.string.ath_tel_watch_status), style = MaterialTheme.typography.bodySmall)
-        Text("Health Connect SDK ${hc.name}", style = MaterialTheme.typography.bodySmall)
-        Text(
-            "Xiaomi HyperOS ${xiaomi.status.name} — not Wear OS.",
-            style = MaterialTheme.typography.bodySmall,
-        )
-        val last = envelope?.let { "Last packet seq ${it.sequenceNumber} · ${it.source.name}" } ?: "Last sync: none"
-        Text("$last · pending $pending", style = MaterialTheme.typography.bodySmall)
-        Text(
-            "Paired means a reachable FitConnect Wear capability, not a Bluetooth-only watch.",
-            style = MaterialTheme.typography.bodySmall,
-        )
+        Text(stringResource(R.string.ath_tel_watch_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.ath_tel_watch_status), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         EliteButton(
             label = stringResource(R.string.ath_tel_pair),
             onClick = {
@@ -322,9 +274,6 @@ private fun WatchLinkCard(container: AthleteContainer) {
                 })
             },
         )
-        if (xiaomi.status == WearablePlatformStatus.BLOCKED_EXTERNAL_DEPENDENCY) {
-            EliteBadge(text = "XIAOMI BLOCKED")
-        }
     }
 }
 

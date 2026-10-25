@@ -44,13 +44,13 @@ import com.fitconnect.android.sports.nutrition.NutritionTargetsView
 import java.time.LocalDate
 import kotlinx.coroutines.launch
 
-private enum class NutritionSubsurface(val label: String) {
-    TODAY("Today"),
-    TARGETS("Targets"),
-    MEALS("Meals"),
-    FOODS("Foods"),
-    RECIPES("Recipes"),
-    GROCERY("Grocery"),
+private enum class NutritionSubsurface(val labelRes: Int) {
+    TODAY(R.string.ath_nut_tab_today),
+    TARGETS(R.string.ath_nut_tab_targets),
+    MEALS(R.string.ath_nut_tab_meals),
+    FOODS(R.string.ath_nut_tab_foods),
+    RECIPES(R.string.ath_nut_tab_recipes),
+    GROCERY(R.string.ath_nut_tab_grocery),
 }
 
 /**
@@ -125,15 +125,15 @@ fun NutritionScreen(
     }
 
     AthleteScreenScaffold(
-        title = "Nutrition",
-        subtitle = "ESTIMATE targets · confirm-to-log · sport ${SportWireIds.toWire(resolvedSport)}",
+        title = stringResource(R.string.ath_nut_title),
+        subtitle = stringResource(R.string.ath_nut_subtitle),
         testTag = "athlete_nutrition",
     ) {
         item {
             EliteFlowRow {
                 NutritionSubsurface.entries.forEach { tab ->
                     EliteChip(
-                        label = tab.label,
+                        label = stringResource(tab.labelRes),
                         selected = surface == tab,
                         onClick = { surface = tab },
                     )
@@ -146,7 +146,7 @@ fun NutritionScreen(
                 item {
                     EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("nutrition_today")) {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                            EliteSysLabel("TODAY")
+                            EliteSysLabel(stringResource(R.string.ath_nut_tab_today))
                             val t = targets
                             if (t != null && targetsState == "AVAILABLE") {
                                 Text(
@@ -158,13 +158,13 @@ fun NutritionScreen(
                                 )
                             } else {
                                 Text(
-                                    "No fabricated day summary — connect API or set profile.",
+                                    stringResource(R.string.ath_nut_no_summary),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             if (logs.isEmpty()) {
                                 Text(
-                                    "Diary empty for now.",
+                                    stringResource(R.string.ath_nut_diary_empty),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             } else {
@@ -183,11 +183,11 @@ fun NutritionScreen(
                 item {
                     EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("nutrition_targets")) {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                            EliteSysLabel("TARGETS")
+                            EliteSysLabel(stringResource(R.string.ath_nut_tab_targets))
                             when (targetsState) {
                                 "LOADING" -> Text(stringResource(R.string.ath_nut_loading))
                                 "UNAVAILABLE" -> Text(
-                                    "Targets unavailable — no fabricated calories.",
+                                    stringResource(R.string.ath_nut_targets_unavail),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 else -> {
@@ -231,11 +231,11 @@ fun NutritionScreen(
                 item {
                     EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("nutrition_meal_plan")) {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                            EliteSysLabel("MEALS")
+                            EliteSysLabel(stringResource(R.string.ath_nut_tab_meals))
                             val plan = mealPlan
                             if (plan == null) {
                                 Text(
-                                    "Meal plan unavailable offline. No invented meals.",
+                                    stringResource(R.string.ath_nut_meals_unavail),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             } else {
@@ -255,7 +255,7 @@ fun NutritionScreen(
                 item {
                     EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("nutrition_food_search")) {
                         Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                            EliteSysLabel("FOODS")
+                            EliteSysLabel(stringResource(R.string.ath_nut_tab_foods))
                             OutlinedTextField(
                                 value = query,
                                 onValueChange = { query = it },
@@ -335,7 +335,7 @@ fun NutritionScreen(
                     item {
                         EosPremiumCard(modifier = Modifier.fillMaxWidth().testTag("nutrition_confirm_log")) {
                             Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                                EliteSysLabel("CONFIRM BEFORE LOG")
+                                EliteSysLabel(stringResource(R.string.ath_nut_confirm_hdr))
                                 Text(food.name, style = MaterialTheme.typography.titleMedium)
                                 OutlinedTextField(
                                     value = grams.toInt().toString(),

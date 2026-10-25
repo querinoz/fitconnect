@@ -211,32 +211,20 @@ fun DiscoverScreen() {
                     Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Md)) {
                         EliteZenithHeader(
                             sysLabel = stringResource(R.string.ath_disc_sys),
-                            title = "Analysis + discover",
+                            title = stringResource(R.string.ath_disc_title),
                             subtitle = if (isLocalDemo) {
-                                "Telemetry samples and marketplace cards stay clearly labeled in local demo mode."
+                                stringResource(R.string.ath_disc_sub_demo)
                             } else {
-                                "Live telemetry, coach marketplace, and booking actions from one command surface."
-                            },
-                            badge = {
-                                HexBadge(
-                                    text = filtered.size.coerceAtMost(99).toString().padStart(2, '0'),
-                                    tone = HexBadgeTone.Telemetry,
-                                )
+                                stringResource(R.string.ath_disc_sub)
                             },
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                            HexStatus(if (verifiedOnly) "verified only" else "all coaches")
-                            HexStatus(
-                                "${DiscoverMapUiLogic.placeMarkerCount(markers)} map markers",
-                            )
-                        }
                     }
                 }
             }
             item {
                 EliteSectionHeader(
                     title = stringResource(R.string.ath_disc_signals),
-                    overline = if (isLocalDemo) AthleteDemoCatalog.MODE_LABEL else "LIVE TELEMETRY",
+                    overline = null,
                 )
             }
             when {
@@ -254,9 +242,9 @@ fun DiscoverScreen() {
                         EliteCard(modifier = Modifier.testTag("analysis_charts_empty")) {
                             Text(
                                 if (isLocalDemo) {
-                                    "No demo analysis samples."
+                                    stringResource(R.string.ath_disc_empty_demo)
                                 } else {
-                                    "No measured load / HRV / zone samples yet. Sync Health Connect or complete a workout."
+                                    stringResource(R.string.ath_disc_empty)
                                 },
                                 style = MaterialTheme.typography.bodyMedium,
                             )
@@ -272,7 +260,7 @@ fun DiscoverScreen() {
                                     .testTag("analysis_weekly_load_chart"),
                             ) {
                                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                                    EliteSysLabel("WEEKLY LOAD")
+                                    EliteSysLabel(stringResource(R.string.ath_disc_weekly))
                                     EliteWeeklyLoadChart(
                                         bars = analysis.weeklyLoad.mapIndexed { index, load ->
                                             EliteWeeklyLoadBar(
@@ -294,7 +282,7 @@ fun DiscoverScreen() {
                                     .testTag("analysis_hrv_trend_chart"),
                             ) {
                                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                                    EliteSysLabel("HRV TREND · 7D")
+                                    EliteSysLabel(stringResource(R.string.ath_disc_hrv7))
                                     EliteHrvTrendChart(
                                         points = analysis.hrvTrendMs.mapIndexed { index, point ->
                                             EliteChartPoint(index.toFloat(), point.value)
@@ -313,7 +301,7 @@ fun DiscoverScreen() {
                                     .testTag("analysis_zone_ring_chart"),
                             ) {
                                 Column(verticalArrangement = Arrangement.spacedBy(EliteSpace.Sm)) {
-                                    EliteSysLabel("TRAINING ZONES")
+                                    EliteSysLabel(stringResource(R.string.ath_disc_zones))
                                     EliteZoneRingChart(
                                         segments = analysis.zoneMinutes.mapIndexed { index, minutes ->
                                             EliteZoneSegment(
@@ -329,7 +317,7 @@ fun DiscoverScreen() {
                 }
             }
             item {
-                EliteSectionHeader(title = stringResource(R.string.ath_disc_market), overline = "DISCOVER")
+                EliteSectionHeader(title = stringResource(R.string.ath_disc_market), overline = null)
             }
             item {
                 val route = container.geo.routes.all().firstOrNull()

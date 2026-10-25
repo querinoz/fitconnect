@@ -109,13 +109,21 @@ internal fun FeedTabsRow(selected: FeedTab, onSelect: (FeedTab) -> Unit) {
 }
 
 @Composable
-internal fun FeedEmptyState(tab: FeedTab) {
+internal fun FeedEmptyState(tab: FeedTab, onOpenPeople: () -> Unit = {}) {
     val text = when (tab) {
         FeedTab.FOLLOWING -> stringResource(R.string.athlete_feed_empty_following)
         FeedTab.FOR_YOU -> stringResource(R.string.athlete_feed_empty_for_you)
         FeedTab.EXPLORE -> stringResource(R.string.athlete_community_empty_remote)
     }
-    Text(text, style = ZenithType.Body, color = ZenithSpec.Muted, modifier = Modifier.padding(horizontal = ZenithSpec.Gutter, vertical = 12.dp).testTag("feed_empty"))
+    Column(Modifier.padding(horizontal = ZenithSpec.Gutter, vertical = 16.dp).testTag("feed_empty")) {
+        Text(stringResource(R.string.athlete_feed_empty_title), style = ZenithType.Body)
+        Spacer(Modifier.height(4.dp))
+        Text(text, style = ZenithType.Body, color = ZenithSpec.Muted)
+        Spacer(Modifier.height(12.dp))
+        androidx.compose.material3.OutlinedButton(onClick = onOpenPeople, modifier = Modifier.testTag("feed_empty_find_people")) {
+            Text(stringResource(R.string.athlete_feed_empty_find_people))
+        }
+    }
 }
 
 /** Create-post button; sits above the bottom bar (the scaffold already reserves the bar height). */
