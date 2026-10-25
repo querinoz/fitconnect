@@ -536,3 +536,9 @@ Known: web /notifications stayed on "A carregar notificações…" during captur
 - Android Telemetry, Nutrition, Discover and Programs are localized (pt/en/es) and calmed. The Explorar empty state has a title, body and a "Encontrar pessoas" CTA.
 - Captures: sbs-android-glass-feed-profile-t76u.png and sbs-web-glass-feed-profile-t76u.png (PII masked).
 - Open: the coach screens (Athletes, Bookings, Calendar, Revenue, Inbox) get the glass tokens through the shared components but were not individually recaptured. The Figma file is a token scaffold only, with no per-screen layouts.
+
+### Premium pass, batch 2 (t75u, t76u)
+- Web: 11 files had their hard-coded dark solid fills (#0B111C, #0D1522, #090F19, #121826 and similar, plus bg-eos-surface-container) replaced with the `.zn-glass-fill` utility (glass, blur and soft depth). The branded Strava share card and the map components were left alone (export art, and the map agent's area). Vitest: 1222 passed.
+- Android: the athlete and coach screens use EliteCard, GlassCard or ZenithCard, which now all draw glass with neumorphic depth. The scan found no remaining solid card fills in athlete/coach.
+- Captures: sbs-android-glass-athlete-all-t76u.png (storyboard + Ascend, Map, Discover, Nutrition, Programs, Settings, Telemetry) and sbs-web-glass-all-t76u.png (storyboard + Ascend, /coach, Help, Map, Nutrition, Programs, Settings, Train).
+- Blocked: Android coach screens can't be captured because the QA session has no coach plan ("Coach não ativado") and turning it on would be a paid write. On web, /coach shows "Página não encontrada" for this account.
