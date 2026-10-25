@@ -64,3 +64,8 @@ Source: Geofabrik portugal-latest.osm.pbf (md5 853292b0...9e87 verified), OSM ba
 Verified (SQL): 6,401 active canonical spots; 0 duplicate (provider, external_id); 64 old 042 seed rows no longer in OSM marked MISSING_AT_SOURCE (not deleted); 36 sports in training_spot_sports; 10 import batches; 0 likes/reviews/photos.
 Per region (by last batch): lisboa 1131, porto 1196, algarve 449, centro 1708, norte-interior 667, minho-litoral 221, alentejo 434 (+92 last seen in an overlapping region), madeira 265, acores 312, 042 seed still active 18.
 Open: training_spots_public still lists MISSING_AT_SOURCE rows (6,465 vs 6,401 active).
+
+## Migration 045 applied: hide MISSING_AT_SOURCE spots (2026-10-25)
+
+Approved by Eduardo (card t69s559, "Esconder do mapa público"). Applied to `beuiammeedpovdkmhluw` at 2026-10-25 10:31:21 Europe/Lisbon (UTC+0), version 20261025103121.
+training_spots_public now also requires `source_status IS DISTINCT FROM 'MISSING_AT_SOURCE'`. Public rows 6,465 -> 6,401; 0 missing rows public; the 64 rows are kept in training_spots (not deleted). security_invoker and anon SELECT unchanged. Rollback: supabase/rollbacks/045_spots_public_hide_missing_at_source.down.sql.

@@ -671,7 +671,7 @@
     "verifiedState": {
       "active": 6401,
       "missingAtSource": 64,
-      "publicViewRows": 6465,
+      "publicViewRows": 6401,
       "duplicateExternalIds": 0,
       "sports": 36,
       "batches": 10,
@@ -679,6 +679,6 @@
       "reviews": 0,
       "photos": 0
     },
-    "openDecision": "training_spots_public still lists the 64 MISSING_AT_SOURCE rows; awaiting Eduardo."
+    "openDecision": "Resolved: migration 045 (2026-10-25 10:31 Europe/Lisbon) hides the 64 MISSING_AT_SOURCE rows from the public view (card t69s559)."
   }
 }
