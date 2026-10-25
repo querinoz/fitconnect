@@ -155,7 +155,7 @@ describe("Persona AI (Leo / Maya) — no fabricated health data", () => {
 
     expect(res.grounded).toBe(false);
     expect(res.message).not.toMatch(/Xiaomi|Polar|Watch 2|84%/);
-    expect(res.message).toContain("NOT_CONNECTED");
+    expect(res.message).toContain("Ainda não há dispositivos ligados");
   });
 
   it("stores an explicit preference without inventing sports", async () => {
@@ -250,7 +250,7 @@ describe("Persona AI (Leo / Maya) — no fabricated health data", () => {
     });
 
     expect(res.grounded).toBe(false);
-    expect(res.message).toContain("NOT_CONNECTED");
+    expect(res.message).toContain("não invento valores");
     expect(res.message.toLowerCase()).not.toContain("estou conectado");
   });
 });

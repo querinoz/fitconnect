@@ -104,6 +104,9 @@ export function OAuthRow({
   const { lang } = useLanguage();
   const [pending, setPending] = useState<Provider["id"] | null>(null);
   const [oauthError, setOauthError] = useState<string | null>(null);
+  // Firebase backend: only Google is enabled in the project and wired in code (LinkedIn, Microsoft and Apple
+  // return OPERATION_NOT_ALLOWED), so those buttons are not shown. Demo backend keeps the full simulated row.
+  const visible = authBackend() === "firebase" ? providers.filter((p) => p.id === "google") : providers;
 
   async function handleClick(provider: Provider) {
     setPending(provider.id);
@@ -155,8 +158,8 @@ export function OAuthRow({
       <LabelCaps className="block text-center text-eos-on-surface-subtle">
         {t("auth", "continueWith")}
       </LabelCaps>
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {providers.map((p) => (
+      <div className={cn("grid gap-2.5", visible.length === 1 ? "grid-cols-1" : "grid-cols-2 sm:grid-cols-4")}>
+        {visible.map((p) => (
           <button
             key={p.id}
             type="button"

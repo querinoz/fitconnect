@@ -25,10 +25,10 @@ Scope: bring the app to the Zenith design (spec section 6), web and Android, ath
 - Ajuda "Reportar um problema": no reporting backend.
 
 ## Open notes
-- Android Persona (22): built; the live reply path is not exercised (demo account only, local API off).
-- The Persona "ONLINE" badge is not verified against a live status.
-- Web sign-in provider buttons sit above the form; whether each provider is configured is unverified.
-- The e2e helper signUpAthlete was updated for the 3-step wizard but not run.
+- Android Persona (22): built. A real-account reply on Android is blocked: the debug build has no google-services.json, so every sign-in is LOCAL_DEMO. The real reply was verified on web (200, online, grounded=false, rule-based fallback, now pt-PT).
+- The Persona "ONLINE" badge is navigator.onLine (network), not a service health check.
+- Web providers: Google CONFIGURED; LinkedIn, Microsoft and Apple MISSING (hidden on the Firebase backend).
+- The e2e helper signUpAthlete was not run: locally it would create a real account in the live Firebase project.
 - Remaining EN: proper nouns, demo seed titles, debug card and 3 templated lines (see matrix).
 - Empty-state audit was a literal scan plus the screens touched, not a full screen-by-screen pass.
 

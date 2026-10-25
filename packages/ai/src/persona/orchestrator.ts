@@ -264,7 +264,7 @@ export class PersonaOrchestrator {
         mode
       });
       if (!auth.authorized) {
-        generatedText = "Dispositivos NOT_CONNECTED. Bluetooth não está concedido e não há relógio ligado.";
+        generatedText = "Ainda não há dispositivos ligados: o Bluetooth não está autorizado e não há relógio associado.";
         toolResults.push({ tool: "devices.getConnectedDevices", result: null, status: "DENIED" });
       } else {
         const devTool = this.tools.get("devices.getConnectedDevices")!;
@@ -278,12 +278,12 @@ export class PersonaOrchestrator {
             .map((device) => `${device.manufacturer} ${device.model}`)
             .join(", ")}.`;
         } else {
-          generatedText = "Dispositivos NOT_CONNECTED. Nenhum sensor ou relógio foi reportado.";
+          generatedText = "Ainda não há dispositivos ligados: nenhum sensor ou relógio foi reportado.";
         }
       }
     } else {
-      const greeting = persona === "leo" ? "Fala, atleta! Sou o Leo." : "Oi, atleta! Sou a Maya.";
-      generatedText = `${greeting} Sensores, saúde, Spots, clima e transportes estão NOT_CONNECTED até uma fonte real responder. Em que posso ajudar?`;
+      const greeting = persona === "leo" ? "Olá! Sou o Leo." : "Olá! Sou a Maya.";
+      generatedText = `${greeting} Ainda não tenho sensores, dados de saúde, Spots, clima nem transportes ligados, por isso não invento valores. Em que posso ajudar?`;
     }
 
     return {

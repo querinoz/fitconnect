@@ -87,3 +87,19 @@ Known: web /notifications stayed on "A carregar notificações…" during captur
 - Wear round (fitconnect_wear_round AVD): still open before this pass. The full-width "MAIS" button on the readiness page was clipped by the round bezel. It is now 75% width. Captures: wear-round-v1 (before), wear-round-v2 and v2-bottom (after), sbs-wear-round-before-after.
 - Empty-state audit (scan): the screens touched show honest empty/unavailable copy (Sem dados, INDISPONÍVEL, Ainda sem programas, Sem sinais vitais em direto). No new fake values were found in the scanned literals.
 - Checks: full web vitest measured this turn: 292 files passed, 2 skipped; 1222 tests passed, 11 skipped, 0 failed. Android athlete and app unit tests, wear unit tests, assembleDebug and install pass.
+
+## Zenith pass 2026-10-25 (cont. 2): real-account Persona, web sign-in providers
+
+- Persona, Android with a real account: blocked. The debug build has no `android/app/google-services.json` (gitignored; the build notes it only matches the release applicationId), so FIREBASE_CONFIGURED=false and the app uses LocalAuthRepository. Signing in with the QA admin on the emulator gives a LOCAL_DEMO session with no Firebase token, so Persona correctly shows the requires-account state. A temporary host proxy :3002→:3001 was used for the API and then stopped.
+- Persona, real reply verified on web instead (QA admin, real Firebase session): POST /api/persona/chat returned 200, mode "online", grounded=false. The reply is the rule-based orchestrator fallback (packages/ai), not an LLM. It used pt-BR ("Fala, atleta!") and engineering text (NOT_CONNECTED); now pt-PT, e.g. "Olá! Sou o Leo. Ainda não tenho sensores, dados de saúde, Spots, clima nem transportes ligados, por isso não invento valores." Device replies too. Tests updated (tests/persona/persona-orchestrator.test.ts). Captures: web-mobile-persona-real-v1 (before), v2 (after) + sbs.
+- ONLINE badge: it reflects `navigator.onLine` (device network), not a live Persona service health check. Accurate for connectivity, but it is not a service status.
+- Web sign-in providers, checked against the Firebase project with createAuthUri (public web key, in-process only):
+  - Google: CONFIGURED (provider enabled; code path signInWithGoogle).
+  - LinkedIn: MISSING (OPERATION_NOT_ALLOWED; no code path).
+  - Microsoft: MISSING (OPERATION_NOT_ALLOWED; no code path).
+  - Apple: MISSING (OPERATION_NOT_ALLOWED; no Firebase code path).
+  - Email/password: CONFIGURED.
+  - Env (root .env.local): NEXT_PUBLIC_FIREBASE_* SET; no LinkedIn/Microsoft/Apple keys.
+  The OAuthRow now shows only Google on the Firebase backend (it previously showed four buttons and three answered "method unavailable"). The demo backend is unchanged. Capture: web-mobile-signin-providers-v2 + sbs.
+- Sign-up e2e helper: not run. Against local it would create a real account in the live Firebase project, which breaks the no-writes rule. It needs an emulator or a throwaway project.
+- Checks: web tsc clean; full vitest 1222 passed, 11 skipped, 0 failed after the test update.
