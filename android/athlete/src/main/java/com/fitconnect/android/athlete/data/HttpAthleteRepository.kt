@@ -225,7 +225,22 @@ class HttpAthleteRepository(
 
     override suspend fun goals(): AppResult<List<AthleteGoal>> {
         if (useLocal()) return localFallback!!.goals()
-        return AppResult.Ok(emptyList())
+        // Account goals with this week's progress (athlete_goals via /api/v1/ascend/summary, RLS).
+        return when (val raw = api().get("/api/v1/ascend/summary")) {
+            is AppResult.Err -> AppResult.Ok(emptyList())
+            is AppResult.Ok -> AppResult.Ok(
+                runCatching {
+                    val items = JSONObject(raw.value).optJSONObject("goals")?.optJSONArray("items") ?: JSONArray()
+                    (0 until items.length()).map { i ->
+                        val g = items.getJSONObject(i)
+                        val target = g.optDouble("target", 0.0)
+                        val current = if (g.isNull("current")) 0.0 else g.optDouble("current", 0.0)
+                        val pct = if (target > 0) ((current / target) * 100).toInt().coerceIn(0, 100) else 0
+                        AthleteGoal(id = g.optString("metric", "goal$i"), title = g.optString("title"), progressPercent = pct)
+                    }
+                }.getOrDefault(emptyList()),
+            )
+        }
     }
 
     override suspend fun achievements(): AppResult<List<Achievement>> {
