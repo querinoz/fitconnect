@@ -37,7 +37,7 @@ function mapRow(row: PostRow, likes = 0, comments = 0): CommunityPost {
     id: row.id,
     // Optional media (bundled drawable name or URL) + ISO timestamp so native clients show true age.
     ...(row.media_url ? { image: row.media_url } : {}),
-    createdAt: row.created_at,
+    createdAt: new Date(row.created_at).toISOString(),
     author: {
       name: publicCommunityAuthorName({ requestedName: row.author_name }),
       avatar: publicCommunityAvatar(row.author_avatar),
