@@ -95,6 +95,10 @@ export async function queryPublicSpots(q: SpotQuery): Promise<{
 }> {
   const pool = getPgPool();
   if (!pool) {
+    // No direct Postgres (e.g. local APP_ENV=demo without DATABASE_URL): read the public,
+    // coarse-coordinate view through the tier-selected Supabase client (RLS-public, read-only).
+    const viaRest = await queryPublicSpotsViaSupabase(q);
+    if (viaRest) return viaRest;
     return {
       spots: [],
       source: "unavailable",
@@ -456,4 +460,39 @@ export function spotIntelligenceUnavailable(reason: string) {
     reason,
     recommendations: [] as SpotSummary[],
   };
+}
+
+/** Supabase REST fallback for [queryPublicSpots] when no pg pool is configured. Returns null on any failure. */
+async function queryPublicSpotsViaSupabase(q: SpotQuery): Promise<{
+  spots: SpotSummary[];
+  source: "postgres" | "unavailable" | "empty";
+  exactCoordinates: "never";
+  secretSpots: "never_auto_exposed";
+} | null> {
+  const { createSupabaseAdminClient } = await import("@/lib/db/supabase-admin");
+  const client = createSupabaseAdminClient();
+  if (!client) return null;
+  try {
+    let query = client
+      .from("training_spots_public")
+      .select(
+        "id, name, slug, sport_key, description, approx_lat, approx_lng, difficulty, skill_level, spot_kind, certification_status, region, country, surface, best_time, facilities, training_types, equipment, safety_notes, landowner_restriction, parking, public_transport, access_status, permission_required, access_warning, verified_by, verified_at, rating_avg, review_count, photo_count, updated_at"
+      )
+      .order("updated_at", { ascending: false })
+      .limit(clampLimit(q.limit));
+    if (q.west != null && q.south != null && q.east != null && q.north != null) {
+      query = query.gte("approx_lat", q.south).lte("approx_lat", q.north).gte("approx_lng", q.west).lte("approx_lng", q.east);
+    }
+    if (q.kind && q.kind !== "ALL") query = query.eq("spot_kind", q.kind);
+    const { data, error } = await query;
+    if (error || !data) return null;
+    let spots = (data as unknown as SpotRow[]).map((r) => toPublicSummary({ ...r, distance_m: null } as SpotRow));
+    if (q.sport) {
+      const keys = new Set(sportFilterKeys(q.sport));
+      spots = spots.filter((x) => keys.has(x.sportKey.toUpperCase()));
+    }
+    return { spots, source: spots.length ? "postgres" : "empty", exactCoordinates: "never", secretSpots: "never_auto_exposed" };
+  } catch {
+    return null;
+  }
 }
