@@ -23,7 +23,7 @@ import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 
 /**
- * Static MapLibre basemap (OpenFreeMap dark, keyless) fitted to a bbox. Gestures are disabled so the
+ * Static MapLibre basemap (OpenFreeMap dark, keyless) fitted to a bbox. Pan/pinch-zoom enabled; taps are forwarded via [onTap] so the
  * caller keeps its own pin overlay + tap handling; [onProjector] hands back a lat/lng -> pixel
  * projection once the style is loaded and the camera is fitted (null on failure -> caller keeps canvas).
  */
@@ -34,8 +34,16 @@ fun SpotsBaseMap(
     north: Double,
     east: Double,
     modifier: Modifier = Modifier,
+    onTap: (Offset) -> Unit = {},
     onProjector: (((Double, Double) -> Offset)?) -> Unit,
 ) {
+    val boundsKey = listOf(south, west, north, east)
+    var mapRef by remember { mutableStateOf<org.maplibre.android.maps.MapLibreMap?>(null) }
+    androidx.compose.runtime.LaunchedEffect(boundsKey, mapRef) {
+        val m = mapRef ?: return@LaunchedEffect
+        val b = LatLngBounds.Builder().include(LatLng(south, west)).include(LatLng(north, east)).build()
+        m.animateCamera(CameraUpdateFactory.newLatLngBounds(b, 24), 600)
+    }
     val lifecycleOwner = LocalLifecycleOwner.current
     var mapView by remember { mutableStateOf<MapView?>(null) }
     AndroidView(
@@ -50,7 +58,10 @@ fun SpotsBaseMap(
                 view.onCreate(null)
                 view.addOnDidFailLoadingMapListener { onProjector(null) }
                 view.getMapAsync { map ->
-                    map.uiSettings.setAllGesturesEnabled(false)
+                    map.uiSettings.setAllGesturesEnabled(true)
+                    map.uiSettings.isRotateGesturesEnabled = false
+                    map.uiSettings.isTiltGesturesEnabled = false
+                    map.addOnMapClickListener { ll -> val p = map.projection.toScreenLocation(ll); onTap(Offset(p.x, p.y)); false }
                     map.uiSettings.isAttributionEnabled = true
                     map.uiSettings.isLogoEnabled = false
                     map.setStyle(Style.Builder().fromUri(FitConnectMapStyles.OPENFREEMAP_DARK)) {
@@ -65,6 +76,8 @@ fun SpotsBaseMap(
                             }
                         }
                         map.addOnCameraIdleListener { publish() }
+                        map.addOnCameraMoveListener { publish() }
+                        mapRef = map
                         view.post {
                             map.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds, 0))
                             publish()
