@@ -4,12 +4,14 @@ import withSerwistInit from "@serwist/next";
 import { inheritRepoRootEnv } from "./lib/env/inherit-parent-env.mjs";
 import { assertFirebasePublicConfigForProductionBuild } from "./lib/env/firebase-production-build.mjs";
 import { assertDemoModeOffForProductionBuild } from "./lib/env/demo-production-guard.mjs";
+import { assertEnvIsolation } from "./lib/env/app-env.mjs";
 import { isPWADisabled, pwaInitOptions } from "./lib/pwa/config.mjs";
 import { buildContentSecurityPolicy } from "./lib/security/content-security-policy.mjs";
 
 inheritRepoRootEnv(path.dirname(fileURLToPath(import.meta.url)));
 assertFirebasePublicConfigForProductionBuild(process.env);
 assertDemoModeOffForProductionBuild(process.env);
+assertEnvIsolation(process.env);
 
 const withSerwist = withSerwistInit({
   swSrc: pwaInitOptions.swSrc,

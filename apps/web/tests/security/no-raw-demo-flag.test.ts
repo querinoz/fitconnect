@@ -5,7 +5,7 @@ import { isDemoFlagOn } from "@/lib/env/demo-production-guard.mjs";
 
 const e = (o: Record<string, string>) => o as unknown as NodeJS.ProcessEnv;
 const ROOT = join(__dirname, "..", "..");
-const ALLOW = new Set(["lib/env/demo-production-guard.mjs", "lib/auth/middleware-auth.ts"]);
+const ALLOW = new Set(["lib/env/demo-production-guard.mjs", "lib/env/app-env.mjs", "lib/auth/middleware-auth.ts"]);
 function walk(dir: string, out: string[] = []) {
   for (const n of readdirSync(dir)) {
     if (["node_modules", ".next", "tests", "e2e"].includes(n)) continue;
