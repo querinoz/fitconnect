@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/api/require-auth";
 import { createSupabaseRlsClient } from "@/lib/identity/supabase-rls-client";
 
@@ -42,7 +42,7 @@ export async function GET(request: Request) {
   const km = (xs: Activity[]) => xs.reduce((s, a) => s + (a.distance_m ?? 0) / 1000, 0);
 
   const performance = acts.length
-    ? { sessions7d: week.length, km7d: Math.round(km(week) * 10) / 10, minutes7d: Math.round(minutes(week)) }
+    ? { sessions7d: week.length, sessions28d: acts.length, km7d: Math.round(km(week) * 10) / 10, minutes7d: Math.round(minutes(week)) }
     : null;
   const chronicWeekly = minutes(acts) / 4;
   const load = acts.length && chronicWeekly > 0

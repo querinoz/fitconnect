@@ -113,7 +113,7 @@ export async function GET(request: Request) {
 
   const sport = resolveSport(url.searchParams.get("sport"));
 
-  const stored = await readNutritionProfile(auth.user.id);
+  const stored = await readNutritionProfile(auth.user.id, auth.accessToken ?? undefined);
   const profile: NutritionProfile = {
     userId: auth.user.id,
     goal: stored.profile.goal,

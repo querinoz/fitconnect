@@ -261,9 +261,22 @@ fun AthleteOsApp(
         streakDays = streak.takeIf { it > 0 }
         val profile = (container.athleteRepository.profile() as? AppResult.Ok)?.value
         headerName = profile?.displayName ?: "Athlete"
+        // Account history (server): a fresh install has no local sessions, so the patent read
+        // "ainda sem patente" next to Nivel 9. Use whichever source has more evidence.
+        var serverSessions = 0
+        var serverStreak = 0
+        if (!container.platform.sessionStore.snapshot().isLocalDemo) {
+            (container.platform.apiClient.get("/api/v1/ascend/summary") as? AppResult.Ok)?.value?.let { body ->
+                serverSessions = runCatching { org.json.JSONObject(body).optJSONObject("performance")?.optInt("sessions28d") ?: 0 }.getOrDefault(0)
+            }
+            (container.platform.apiClient.get("/api/v1/ascend/progression") as? AppResult.Ok)?.value?.let { body ->
+                serverStreak = runCatching { org.json.JSONObject(body).getJSONObject("progression").optInt("streakDays") }.getOrDefault(0)
+            }
+        }
+        if (streakDays == null && serverStreak > 0) streakDays = serverStreak
         patentStatus = resolvePatentStatus(
             container.platform.keyValueStore,
-            PatentSignals(sessionCount = sessions.size, streakDays = streak),
+            PatentSignals(sessionCount = maxOf(sessions.size, serverSessions), streakDays = maxOf(streak, serverStreak)),
         )
     }
 

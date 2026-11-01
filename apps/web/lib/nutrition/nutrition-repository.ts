@@ -1,3 +1,4 @@
+import { createSupabaseRlsClient } from "@/lib/identity/supabase-rls-client";
 import { getPgPool } from "@/lib/db/pg-pool";
 import { persistenceReady } from "@/lib/persistence/config";
 import type { FoodRecord, MealSlotId, NutritionProfile } from "./types";
@@ -58,9 +59,42 @@ export function emptyNutritionProfileStored(userId: string): NutritionProfileSto
 const profileExtra = new Map<string, NutritionProfileStored>();
 
 export async function readNutritionProfile(
-  userId: string
+  userId: string,
+  accessToken?: string
 ): Promise<{ profile: NutritionProfileStored; backend: PersistenceBackend }> {
   const pool = getPgPool();
+  // No direct DB (local DEMO API): read the caller's own row through RLS with their JWT.
+  if (!pool && accessToken) {
+    const rls = createSupabaseRlsClient(accessToken);
+    if (rls) {
+      const { data, error } = await rls.from("nutrition_profiles").select("*").eq("user_id", userId).maybeSingle();
+      if (!error && data) {
+        const r = data as Record<string, unknown>;
+        return {
+          backend: "postgres",
+          profile: {
+            userId,
+            goal: (r.goal as NutritionProfile["goal"]) ?? null,
+            dietPattern: (r.diet_pattern as string | null) ?? null,
+            allergies: (r.allergies as string[]) ?? [],
+            intolerances: (r.intolerances as string[]) ?? [],
+            dislikes: (r.dislikes as string[]) ?? [],
+            religiousRestrictions: (r.religious_restrictions as string[]) ?? [],
+            mealFrequency: r.meal_frequency != null ? Number(r.meal_frequency) : null,
+            countryLocale: String(r.country_locale ?? "pt-PT"),
+            highRiskContext: Boolean(r.high_risk_context),
+            declaredMedicalContext: Boolean(r.declared_medical_context),
+            bodyMassKg: r.body_mass_kg != null ? Number(r.body_mass_kg) : null,
+            heightCm: r.height_cm != null ? Number(r.height_cm) : null,
+            activityLevel: (r.activity_level as string | null) ?? null,
+            budget: (r.budget as string | null) ?? null,
+            prepTimeMin: r.prep_time_min != null ? Number(r.prep_time_min) : null,
+            shareWithCoach: Boolean(r.share_with_coach)
+          }
+        };
+      }
+    }
+  }
   if (pool && persistenceReady()) {
     try {
       const { rows } = await pool.query(
