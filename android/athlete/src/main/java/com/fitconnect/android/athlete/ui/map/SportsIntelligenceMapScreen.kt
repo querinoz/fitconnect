@@ -141,6 +141,12 @@ fun SportsIntelligenceMapScreen(
     ) {
         // Dark map canvas. No spot source yet, so no geography or pins are drawn (never invented).
         val pinColor = ZenithVolt
+        var projector by remember { mutableStateOf<((Double, Double) -> Offset)?>(null) }
+        com.fitconnect.android.designui.maps.SpotsBaseMap(
+            south = DefaultMapBox.south, west = DefaultMapBox.west, north = DefaultMapBox.north, east = DefaultMapBox.east,
+            modifier = Modifier.fillMaxSize(),
+            onProjector = { projector = it },
+        )
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
@@ -149,26 +155,26 @@ fun SportsIntelligenceMapScreen(
                     detectTapGestures { tap ->
                         val w = size.width.toFloat(); val h = size.height.toFloat()
                         val hit = visible.minByOrNull { s ->
-                            val p = project(s, w, h); (p.x - tap.x) * (p.x - tap.x) + (p.y - tap.y) * (p.y - tap.y)
+                            val p = (projector?.invoke(s.lat, s.lng) ?: project(s, w, h)); (p.x - tap.x) * (p.x - tap.x) + (p.y - tap.y) * (p.y - tap.y)
                         }
                         if (hit != null) {
-                            val p = project(hit, w, h)
+                            val p = projector?.invoke(hit.lat, hit.lng) ?: project(hit, w, h)
                             val d2 = (p.x - tap.x) * (p.x - tap.x) + (p.y - tap.y) * (p.y - tap.y)
                             if (d2 < (28.dp.toPx() * 28.dp.toPx())) selected = hit
                         }
                     }
                 },
         ) {
-            drawRect(Color(0xFF0A0F18))
+            if (projector == null) drawRect(Color(0xFF0A0F18))
             val step = 48.dp.toPx()
             val line = Color.White.copy(alpha = 0.035f)
-            var x = 0f
+            var x = if (projector != null) size.width else 0f
             while (x < size.width) { drawLine(line, Offset(x, 0f), Offset(x, size.height), 1f); x += step }
-            var y = 0f
+            var y = if (projector != null) size.height else 0f
             while (y < size.height) { drawLine(line, Offset(0f, y), Offset(size.width, y), 1f); y += step }
             val r = 5.dp.toPx()
             visible.forEach { s ->
-                val p = project(s, size.width, size.height)
+                val p = projector?.invoke(s.lat, s.lng) ?: project(s, size.width, size.height)
                 val isSel = selected?.id == s.id
                 drawCircle(if (isSel) Color.White else pinColor, radius = if (isSel) r * 1.6f else r, center = p)
                 drawCircle(Color(0xFF070B14), radius = if (isSel) r * 1.6f else r, center = p, style = Stroke(width = 1.5.dp.toPx()))

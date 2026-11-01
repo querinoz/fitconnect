@@ -13,6 +13,7 @@ type PostRow = {
   sport: string | null;
   author_name: string;
   author_avatar: string | null;
+  media_url?: string | null;
   metric_label: string | null;
   metric_value: string | null;
   created_at: string;
@@ -34,6 +35,9 @@ function agoFrom(iso: string): string {
 function mapRow(row: PostRow, likes = 0, comments = 0): CommunityPost {
   return {
     id: row.id,
+    // Optional media (bundled drawable name or URL) + ISO timestamp so native clients show true age.
+    ...(row.media_url ? { image: row.media_url } : {}),
+    createdAt: row.created_at,
     author: {
       name: publicCommunityAuthorName({ requestedName: row.author_name }),
       avatar: publicCommunityAvatar(row.author_avatar),
@@ -48,7 +52,7 @@ function mapRow(row: PostRow, likes = 0, comments = 0): CommunityPost {
       row.metric_label && row.metric_value
         ? { label: row.metric_label, value: row.metric_value }
         : undefined
-  };
+  } as CommunityPost;
 }
 
 function isEligibleRow(row: PostRow): boolean {

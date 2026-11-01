@@ -1,0 +1,95 @@
+package com.fitconnect.android.designui.maps
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import com.fitconnect.android.design.EliteSurfaceColors
+import org.maplibre.android.MapLibre
+import org.maplibre.android.camera.CameraUpdateFactory
+import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.geometry.LatLngBounds
+import org.maplibre.android.maps.MapLibreMapOptions
+import org.maplibre.android.maps.MapView
+import org.maplibre.android.maps.Style
+
+/**
+ * Static MapLibre basemap (OpenFreeMap dark, keyless) fitted to a bbox. Gestures are disabled so the
+ * caller keeps its own pin overlay + tap handling; [onProjector] hands back a lat/lng -> pixel
+ * projection once the style is loaded and the camera is fitted (null on failure -> caller keeps canvas).
+ */
+@Composable
+fun SpotsBaseMap(
+    south: Double,
+    west: Double,
+    north: Double,
+    east: Double,
+    modifier: Modifier = Modifier,
+    onProjector: (((Double, Double) -> Offset)?) -> Unit,
+) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var mapView by remember { mutableStateOf<MapView?>(null) }
+    AndroidView(
+        modifier = modifier.testTag("map_basemap"),
+        factory = { ctx ->
+            runCatching { MapLibre.getInstance(ctx.applicationContext) }
+            val options = MapLibreMapOptions.createFromAttributes(ctx)
+                .foregroundLoadColor((EliteSurfaceColors.FLOOR and 0xFFFFFFFFL).toInt())
+                .textureMode(true)
+            MapView(ctx, options).also { view ->
+                mapView = view
+                view.onCreate(null)
+                view.addOnDidFailLoadingMapListener { onProjector(null) }
+                view.getMapAsync { map ->
+                    map.uiSettings.setAllGesturesEnabled(false)
+                    map.uiSettings.isAttributionEnabled = true
+                    map.uiSettings.isLogoEnabled = false
+                    map.setStyle(Style.Builder().fromUri(FitConnectMapStyles.OPENFREEMAP_DARK)) {
+                        val bounds = LatLngBounds.Builder()
+                            .include(LatLng(south, west))
+                            .include(LatLng(north, east))
+                            .build()
+                        fun publish() {
+                            onProjector { lat, lng ->
+                                val p = map.projection.toScreenLocation(LatLng(lat, lng))
+                                Offset(p.x, p.y)
+                            }
+                        }
+                        map.addOnCameraIdleListener { publish() }
+                        view.post {
+                            map.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds, 0))
+                            publish()
+                        }
+                    }
+                }
+            }
+        },
+    )
+    DisposableEffect(lifecycleOwner, mapView) {
+        val view = mapView ?: return@DisposableEffect onDispose { }
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> view.onStart()
+                Lifecycle.Event.ON_RESUME -> view.onResume()
+                Lifecycle.Event.ON_PAUSE -> view.onPause()
+                Lifecycle.Event.ON_STOP -> view.onStop()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        view.onStart(); view.onResume()
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            view.onPause(); view.onStop(); view.onDestroy()
+        }
+    }
+}

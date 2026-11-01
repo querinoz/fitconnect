@@ -3,6 +3,8 @@ package com.fitconnect.android.community.remote
 import com.fitconnect.android.community.domain.Audit
 import com.fitconnect.android.community.domain.Comment
 import com.fitconnect.android.community.domain.CommunityPost
+import com.fitconnect.android.community.domain.MediaAttachment
+import com.fitconnect.android.community.domain.MediaKind
 import com.fitconnect.android.community.domain.PostKind
 import com.fitconnect.android.community.domain.Visibility
 import com.fitconnect.android.community.domain.WorkoutFacts
@@ -117,6 +119,14 @@ class CommunityPostsApi(
                 }
             }
 
+        /** image -> first IMAGE attachment; uthor.avatar -> attachment id "author-avatar" (portrait for the card header). */
+        fun parseMedia(o: JSONObject, author: JSONObject?): List<MediaAttachment> = buildList {
+            o.optString("image").takeIf { it.isNotBlank() }?.let { add(MediaAttachment("img-" + o.optString("id"), MediaKind.IMAGE, it, null, it, 0L)) }
+            author?.optString("avatar")?.takeIf { it.isNotBlank() }?.let { add(MediaAttachment(AUTHOR_AVATAR_MEDIA_ID, MediaKind.IMAGE, it, null, it, 0L)) }
+        }
+
+        const val AUTHOR_AVATAR_MEDIA_ID = "author-avatar"
+
         fun parsePost(o: JSONObject, source: String, authorFallback: String): CommunityPost {
             val author = o.optJSONObject("author")
             val authorId = o.optString("authorId").takeIf { it.isNotBlank() }
@@ -144,6 +154,7 @@ class CommunityPostsApi(
                 sportKey = o.optString("sportKey").takeIf { it.isNotBlank() }
                     ?: author?.optString("sport")?.takeIf { it.isNotBlank() },
                 workoutFacts = workoutFacts,
+                media = parseMedia(o, author),
                 shareTelemetryFacts = workoutFacts != null &&
                     ProviderId.fromWire(workoutFacts.providerId) != ProviderId.STRAVA,
                 visibility = Visibility.PUBLIC,

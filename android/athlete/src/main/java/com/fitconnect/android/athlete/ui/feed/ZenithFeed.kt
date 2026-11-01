@@ -309,7 +309,7 @@ private fun ActivityPostCard(
     val sportLabel = post.sportKey ?: post.workoutFacts?.sportKey
     val (title, body) = remember(post.text) { splitPostText(post.text) }
     val stats = remember(post) { feedStats(post) }
-    val media = post.media.firstOrNull()
+    val media = post.media.firstOrNull { it.id != com.fitconnect.android.community.remote.CommunityPostsApi.AUTHOR_AVATAR_MEDIA_ID }
     val imageName = media?.thumbnailUrl ?: media?.localUri
     val meta = listOfNotNull(sportLabel?.let { AthleteCopy.sport(it) }, feedAgo(nowMs, post.audit.createdAtEpochMs).label()).joinToString(" • ")
     ZenithCard(
@@ -522,7 +522,13 @@ internal fun ZenithFeedBody(
                 val actors = container.community.reactions.actors(ReactionTargetKind.POST, post.id, limit = 3)
                 FeedCardState(
                     post = post,
-                    author = profile(post.authorId),
+                    // Remote (API) authors have no local profile: derive name + bundled portrait from the post.
+                    author = profile(post.authorId) ?: UserProfile(
+                        id = post.authorId,
+                        displayName = post.authorId,
+                        role = com.fitconnect.android.community.domain.CommunityRole.ATHLETE,
+                        avatarUri = post.media.firstOrNull { it.id == com.fitconnect.android.community.remote.CommunityPostsApi.AUTHOR_AVATAR_MEDIA_ID }?.localUri,
+                    ),
                     kudos = container.community.reactions.total(ReactionTargetKind.POST, post.id),
                     myKudos = container.community.reactions.of(viewerId, ReactionTargetKind.POST, post.id) != null,
                     kudosActors = actors.mapNotNull { profile(it) },
