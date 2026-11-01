@@ -46,7 +46,11 @@ fun SpotsBaseMap(
     }
     val lifecycleOwner = LocalLifecycleOwner.current
     var mapView by remember { mutableStateOf<MapView?>(null) }
-    AndroidView(
+    // Tab/nav transitions detach+reattach the view right after first composition, which disconnects
+    // the TextureView before MapLibre posts onMapReady (map never initialises). Mount after it settles.
+    var settled by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(700); settled = true }
+    if (settled) AndroidView(
         modifier = modifier.testTag("map_basemap"),
         factory = { ctx ->
             runCatching { MapLibre.getInstance(ctx.applicationContext) }
@@ -56,8 +60,11 @@ fun SpotsBaseMap(
             MapView(ctx, options).also { view ->
                 mapView = view
                 view.onCreate(null)
-                view.addOnDidFailLoadingMapListener { onProjector(null) }
+                view.addOnDidFailLoadingMapListener { msg -> android.util.Log.w("SpotsBaseMap", "style failed: $msg"); onProjector(null) }
+                view.addOnDidFinishLoadingStyleListener { android.util.Log.i("SpotsBaseMap", "style loaded") }
+                android.util.Log.i("SpotsBaseMap", "mapview created")
                 view.getMapAsync { map ->
+                    android.util.Log.i("SpotsBaseMap", "map ready")
                     map.uiSettings.setAllGesturesEnabled(true)
                     map.uiSettings.isRotateGesturesEnabled = false
                     map.uiSettings.isTiltGesturesEnabled = false
@@ -69,6 +76,7 @@ fun SpotsBaseMap(
                             .include(LatLng(south, west))
                             .include(LatLng(north, east))
                             .build()
+                        android.util.Log.i("SpotsBaseMap", "setStyle callback")
                         fun publish() {
                             onProjector { lat, lng ->
                                 val p = map.projection.toScreenLocation(LatLng(lat, lng))
@@ -99,10 +107,15 @@ fun SpotsBaseMap(
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
-        view.onStart(); view.onResume()
+        android.util.Log.i("SpotsBaseMap", "lifecycle start")
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
-            view.onPause(); view.onStop(); view.onDestroy()
         }
+    }
+    // Destroy only when the composable leaves composition; lifecycle-owner swaps (nav transitions)
+    // must not tear the MapView down, or getMapAsync never fires and tiles never render.
+    DisposableEffect(mapView) {
+        val view = mapView ?: return@DisposableEffect onDispose { }
+        onDispose { view.onPause(); view.onStop(); view.onDestroy() }
     }
 }

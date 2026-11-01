@@ -123,7 +123,10 @@ fun SportsIntelligenceMapScreen(
         if (loc != null) { centerLat = loc.latitude; centerLng = loc.longitude; hasFix = true }
         else runCatching {
             @Suppress("MissingPermission")
-            lm.requestSingleUpdate(android.location.LocationManager.NETWORK_PROVIDER, { l -> centerLat = l.latitude; centerLng = l.longitude; hasFix = true }, android.os.Looper.getMainLooper())
+            lm.getProviders(true).filter { it != android.location.LocationManager.PASSIVE_PROVIDER }.forEach { p ->
+                @Suppress("MissingPermission")
+                lm.requestSingleUpdate(p, { l -> centerLat = l.latitude; centerLng = l.longitude; hasFix = true }, android.os.Looper.getMainLooper())
+            }
         }
     }
     val permLauncher = androidx.activity.compose.rememberLauncherForActivityResult(

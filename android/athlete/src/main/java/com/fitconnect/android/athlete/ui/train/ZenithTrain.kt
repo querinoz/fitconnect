@@ -156,13 +156,13 @@ fun ZenithTrainScreen(
     LaunchedEffect(resumeTick) {
         val localSport = container.platform.keyValueStore.get(PreferenceKeys.ACTIVE_TRAINING_SPORT)?.let { SportId(it) }
         when (val id = container.sportsIdentity.getIdentity()) {
-            is AppResult.Ok -> (id.value.primarySport ?: localSport)?.let { selectedSport = it; identityResolved = true }
-            is AppResult.Err -> localSport?.let { selectedSport = it; identityResolved = true }
+            is AppResult.Ok -> (id.value.primarySport ?: localSport)?.let { selectedSport = saneTrainSport(it); identityResolved = true }
+            is AppResult.Err -> localSport?.let { selectedSport = saneTrainSport(it); identityResolved = true }
         }
         when (val today = container.trainingToday.getToday(SportWireIds.toWire(selectedSport))) {
             is AppResult.Ok -> {
-                today.value.today?.sportId?.let { selectedSport = it; identityResolved = true }
-                today.value.identity?.primarySport?.let { selectedSport = it; identityResolved = true }
+                today.value.today?.sportId?.let { selectedSport = saneTrainSport(it); identityResolved = true }
+                today.value.identity?.primarySport?.let { selectedSport = saneTrainSport(it); identityResolved = true }
             }
             is AppResult.Err -> Unit
         }
@@ -562,4 +562,13 @@ private fun BestSpotCard(gpsOk: Boolean, onOpenRoutes: () -> Unit) {
             }
         }
     }
+}
+
+
+/** API/JSON can deliver a SportId whose wire value is null or unknown (crashed TRAIN in DEMO); fall back to STRENGTH. */
+private fun saneTrainSport(id: SportId?): SportId {
+    val ok = id != null && runCatching {
+        @Suppress("SENSELESS_COMPARISON") (id.value != null) && com.fitconnect.android.sports.intelligence.SportIntelligenceCatalog.contains(id)
+    }.getOrDefault(false)
+    return if (ok) id!! else SportId.STRENGTH
 }
