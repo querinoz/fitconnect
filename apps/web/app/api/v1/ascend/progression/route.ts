@@ -29,7 +29,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ progression: getProgression(userId), source: "memory" });
   }
 
-  const progression = await getProgressionFromSupabase(userId);
+  const progression = await getProgressionFromSupabase(userId, auth.accessToken ?? undefined);
   return NextResponse.json({ progression, source: "supabase" });
 }
 

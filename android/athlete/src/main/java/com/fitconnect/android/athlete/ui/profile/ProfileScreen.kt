@@ -108,6 +108,13 @@ fun ProfileScreen(
         .observe(PreferenceKeys.PROFILE_BANNER_PATH)
         .collectAsState(initial = null)
     val chromeDiet = container.platform.config.visualQaChromeDiet
+    // Server-side Ascend (ascend_progress via RLS). Local engine only knows on-device sessions, so a
+    // fresh install showed 0 XP even when the account has history; show whichever is further along.
+    var remoteXp by remember { mutableStateOf<Int?>(null) }
+    var remoteLevel by remember { mutableStateOf<Int?>(null) }
+    var remoteStreak by remember { mutableStateOf<Int?>(null) }
+    var remoteBadges by remember { mutableStateOf<Set<String>>(emptySet()) }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
 
     LaunchedEffect(Unit) {
         container.platform.analytics.screen("athlete_profile")
@@ -116,6 +123,30 @@ fun ProfileScreen(
             ?.value
             ?.email
             ?: "demo-athlete@fitconnect.local"
+        if (!container.platform.sessionStore.snapshot().isLocalDemo) {
+            (container.platform.apiClient.get("/api/v1/ascend/progression") as? AppResult.Ok)?.value?.let { body ->
+                runCatching {
+                    val p = org.json.JSONObject(body).getJSONObject("progression")
+                    remoteXp = p.optInt("totalXp")
+                    remoteLevel = p.optJSONObject("level")?.optInt("level")
+                    remoteStreak = p.optInt("streakDays").takeIf { it > 0 }
+                    val arr = p.optJSONArray("badges")
+                    remoteBadges = buildSet { for (i in 0 until (arr?.length() ?: 0)) add(arr!!.getString(i)) }
+                }
+            }
+            // Account avatar: bundled portrait id (DEMO seed) -> copy once into the local avatar file.
+            if (avatarPath.isNullOrBlank()) {
+                (container.platform.apiClient.get("/api/v1/identity/profile") as? AppResult.Ok)?.value?.let { body ->
+                    val name = runCatching { org.json.JSONObject(body).optString("avatarUrl") }.getOrNull().orEmpty()
+                    val resId = if (name.matches(Regex("[a-z0-9_]+"))) ctx.resources.getIdentifier(name, "drawable", ctx.packageName) else 0
+                    if (resId != 0) runCatching {
+                        val out = ProfileMediaStore.avatarFile(ctx)
+                        ctx.resources.openRawResource(resId).use { input -> out.outputStream().use { input.copyTo(it) } }
+                        container.platform.keyValueStore.set(PreferenceKeys.PROFILE_AVATAR_PATH, out.absolutePath)
+                    }
+                }
+            }
+        }
         val snap = container.platform.sessionStore.snapshot()
         // Every account is an Athlete; COACH only when the server capability is present.
         capabilities = snap.capabilities + UserRole.ATHLETE
@@ -273,7 +304,14 @@ fun ProfileScreen(
                             stringResource(R.string.athlete_profile_role_athlete),
                             patent.rank?.patent?.name?.lowercase()?.replaceFirstChar { it.uppercase() },
                         ).joinToString(" · "),
-                        levelLine = stringResource(R.string.athlete_zp_level, ascend.level.level, ascend.totalXp),
+                        levelLine = run {
+                            val useRemote = (remoteXp ?: 0) > ascend.totalXp
+                            stringResource(
+                                R.string.athlete_zp_level,
+                                if (useRemote) remoteLevel ?: ascend.level.level else ascend.level.level,
+                                if (useRemote) remoteXp!! else ascend.totalXp,
+                            )
+                        },
                         progress = patent.progressToNext,
                         avatarPath = avatarPath,
                         onAvatarPathChanged = { path ->
@@ -283,7 +321,7 @@ fun ProfileScreen(
                     ZenithDevicesCard(onWearable = onOpenTelemetry, onHealth = onOpenTelemetry, onApps = onOpenSettings)
                     val tiles = buildList {
                         sessionCount?.let { add(sessionsLabel to it.toString() to false) }
-                        streak?.days?.let { add(streakLabel to it.toString() to true) }
+                        (streak?.days?.takeIf { it > 0 } ?: remoteStreak)?.let { add(streakLabel to it.toString() to true) }
                     }
                     if (tiles.isNotEmpty()) {
                         Row(
@@ -369,7 +407,7 @@ fun ProfileScreen(
                                                 emoji = achievementGlyph(item.definition.category),
                                                 label = t(item.definition.nameKey),
                                                 domain = achievementDomain(item.definition.category),
-                                                unlocked = item.unlocked,
+                                                unlocked = item.unlocked || serverBadgeUnlocks(item.definition.id, remoteBadges),
                                                 modifier = Modifier.weight(1f),
                                             )
                                         }
@@ -625,3 +663,15 @@ internal fun providerStateLabel(state: ProviderConnectionState): String = string
         ProviderConnectionState.ERROR -> R.string.athlete_device_state_error
     },
 )
+
+
+/** Server badge ids (badge_definitions, kebab-case) -> local achievement ids. Only explicit equivalents. */
+private fun serverBadgeUnlocks(localId: String, server: Set<String>): Boolean {
+    if (server.isEmpty()) return false
+    val norm = server.map { it.replace('-', '_') }.toSet()
+    if (localId in norm) return true
+    return when (localId) {
+        "first_session" -> "first_workout" in norm
+        else -> false
+    }
+}

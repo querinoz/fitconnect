@@ -146,12 +146,22 @@ fun AscendIntelligenceScreen(
         val devices = runCatching {
             container.telemetry.deviceCenter.devices(uid).filter { it.state == ProviderConnectionState.CONNECTED }.map { it.displayName }
         }.getOrDefault(emptyList())
+        // Server canonical snapshot (/api/v1/readiness). Used only when no on-device value exists;
+        // DEMO-simulated rows stay labelled as demo.
+        val server = if (demoSession) null else (container.platform.apiClient.get("/api/v1/readiness") as? AppResult.Ok)?.value?.let {
+            runCatching { org.json.JSONObject(it) }.getOrNull()
+        }?.takeIf { it.optString("source") == "snapshot" && !it.isNull("score") }
+        val serverDemo = server?.optString("provider") == "DEMO_SIMULATED"
+        val serverScore = server?.optInt("score")?.takeIf { it in 1..100 }
+        val serverHrv = server?.optInt("hrvMs")?.takeIf { it > 0 }
         state = AscendState(
-            readiness = honestValue(today?.readinessPercent, demoSession),
-            recovery = recovery?.score?.takeIf { it in 1..100 }?.let { AscendValue(it, demoSession) },
+            readiness = honestValue(today?.readinessPercent, demoSession)
+                ?: serverScore?.let { AscendValue(it, serverDemo) },
+            recovery = recovery?.score?.takeIf { it in 1..100 }?.let { AscendValue(it, demoSession || serverDemo) },
             sleep = honestValue(today?.sleepLabel, demoSession),
             load = honestValue(today?.load, demoSession)?.takeIf { it.value > 0f },
-            hrv = honestValue(today?.hrvMs, demoSession)?.takeIf { it.value > 0 },
+            hrv = honestValue(today?.hrvMs, demoSession)?.takeIf { it.value > 0 }
+                ?: serverHrv?.let { AscendValue(it, serverDemo) },
             restingHr = restMeasured?.let { AscendValue(it, false) }
                 ?: recovery?.restingHrBpm?.takeIf { it > 0 && demoSession }?.let { AscendValue(it, true) },
             spo2 = store.latestSample(uid, MetricType.SPO2)?.value?.roundToInt(),

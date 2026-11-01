@@ -29,7 +29,16 @@ function xpForEvent(event: ProgressionEvent): number {
   return xpForProgressionEvent(event);
 }
 
-async function readProgressRow(userId: string): Promise<ProgressRow | null> {
+async function readProgressRow(userId: string, accessToken?: string): Promise<ProgressRow | null> {
+  // Prefer the caller's own JWT (RLS user_id = firebase_uid()): least privilege, and works when the
+  // server has no real service_role key (DEMO local API runs with the anon key).
+  if (accessToken) {
+    const rls = createSupabaseRlsClient(accessToken);
+    if (rls) {
+      const { data, error } = await rls.from("ascend_progress").select("*").eq("user_id", userId).maybeSingle();
+      if (!error) return (data as ProgressRow | null) ?? null;
+    }
+  }
   const admin = createSupabaseAdminClient();
   if (admin) {
     const { data } = await admin
@@ -46,7 +55,14 @@ async function readProgressRow(userId: string): Promise<ProgressRow | null> {
   return rows[0] ?? null;
 }
 
-async function insertProgressRow(row: ProgressRow) {
+async function insertProgressRow(row: ProgressRow, accessToken?: string) {
+  if (accessToken) {
+    const rls = createSupabaseRlsClient(accessToken);
+    if (rls) {
+      const { error } = await rls.from("ascend_progress").insert(row);
+      if (!error) return;
+    }
+  }
   const admin = createSupabaseAdminClient();
   if (admin) {
     await admin.from("ascend_progress").insert(row);
@@ -59,8 +75,8 @@ async function insertProgressRow(row: ProgressRow) {
   );
 }
 
-export async function getProgressionFromSupabase(userId: string): Promise<ProgressionSnapshot> {
-  const existing = await readProgressRow(userId);
+export async function getProgressionFromSupabase(userId: string, accessToken?: string): Promise<ProgressionSnapshot> {
+  const existing = await readProgressRow(userId, accessToken);
   if (existing) return snapshotFromRow(existing);
 
   const now = new Date().toISOString();
@@ -71,7 +87,7 @@ export async function getProgressionFromSupabase(userId: string): Promise<Progre
     badges: [],
     updated_at: now
   };
-  await insertProgressRow(row);
+  await insertProgressRow(row, accessToken);
   return snapshotFromRow(row);
 }
 
