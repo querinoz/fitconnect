@@ -250,6 +250,9 @@ class FitConnectApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        if (BuildConfig.DEBUG && BuildConfig.APP_ENV == "demo") {
+            com.fitconnect.android.athlete.ui.feed.FeedLiveRefresh.intervalMs = 3_000L
+        }
         // LOCAL_DEMO metric fallbacks only in debug + local demo auth (release forces ALLOW_LOCAL_AUTH=false).
         com.fitconnect.android.athlete.demo.AthleteContentResolver.allowLocalDemoContent =
             BuildConfig.DEBUG && BuildConfig.ALLOW_LOCAL_AUTH

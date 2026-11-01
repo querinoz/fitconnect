@@ -37,6 +37,8 @@ val physicalApiBaseUrl = (
     (project.findProperty("fitconnect.apiBaseUrl") as String?)
         ?: secretProps.getProperty("physical.apiBaseUrl")
 )?.trim().orEmpty()
+// DEMO tier for sideload builds: -Pfitconnect.appEnv=demo (enables 3s live feed). Never set for release.
+val debugAppEnv = ((project.findProperty("fitconnect.appEnv") as String?) ?: "").trim()
 val debugApiBaseUrl = if (physicalApiBaseUrl.isNotEmpty()) {
     physicalApiBaseUrl
 } else {
@@ -68,6 +70,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "API_BASE_URL", "\"https://fitconnect-phi.vercel.app\"")
+        buildConfigField("String", "APP_ENV", "\"\"")
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnon\"")
         buildConfigField("String", "RELEASE_CHANNEL", "\"dev\"")
@@ -101,6 +104,7 @@ android {
             buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
             buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnon\"")
             buildConfigField("String", "RELEASE_CHANNEL", "\"debug\"")
+            buildConfigField("String", "APP_ENV", "\"$debugAppEnv\"")
             buildConfigField("boolean", "ALLOW_LOCAL_AUTH", "true")
             buildConfigField("boolean", "ENFORCE_PROD_CONFIG", "false")
             buildConfigField("boolean", "FCM_CONFIGURED", if (fcmConfigured) "true" else "false")

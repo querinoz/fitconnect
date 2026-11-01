@@ -26,5 +26,11 @@ export function inheritMissingEnvFromFiles(files, env = process.env) {
 
 export function inheritRepoRootEnv(webDir) {
   const root = path.resolve(webDir, "../..");
+  // APP_ENV=demo must never inherit the root .env.local (production DATABASE_URL / keys):
+  // a demo server that fell through to prod Postgres was observed 2026-11-01. Demo reads .env.demo.local only.
+  if ((process.env.APP_ENV ?? "").trim().toLowerCase() === "demo") {
+    inheritMissingEnvFromFiles([path.join(root, ".env.demo.local")]);
+    return;
+  }
   inheritMissingEnvFromFiles([path.join(root, ".env.local")]);
 }

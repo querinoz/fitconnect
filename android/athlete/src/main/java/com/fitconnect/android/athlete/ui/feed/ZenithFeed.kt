@@ -501,8 +501,13 @@ internal fun ZenithFeedBody(
     val nowMs = remember(reloadTick) { System.currentTimeMillis() }
     val sessionTypeRes = { type: String -> AthleteCopy.sessionTypeRes(type) }
 
+    // DEMO live feed: app sets FeedLiveRefresh.intervalMs (3s) only for APP_ENV=demo builds; 0 = off (prod).
+    LaunchedEffect(tab) {
+        val every = FeedLiveRefresh.intervalMs
+        if (every > 0) while (true) { kotlinx.coroutines.delay(every); reloadTick++ }
+    }
     LaunchedEffect(reloadTick, tab) {
-        loading = true
+        if (cards.isEmpty()) loading = true
         try {
             viewerId = container.platform.sessionStore.canonicalAthleteId()
             container.community.seedIfNeeded()
@@ -609,4 +614,9 @@ internal fun ZenithFeedBody(
             }
         }
     }
+}
+
+/** Live-refresh interval for the Zenith feed. 0 disables polling (default / production). */
+object FeedLiveRefresh {
+    @Volatile var intervalMs: Long = 0L
 }
