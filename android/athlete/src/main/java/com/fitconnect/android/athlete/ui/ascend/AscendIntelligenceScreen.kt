@@ -114,6 +114,10 @@ private data class AscendState(
     val fatTarget: Int? = null,
     val achievements: List<Achievement> = emptyList(),
     val devices: List<String> = emptyList(),
+    val perfLabel: String? = null,
+    val loadSummary: String? = null,
+    val trendLabel: String? = null,
+    val goalsLabel: String? = null,
 )
 
 /**
@@ -154,7 +158,21 @@ fun AscendIntelligenceScreen(
         val serverDemo = server?.optString("provider") == "DEMO_SIMULATED"
         val serverScore = server?.optInt("score")?.takeIf { it in 1..100 }
         val serverHrv = server?.optInt("hrvMs")?.takeIf { it > 0 }
+        // Overview tiles from the account's own activities/readiness/goals (/api/v1/ascend/summary).
+        val sum = if (demoSession) null else (container.platform.apiClient.get("/api/v1/ascend/summary") as? AppResult.Ok)?.value?.let {
+            runCatching { org.json.JSONObject(it) }.getOrNull()
+        }
+        val perfLabel = sum?.optJSONObject("performance")?.let { "${it.optInt("sessions7d")} sess\u00f5es \u00b7 ${it.optDouble("km7d")} km (7d)" }
+        val loadSummary = sum?.optJSONObject("load")?.let { "ACWR ${it.optDouble("acwr")} \u00b7 ${it.optInt("minutes7d")} min" }
+        val trendLabel = sum?.optJSONObject("trend")?.let { t ->
+            val d = t.optInt("deltaVsPrev7d"); "Prontid\u00e3o ${t.optInt("readinessAvg7d")} (${if (d >= 0) "+" else ""}$d vs 7d)"
+        }
+        val goalsLabel = sum?.optJSONObject("goals")?.let { "${it.optInt("met")}/${it.optInt("total")} cumpridos" }
         state = AscendState(
+            perfLabel = perfLabel,
+            loadSummary = loadSummary,
+            trendLabel = trendLabel,
+            goalsLabel = goalsLabel,
             readiness = honestValue(today?.readinessPercent, demoSession)
                 ?: serverScore?.let { AscendValue(it, serverDemo) },
             recovery = recovery?.score?.takeIf { it in 1..100 }?.let { AscendValue(it, demoSession || serverDemo) },
@@ -187,7 +205,7 @@ fun AscendIntelligenceScreen(
         when (tab) {
             AscendTab.OVERVIEW -> {
                 item { AscendOverallCard(state.readiness?.value, state.readiness?.demo == true, onOpenRecovery) }
-                item { AscendTileGrid(loadLabel = state.load?.value?.let { String.format(java.util.Locale.getDefault(), "%.0f", it) }, onPerformance = onOpenProgress, onLoad = onOpenRecovery, onTrends = onOpenAi, onGoals = onOpenProgress) }
+                item { AscendTileGrid(loadLabel = state.load?.value?.let { String.format(java.util.Locale.getDefault(), "%.0f", it) } ?: state.loadSummary, perfLabel = state.perfLabel, trendLabel = state.trendLabel, goalsLabel = state.goalsLabel, onPerformance = onOpenProgress, onLoad = onOpenRecovery, onTrends = onOpenAi, onGoals = onOpenProgress) }
                 item { AscendNextStepCard(hasData = state.readiness != null, onClick = onOpenAi) }
                 item { Section(stringResource(R.string.athlete_ascend_ai_insight), stringResource(R.string.athlete_ascend_new), null, actionColor = EliteSurfaceColors.TELEMETRY.toColor()) }
                 item { InsightCard(insightKind(state.readiness?.value, state.load?.value), onOpenAi) }

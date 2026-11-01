@@ -130,15 +130,15 @@ private fun Tile(label: String, value: String?, @DrawableRes icon: Int, tint: Co
 }
 
 @Composable
-internal fun AscendTileGrid(loadLabel: String?, onPerformance: () -> Unit, onLoad: () -> Unit, onTrends: () -> Unit, onGoals: () -> Unit) {
+internal fun AscendTileGrid(loadLabel: String?, perfLabel: String? = null, trendLabel: String? = null, goalsLabel: String? = null, onPerformance: () -> Unit, onLoad: () -> Unit, onTrends: () -> Unit, onGoals: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Tile(stringResource(R.string.athlete_ascend_tile_performance), null, DesignR.drawable.ph_gauge, ZenithVolt, "ascend_tile_performance", onPerformance, Modifier.weight(1f))
+            Tile(stringResource(R.string.athlete_ascend_tile_performance), perfLabel, DesignR.drawable.ph_gauge, ZenithVolt, "ascend_tile_performance", onPerformance, Modifier.weight(1f))
             Tile(stringResource(R.string.athlete_ascend_tile_load), loadLabel, DesignR.drawable.ph_barbell, Color(0xFF3DD9FF), "ascend_tile_load", onLoad, Modifier.weight(1f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Tile(stringResource(R.string.athlete_ascend_tile_trends), null, DesignR.drawable.ph_chart_line_up, Iris, "ascend_tile_trends", onTrends, Modifier.weight(1f))
-            Tile(stringResource(R.string.athlete_ascend_tile_goals), null, DesignR.drawable.ph_target, Color(0xFF3DD9FF), "ascend_tile_goals", onGoals, Modifier.weight(1f))
+            Tile(stringResource(R.string.athlete_ascend_tile_trends), trendLabel, DesignR.drawable.ph_chart_line_up, Iris, "ascend_tile_trends", onTrends, Modifier.weight(1f))
+            Tile(stringResource(R.string.athlete_ascend_tile_goals), goalsLabel, DesignR.drawable.ph_target, Color(0xFF3DD9FF), "ascend_tile_goals", onGoals, Modifier.weight(1f))
         }
     }
 }

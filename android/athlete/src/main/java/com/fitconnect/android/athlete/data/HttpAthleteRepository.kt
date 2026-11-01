@@ -230,7 +230,19 @@ class HttpAthleteRepository(
 
     override suspend fun achievements(): AppResult<List<Achievement>> {
         if (useLocal()) return localFallback!!.achievements()
-        return AppResult.Ok(emptyList())
+        // Earned badges from the account (ascend_progress.badges via RLS). Only earned ids are listed.
+        return when (val raw = api().get("/api/v1/ascend/progression")) {
+            is AppResult.Err -> AppResult.Ok(emptyList())
+            is AppResult.Ok -> AppResult.Ok(
+                runCatching {
+                    val arr = JSONObject(raw.value).getJSONObject("progression").optJSONArray("badges") ?: JSONArray()
+                    (0 until arr.length()).map { i ->
+                        val id = arr.getString(i)
+                        Achievement(id = id, title = SERVER_BADGE_TITLES[id] ?: id.replace('-', ' ').replace('_', ' ').replaceFirstChar { it.uppercase() }, unlocked = true)
+                    }
+                }.getOrDefault(emptyList()),
+            )
+        }
     }
 
     override suspend fun bodyMetrics(): AppResult<BodyMetrics> {
@@ -520,3 +532,18 @@ class HttpAthleteRepository(
         }
     }
 }
+
+
+private val SERVER_BADGE_TITLES = mapOf(
+    "first_session" to "Primeira sess\u00e3o",
+    "first-workout" to "Primeiro treino",
+    "first_km" to "Primeiro km",
+    "daily_runner" to "S\u00e9rie de 7 dias",
+    "streak-7" to "S\u00e9rie de 7 dias",
+    "streak-30" to "S\u00e9rie de 30 dias",
+    "cardio_initiate" to "Iniciado em cardio",
+    "multi_sport" to "Multidesporto",
+    "recovery_discipline" to "Disciplina de recupera\u00e7\u00e3o",
+    "sleep_architect" to "Arquiteto do sono",
+    "first_pr" to "Primeiro recorde",
+)
