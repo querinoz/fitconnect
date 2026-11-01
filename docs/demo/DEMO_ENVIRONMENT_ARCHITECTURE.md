@@ -44,3 +44,21 @@ OSM spots (Overpass/ODbL, attribution required) may be imported into the DEMO DB
 
 ## Honesty rule
 Simulated integrations (Garmin, WHOOP, Strava without OAuth, Persona MCP tools, payments) must be labelled "Simulação" in UI. Stripe in DEMO is Test mode and labelled as such.
+
+## Phase 3 wiring: data-plane selection and Vercel hosting role
+
+**Supabase (server).** `apps/web/lib/env/data-plane.mjs#selectSupabaseConfig` is the only source for
+`createSupabaseAdminClient`, `isSupabasePersistenceConfigured` and `createSupabaseRlsClient`.
+- `APP_ENV=demo` -> `DEMO_SUPABASE_URL`, `DEMO_SUPABASE_ANON_KEY`, `DEMO_SUPABASE_SERVICE_ROLE_KEY` only. A missing DEMO var yields `null` (client disabled); it never falls back to production keys.
+- otherwise -> `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (unchanged).
+- In demo, if `NEXT_PUBLIC_SUPABASE_URL` is set (browser-inlined) it must be the same host as `DEMO_SUPABASE_URL`, else boot fails.
+- Prisma `DATABASE_URL` is not tier-switched in code: the DEMO Vercel project must set its own `DATABASE_URL` to the DEMO database.
+
+**Firebase.** Web config is `NEXT_PUBLIC_FIREBASE_*`, inlined at build, so the DEMO Vercel project sets those to the DEMO Firebase app. Guards: in demo, `NEXT_PUBLIC_FIREBASE_PROJECT_ID` must equal `DEMO_FIREBASE_PROJECT_ID`, and `DEMO_FIREBASE_PROJECT_ID` must differ from `FITCONNECT_PROD_FIREBASE_PROJECT_ID` when that is set. `selectFirebaseProjectId` gives the expected token audience per tier. No firebase-admin SDK is wired yet, so `DEMO_FIREBASE_SERVICE_ACCOUNT_JSON` is reserved, not used.
+
+**Vercel hosting role.** `VERCEL_ENV=production` normally forces `APP_ENV=production`. A *dedicated* DEMO Vercel project may run `APP_ENV=demo` on its Production slot only when all of these hold:
+1. `FITCONNECT_HOSTING_ROLE=demo` **or** `DEMO_ALLOW_VERCEL_PRODUCTION=1`;
+2. `DEMO_SUPABASE_URL` set;
+3. `FITCONNECT_PROD_SUPABASE_URL` set (reference to the prod project URL, no keys) and a different host.
+
+The production FitConnect project must never set these markers: with `APP_ENV=production`, `FITCONNECT_HOSTING_ROLE=demo` or `DEMO_ALLOW_VERCEL_PRODUCTION=1` are treated as leaked DEMO config and the build fails.

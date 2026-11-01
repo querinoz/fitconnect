@@ -1,12 +1,13 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { selectSupabaseConfig } from "../env/data-plane.mjs";
 
 /** Server-only Supabase client (service_role). Never expose to the browser. */
 export function createSupabaseAdminClient(
   env: Record<string, string | undefined> = process.env
 ): SupabaseClient | null {
-  const url = env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (!url || !key || key.includes("PASTE")) return null;
+  // APP_ENV=demo -> DEMO_SUPABASE_* only; never falls back to production keys.
+  const { url, serviceRoleKey: key } = selectSupabaseConfig(env);
+  if (!url || !key) return null;
 
   return createClient(url, key, {
     auth: {
@@ -20,9 +21,10 @@ export function createSupabaseAdminClient(
 export function isSupabasePersistenceConfigured(
   env: Record<string, string | undefined> = process.env
 ): boolean {
-  const hasUrl = Boolean(env.NEXT_PUBLIC_SUPABASE_URL?.trim());
-  const anon = env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? "";
-  const service = env.SUPABASE_SERVICE_ROLE_KEY?.trim() ?? "";
+  const sel = selectSupabaseConfig(env);
+  const hasUrl = Boolean(sel.url);
+  const anon = sel.anonKey ?? "";
+  const service = sel.serviceRoleKey ?? "";
   const hasKeys =
     anon.length > 20 &&
     !anon.includes("PASTE") &&
