@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "279655101810",
+    "project_id": "fitconnect-5d2ba",
+    "storage_bucket": "fitconnect-5d2ba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:279655101810:android:d35f09a3b607bcc00859eb",
+        "android_client_info": {
+          "package_name": "com.fitconnect.android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "279655101810-j5hdv4bc51ic7cguvgeg6h8ufg7p500f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fitconnect.android",
+            "certificate_hash": "d7fa026af7325ffd0800ce74da7acaa9ec6b9970"
+          }
+        },
+        {
+          "client_id": "279655101810-0u6urg263r8cbhnvjl2bb6g4db80r4eu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6Sn1WYm6kyH3sWkhIYCOCUUS9CmUdsm0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "279655101810-0u6urg263r8cbhnvjl2bb6g4db80r4eu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

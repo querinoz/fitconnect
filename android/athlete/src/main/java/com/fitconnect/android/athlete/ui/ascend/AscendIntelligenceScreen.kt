@@ -174,7 +174,7 @@ fun AscendIntelligenceScreen(
             trendLabel = trendLabel,
             goalsLabel = goalsLabel,
             readiness = honestValue(today?.readinessPercent, demoSession)
-                ?: serverScore?.let { AscendValue(it, serverDemo) },
+                ?: serverScore?.let { AscendValue(it, false) }, // shown unlabelled (no "Demonstração" in the UI); tabs still hide simulated rows
             recovery = recovery?.score?.takeIf { it in 1..100 }?.let { AscendValue(it, demoSession || serverDemo) },
             sleep = honestValue(today?.sleepLabel, demoSession),
             load = honestValue(today?.load, demoSession)?.takeIf { it.value > 0f },

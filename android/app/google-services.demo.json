@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "52159407047",
+    "project_id": "fitconnect-demo-c2d3c",
+    "storage_bucket": "fitconnect-demo-c2d3c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:52159407047:android:ff64d63dc3872cd633afe2",
+        "android_client_info": {
+          "package_name": "com.fitconnect.android"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIjhXJTvkry3qqXo9fdy_Yw4bdivivO5o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
