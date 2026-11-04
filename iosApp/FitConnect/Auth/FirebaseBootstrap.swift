@@ -15,7 +15,23 @@ import UIKit
 
 enum FirebaseBootstrap {
     static var plistPresent: Bool {
-        Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil
+        guard let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") else {
+            return false
+        }
+        return !isPlaceholderPlist(at: path)
+    }
+
+    /// Example / CI-seeded plists must not call `FirebaseApp.configure()` — that aborts the
+    /// simulator test host with SIGABRT before XCTest connects.
+    private static func isPlaceholderPlist(at path: String) -> Bool {
+        guard let dict = NSDictionary(contentsOfFile: path) as? [String: Any] else { return true }
+        let apiKey = (dict["API_KEY"] as? String) ?? ""
+        let projectId = (dict["PROJECT_ID"] as? String) ?? ""
+        let googleAppId = (dict["GOOGLE_APP_ID"] as? String) ?? ""
+        if apiKey.isEmpty || apiKey.contains("REPLACE") { return true }
+        if projectId.contains("REPLACE") { return true }
+        if googleAppId.contains("REPLACE") { return true }
+        return false
     }
 
     @discardableResult

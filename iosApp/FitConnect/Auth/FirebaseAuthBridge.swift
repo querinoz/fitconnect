@@ -50,7 +50,7 @@ struct FirebaseAuthBridge: FirebaseAuthRuntime {
     }
 
     func signInWithApple() async -> Result<IdentityProfile, AuthRuntimeError> {
-        guard FirebaseBootstrap.plistPresent else { return .failure(.notConfigured) }
+        guard FirebaseBootstrap.configureIfPresent() else { return .failure(.notConfigured) }
         #if canImport(AuthenticationServices)
         let result = await AppleSignInCoordinator().signIn()
         guard case .success(var identity) = result else { return result }
@@ -63,7 +63,7 @@ struct FirebaseAuthBridge: FirebaseAuthRuntime {
 
     func restore() async -> IdentityProfile? {
         #if canImport(FirebaseAuth)
-        guard let user = Auth.auth().currentUser else { return nil }
+        guard FirebaseBootstrap.configureIfPresent(), let user = Auth.auth().currentUser else { return nil }
         let modes = await IdentityModes.fetch()
         return IdentityProfile(
             firebaseUid: user.uid,
@@ -79,7 +79,9 @@ struct FirebaseAuthBridge: FirebaseAuthRuntime {
 
     func signOut() {
         #if canImport(FirebaseAuth)
-        try? Auth.auth().signOut()
+        if FirebaseBootstrap.configureIfPresent() {
+            try? Auth.auth().signOut()
+        }
         #endif
         KeychainStore.delete(account: "firebase-uid")
         KeychainStore.delete(account: "firebase-id-token")
@@ -93,7 +95,7 @@ enum IdentityModes {
     static func fetch(client: FitAPIClient = AppServices.apiClient) async -> Set<AppRole> {
         #if canImport(FirebaseAuth)
         // Fresh ID token so /me is not rejected with an expired bearer.
-        if FirebaseBootstrap.plistPresent, let token = try? await Auth.auth().currentUser?.getIDToken() {
+        if FirebaseBootstrap.configureIfPresent(), let token = try? await Auth.auth().currentUser?.getIDToken() {
             KeychainStore.set(token, account: "firebase-id-token")
         }
         #endif

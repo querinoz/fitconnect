@@ -138,6 +138,8 @@ final class CombatHonestyTests: XCTestCase {
         XCTAssertTrue(HealthKitObserverPlan.shouldRunObserverQuery(status: .sharingAuthorized))
         XCTAssertEqual(HealthKitObserverPlan.incrementalTypes.count, 5)
     }
+
+    func testWatchImuIsNeverDirectForce() {
         XCTAssertTrue(CombatRoundReducer.forceFromWatchImuIsInvalid())
         XCTAssertFalse(SensorHonesty.watchImuCanMeasureForce())
         XCTAssertFalse(SensorHonesty.coreMotionIsForce(.acceleration))

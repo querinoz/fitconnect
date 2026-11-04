@@ -24,6 +24,12 @@ struct HealthSample: Hashable {
     let confidence: String
 }
 
+enum HealthKitRuntimeError: Error, Equatable {
+    case unavailable
+    case denied
+    case failed(String)
+}
+
 enum HealthKitObserverPlan {
     static let incrementalTypes = [
         "HKQuantityTypeIdentifierHeartRate",

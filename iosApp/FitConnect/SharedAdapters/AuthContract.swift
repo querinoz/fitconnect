@@ -53,7 +53,7 @@ struct FitConnectAuthAdapter: AuthContract {
         if FirebaseBootstrap.plistPresent {
             return .firebaseReady
         }
-        if AppSessionStore.localDemoAllowed {
+        if FitRuntime.localDemoAllowed() {
             return .localDemoAllowed
         }
         return .notConfigured
@@ -82,7 +82,7 @@ final class AppSessionStore {
 
     var activeMode: AppRole? { role }
 
-    static var localDemoAllowed: Bool {
+    nonisolated static var localDemoAllowed: Bool {
         FitRuntime.localDemoAllowed()
     }
 
