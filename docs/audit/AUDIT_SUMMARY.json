@@ -1,0 +1,3667 @@
+{
+  "audit": {
+    "date_utc": "2026-10-21T09:56:39Z",
+    "branch": "cursor/zenith-gitleaks-perms-0445",
+    "commit": "16603e5ad95c3fdaa8601665f7eea5f6c7166bc8",
+    "working_tree": "clean (no local modifications at audit start)",
+    "product_code_modified": false,
+    "tests_executed": [],
+    "limitations": [
+      "node_modules absent \u2014 unit/e2e not executed",
+      "Linux host \u2014 iOS/Xcode not executable",
+      "No authorized remote Supabase/Firebase/Stripe/Vercel production probe",
+      "Subagents unavailable due to model usage limits; inventory via local parsers",
+      "CREATE TABLE regex may miss nonstandard DDL",
+      "Feature list is evidence-sampled domains, not every UI affordance"
+    ]
+  },
+  "counts": {
+    "applications": 10,
+    "pages_and_screens_total": 140,
+    "pages_web": 60,
+    "screens_android": 45,
+    "surfaces_wear_os": 7,
+    "views_ios": 28,
+    "features_identified": 42,
+    "features_by_status": {
+      "IMPLEMENTED_NOT_RUNTIME_VERIFIED": 25,
+      "PARTIALLY_IMPLEMENTED": 6,
+      "CONFIGURATION_MISSING": 6,
+      "MOCK_OR_DEMO": 3,
+      "NOT_VERIFIABLE": 1,
+      "STUB_OR_PLACEHOLDER": 1
+    },
+    "features_verified_runtime": 0,
+    "features_partial": 6,
+    "features_ui_only": 0,
+    "features_mock_or_demo": 3,
+    "api_route_files": 92,
+    "api_method_path_pairs": 138,
+    "integrations_external": 16,
+    "tables_from_migrations": 79,
+    "migrations_supabase": 41,
+    "prisma_models": 21,
+    "test_suite_groups": 8,
+    "critical_blockers": 2,
+    "production_readiness": "NOT_READY_NOT_VERIFIED"
+  },
+  "apps": [
+    {
+      "name": "apps/web",
+      "path": "apps/web",
+      "tech": "Next.js 15.5.x, React 19, Node (.nvmrc 22)",
+      "role": "Primary web + API host"
+    },
+    {
+      "name": "android (phone)",
+      "path": "android/app + feature modules",
+      "tech": "Kotlin, Jetpack Compose",
+      "role": "Athlete/Coach mobile"
+    },
+    {
+      "name": "android/wear",
+      "path": "android/wear",
+      "tech": "Wear OS Compose",
+      "role": "Watch companion"
+    },
+    {
+      "name": "iosApp/FitConnect",
+      "path": "iosApp",
+      "tech": "SwiftUI, iOS 17+ (project.yml)",
+      "role": "iOS client"
+    },
+    {
+      "name": "iosApp/FitConnectWatch",
+      "path": "iosApp/FitConnectWatch",
+      "tech": "watchOS SwiftUI",
+      "role": "Apple Watch target"
+    },
+    {
+      "name": "packages/*",
+      "path": "packages",
+      "tech": "TS workspace packages",
+      "role": "Shared libs"
+    },
+    {
+      "name": "functions",
+      "path": "functions",
+      "tech": "Firebase functions (Node)",
+      "role": "Cloud functions"
+    },
+    {
+      "name": "convex",
+      "path": "convex",
+      "tech": "Convex",
+      "role": "Realtime backend module"
+    },
+    {
+      "name": "elite-core",
+      "path": "elite-core",
+      "tech": "Rust/WASM companion",
+      "role": "Native/compute core"
+    },
+    {
+      "name": "_archive/apps-mobile-frozen-adr005",
+      "path": "_archive",
+      "tech": "archived",
+      "role": "Legacy frozen mobile"
+    }
+  ],
+  "features": [
+    {
+      "id": "F-AUTH-001",
+      "name": "Firebase web authentication + session cookie gate",
+      "platform": "web",
+      "entry": "/signin,/signup + middleware",
+      "files": [
+        "apps/web/middleware.ts",
+        "apps/web/lib/auth/middleware-auth.ts",
+        "apps/web/lib/firebase/client.ts"
+      ],
+      "apis": [
+        "/api/v1/identity/session",
+        "/api/v1/auth/config"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "middleware redirects protected routes when Firebase configured and cookie missing; demo mode opens gate."
+    },
+    {
+      "id": "F-AUTH-002",
+      "name": "Android Firebase auth screens",
+      "platform": "android",
+      "entry": "AuthScreen / AppDestination.Auth",
+      "files": [
+        "android/app/.../AuthScreen.kt"
+      ],
+      "apis": [
+        "identity session via API client"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "AuthScreen.kt and AppDestinations present."
+    },
+    {
+      "id": "F-AUTH-003",
+      "name": "iOS Firebase auth with placeholder-plist guard",
+      "platform": "ios",
+      "entry": "AuthView",
+      "files": [
+        "iosApp/FitConnect/Auth/AuthView.swift",
+        "iosApp/FitConnect/Auth/FirebaseBootstrap.swift",
+        "iosApp/FitConnect/Auth/LocalDemoBanner.swift"
+      ],
+      "apis": [],
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "FirebaseBootstrap skips configure on REPLACE_* placeholder plist; LocalDemoBanner present."
+    },
+    {
+      "id": "F-ROLE-001",
+      "name": "Athlete/Coach role + active mode",
+      "platform": "web+api",
+      "entry": "/api/v1/identity/role,/active-mode",
+      "files": [
+        "apps/web/app/api/v1/identity/role/route.ts",
+        "apps/web/app/api/v1/identity/active-mode/route.ts"
+      ],
+      "apis": [
+        "GET,PUT /api/v1/identity/role",
+        "PUT /api/v1/identity/active-mode"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Route handlers exist under identity."
+    },
+    {
+      "id": "F-ONB-001",
+      "name": "Onboarding athlete/coach marketing flows",
+      "platform": "web",
+      "entry": "/onboarding/athlete,/onboarding/coach",
+      "files": [
+        "apps/web/app/(marketing)/onboarding/athlete/page.tsx",
+        "apps/web/app/(marketing)/onboarding/coach/page.tsx"
+      ],
+      "apis": [
+        "/api/v1/identity/onboarding"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Pages + onboarding API route present."
+    },
+    {
+      "id": "F-FEED-001",
+      "name": "Community feed posts/reactions/comments",
+      "platform": "web+api",
+      "entry": "/feed",
+      "files": [
+        "apps/web/app/(app)/feed/page.tsx",
+        "apps/web/app/api/v1/community/posts/route.ts"
+      ],
+      "apis": [
+        "/api/v1/community/posts*"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "CRUD-ish route handlers for posts, comments, reactions, report."
+    },
+    {
+      "id": "F-MAP-001",
+      "name": "Training spots geo query + privacy of exact coords",
+      "platform": "web+api",
+      "entry": "/map",
+      "files": [
+        "apps/web/app/(app)/map/page.tsx",
+        "apps/web/app/api/v1/spots/route.ts",
+        "apps/web/lib/spots/repository.ts"
+      ],
+      "apis": [
+        "GET,POST /api/v1/spots"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "GET notes Public spots never expose exact coordinates; filters kind/skill/certification; bbox/radius."
+    },
+    {
+      "id": "F-MAP-002",
+      "name": "Android Sports Intelligence Map",
+      "platform": "android",
+      "entry": "AthleteDest.MAP",
+      "files": [
+        "android/athlete/.../SportsIntelligenceMapScreen.kt"
+      ],
+      "apis": [
+        "spots/geo likely"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Screen + nav route athlete/map."
+    },
+    {
+      "id": "F-TRAIN-001",
+      "name": "Train today / workout sessions",
+      "platform": "web+api",
+      "entry": "/train",
+      "files": [
+        "apps/web/app/(app)/train/page.tsx",
+        "apps/web/app/api/v1/training/today/route.ts",
+        "apps/web/app/api/v1/workout-sessions/route.ts"
+      ],
+      "apis": [
+        "/api/v1/training/today",
+        "/api/v1/workout-sessions"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Route handlers present."
+    },
+    {
+      "id": "F-TRAIN-002",
+      "name": "Android training / fight / strength surfaces",
+      "platform": "android",
+      "entry": "TrainingScreen, CombatFightModeScreen, StrengthWorkoutScreen",
+      "files": [
+        "android/athlete/.../TrainingScreen.kt",
+        "android/core-capture/.../TrainSessionService.kt"
+      ],
+      "apis": [
+        "telemetry/workout"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Foreground TrainSessionService + FOREGROUND_SERVICE_HEALTH permission in manifest."
+    },
+    {
+      "id": "F-REC-001",
+      "name": "Readiness compute API (client-supplied inputs)",
+      "platform": "web+api",
+      "entry": "/recovery + POST /api/v1/readiness/compute",
+      "files": [
+        "apps/web/app/api/v1/readiness/compute/route.ts",
+        "apps/web/lib/readiness/compute.ts"
+      ],
+      "apis": [
+        "POST /api/v1/readiness/compute",
+        "GET /api/v1/readiness"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Zod-validated hrv/sleep/strain body; formula in lib \u2014 source of metrics is caller, not auto-wearable in this route."
+    },
+    {
+      "id": "F-NUT-001",
+      "name": "Nutrition log/profile/targets/meals UI",
+      "platform": "web",
+      "entry": "/nutrition*",
+      "files": [
+        "apps/web/app/(app)/nutrition/page.tsx",
+        "apps/web/app/api/v1/nutrition/log/route.ts"
+      ],
+      "apis": [
+        "/api/v1/nutrition/*"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Multiple nutrition pages + API routes."
+    },
+    {
+      "id": "F-COACH-001",
+      "name": "Coach roster, bookings, earnings, programs",
+      "platform": "web+api",
+      "entry": "/coach/*",
+      "files": [
+        "apps/web/app/(app)/coach/dashboard/page.tsx",
+        "apps/web/app/api/v1/coaches/roster/route.ts"
+      ],
+      "apis": [
+        "/api/v1/coaches/*",
+        "/api/v1/bookings"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Coach pages and coaches/* API tree present."
+    },
+    {
+      "id": "F-PAY-001",
+      "name": "Stripe checkout/subscribe/portal/connect/webhook",
+      "platform": "web+api",
+      "entry": "/pricing + stripe API",
+      "files": [
+        "apps/web/app/api/stripe/checkout/route.ts",
+        "apps/web/app/api/stripe/webhook/route.ts"
+      ],
+      "apis": [
+        "/api/stripe/*"
+      ],
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "Handlers present; operational Stripe keys/webhook secret not verified in this environment; no live charge executed."
+    },
+    {
+      "id": "F-STRAVA-001",
+      "name": "Strava OAuth connect/sync/webhook/proxy",
+      "platform": "web+packages",
+      "entry": "/settings/wearables + integrations routes",
+      "files": [
+        "packages/strava-integration/src/oauth.ts",
+        "apps/web/app/api/v1/integrations/strava/connect/route.ts"
+      ],
+      "apis": [
+        "/api/v1/integrations/strava/*"
+      ],
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "Full package + many routes; client credentials/runtime OAuth not verified here."
+    },
+    {
+      "id": "F-WHOOP-001",
+      "name": "WHOOP ingestion webhook parser (envelope \u2192 pending fetch)",
+      "platform": "web",
+      "entry": "/api/v1/ingestion/webhook",
+      "files": [
+        "apps/web/lib/ingestion/providers/whoop.ts",
+        "apps/web/app/api/v1/ingestion/webhook/route.ts"
+      ],
+      "apis": [
+        "POST /api/v1/ingestion/webhook"
+      ],
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "whoop.ts documents envelope has no scores; pendingFetch required; no proof of live WHOOP account linkage UI completing OAuth."
+    },
+    {
+      "id": "F-GARMIN-001",
+      "name": "Garmin ingestion provider",
+      "platform": "web",
+      "entry": "ingestion webhook",
+      "files": [
+        "apps/web/lib/ingestion/providers/garmin.ts"
+      ],
+      "apis": [
+        "POST /api/v1/ingestion/webhook"
+      ],
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "Provider module + tests exist; production OAuth/connect not verified as complete product flow."
+    },
+    {
+      "id": "F-HC-001",
+      "name": "Android Health Connect readers/sync",
+      "platform": "android",
+      "entry": "Telemetry / Health Connect",
+      "files": [
+        "android/telemetry/.../HealthConnectSleepStepsReader.kt",
+        "android/telemetry/.../HealthDataRepository.kt",
+        "android/telemetry/.../HealthConnectDurableSync.kt"
+      ],
+      "apis": [
+        "POST /api/v1/telemetry"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Health permissions in app manifest; HC reader/sync classes; device grant not verified."
+    },
+    {
+      "id": "F-HK-001",
+      "name": "iOS HealthKit live + workout session",
+      "platform": "ios",
+      "entry": "HealthKitLive / LiveWorkoutSession",
+      "files": [
+        "iosApp/FitConnect/Health/HealthKitLive.swift",
+        "iosApp/FitConnect/Health/LiveWorkoutSession.swift",
+        "iosApp/FitConnect/Health/SensorHonesty.swift"
+      ],
+      "apis": [],
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "HKLiveWorkoutBuilder gated @available(iOS 26.0,*); SensorHonesty present; runtime on device not verified."
+    },
+    {
+      "id": "F-AI-001",
+      "name": "Persona chat + voice HTTP routes",
+      "platform": "web+ai",
+      "entry": "/api/persona/chat,/voice",
+      "files": [
+        "apps/web/app/api/persona/chat/route.ts",
+        "packages/ai/src/persona/orchestrator.ts",
+        "packages/ai/src/persona/voice.ts"
+      ],
+      "apis": [
+        "POST /api/persona/chat",
+        "GET,POST /api/persona/voice"
+      ],
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "requireAuth on chat; LLM provider + ELEVENLABS_API_KEY referenced in env usage; live model calls not executed."
+    },
+    {
+      "id": "F-AI-002",
+      "name": "MCP gateway catalog + dispatch",
+      "platform": "web",
+      "entry": "/api/v1/mcp",
+      "files": [
+        "apps/web/app/api/v1/mcp/route.ts",
+        "apps/web/lib/mcp/catalog.ts",
+        "apps/web/lib/mcp/gateway.ts"
+      ],
+      "apis": [
+        "GET,POST /api/v1/mcp"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Auth + rate limit; catalog lists many tools; dispatch not runtime-invoked in audit."
+    },
+    {
+      "id": "F-AI-003",
+      "name": "Persona tool registry (fitness/nutrition/spots/SOS)",
+      "platform": "packages/ai",
+      "entry": "PersonaToolRegistry",
+      "files": [
+        "packages/ai/src/persona/tools.ts",
+        "packages/ai/src/persona/permissions.ts"
+      ],
+      "apis": [],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "15 named tools including safety.activateSOS; permissions.requiresConfirmation for sensitive."
+    },
+    {
+      "id": "F-RT-001",
+      "name": "Realtime bridge + Convex presence/messages",
+      "platform": "web+convex",
+      "entry": "/api/v1/realtime/bridge; convex/*",
+      "files": [
+        "apps/web/app/api/v1/realtime/bridge/route.ts",
+        "convex/messages.ts",
+        "convex/presence.ts"
+      ],
+      "apis": [
+        "/api/v1/realtime/bridge"
+      ],
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "Code present; Convex deploy/runtime not verified (convex:dev scripts exist)."
+    },
+    {
+      "id": "F-VID-001",
+      "name": "LiveKit video token",
+      "platform": "web",
+      "entry": "/sessions/[id]/room",
+      "files": [
+        "apps/web/app/api/v1/video/token/route.ts",
+        "apps/web/app/(app)/sessions/[id]/room/page.tsx"
+      ],
+      "apis": [
+        "POST /api/v1/video/token"
+      ],
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "LIVEKIT_URL/API_KEY/SECRET env names referenced; live room not tested."
+    },
+    {
+      "id": "F-PUSH-001",
+      "name": "Push token register + FCM messaging service",
+      "platform": "web+android",
+      "entry": "push register",
+      "files": [
+        "apps/web/app/api/v1/push/register/route.ts",
+        "android/app/.../FitConnectMessagingService.kt"
+      ],
+      "apis": [
+        "POST /api/v1/push/register"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Route + Android messaging service present."
+    },
+    {
+      "id": "F-ADMIN-001",
+      "name": "Admin analytics/athletes/payments/coach-verification",
+      "platform": "web",
+      "entry": "/admin/*",
+      "files": [
+        "apps/web/app/admin/page.tsx"
+      ],
+      "apis": [
+        "admin MCP tool admin_health"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Admin pages present; authorization depth not fully traced in this pass."
+    },
+    {
+      "id": "F-GEO-001",
+      "name": "Geoapify-backed geo endpoint",
+      "platform": "web",
+      "entry": "/api/v1/geo",
+      "files": [
+        "apps/web/app/api/v1/geo/route.ts"
+      ],
+      "apis": [
+        "GET /api/v1/geo"
+      ],
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "GEOAPIFY_API_KEY in env name inventory; live geocode not called."
+    },
+    {
+      "id": "F-ACCT-001",
+      "name": "Account deletion request",
+      "platform": "web",
+      "entry": "POST /api/v1/account/delete",
+      "files": [
+        "apps/web/app/api/v1/account/delete/route.ts"
+      ],
+      "apis": [
+        "POST /api/v1/account/delete"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Route + account_deletion_requests table in migrations inventory."
+    },
+    {
+      "id": "F-MARTIAL-001",
+      "name": "Martial arts sessions/competitions/calibration",
+      "platform": "web",
+      "entry": "/martial-arts",
+      "files": [
+        "apps/web/app/(app)/martial-arts/page.tsx",
+        "apps/web/app/api/v1/martial-arts"
+      ],
+      "apis": [
+        "/api/v1/martial-arts/*"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Multiple martial-arts API routes + page."
+    },
+    {
+      "id": "F-ASCEND-001",
+      "name": "Ascend progression",
+      "platform": "web",
+      "entry": "/achievements + ascend API",
+      "files": [
+        "apps/web/app/(app)/achievements/page.tsx",
+        "apps/web/app/api/v1/ascend/progression/route.ts"
+      ],
+      "apis": [
+        "/api/v1/ascend/progression"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Route + ascend_* tables in migrations."
+    },
+    {
+      "id": "F-WEAR-001",
+      "name": "Wear OS workout companion + readiness inbox",
+      "platform": "wear_os",
+      "entry": "WearMainActivity",
+      "files": [
+        "android/wear/.../WearWorkoutCompanion.kt",
+        "android/wear/.../WearReadinessInbox.kt"
+      ],
+      "apis": [
+        "phone sync via Wearable listeners"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Wear module + unit tests (honesty/source selection)."
+    },
+    {
+      "id": "F-SIM-001",
+      "name": "Simulated wearable provider for telemetry tests",
+      "platform": "android",
+      "entry": "SimulatedProviderSource",
+      "files": [
+        "android/telemetry/.../SimulatedProviderSource.kt"
+      ],
+      "apis": [],
+      "status": "MOCK_OR_DEMO",
+      "evidence": "Deterministic sample generator explicitly for tests without vendor SDKs."
+    },
+    {
+      "id": "F-DEMO-001",
+      "name": "NEXT_PUBLIC_DEMO_MODE open auth gate",
+      "platform": "web",
+      "entry": "middleware",
+      "files": [
+        "apps/web/lib/auth/middleware-auth.ts"
+      ],
+      "apis": [],
+      "status": "MOCK_OR_DEMO",
+      "evidence": "resolveProtectedRouteGate returns open when demoMode true."
+    },
+    {
+      "id": "F-IOS-DEMO-001",
+      "name": "iOS local demo catalog surfaces",
+      "platform": "ios",
+      "entry": "DemoCatalog / FitRuntime",
+      "files": [
+        "iosApp/FitConnect/SharedAdapters/DemoCatalog.swift",
+        "iosApp/FitConnect/SharedAdapters/FitRuntime.swift"
+      ],
+      "apis": [],
+      "status": "MOCK_OR_DEMO",
+      "evidence": "DemoCatalog and localDemoAllowed patterns."
+    },
+    {
+      "id": "F-MSG-001",
+      "name": "Messaging inbox API",
+      "platform": "web",
+      "entry": "/inbox",
+      "files": [
+        "apps/web/app/(app)/inbox/page.tsx",
+        "apps/web/app/api/v1/messages/route.ts"
+      ],
+      "apis": [
+        "GET,POST /api/v1/messages"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Page + messages route."
+    },
+    {
+      "id": "F-NOTIF-001",
+      "name": "In-app notifications API",
+      "platform": "web",
+      "entry": "notifications API",
+      "files": [
+        "apps/web/app/api/v1/notifications/route.ts"
+      ],
+      "apis": [
+        "GET,PATCH,POST,PUT /api/v1/notifications"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Route present; notifications table in migrations."
+    },
+    {
+      "id": "F-DEVICES-001",
+      "name": "Devices status API",
+      "platform": "web",
+      "entry": "/settings/wearables",
+      "files": [
+        "apps/web/app/(app)/settings/wearables/page.tsx",
+        "apps/web/app/api/v1/devices/status/route.ts"
+      ],
+      "apis": [
+        "GET,POST /api/v1/devices/status"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Wearables settings page + devices status route."
+    },
+    {
+      "id": "F-TRPC-001",
+      "name": "tRPC adapter endpoint",
+      "platform": "web",
+      "entry": "/api/trpc/[trpc]",
+      "files": [
+        "apps/web/app/api/trpc/[trpc]/route.ts",
+        "packages/api-client/src/router.ts"
+      ],
+      "apis": [
+        "/api/trpc/[trpc]"
+      ],
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "Route file exists; procedure export pattern count via simple regex was low \u2014 verify router composition carefully; REST v1 is primary surface."
+    },
+    {
+      "id": "F-FIREBASE-FN-001",
+      "name": "Firebase Cloud Functions package",
+      "platform": "functions",
+      "entry": "functions/",
+      "files": [
+        "functions/package.json"
+      ],
+      "apis": [],
+      "status": "NOT_VERIFIABLE",
+      "evidence": "functions/ directory present; handlers not fully inventoried in this pass; runtime deploy not verified."
+    },
+    {
+      "id": "F-WATCH-IOS-001",
+      "name": "iOS Watch app target",
+      "platform": "ios_watch",
+      "entry": "FitConnectWatchApp",
+      "files": [
+        "iosApp/FitConnectWatch/FitConnectWatchApp.swift"
+      ],
+      "apis": [],
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "Watch app entry + entitlements present; feature depth not fully mapped."
+    },
+    {
+      "id": "F-SOS-001",
+      "name": "Persona safety.activateSOS tool",
+      "platform": "packages/ai",
+      "entry": "Persona tools",
+      "files": [
+        "packages/ai/src/persona/tools.ts"
+      ],
+      "apis": [],
+      "status": "STUB_OR_PLACEHOLDER",
+      "evidence": "Tool registered; end-to-end emergency UX/telephony not verified as production SOS."
+    },
+    {
+      "id": "F-ANALYTICS-001",
+      "name": "Analytics events table + admin analytics page",
+      "platform": "web",
+      "entry": "/admin/analytics",
+      "files": [
+        "apps/web/app/admin/analytics/page.tsx"
+      ],
+      "apis": [
+        "/api/v1/events"
+      ],
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "Page + events API + analytics_events migration table."
+    }
+  ],
+  "integrations": [
+    {
+      "id": "I-FIREBASE",
+      "name": "Firebase Auth/App/FCM",
+      "code": "yes",
+      "config": "env names present",
+      "live_comm": "not_verified",
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "apps/web/lib/firebase/*; NEXT_PUBLIC_FIREBASE_*; FIREBASE_ADMIN_*"
+    },
+    {
+      "id": "I-SUPABASE",
+      "name": "Supabase Postgres + RLS migrations",
+      "code": "yes",
+      "config": "DATABASE_URL/DIRECT_URL names",
+      "live_comm": "not_verified",
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "41 SQL migrations; 79 CREATE TABLE hints; RLS policy statements ~135 across migrations"
+    },
+    {
+      "id": "I-STRIPE",
+      "name": "Stripe Billing/Connect",
+      "code": "yes",
+      "config": "scripts stripe:*; webhook handler",
+      "live_comm": "not_verified",
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "apps/web/app/api/stripe/*"
+    },
+    {
+      "id": "I-STRAVA",
+      "name": "Strava",
+      "code": "yes",
+      "config": "package + OAuth routes",
+      "live_comm": "not_verified",
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "packages/strava-integration; /api/v1/integrations/strava/*"
+    },
+    {
+      "id": "I-WHOOP",
+      "name": "WHOOP",
+      "code": "ingestion parser",
+      "config": "webhook secret name INGESTION_WEBHOOK_SECRET",
+      "live_comm": "not_verified",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "apps/web/lib/ingestion/providers/whoop.ts"
+    },
+    {
+      "id": "I-GARMIN",
+      "name": "Garmin",
+      "code": "ingestion parser",
+      "config": "webhook",
+      "live_comm": "not_verified",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "apps/web/lib/ingestion/providers/garmin.ts"
+    },
+    {
+      "id": "I-GEOAPIFY",
+      "name": "Geoapify",
+      "code": "geo route",
+      "config": "GEOAPIFY_API_KEY",
+      "live_comm": "not_verified",
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "env + /api/v1/geo"
+    },
+    {
+      "id": "I-MAPLIBRE",
+      "name": "MapLibre / map styles",
+      "code": "packages/maps + Android/web map UIs",
+      "config": "EXPO_PUBLIC_MAP_STYLE_URL / style URLs",
+      "live_comm": "not_verified",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "packages/maps; map screens"
+    },
+    {
+      "id": "I-HEALTHCONNECT",
+      "name": "Health Connect",
+      "code": "android/telemetry",
+      "config": "manifest health permissions",
+      "live_comm": "not_verified",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "evidence": "HealthConnect* Kotlin classes"
+    },
+    {
+      "id": "I-HEALTHKIT",
+      "name": "HealthKit",
+      "code": "iosApp Health/*",
+      "config": "entitlements expected",
+      "live_comm": "not_verified",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "HealthKitLive.swift etc."
+    },
+    {
+      "id": "I-LIVEKIT",
+      "name": "LiveKit",
+      "code": "video token route",
+      "config": "LIVEKIT_* env names",
+      "live_comm": "not_verified",
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "/api/v1/video/token"
+    },
+    {
+      "id": "I-ELEVENLABS",
+      "name": "ElevenLabs voice",
+      "code": "persona voice",
+      "config": "ELEVENLABS_API_KEY",
+      "live_comm": "not_verified",
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "env inventory + packages/ai voice"
+    },
+    {
+      "id": "I-LLM",
+      "name": "LLM provider (OpenAI/compatible via packages/ai)",
+      "code": "packages/ai/src/llm-provider.ts",
+      "config": "provider env (see llm-provider)",
+      "live_comm": "not_verified",
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "orchestrator + llm-provider"
+    },
+    {
+      "id": "I-CONVEX",
+      "name": "Convex realtime",
+      "code": "convex/*.ts",
+      "config": "convex.json + scripts",
+      "live_comm": "not_verified",
+      "status": "CONFIGURATION_MISSING",
+      "evidence": "messages/presence/nudges/schema"
+    },
+    {
+      "id": "I-IMAGEKIT",
+      "name": "ImageKit",
+      "code": "NEXT_PUBLIC_IMAGEKIT_*",
+      "config": "public URL/path env",
+      "live_comm": "not_verified",
+      "status": "NOT_VERIFIABLE",
+      "evidence": "env names only in this pass"
+    },
+    {
+      "id": "I-INSTAGRAM",
+      "name": "Instagram publishing scripts",
+      "code": "scripts + INSTAGRAM_* env",
+      "config": "marketing scripts",
+      "live_comm": "not_verified",
+      "status": "NOT_VERIFIABLE",
+      "evidence": "package.json instagram:* scripts \u2014 marketing ops, not core athlete runtime"
+    }
+  ],
+  "screens": [
+    {
+      "id": "WEB-001",
+      "name": "achievements",
+      "platform": "web",
+      "route": "/achievements",
+      "file": "apps/web/app/(app)/achievements/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-002",
+      "name": "coach/athletes/[id]",
+      "platform": "web",
+      "route": "/coach/athletes/[id]",
+      "file": "apps/web/app/(app)/coach/athletes/[id]/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-003",
+      "name": "coach/athletes/[id]/plan",
+      "platform": "web",
+      "route": "/coach/athletes/[id]/plan",
+      "file": "apps/web/app/(app)/coach/athletes/[id]/plan/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-004",
+      "name": "coach/dashboard",
+      "platform": "web",
+      "route": "/coach/dashboard",
+      "file": "apps/web/app/(app)/coach/dashboard/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-005",
+      "name": "coach/earnings",
+      "platform": "web",
+      "route": "/coach/earnings",
+      "file": "apps/web/app/(app)/coach/earnings/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-006",
+      "name": "coach/inbox",
+      "platform": "web",
+      "route": "/coach/inbox",
+      "file": "apps/web/app/(app)/coach/inbox/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-007",
+      "name": "coach/profile",
+      "platform": "web",
+      "route": "/coach/profile",
+      "file": "apps/web/app/(app)/coach/profile/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-008",
+      "name": "coach/roster",
+      "platform": "web",
+      "route": "/coach/roster",
+      "file": "apps/web/app/(app)/coach/roster/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-009",
+      "name": "coach/sessions",
+      "platform": "web",
+      "route": "/coach/sessions",
+      "file": "apps/web/app/(app)/coach/sessions/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-010",
+      "name": "coaches",
+      "platform": "web",
+      "route": "/coaches",
+      "file": "apps/web/app/(app)/coaches/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-011",
+      "name": "dashboard",
+      "platform": "web",
+      "route": "/dashboard",
+      "file": "apps/web/app/(app)/dashboard/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-012",
+      "name": "feed",
+      "platform": "web",
+      "route": "/feed",
+      "file": "apps/web/app/(app)/feed/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-013",
+      "name": "inbox",
+      "platform": "web",
+      "route": "/inbox",
+      "file": "apps/web/app/(app)/inbox/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-014",
+      "name": "insights",
+      "platform": "web",
+      "route": "/insights",
+      "file": "apps/web/app/(app)/insights/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-015",
+      "name": "map",
+      "platform": "web",
+      "route": "/map",
+      "file": "apps/web/app/(app)/map/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-016",
+      "name": "martial-arts",
+      "platform": "web",
+      "route": "/martial-arts",
+      "file": "apps/web/app/(app)/martial-arts/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-017",
+      "name": "my-coach",
+      "platform": "web",
+      "route": "/my-coach",
+      "file": "apps/web/app/(app)/my-coach/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-018",
+      "name": "nutrition/grocery",
+      "platform": "web",
+      "route": "/nutrition/grocery",
+      "file": "apps/web/app/(app)/nutrition/grocery/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-019",
+      "name": "nutrition/meals",
+      "platform": "web",
+      "route": "/nutrition/meals",
+      "file": "apps/web/app/(app)/nutrition/meals/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-020",
+      "name": "nutrition",
+      "platform": "web",
+      "route": "/nutrition",
+      "file": "apps/web/app/(app)/nutrition/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-021",
+      "name": "nutrition/recipes",
+      "platform": "web",
+      "route": "/nutrition/recipes",
+      "file": "apps/web/app/(app)/nutrition/recipes/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-022",
+      "name": "profile/coach",
+      "platform": "web",
+      "route": "/profile/coach",
+      "file": "apps/web/app/(app)/profile/coach/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-023",
+      "name": "profile",
+      "platform": "web",
+      "route": "/profile",
+      "file": "apps/web/app/(app)/profile/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-024",
+      "name": "recovery",
+      "platform": "web",
+      "route": "/recovery",
+      "file": "apps/web/app/(app)/recovery/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-025",
+      "name": "sessions/[id]/room",
+      "platform": "web",
+      "route": "/sessions/[id]/room",
+      "file": "apps/web/app/(app)/sessions/[id]/room/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-026",
+      "name": "sessions",
+      "platform": "web",
+      "route": "/sessions",
+      "file": "apps/web/app/(app)/sessions/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-027",
+      "name": "settings/appearance",
+      "platform": "web",
+      "route": "/settings/appearance",
+      "file": "apps/web/app/(app)/settings/appearance/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-028",
+      "name": "settings/privacy",
+      "platform": "web",
+      "route": "/settings/privacy",
+      "file": "apps/web/app/(app)/settings/privacy/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-029",
+      "name": "settings/wearables",
+      "platform": "web",
+      "route": "/settings/wearables",
+      "file": "apps/web/app/(app)/settings/wearables/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-030",
+      "name": "train",
+      "platform": "web",
+      "route": "/train",
+      "file": "apps/web/app/(app)/train/page.tsx",
+      "group": "app",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-031",
+      "name": "community",
+      "platform": "web",
+      "route": "/community",
+      "file": "apps/web/app/(marketing)/community/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-032",
+      "name": "discover",
+      "platform": "web",
+      "route": "/discover",
+      "file": "apps/web/app/(marketing)/discover/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-033",
+      "name": "investors",
+      "platform": "web",
+      "route": "/investors",
+      "file": "apps/web/app/(marketing)/investors/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-034",
+      "name": "ios",
+      "platform": "web",
+      "route": "/ios",
+      "file": "apps/web/app/(marketing)/ios/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-035",
+      "name": "methodology",
+      "platform": "web",
+      "route": "/methodology",
+      "file": "apps/web/app/(marketing)/methodology/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-036",
+      "name": "mobile",
+      "platform": "web",
+      "route": "/mobile",
+      "file": "apps/web/app/(marketing)/mobile/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-037",
+      "name": "onboarding/athlete",
+      "platform": "web",
+      "route": "/onboarding/athlete",
+      "file": "apps/web/app/(marketing)/onboarding/athlete/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-038",
+      "name": "onboarding/coach",
+      "platform": "web",
+      "route": "/onboarding/coach",
+      "file": "apps/web/app/(marketing)/onboarding/coach/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-039",
+      "name": "pricing",
+      "platform": "web",
+      "route": "/pricing",
+      "file": "apps/web/app/(marketing)/pricing/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-040",
+      "name": "privacy",
+      "platform": "web",
+      "route": "/privacy",
+      "file": "apps/web/app/(marketing)/privacy/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-041",
+      "name": "programs/[id]",
+      "platform": "web",
+      "route": "/programs/[id]",
+      "file": "apps/web/app/(marketing)/programs/[id]/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-042",
+      "name": "programs",
+      "platform": "web",
+      "route": "/programs",
+      "file": "apps/web/app/(marketing)/programs/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-043",
+      "name": "signin",
+      "platform": "web",
+      "route": "/signin",
+      "file": "apps/web/app/(marketing)/signin/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-044",
+      "name": "signup",
+      "platform": "web",
+      "route": "/signup",
+      "file": "apps/web/app/(marketing)/signup/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-045",
+      "name": "terms",
+      "platform": "web",
+      "route": "/terms",
+      "file": "apps/web/app/(marketing)/terms/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-046",
+      "name": "trainer/[id]",
+      "platform": "web",
+      "route": "/trainer/[id]",
+      "file": "apps/web/app/(marketing)/trainer/[id]/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-047",
+      "name": "trainer",
+      "platform": "web",
+      "route": "/trainer",
+      "file": "apps/web/app/(marketing)/trainer/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-048",
+      "name": "pricing",
+      "platform": "web",
+      "route": "(intercept) /pricing",
+      "file": "apps/web/app/@modal/(.)pricing/page.tsx",
+      "group": "modal",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-049",
+      "name": "signin",
+      "platform": "web",
+      "route": "(intercept) /signin",
+      "file": "apps/web/app/@modal/(.)signin/page.tsx",
+      "group": "modal",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-050",
+      "name": "signup",
+      "platform": "web",
+      "route": "(intercept) /signup",
+      "file": "apps/web/app/@modal/(.)signup/page.tsx",
+      "group": "modal",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-051",
+      "name": "trainer/[id]",
+      "platform": "web",
+      "route": "(intercept) /trainer/[id]",
+      "file": "apps/web/app/@modal/(.)trainer/[id]/page.tsx",
+      "group": "modal",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-052",
+      "name": "admin/analytics",
+      "platform": "web",
+      "route": "/admin/analytics",
+      "file": "apps/web/app/admin/analytics/page.tsx",
+      "group": "admin",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-053",
+      "name": "admin/athletes",
+      "platform": "web",
+      "route": "/admin/athletes",
+      "file": "apps/web/app/admin/athletes/page.tsx",
+      "group": "admin",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-054",
+      "name": "admin/coach-verification",
+      "platform": "web",
+      "route": "/admin/coach-verification",
+      "file": "apps/web/app/admin/coach-verification/page.tsx",
+      "group": "admin",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-055",
+      "name": "admin",
+      "platform": "web",
+      "route": "/admin",
+      "file": "apps/web/app/admin/page.tsx",
+      "group": "admin",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-056",
+      "name": "admin/payments",
+      "platform": "web",
+      "route": "/admin/payments",
+      "file": "apps/web/app/admin/payments/page.tsx",
+      "group": "admin",
+      "auth": "protected_prefix_candidate",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-057",
+      "name": "app/mobile",
+      "platform": "web",
+      "route": "/app/mobile",
+      "file": "apps/web/app/app/mobile/page.tsx",
+      "group": "other",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-058",
+      "name": "brand",
+      "platform": "web",
+      "route": "/brand",
+      "file": "apps/web/app/brand/page.tsx",
+      "group": "other",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-059",
+      "name": "landing/[lang]",
+      "platform": "web",
+      "route": "/landing/[lang]",
+      "file": "apps/web/app/landing/[lang]/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "WEB-060",
+      "name": "home",
+      "platform": "web",
+      "route": "/",
+      "file": "apps/web/app/page.tsx",
+      "group": "marketing",
+      "auth": "public_or_marketing",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "page.tsx present; runtime not executed in this audit (node_modules absent)."
+    },
+    {
+      "id": "AND-001",
+      "name": "AuthScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/app/src/main/java/com/fitconnect/android/ui/auth/AuthScreen.kt",
+      "group": "app",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-002",
+      "name": "CoachOnboardingScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/CoachOnboardingScreen.kt",
+      "group": "app",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-003",
+      "name": "OnboardingScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/app/src/main/java/com/fitconnect/android/ui/onboarding/OnboardingScreen.kt",
+      "group": "app",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-004",
+      "name": "ActivityRouteDetailScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityRouteDetailScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-005",
+      "name": "ActivityScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/ActivityScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-006",
+      "name": "RoutesHubScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/activity/RoutesHubScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-007",
+      "name": "AthleteAiScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/ai/AthleteAiScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-008",
+      "name": "CommunityScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/community/CommunityScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-009",
+      "name": "AthleteScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/components/AthleteScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-010",
+      "name": "DailyActivityScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/daily/DailyActivityScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-011",
+      "name": "DiscoverScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/discover/DiscoverScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-012",
+      "name": "FeedScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/feed/FeedScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-013",
+      "name": "HomeScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/home/HomeScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-014",
+      "name": "SportsIntelligenceMapScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/map/SportsIntelligenceMapScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-015",
+      "name": "NotificationsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/notifications/NotificationsScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-016",
+      "name": "NutritionScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/nutrition/NutritionScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-017",
+      "name": "ProfileScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/profile/ProfileScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-018",
+      "name": "ProgramsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/programs/ProgramsScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-019",
+      "name": "RecoveryScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/recovery/RecoveryScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-020",
+      "name": "SettingsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/settings/SettingsScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-021",
+      "name": "SleepScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/sleep/SleepScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-022",
+      "name": "SportsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/sports/SportsScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-023",
+      "name": "TelemetryScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/telemetry/TelemetryScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-024",
+      "name": "CombatFightModeScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/training/CombatFightModeScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-025",
+      "name": "TrainingScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/training/TrainingScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-026",
+      "name": "SportSelectorScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/SportSelectorScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-027",
+      "name": "TrainPlanScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/train/TrainPlanScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-028",
+      "name": "PerformanceVaultScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/vault/PerformanceVaultScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-029",
+      "name": "StrengthWorkoutScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/athlete/src/main/java/com/fitconnect/android/athlete/ui/workout/StrengthWorkoutScreen.kt",
+      "group": "athlete",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Athlete module has AthleteDemoCatalog/AthleteContentResolver; classify carefully \u2014 demo path exists alongside API path."
+    },
+    {
+      "id": "AND-030",
+      "name": "CoachAiScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/ai/CoachAiScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-031",
+      "name": "AnalyticsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/analytics/AnalyticsScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-032",
+      "name": "AthleteDetailScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/athletes/AthleteDetailScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-033",
+      "name": "AthletesScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/athletes/AthletesScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-034",
+      "name": "BookingsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/bookings/BookingsScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-035",
+      "name": "CalendarScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/calendar/CalendarScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-036",
+      "name": "CoachScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/components/CoachScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-037",
+      "name": "CoachFeedScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/feed/CoachFeedScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-038",
+      "name": "InboxScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/inbox/InboxScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-039",
+      "name": "NotificationsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/notifications/NotificationsScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-040",
+      "name": "OverviewScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/overview/OverviewScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-041",
+      "name": "ProfileScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/profile/ProfileScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-042",
+      "name": "ProgramsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/programs/ProgramsScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-043",
+      "name": "RevenueScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/revenue/RevenueScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-044",
+      "name": "SessionsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/sessions/SessionsScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "AND-045",
+      "name": "CoachSettingsScreen",
+      "platform": "android",
+      "route": "see AthleteDest/CoachDest / AppDestination",
+      "file": "android/coach/src/main/java/com/fitconnect/android/coach/ui/settings/CoachSettingsScreen.kt",
+      "group": "coach",
+      "auth": "firebase_session_expected",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Composable screen file present; runtime not verified."
+    },
+    {
+      "id": "WEAR-001",
+      "name": "WearMainActivity",
+      "platform": "wear_os",
+      "route": "Wear OS surface",
+      "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearMainActivity.kt",
+      "group": "wear",
+      "auth": "phone_companion",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Unit tests exist under android/wear/src/test; device runtime not verified."
+    },
+    {
+      "id": "WEAR-002",
+      "name": "WearWorkoutCompanion",
+      "platform": "wear_os",
+      "route": "Wear OS surface",
+      "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearWorkoutCompanion.kt",
+      "group": "wear",
+      "auth": "phone_companion",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Unit tests exist under android/wear/src/test; device runtime not verified."
+    },
+    {
+      "id": "WEAR-003",
+      "name": "WearPersonaGlance",
+      "platform": "wear_os",
+      "route": "Wear OS surface",
+      "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearPersonaGlance.kt",
+      "group": "wear",
+      "auth": "phone_companion",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Unit tests exist under android/wear/src/test; device runtime not verified."
+    },
+    {
+      "id": "WEAR-004",
+      "name": "WearTileService",
+      "platform": "wear_os",
+      "route": "Wear OS surface",
+      "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearTileService.kt",
+      "group": "wear",
+      "auth": "phone_companion",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Unit tests exist under android/wear/src/test; device runtime not verified."
+    },
+    {
+      "id": "WEAR-005",
+      "name": "WearComplicationService",
+      "platform": "wear_os",
+      "route": "Wear OS surface",
+      "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearComplicationService.kt",
+      "group": "wear",
+      "auth": "phone_companion",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Unit tests exist under android/wear/src/test; device runtime not verified."
+    },
+    {
+      "id": "WEAR-006",
+      "name": "CombatWearClock",
+      "platform": "wear_os",
+      "route": "Wear OS surface",
+      "file": "android/wear/src/main/java/com/fitconnect/android/wear/CombatWearClock.kt",
+      "group": "wear",
+      "auth": "phone_companion",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Unit tests exist under android/wear/src/test; device runtime not verified."
+    },
+    {
+      "id": "WEAR-007",
+      "name": "WearReadinessInbox",
+      "platform": "wear_os",
+      "route": "Wear OS surface",
+      "file": "android/wear/src/main/java/com/fitconnect/android/wear/WearReadinessInbox.kt",
+      "group": "wear",
+      "auth": "phone_companion",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "Unit tests exist under android/wear/src/test; device runtime not verified."
+    },
+    {
+      "id": "IOS-001",
+      "name": "AnalysisView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/AnalysisView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-002",
+      "name": "AscendView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/AscendView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-003",
+      "name": "AthleteBookingsView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/AthleteBookingsView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-004",
+      "name": "AthleteNotificationsView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/AthleteNotificationsView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-005",
+      "name": "AthleteProfileView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/AthleteProfileView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-006",
+      "name": "AthleteProgramsView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/AthleteProgramsView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-007",
+      "name": "AthleteSettingsView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/AthleteSettingsView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-008",
+      "name": "DashboardView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/DashboardView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-009",
+      "name": "DiscoverView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/DiscoverView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-010",
+      "name": "FeedView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/FeedView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-011",
+      "name": "HomeView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/HomeView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-012",
+      "name": "MapActivityView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/MapActivityView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-013",
+      "name": "MessagesView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/MessagesView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-014",
+      "name": "TelemetryView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/TelemetryView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-015",
+      "name": "TrainHomeView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/TrainHomeView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-016",
+      "name": "VaultView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/VaultView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-017",
+      "name": "WorkoutView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Athlete/WorkoutView.swift",
+      "group": "athlete",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-018",
+      "name": "AuthView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Auth/AuthView.swift",
+      "group": "shared",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-019",
+      "name": "AthletesView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/AthletesView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-020",
+      "name": "CalendarView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/CalendarView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-021",
+      "name": "CoachBookingsView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/CoachBookingsView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-022",
+      "name": "CoachNotificationsView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/CoachNotificationsView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-023",
+      "name": "CoachProfileView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/CoachProfileView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+      "notes": "SwiftUI view present; many surfaces use DemoCatalog/FitRuntime.localDemoAllowed. Device runtime not verified in this audit."
+    },
+    {
+      "id": "IOS-024",
+      "name": "CoachProgramsView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/CoachProgramsView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-025",
+      "name": "CoachSettingsView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/CoachSettingsView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-026",
+      "name": "InboxView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/InboxView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-027",
+      "name": "OverviewView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/OverviewView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    },
+    {
+      "id": "IOS-028",
+      "name": "RevenueView",
+      "platform": "ios",
+      "route": "AthleteShell/CoachShell/RootRouter destination",
+      "file": "iosApp/FitConnect/Coach/RevenueView.swift",
+      "group": "coach",
+      "auth": "FirebaseAuthBridge / localDemoAllowed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "notes": "Contains demo/local-demo references; full production path not runtime-verified."
+    }
+  ],
+  "api_endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "file": "apps/web/app/api/health/route.ts",
+      "auth": "public_or_mixed",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/persona/chat",
+      "file": "apps/web/app/api/persona/chat/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/persona/voice",
+      "file": "apps/web/app/api/persona/voice/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/persona/voice",
+      "file": "apps/web/app/api/persona/voice/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stripe/checkout",
+      "file": "apps/web/app/api/stripe/checkout/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stripe/connect",
+      "file": "apps/web/app/api/stripe/connect/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stripe/portal",
+      "file": "apps/web/app/api/stripe/portal/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stripe/status",
+      "file": "apps/web/app/api/stripe/status/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stripe/subscribe",
+      "file": "apps/web/app/api/stripe/subscribe/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stripe/webhook",
+      "file": "apps/web/app/api/stripe/webhook/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "UNKNOWN",
+      "path": "/api/trpc/[trpc]",
+      "file": "apps/web/app/api/trpc/[trpc]/route.ts",
+      "auth": "inspect_file",
+      "status": "NOT_VERIFIABLE"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trpc-playground",
+      "file": "apps/web/app/api/trpc-playground/route.ts",
+      "auth": "inspect_file",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/account/delete",
+      "file": "apps/web/app/api/v1/account/delete/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/chat",
+      "file": "apps/web/app/api/v1/ai/chat/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/readiness",
+      "file": "apps/web/app/api/v1/ai/readiness/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/route-agent",
+      "file": "apps/web/app/api/v1/ai/route-agent/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ascend/progression",
+      "file": "apps/web/app/api/v1/ascend/progression/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/ascend/progression",
+      "file": "apps/web/app/api/v1/ascend/progression/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ascend/progression",
+      "file": "apps/web/app/api/v1/ascend/progression/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/athletes/[athleteId]/readiness",
+      "file": "apps/web/app/api/v1/athletes/[athleteId]/readiness/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/athletes/body-metrics",
+      "file": "apps/web/app/api/v1/athletes/body-metrics/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/athletes/body-metrics",
+      "file": "apps/web/app/api/v1/athletes/body-metrics/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/athletes/programs",
+      "file": "apps/web/app/api/v1/athletes/programs/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/athletes/programs",
+      "file": "apps/web/app/api/v1/athletes/programs/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/athletes/tasks/toggle",
+      "file": "apps/web/app/api/v1/athletes/tasks/toggle/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/config",
+      "file": "apps/web/app/api/v1/auth/config/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bookings",
+      "file": "apps/web/app/api/v1/bookings/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings",
+      "file": "apps/web/app/api/v1/bookings/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coach/activation",
+      "file": "apps/web/app/api/v1/coach/activation/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/coach/activation",
+      "file": "apps/web/app/api/v1/coach/activation/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coach/athlete-today",
+      "file": "apps/web/app/api/v1/coach/athlete-today/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coach/roster",
+      "file": "apps/web/app/api/v1/coach/roster/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/coach/roster",
+      "file": "apps/web/app/api/v1/coach/roster/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coaches/athletes/[id]",
+      "file": "apps/web/app/api/v1/coaches/athletes/[id]/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coaches/bookings",
+      "file": "apps/web/app/api/v1/coaches/bookings/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/coaches/bookings",
+      "file": "apps/web/app/api/v1/coaches/bookings/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coaches/discover",
+      "file": "apps/web/app/api/v1/coaches/discover/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coaches/earnings",
+      "file": "apps/web/app/api/v1/coaches/earnings/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/coaches/favorites",
+      "file": "apps/web/app/api/v1/coaches/favorites/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coaches/programs",
+      "file": "apps/web/app/api/v1/coaches/programs/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/coaches/programs",
+      "file": "apps/web/app/api/v1/coaches/programs/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coaches/roster",
+      "file": "apps/web/app/api/v1/coaches/roster/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/coaches/settings",
+      "file": "apps/web/app/api/v1/coaches/settings/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/community/posts/[id]/comments",
+      "file": "apps/web/app/api/v1/community/posts/[id]/comments/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/posts/[id]/comments",
+      "file": "apps/web/app/api/v1/community/posts/[id]/comments/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/posts/[id]/comments",
+      "file": "apps/web/app/api/v1/community/posts/[id]/comments/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/community/posts/[id]/reactions",
+      "file": "apps/web/app/api/v1/community/posts/[id]/reactions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/posts/[id]/reactions",
+      "file": "apps/web/app/api/v1/community/posts/[id]/reactions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/posts/[id]/reactions",
+      "file": "apps/web/app/api/v1/community/posts/[id]/reactions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/posts/[id]/report",
+      "file": "apps/web/app/api/v1/community/posts/[id]/report/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/community/posts",
+      "file": "apps/web/app/api/v1/community/posts/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/community/posts",
+      "file": "apps/web/app/api/v1/community/posts/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/context",
+      "file": "apps/web/app/api/v1/context/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/status",
+      "file": "apps/web/app/api/v1/devices/status/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/devices/status",
+      "file": "apps/web/app/api/v1/devices/status/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/events",
+      "file": "apps/web/app/api/v1/events/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/events",
+      "file": "apps/web/app/api/v1/events/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/firebase/public-config",
+      "file": "apps/web/app/api/v1/firebase/public-config/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/geo",
+      "file": "apps/web/app/api/v1/geo/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/identity/active-mode",
+      "file": "apps/web/app/api/v1/identity/active-mode/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/identity/me",
+      "file": "apps/web/app/api/v1/identity/me/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/identity/onboarding",
+      "file": "apps/web/app/api/v1/identity/onboarding/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/identity/onboarding",
+      "file": "apps/web/app/api/v1/identity/onboarding/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/identity/profile",
+      "file": "apps/web/app/api/v1/identity/profile/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/identity/profile",
+      "file": "apps/web/app/api/v1/identity/profile/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/identity/profile",
+      "file": "apps/web/app/api/v1/identity/profile/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/identity/role",
+      "file": "apps/web/app/api/v1/identity/role/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/identity/role",
+      "file": "apps/web/app/api/v1/identity/role/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/identity/session",
+      "file": "apps/web/app/api/v1/identity/session/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/identity/session",
+      "file": "apps/web/app/api/v1/identity/session/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ingestion/webhook",
+      "file": "apps/web/app/api/v1/ingestion/webhook/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/status",
+      "file": "apps/web/app/api/v1/integrations/status/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/strava/activity",
+      "file": "apps/web/app/api/v1/integrations/strava/activity/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/strava/callback",
+      "file": "apps/web/app/api/v1/integrations/strava/callback/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/strava/coach",
+      "file": "apps/web/app/api/v1/integrations/strava/coach/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/strava/connect",
+      "file": "apps/web/app/api/v1/integrations/strava/connect/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/strava/disconnect",
+      "file": "apps/web/app/api/v1/integrations/strava/disconnect/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/strava/endpoints",
+      "file": "apps/web/app/api/v1/integrations/strava/endpoints/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/strava/sync",
+      "file": "apps/web/app/api/v1/integrations/strava/sync/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/integrations/strava/v3/[...path]",
+      "file": "apps/web/app/api/v1/integrations/strava/v3/[...path]/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/strava/v3/[...path]",
+      "file": "apps/web/app/api/v1/integrations/strava/v3/[...path]/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/strava/v3/[...path]",
+      "file": "apps/web/app/api/v1/integrations/strava/v3/[...path]/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/integrations/strava/v3/[...path]",
+      "file": "apps/web/app/api/v1/integrations/strava/v3/[...path]/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/strava/webhook",
+      "file": "apps/web/app/api/v1/integrations/strava/webhook/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/strava/webhook",
+      "file": "apps/web/app/api/v1/integrations/strava/webhook/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/strava-sync",
+      "file": "apps/web/app/api/v1/jobs/strava-sync/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/leads",
+      "file": "apps/web/app/api/v1/leads/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/martial-arts/calibration",
+      "file": "apps/web/app/api/v1/martial-arts/calibration/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/martial-arts/calibration",
+      "file": "apps/web/app/api/v1/martial-arts/calibration/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/martial-arts/competitions",
+      "file": "apps/web/app/api/v1/martial-arts/competitions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/martial-arts/competitions",
+      "file": "apps/web/app/api/v1/martial-arts/competitions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/martial-arts/profile",
+      "file": "apps/web/app/api/v1/martial-arts/profile/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/martial-arts/profile",
+      "file": "apps/web/app/api/v1/martial-arts/profile/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/martial-arts",
+      "file": "apps/web/app/api/v1/martial-arts/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/martial-arts/sessions/[id]/events",
+      "file": "apps/web/app/api/v1/martial-arts/sessions/[id]/events/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/martial-arts/sessions/[id]/measurements",
+      "file": "apps/web/app/api/v1/martial-arts/sessions/[id]/measurements/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/martial-arts/sessions",
+      "file": "apps/web/app/api/v1/martial-arts/sessions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/martial-arts/sessions",
+      "file": "apps/web/app/api/v1/martial-arts/sessions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mcp",
+      "file": "apps/web/app/api/v1/mcp/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/mcp",
+      "file": "apps/web/app/api/v1/mcp/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/messages",
+      "file": "apps/web/app/api/v1/messages/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/messages",
+      "file": "apps/web/app/api/v1/messages/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/network",
+      "file": "apps/web/app/api/v1/network/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/network",
+      "file": "apps/web/app/api/v1/network/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "file": "apps/web/app/api/v1/notifications/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/notifications",
+      "file": "apps/web/app/api/v1/notifications/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications",
+      "file": "apps/web/app/api/v1/notifications/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/notifications",
+      "file": "apps/web/app/api/v1/notifications/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/nutrition/foods",
+      "file": "apps/web/app/api/v1/nutrition/foods/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/nutrition/log",
+      "file": "apps/web/app/api/v1/nutrition/log/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/nutrition/log",
+      "file": "apps/web/app/api/v1/nutrition/log/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/nutrition/meal-swap",
+      "file": "apps/web/app/api/v1/nutrition/meal-swap/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/nutrition/profile",
+      "file": "apps/web/app/api/v1/nutrition/profile/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/nutrition/profile",
+      "file": "apps/web/app/api/v1/nutrition/profile/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/nutrition/targets",
+      "file": "apps/web/app/api/v1/nutrition/targets/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/nutrition/targets",
+      "file": "apps/web/app/api/v1/nutrition/targets/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/push/register",
+      "file": "apps/web/app/api/v1/push/register/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/readiness/compute",
+      "file": "apps/web/app/api/v1/readiness/compute/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "file": "apps/web/app/api/v1/readiness/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/realtime/bridge",
+      "file": "apps/web/app/api/v1/realtime/bridge/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/realtime/bridge",
+      "file": "apps/web/app/api/v1/realtime/bridge/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/[id]/feedback",
+      "file": "apps/web/app/api/v1/sessions/[id]/feedback/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/sessions/[id]",
+      "file": "apps/web/app/api/v1/sessions/[id]/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/sessions/[id]",
+      "file": "apps/web/app/api/v1/sessions/[id]/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions",
+      "file": "apps/web/app/api/v1/sessions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sports/identity",
+      "file": "apps/web/app/api/v1/sports/identity/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/sports/identity",
+      "file": "apps/web/app/api/v1/sports/identity/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/spots",
+      "file": "apps/web/app/api/v1/spots/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/spots",
+      "file": "apps/web/app/api/v1/spots/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/squads/challenges/[id]",
+      "file": "apps/web/app/api/v1/squads/challenges/[id]/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/squads/challenges/[id]",
+      "file": "apps/web/app/api/v1/squads/challenges/[id]/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telemetry",
+      "file": "apps/web/app/api/v1/telemetry/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/training/completions",
+      "file": "apps/web/app/api/v1/training/completions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/training/completions",
+      "file": "apps/web/app/api/v1/training/completions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/training/today",
+      "file": "apps/web/app/api/v1/training/today/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/video/token",
+      "file": "apps/web/app/api/v1/video/token/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workout-sessions",
+      "file": "apps/web/app/api/v1/workout-sessions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workout-sessions",
+      "file": "apps/web/app/api/v1/workout-sessions/route.ts",
+      "auth": "requireAuth_likely",
+      "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED"
+    }
+  ],
+  "tables": [
+    "account_deletion_requests",
+    "activities",
+    "activity_route_points",
+    "analytics_events",
+    "ascend_events",
+    "ascend_progress",
+    "athlete_combat_profiles",
+    "athlete_combat_ranks",
+    "athlete_profiles",
+    "athlete_sports_profiles",
+    "badge_definitions",
+    "body_weight_entries",
+    "coach_athlete_links",
+    "coach_profiles",
+    "combat_calibrations",
+    "combat_competitions",
+    "combat_events",
+    "combat_measurements",
+    "combat_rounds",
+    "combat_sessions",
+    "community_posts",
+    "connected_devices",
+    "data_schema_meta",
+    "domain_events",
+    "exercises",
+    "hrv_readings",
+    "identity_profiles",
+    "notifications",
+    "nutrition_food_logs",
+    "nutrition_profiles",
+    "onboarding_state",
+    "payment_transactions",
+    "persona_actions",
+    "persona_audit_events",
+    "persona_memories",
+    "persona_memory_events",
+    "persona_messages",
+    "persona_permissions",
+    "persona_preferences",
+    "persona_profiles",
+    "persona_sessions",
+    "persona_tool_calls",
+    "persona_voice_profiles",
+    "post_comments",
+    "post_distribution_jobs",
+    "post_reactions",
+    "profiles",
+    "program_enrollments",
+    "programs",
+    "progression_states",
+    "push_tokens",
+    "readiness_scores",
+    "readiness_snapshots",
+    "reviews",
+    "routine_exercises",
+    "sessions",
+    "sport_training_completions",
+    "squad_challenges",
+    "squad_contributions",
+    "squad_members",
+    "strength_sessions",
+    "strength_sets",
+    "stripe_connect_accounts",
+    "stripe_processed_events",
+    "training_plans",
+    "training_routines",
+    "training_spot_audit",
+    "training_spot_reports",
+    "training_spots",
+    "transactions",
+    "user_automation_rules",
+    "user_badges",
+    "user_capabilities",
+    "user_notifications",
+    "user_preferences",
+    "user_roles",
+    "user_subscriptions",
+    "workout_occurrences",
+    "workout_sessions"
+  ],
+  "migrations": [
+    "supabase/migrations/001_auth.sql",
+    "supabase/migrations/002_coaches.sql",
+    "supabase/migrations/003_athletes.sql",
+    "supabase/migrations/004_sessions.sql",
+    "supabase/migrations/005_wearables.sql",
+    "supabase/migrations/006_programs.sql",
+    "supabase/migrations/007_community.sql",
+    "supabase/migrations/008_payments.sql",
+    "supabase/migrations/009_notifications.sql",
+    "supabase/migrations/010_reviews.sql",
+    "supabase/migrations/011_workout_sessions_shareable.sql",
+    "supabase/migrations/012_firebase_identity.sql",
+    "supabase/migrations/013_p0_sec.sql",
+    "supabase/migrations/014_social_ascend_firebase.sql",
+    "supabase/migrations/015_stripe_payments_firebase.sql",
+    "supabase/migrations/016_p1_data_canonical.sql",
+    "supabase/migrations/017_strength_workout_engine.sql",
+    "supabase/migrations/018_workout_wave2.sql",
+    "supabase/migrations/019_post_comments.sql",
+    "supabase/migrations/020_community_strava_never_social.sql",
+    "supabase/migrations/021_social_performance_network.sql",
+    "supabase/migrations/022_unified_identity_capabilities.sql",
+    "supabase/migrations/023_capability_constraint_truthfulness.sql",
+    "supabase/migrations/024_p0_close_public_exposure.sql",
+    "supabase/migrations/025_social_anon_read_only.sql",
+    "supabase/migrations/026_fk_covering_indexes.sql",
+    "supabase/migrations/027_lock_down_legacy_workout_sessions.sql",
+    "supabase/migrations/028_anon_is_read_only.sql",
+    "supabase/migrations/029_force_rls_everywhere.sql",
+    "supabase/migrations/030_server_only_grants_match_declaration.sql",
+    "supabase/migrations/031_public_read_surface_is_explicit.sql",
+    "supabase/migrations/032_anon_is_read_only_includes_truncate.sql",
+    "supabase/migrations/033_spots_redact_and_analytics.sql",
+    "supabase/migrations/034_secret_spots_never_public.sql",
+    "supabase/migrations/035_combat_os.sql",
+    "supabase/migrations/036_sport_intelligence_nutrition.sql",
+    "supabase/migrations/037_sports_intelligence_spots.sql",
+    "supabase/migrations/038_spot_certification_guard.sql",
+    "supabase/migrations/039_spots_public_surface_invoker.sql",
+    "supabase/migrations/040_athlete_first_identity.sql",
+    "supabase/migrations/041_persona_assistant.sql"
+  ],
+  "security_findings": [
+    {
+      "id": "S-001",
+      "severity": "medium",
+      "title": "Demo mode disables Firebase cookie enforcement on protected HTML routes",
+      "evidence": "apps/web/lib/auth/middleware-auth.ts resolveProtectedRouteGate \u2192 open when demoMode",
+      "status": "by_design_risk"
+    },
+    {
+      "id": "S-002",
+      "severity": "info",
+      "title": "Spots API documents non-exposure of exact public coordinates and secret spots",
+      "evidence": "apps/web/app/api/v1/spots/route.ts response notes",
+      "status": "positive_control"
+    },
+    {
+      "id": "S-003",
+      "severity": "medium",
+      "title": "MCP POST requires auth + rate limit; GET discover may leak tool names when unauthenticated",
+      "evidence": "apps/web/app/api/v1/mcp/route.ts returns mcpDiscoverPayload(null) with toolsAuthRequired when unauth",
+      "status": "review"
+    },
+    {
+      "id": "S-004",
+      "severity": "high",
+      "title": "Privileged env vars (FIREBASE_SERVICE_ACCOUNT_JSON, STRIPE secrets, webhook secrets) must never be client-exposed \u2014 names present server-side",
+      "evidence": "env name inventory; values not read",
+      "status": "configuration_hygiene"
+    },
+    {
+      "id": "S-005",
+      "severity": "medium",
+      "title": "Ingestion webhook depends on INGESTION_WEBHOOK_SECRET \u2014 verify signature enforcement in route",
+      "evidence": "apps/web/app/api/v1/ingestion/webhook/route.ts (inspect signature path in ops)",
+      "status": "verify"
+    },
+    {
+      "id": "S-006",
+      "severity": "info",
+      "title": "~135 CREATE POLICY statements across supabase migrations \u2014 RLS present in repo; remote enforcement not verified",
+      "evidence": "rg count on supabase/migrations",
+      "status": "not_runtime_verified"
+    },
+    {
+      "id": "S-007",
+      "severity": "medium",
+      "title": "iOS placeholder GoogleService-Info.plist must not call FirebaseApp.configure \u2014 guard exists",
+      "evidence": "FirebaseBootstrap.swift isPlaceholderPlist",
+      "status": "positive_control"
+    },
+    {
+      "id": "S-008",
+      "severity": "low",
+      "title": "tRPC playground route present (/api/trpc-playground) \u2014 ensure disabled/locked in production",
+      "evidence": "apps/web/app/api/trpc-playground/route.ts",
+      "status": "review"
+    }
+  ],
+  "test_suites": [
+    {
+      "id": "T-WEB-UNIT",
+      "name": "Web/packages Vitest unit/integration files",
+      "command": "pnpm test / pnpm test:coverage / pnpm test:integration",
+      "count_files": 248,
+      "result": "NOT_EXECUTED",
+      "reason": "node_modules not installed in audit environment"
+    },
+    {
+      "id": "T-E2E",
+      "name": "Playwright E2E specs",
+      "command": "pnpm test:e2e",
+      "count_files": 19,
+      "result": "NOT_EXECUTED",
+      "reason": "deps/browsers not available"
+    },
+    {
+      "id": "T-ANDROID",
+      "name": "Android unit tests (*Test.kt)",
+      "command": "./gradlew test (module-specific)",
+      "count_files": 145,
+      "result": "NOT_EXECUTED",
+      "reason": "Android SDK/Gradle not run in audit"
+    },
+    {
+      "id": "T-IOS",
+      "name": "iOS XCTest targets",
+      "command": "scripts/ios-sim-test / xcodebuild",
+      "count_files": 2,
+      "result": "NOT_EXECUTED",
+      "reason": "No macOS/Xcode in this Linux audit host"
+    },
+    {
+      "id": "T-MAESTRO",
+      "name": "Maestro flows",
+      "command": "maestro test",
+      "count_files": 51,
+      "result": "NOT_EXECUTED",
+      "reason": "No device/emulator attached"
+    },
+    {
+      "id": "T-SAST",
+      "name": "GitHub SAST/Gitleaks/Semgrep workflows",
+      "command": "GitHub Actions sast.yml/security.yml",
+      "count_files": 2,
+      "result": "NOT_VERIFIABLE_HERE",
+      "reason": "CI billing may block; not re-run in audit"
+    },
+    {
+      "id": "T-LH",
+      "name": "Lighthouse gate",
+      "command": "pnpm lighthouse:gate",
+      "count_files": 1,
+      "result": "NOT_EXECUTED",
+      "reason": "deps absent"
+    },
+    {
+      "id": "T-PACT",
+      "name": "Pact consumer contracts",
+      "command": "pnpm test:pact",
+      "count_files": 1,
+      "result": "NOT_EXECUTED",
+      "reason": "deps absent"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B1",
+      "severity": "critical",
+      "title": "GitHub Actions billing/spending limit blocks CI runners",
+      "evidence": "Prior CI annotations: jobs not started due to account payments/spending limit (external to code)."
+    },
+    {
+      "id": "B2",
+      "severity": "critical",
+      "title": "Production readiness not proven: secrets/config for Firebase, Supabase, Stripe, Strava, LiveKit, LLM not verified in this environment",
+      "evidence": "node_modules absent; no remote DB/prod probe executed; CONFIGURATION_MISSING on payment/AI/realtime integrations."
+    },
+    {
+      "id": "B3",
+      "severity": "high",
+      "title": "Demo/local-demo paths can mask incomplete production data wiring on mobile",
+      "evidence": "DemoCatalog, AthleteDemoCatalog, SimulatedProviderSource, NEXT_PUBLIC_DEMO_MODE open gate."
+    },
+    {
+      "id": "B4",
+      "severity": "high",
+      "title": "WHOOP/Garmin are ingestion parsers; full OAuth product connect not verified as complete",
+      "evidence": "providers/*.ts + SimulatedProviderSource for Android tests."
+    }
+  ],
+  "artifacts": [
+    "docs/audit/FITCONNECT_FULL_CAPABILITY_AUDIT.md",
+    "docs/audit/PAGES_AND_SCREENS.md",
+    "docs/audit/FEATURES_INVENTORY.md",
+    "docs/audit/API_ENDPOINTS.md",
+    "docs/audit/INTEGRATIONS_INVENTORY.md",
+    "docs/audit/DATABASE_INVENTORY.md",
+    "docs/audit/SECURITY_FINDINGS.md",
+    "docs/audit/TESTS_AND_DEPLOYMENT.md",
+    "docs/audit/AUDIT_SUMMARY.json"
+  ]
+}

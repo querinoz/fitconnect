@@ -47,7 +47,7 @@ struct SettingsForm: View {
                 get: { toggleState[row.id] ?? initial },
                 set: { next in
                     toggleState[row.id] = next
-                    persistGlance(id: row.id, value: next)
+                    Self.persistGlance(id: row.id, value: next)
                 }
             ))
             .labelsHidden()
