@@ -46,36 +46,41 @@ export function ZenithProfileBody({
     { href: "/settings/wearables", label: c.apps, Icon: Plug, id: "apps" },
   ];
   return (
-    <div className="flex flex-col gap-4" data-testid="zenith-profile-body">
-      <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4" data-testid="zenith-profile-identity">
-        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-eos-voltline text-lg font-bold text-black">
-          {initials(name)}
-        </div>
-        <div className="min-w-0">
-          <p className="truncate text-lg font-semibold text-ink-50">{name}</p>
-          <p className="truncate text-sm text-ink-300">{isCoach ? c.coach : c.athlete}{detail ? ` · ${detail}` : ""}</p>
-        </div>
-      </div>
-      {showDevices ? (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" data-testid="zenith-profile-devices">
-          <p className="font-semibold text-ink-50">{c.devices}</p>
-          <p className="mt-1 text-sm text-ink-300">{c.devicesSub}</p>
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {tiles.map(({ href, label, Icon, id }) => (
-              <Link key={id} href={href} data-testid={`zenith-profile-tile-${id}`} className="flex flex-col items-center gap-2 rounded-xl bg-white/[0.04] px-2 py-3 text-sm text-ink-100 hover:bg-white/[0.08]">
-                <Icon className="h-5 w-5 text-eos-voltline" aria-hidden />
-                {label}
-              </Link>
-            ))}
+    <div className="grid gap-4 lg:grid-cols-12 lg:items-start" data-testid="zenith-profile-body">
+      <div className="space-y-4 lg:col-span-7">
+        <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4" data-testid="zenith-profile-identity">
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-eos-voltline text-lg font-bold text-black">
+            {initials(name)}
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-lg font-semibold text-ink-50">{name}</p>
+            <p className="truncate text-sm text-ink-300">{isCoach ? c.coach : c.athlete}{detail ? ` · ${detail}` : ""}</p>
           </div>
         </div>
-      ) : null}
-      <nav aria-label={sectionTitle ?? c.title}>
-        {sectionTitle ? <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-300">{sectionTitle}</p> : null}
+        {showDevices ? (
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" data-testid="zenith-profile-devices">
+            <p className="font-semibold text-ink-50">{c.devices}</p>
+            <p className="mt-1 text-sm text-ink-300">{c.devicesSub}</p>
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {tiles.map(({ href, label, Icon, id }) => (
+                <Link key={id} href={href} data-testid={`zenith-profile-tile-${id}`} className="flex min-h-11 flex-col items-center justify-center gap-2 rounded-xl bg-white/[0.04] px-2 py-3 text-sm text-ink-100 hover:bg-white/[0.08]">
+                  <Icon className="h-5 w-5 text-eos-voltline" aria-hidden />
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
+      <nav
+        aria-label={sectionTitle ?? c.title}
+        className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 lg:col-span-5"
+      >
+        {sectionTitle ? <p className="pt-4 text-xs font-semibold uppercase tracking-wider text-ink-300">{sectionTitle}</p> : null}
         <ul className="divide-y divide-white/10">
           {rows.map((r) => (
             <li key={r.testId}>
-              <Link href={r.href} data-testid={r.testId} className="flex items-center justify-between py-3.5 font-medium text-ink-50 hover:text-eos-voltline">
+              <Link href={r.href} data-testid={r.testId} className="flex min-h-11 items-center justify-between py-3.5 font-medium text-ink-50 hover:text-eos-voltline">
                 {r.label}
                 <ChevronRight className="h-4 w-4 text-ink-300" aria-hidden />
               </Link>
@@ -83,7 +88,7 @@ export function ZenithProfileBody({
           ))}
         </ul>
       </nav>
-      {children}
+      {children ? <div className="space-y-4 lg:col-span-12">{children}</div> : null}
     </div>
   );
 }

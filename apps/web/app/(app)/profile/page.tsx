@@ -25,7 +25,7 @@ export default function AthleteProfilePage() {
 
   return (
     <AuthGate roles={["athlete", "admin"]}>
-      <div className="mx-auto w-full max-w-2xl px-4 pb-8 pt-3">
+      <div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10" data-zenith-screen="profile">
       <AthleteZenithProfile
         name={user?.name ?? athlete?.name ?? copy.fallbackName}
         detail={sports.length ? sports.join(" · ") : null}

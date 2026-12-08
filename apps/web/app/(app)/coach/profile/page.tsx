@@ -42,7 +42,7 @@ export default function CoachProfilePlaceholderPage() {
 
   return (
     <AuthGate roles={["coach", "admin"]}>
-      <div className="mx-auto w-full max-w-2xl px-4 pb-8 pt-3">
+      <div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10" data-zenith-screen="profile">
         <CoachZenithProfile name={user?.name ?? "Coach"}>
           <ActiveExperienceSwitcher />
           {stitchMobile ? null : <ProfileSettingsPanel />}
