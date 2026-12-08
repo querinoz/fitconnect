@@ -1,43 +1,60 @@
 # Zenith reference analysis
 
 **Date:** 2026-12-08  
-**Status:** BLOCKED for the five supplied glass images. No pixel study was invented.
+**Status:** Sheet received and read. Direction only. The reference products are not copied.
 
-## Missing inputs
+## Source
 
-The execution prompt names five images:
+One contact sheet, five frames, saved as the original:
 
-1. AI SideBar
-2. Curved Sidebar V2
-3. Real Liquid Glass vs CSS blur
-4. Glassy Dashboard v43
-5. Glassy Dashboard variant
+`design/reference/zenith-glass/five-reference-sheet.png`
 
-It also names `fitconnect-zenith-visual-reference-pack.zip` as the fallback, to be stored at `design/reference/zenith-glass/`.
+SHA256: `29cf23c305531d84e55d3dc2efa03f839f3965f714022a3a2202163d8f1394d8`  
+Size: 393281 bytes
 
-This session did not receive those image attachments. A search of `design/reference` found no zip and no `zenith-glass` directory. Files that do exist there are a different set: `canva-zenith-reference.jpg`, `screens/01_FEED.png` through `04_ASCEND.png`, and `zenith-2026-10-24/fitconnect-full-app-mockup.png`. They were not treated as substitutes for the five glass studies.
+There is still no separate zip. This sheet is the supplied pack. Names, avatars, financial figures, and code samples visible in the frames are reference content and must not ship in FitConnect.
 
-Until the five originals are in `design/reference/zenith-glass/`, Gate 1 cannot claim a visual comparison, and no screen redesign should cite those references as inspected.
+## What each frame actually shows
 
-## Brief to apply after the files arrive
+### Ref 1 — Ai SideBar
 
-The prompt already states the intended reading. It is recorded here as a checklist, not as an observation:
+A tall frosted panel over a bright living-room photo. Avatar and a two-line identity sit at the top. The list is compact: one active row, then plain rows, then a short "Applications" group at the foot. The panel is a rounded rectangle with a soft edge, not a full-height app rail. A phone-frame caption and a code strip sit outside the product surface.
 
-- Sidebar: grouped vertical navigation, a contextual assistant at the top, compact items, quiet notifications, account at the foot. A narrow curved floating rail with thickness and a specular edge. FitConnect proportions and the `--eos-*` palette, not the reference brand.
-- Glass: separate CSS blur from optical refraction. Level 1 is tint, border, moderate backdrop blur, and an opaque fallback. Level 2 is displacement, specular highlight, and controlled Fresnel, only on premium surfaces. Level 3 is a marketing or hero scene. Lists, tables, forms, and frequently read metrics stay on level 1.
-- Dashboard: layered panels and a modular overview, filled with training, recovery, and map information when a real source exists. Financial dashboard content from the references is not reused.
-- Motion study later, with reanimate, only as measurement of timing and easing. The reference products are not copied.
+Take: grouped vertical navigation, identity at the top, a quiet secondary group at the bottom, one selected row. Do not take the sample person, the room photo, or the reference product name.
 
-## Styles already read from mg-styles-15
+### Ref 2 — Curved Sidebar V2
 
-The cloned MIT library at `3d7fcf76` was read as a motion-graphics catalog, not as product UI.
+A narrow floating capsule over orange light streaks. The glass has visible thickness, a bright rim, and the background bends through it. Identity is at the top. Rows are short. A circular readout sits low in the panel. The silhouette is curved, not a rectangle with a large radius.
 
-Useful later for a promo study outside the app routes: flat vector, line art, isometric, and shape morph.
+Take: the curved floating rail, specular edge, and optical thickness for desktop and tablet. Rebuild the curve in Zenith proportions. The orange scene is a test backdrop, not the FitConnect floor.
 
-Not for the product shell: the cyberpunk HUD film. The canonical direction is OLED floor `#070B14`, Voltline `#C8FF00`, and calm telemetry.
+### Ref 3 — CSS blur versus liquid glass
 
-No demo from that repository was built, and none of its dependencies were added to the monorepo.
+A labeled comparison. The claim on the frame is that the same card over five backdrops dies under blur and stays readable with liquid glass. The visible card is one large rounded rectangle. Behind it is a dense night city of small colored lights. The card darkens and softens that field. This single frame does not itself show five backdrops side by side, and it does not prove refraction. It only shows heavy frost on one busy plate.
 
-## Openverse
+Take: the test, not the look. Level 2 glass still has to be checked on a light photo, a dark photo, a map, a chart, and moving video. `backdrop-filter: blur()` is not that test.
 
-One CC0 search was executed to prove the API. The hit was not downloaded. See the toolchain audit for creator, license, and source URL. No attribution file is opened until an asset is actually used.
+### Ref 4 — Glassy Dashboard v43
+
+A wide desktop sheet. A thin icon rail on the left, a top bar, then a few large glass panels and a wide chart. Panels overlap in depth instead of forming one even card grid. Accent color is limited to the chart and a few status marks. The figures on the frame are financial.
+
+Take: the shell and the depth. Replace the figures with training, recovery, and map summaries, and only when a real source exists.
+
+### Ref 5 — Glassy Dashboard v43, second view
+
+The same shell with smaller modules: comparison bars, rings, and a denser card field. A left rail remains. The content is still a finance dashboard.
+
+Take: the switch between an overview and a module view. Do not reuse the rings, bars, or numbers as athlete data.
+
+## Synthesis for FitConnect™ on Zenith OS
+
+- Desktop shell: curved floating glass rail from Ref 2, with Ref 1's grouping, one selected row, and account at an end of the rail. Android phones keep four destinations plus the Train FAB. The rail does not become a fifth tab or a drawer.
+- Glass: Ref 1 and Ref 4 are level 1, tint plus a moderate blur and an opaque fallback. Ref 2's rim and thickness are the level 2 target, still unproven until the five-backdrop test exists. Ref 3's city plate is a level 3 backdrop, not a dashboard background.
+- Color stays `#070B14`, `#C8FF00`, `#6C63FF`, and `#3CD7FF`. The orange streaks and the purple sample avatars are not a new palette.
+- Dashboard composition can be layered. It cannot be a copy of the finance layout, and empty metrics stay empty.
+
+## Still outside this sheet
+
+mg-styles-15 remains a promo catalog only. Flat vector, line art, isometric, and shape morph are the useful studies. The cyberpunk HUD film is not a product direction.
+
+The Openverse CC0 search was an API check. No asset from it is used here.

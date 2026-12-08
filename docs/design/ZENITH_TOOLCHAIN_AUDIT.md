@@ -47,7 +47,7 @@ Isolated tools live outside the repo at `D:\fitconnect-toolchain\`.
 4. `docs/master-plan/23_GO_NO_GO.md` still forbids production launch and lists skill bulk install as out of scope for the August 2026 security freeze. This pass installed agent and media tools outside the FitConnect runtime. It does not reopen production.
 5. Strava-origin activity stays owner-only, enforced in the database and RLS. Health Connect remains the Android fitness core behind `FitnessProvider`.
 6. `postprocessing@6.36.0` accepts only `three >=0.157 <0.168`. `three.quarks@0.18.0` requires `three >=0.182`. Those two ranges do not overlap. The isolated lab uses `postprocessing@6.39.6` (`three >=0.168 <0.188`) with `three@0.187.0`. Nothing was added to `apps/web`.
-7. The five glass reference images and `fitconnect-zenith-visual-reference-pack.zip` are not in this workspace. No pixel study of those images was performed.
+7. The five glass frames arrived as one sheet and are stored at `design/reference/zenith-glass/five-reference-sheet.png`. The reading is in `ZENITH_REFERENCE_ANALYSIS.md`. There is still no separate zip.
 
 ## Matrix
 
@@ -254,4 +254,4 @@ Isolated tools live outside the repo at `D:\fitconnect-toolchain\`.
 - `pnpm audit`, `pnpm outdated`, and lockfile updates. See `ZENITH_DEPENDENCY_UPDATE_REPORT.md`
 - A reanimate capture of a third-party site
 - A Zenith launch film
-- The five supplied glass reference images
+- A separate zip of the glass references. The supplied sheet is now in `design/reference/zenith-glass/`.
