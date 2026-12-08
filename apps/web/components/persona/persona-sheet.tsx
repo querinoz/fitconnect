@@ -46,8 +46,9 @@ export function PersonaSheet() {
           data-glass="1"
           className="eos-persona-sheet relative z-10 flex h-full w-full max-w-md flex-col overflow-hidden lg:max-w-3xl"
         >
+          <div className="eos-persona-sheet__rim" data-testid="persona-sheet-rim" aria-hidden="true" />
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 bg-eos-floor/55 backdrop-blur-md">
+          <div className="relative z-[2] flex items-center justify-between border-b border-white/10 px-5 py-3.5 bg-eos-carbon/40 backdrop-blur-md">
             <div className="flex items-center gap-3">
               <PersonaOrb persona={persona} state={orbState} size="sm" />
               <div>
@@ -92,7 +93,7 @@ export function PersonaSheet() {
           </div>
 
           {/* Navigation Sub-Tabs */}
-          <div className="flex border-b border-white/10 bg-white/5 px-2">
+          <div className="relative z-[2] flex border-b border-white/10 bg-white/5 px-2">
             {[
               { id: "chat", label: "Chat", icon: MessageSquare },
               { id: "voice", label: "Voz", icon: Mic },
@@ -126,7 +127,7 @@ export function PersonaSheet() {
           </div>
 
           {/* Tab Content */}
-          <div className="flex-1 overflow-hidden">
+          <div className="relative z-[2] flex-1 overflow-hidden">
             {activeTab === "chat" && <PersonaChat />}
             {activeTab === "voice" && <PersonaVoicePanel />}
             {activeTab === "settings" && <PersonaVoiceSettings />}

@@ -2,6 +2,21 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Pass from HEAD `e78c7ce0` (Persona polish + Marketplace + e2e)
+
+| Surface | Change | Evidence 1440×900 |
+|---|---|---|
+| Persona | Deeper sheet glass + rim chrome aligned with rail/surface-plate; opaque `eos-carbon` fallback; honest no-sensors copy kept | `qa/evidence/zenith-persona/persona-sheet-before-1440x900.png` → `persona-sheet-after-1440x900.png` |
+| Marketplace | Asymmetric 12-col / 7+5 with `eos-surface-plate`; empty directory stays empty (no invented coaches) | `qa/evidence/zenith-marketplace/marketplace-before-1440x900.png` → `marketplace-after-1440x900.png` |
+
+| Check | Result |
+|---|---|
+| Unit | `persona-sheet.test.tsx` + `coaches-directory.test.tsx` → **2/2 PASS** |
+| Full e2e (`pnpm test:e2e`, reuseExistingServer `:3001`) | **199 passed · 5 failed · 12 skipped** (12.6m). Failures: worker flakes (auth Open Inês / Find a coach page-closed, community reaction, safari Continue click) — **not** caused by this turn’s UI. Serial recheck `--workers=1` → **18/18 PASS**. Skips = **BLOCKED_ENV** (not PASS). |
+| Android / Wear assemble | `:app:assembleDebug` + `:wear:assembleDebug` → **BUILD SUCCESSFUL**. Runtime still **NOT_RUNTIME_VERIFIED**. iOS: no Xcode on this host → **NOT_RUNTIME_VERIFIED**. |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `c7b1cd58` (Map / TRAIN / Ascend / Profile desktop)
 
 Shared `.eos-surface-plate` glass (rail/feed-aligned) + asymmetric 12-col / 7+5 layouts. Honest empty / NOT_CONNECTED / missing HR kept. No invented biometrics.
