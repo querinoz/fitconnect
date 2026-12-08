@@ -1,6 +1,23 @@
 # Zenith live progress
 
-Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO.
+Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
+
+## P0 lockfile — stopped, not committed
+
+HEAD at this check: `015893ef75a5590dce2f609f9fc73d049513a713`. No lockfile commit. No token commit. No push of a lockfile change.
+
+| Check | Result |
+|---|---|
+| `gh run list --branch feat/zenith-complete-redesign-2026 --limit 15` | FAIL. `gh auth login` required. CI was not re-read. Prior snapshot stands: Semgrep+Gitleaks run 47963157144 PASS; main CI run 47963157145 FAIL at `pnpm install --frozen-lockfile`; Android Kotlin run 47963156330 FAIL at `pnpm tokens:kotlin:check`; Wear assembleDebug PASS (assemble only); iOS static parity run 47963157131 PASS; iOS simulator was in progress and is not PASS |
+| Node | `.nvmrc` is `22`. `packageManager` is `pnpm@9.15.9`. System Node stays `v26.7.0` at `C:\Program Files\nodejs\node.exe`. nvm 1.2.2 already had 25.9.0 and 20.19.0. Installed `22.23.5` under `C:\Users\duhqu\AppData\Local\nvm\v22.23.5` without removing other versions. Lockfile commands used that binary via PATH. Did not run `nvm use` and did not rewrite the lockfile on Node 26 |
+| `pnpm install --filter @fitconnect/zenith-os` (Node 22.23.5, pnpm 9.15.9) | Exit 0. Diff `pnpm-lock.yaml \| 17 +++++++++++++----`. Added the `packages/zenith-os` importer (`typescript` ^5.6.3 → 5.9.3, `vitest` ^2.1.9 → 2.1.9, both already in the lockfile). Also bumped transitive `legacy-javascript` 0.0.3 → 0.0.4 under `@paulirish/trace_engine@0.0.59`. Wider than the zenith-os importer. Not committed. Lockfile restored |
+| `pnpm install --fix-lockfile --filter @fitconnect/zenith-os --ignore-scripts --offline --prefer-offline` | Exit 0. Diff `pnpm-lock.yaml \| 19 +++++++++++++------`. Same importer plus the `legacy-javascript` bump, and it dropped `deprecated` notes on `eslint@9.39.5` and `recharts@2.15.4`. Still wider. Not committed. Lockfile restored to HEAD |
+| `pnpm install --frozen-lockfile` on restored HEAD | Exit 1. `ERR_PNPM_OUTDATED_LOCKFILE`. specifiers in the lockfile `{}` don't match `packages/zenith-os/package.json` `{"typescript":"^5.6.3","vitest":"^2.1.9"}` |
+| `pnpm tokens:kotlin` / `pnpm tokens:kotlin:check` | NOT RUN. Frozen install is not green |
+| lint, typecheck, test, build, coverage, integration, pact, e2e, lighthouse | NOT RUN. Not SKIPPED-as-PASS |
+| Android / Wear / iOS runtime | NOT RUN this pass. No new visual files. No screenshots |
+
+Next: accept or reject the extra lockfile hunks (patch bump of `legacy-javascript` 0.0.3→0.0.4, and the eslint/recharts `deprecated` metadata drops). Do not hand-edit `pnpm-lock.yaml`. Do not start UI or motion until a Node 22 lockfile passes `pnpm install --frozen-lockfile` and `pnpm tokens:kotlin:check`.
 
 | Field | Value |
 |---|---|
@@ -13,7 +30,7 @@ Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production rem
 | 6 Mobile and Wear | Android `bottomTabs` stays four destinations; the phone bar matches decision 30. Wear theme already uses Elite surface colors and Inter. No device was attached, so Wear and Android were not launched. iOS cannot run on this Windows host |
 | 7 Visual QA | Checked at 1440×900 (Help, Appearance, dashboard, Persona) and 390×844 (Help stacks, phone bar is Feed, Map, TRAIN, Ascend, Profile). Not a full route matrix and not an accessibility audit |
 | 8 Production | Web unit suite: 1250 passed, 2 failed on `/zenith-os` coverage, then those files re-passed (25/25). Lint, typecheck, e2e, and a production deploy were not run. Production stays NO-GO |
-| Problems | `gh` is not authenticated. Node is not `.nvmrc` 22. The local database host is unreachable, so readiness requests fail closed |
-| Next | Demo content is still last, and only as labelled LOCAL_DEMO. It has not been added |
+| Problems | `gh` is not authenticated. System Node on PATH is still v26.7.0; Node 22.23.5 is installed beside it and was used for the lockfile attempts. Frozen install still fails because the zenith-os importer is missing. The local database host is unreachable, so readiness requests fail closed |
+| Next | P0 is blocked on a lockfile diff wider than the zenith-os importer. UI and motion stay stopped. Demo content is still last, and only as labelled LOCAL_DEMO. It has not been added |
 
 Screenshots for this block: Help at desktop and phone, Appearance at desktop, Persona sheet on desktop.
