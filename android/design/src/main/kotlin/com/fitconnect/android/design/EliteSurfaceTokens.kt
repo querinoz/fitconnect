@@ -54,9 +54,9 @@ object EliteSurfaceColors {
     const val GLASS_SCRIM: Long = 0xC7070B14L
     const val GLASS_STROKE: Long = 0x33FFFFFFL
     const val GLASS_STROKE_FAINT: Long = 0x0AFFFFFFL
-    const val GLOW_IRIS: Long = 0x736C63FFL
+    const val GLOW_IRIS: Long = 0x296C63FFL
     const val GLOW_TELEMETRY: Long = 0x663CD7FFL
-    const val GLOW_VOLT: Long = 0x73C8FF00L
+    const val GLOW_VOLT: Long = 0x24C8FF00L
     const val INSTRUMENT_BEZEL: Long = 0xFF161A22L
     const val INSTRUMENT_FACE: Long = 0xFF0A0E15L
     const val INSTRUMENT_GROOVE: Long = 0xFF05070BL
