@@ -13,7 +13,7 @@ export const GLASS_LAB_BACKDROPS = [
 const MODES = [
   { id: "blur", title: "CSS blur" },
   { id: "level-1", title: "Level 1" },
-  { id: "level-2", title: "Level 2" },
+  { id: "level-2", title: "Level 2 (experimental)" },
   { id: "opaque", title: "Opaque" }
 ] as const;
 
@@ -92,8 +92,11 @@ function LevelTwoPlate({ src, filterId }: { src: string; filterId: string }) {
         </filter>
         <rect width="100%" height="100%" filter={`url(#${filterId})`} />
       </svg>
-      <p className="pointer-events-none absolute inset-x-2 bottom-2 text-[10px] leading-snug text-white/80">
-        Experimental. Samples this backdrop file, not a gradient.
+      <p
+        data-testid="glass-lab-level-2-label"
+        className="pointer-events-none absolute inset-x-2 bottom-2 rounded bg-black/45 px-1.5 py-1 text-[10px] leading-snug text-white/90"
+      >
+        Experimental level 2 — feImage of this backdrop file, not live page refraction.
       </p>
     </div>
   );

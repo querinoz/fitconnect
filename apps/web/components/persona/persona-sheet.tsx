@@ -43,13 +43,11 @@ export function PersonaSheet() {
           exit={{ opacity: 0, x: 20, y: 40 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           data-testid="persona-sheet"
-          className="relative z-10 flex h-full w-full max-w-md flex-col overflow-hidden border-l border-white/10 bg-[#070B14] shadow-2xl lg:max-w-3xl"
-          style={{
-            background: "linear-gradient(180deg, #070B14 0%, #0d1321 100%)"
-          }}
+          data-glass="1"
+          className="eos-persona-sheet relative z-10 flex h-full w-full max-w-md flex-col overflow-hidden lg:max-w-3xl"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 bg-[#070B14]/90 backdrop-blur-md">
+          <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 bg-eos-floor/55 backdrop-blur-md">
             <div className="flex items-center gap-3">
               <PersonaOrb persona={persona} state={orbState} size="sm" />
               <div>

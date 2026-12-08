@@ -13,7 +13,17 @@ Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production rem
 | BLOCKED | `vitest@2.1.9` on `apps/web` + `apps/desktop` — fix needs `>=3.2.6` (major 2→3) |
 | BLOCKED | `tinypool@1.1.1` (GHSA-5gmw / GHSA-85c8) via vitest — fix needs `>=2.1.2`; vitest 3/5 still depends on `tinypool ^1.1.1`; forcing 2.x is a breaking major with no upstream support |
 
-Full Playwright suite and P1 visual remodel continue below this section as they land. Production stays NO-GO. Remodel not complete.
+### P1 glass / rail / persona milestone (landed, remodel still incomplete)
+
+| Surface | Change | Evidence 1440×900 |
+|---|---|---|
+| Curved rail | Deeper plate blur (28px + saturate), specular inset edges, brighter/thicker SVG rim | `qa/evidence/zenith-rail/rail-glass-before-1440x900.png` → `rail-glass-after-1440x900.png` |
+| Persona sheet | Shared `eos-persona-sheet` glass material (`data-glass=1`), no opaque `#070B14` slab | `qa/evidence/zenith-persona/persona-sheet-before-1440x900.png` → `persona-sheet-after-1440x900.png` |
+| Glass lab | Five backdrops unchanged; level 2 title/caption honestly marked experimental `feImage` | `qa/evidence/zenith-glass/glass-lab-after-1440x900.png` |
+
+Unit: `persona-sheet.test.tsx` + `glass-lab.test.tsx` → **2/2 PASS**. Dashboard asymmetric composition not further changed this slice. Full E2E suite was started against reuseExistingServer `:3001` in parallel — counts recorded when the run finishes. Production stays NO-GO. Remodel not complete.
+
+Full Playwright suite and further P1 visual remodel continue below this section as they land. Production stays NO-GO. Remodel not complete.
 
 ## P0 batch (prior — through `80eefe8f`)
 

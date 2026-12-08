@@ -20,6 +20,8 @@ describe("PersonaSheet", () => {
 
     const sheet = screen.getByTestId("persona-sheet");
     expect(sheet.className).toContain("lg:max-w-3xl");
+    expect(sheet.className).toContain("eos-persona-sheet");
+    expect(sheet.getAttribute("data-glass")).toBe("1");
     expect(screen.getByTestId("persona-devices-status")).toHaveTextContent(/sem dispositivos ligados/i);
   });
 });
