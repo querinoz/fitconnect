@@ -36,6 +36,7 @@ import {
 } from "@/components/dashboard/elite";
 import { formatMsg, useT } from "@/lib/i18n-provider";
 import { useInEliteShell } from "@/lib/hooks/use-in-elite-shell";
+import { useShellStore } from "@/lib/shell/shell-store";
 
 type CoachOsDashboardProps = {
   coachId: string;
@@ -63,6 +64,7 @@ export function CoachOsDashboard({
   demoSection
 }: CoachOsDashboardProps) {
   const t = useT();
+  const setNotificationsOpen = useShellStore((s) => s.setNotificationsOpen);
   const inAppShell = useInEliteShell();
   const [collapsed, setCollapsed] = useState(false);
   const firstName = coachName.split(" ")[0] ?? coachName;
@@ -155,6 +157,7 @@ export function CoachOsDashboard({
                 type="button"
                 className="gap-1.5 border-eos-outline text-xs text-eos-on-surface-muted hover:text-eos-on-surface"
                 aria-label={t("coachDashboard", "notifications")}
+                onClick={() => setNotificationsOpen(true)}
               >
                 <Bell className="h-3.5 w-3.5" />
               </Button>

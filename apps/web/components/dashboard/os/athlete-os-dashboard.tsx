@@ -32,8 +32,9 @@ import {
   EliteBentoMotion,
   EliteBentoMotionItem
 } from "@/components/dashboard/elite";
-import { formatMsg, useLocale } from "@/lib/i18n-provider";
+import { formatMsg, useLocale, useT } from "@/lib/i18n-provider";
 import { useInEliteShell } from "@/lib/hooks/use-in-elite-shell";
+import { useShellStore } from "@/lib/shell/shell-store";
 import type { SessionSummary } from "@fitconnect/types";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
@@ -99,9 +100,10 @@ export function AthleteOsDashboard({
   onAcceptInsight
 }: AthleteOsDashboardProps) {
   const { dashboard, hub, insights } = useLocale();
+  const t = useT();
+  const setNotificationsOpen = useShellStore((s) => s.setNotificationsOpen);
   const os = dashboard.os;
   const inAppShell = useInEliteShell();
-  const compactCockpit = inAppShell;
   const [collapsed, setCollapsed] = useState(false);
   const initials = name
     .split(" ")
@@ -201,7 +203,10 @@ export function AthleteOsDashboard({
                       variant="outline"
                       size="sm"
                       type="button"
+                      aria-label={t("zenith", "notifications")}
+                      data-testid="dashboard-open-notifications"
                       className="border-eos-outline text-xs text-eos-on-surface-muted hover:text-eos-on-surface"
+                      onClick={() => setNotificationsOpen(true)}
                     >
                       <Bell className="h-3.5 w-3.5" />
                     </Button>
@@ -217,7 +222,7 @@ export function AthleteOsDashboard({
             </EliteBentoMotionItem>
 
             <EliteBentoMotionItem className="flex flex-col gap-eos-bento md:col-span-12 xl:col-span-4">
-              {!compactCockpit && isLocalDemo() ? (
+              {!inAppShell && isLocalDemo() ? (
                 <>
                   <BentoCard padding="md" label={dashboard.strava_sync.title}>
                     <p className="text-sm font-medium text-eos-on-surface">
@@ -239,7 +244,7 @@ export function AthleteOsDashboard({
               <LiveAthleteContextCard />
             </EliteBentoMotionItem>
 
-            {!compactCockpit ? (
+            {!inAppShell ? (
               <>
             <EliteBentoMotionItem id="map-widget" className="md:col-span-12 lg:col-span-6">
               <MapWidget />
@@ -248,7 +253,11 @@ export function AthleteOsDashboard({
               <ActivityFeedLive />
             </EliteBentoMotionItem>
               </>
-            ) : null}
+            ) : (
+              <EliteBentoMotionItem id="map-widget" className="hidden lg:col-span-12 lg:block">
+                <MapWidget />
+              </EliteBentoMotionItem>
+            )}
 
             <EliteBentoMotionItem className="space-y-eos-bento md:col-span-12 xl:col-span-8">
               {metricsReady && readiness != null && hrv != null && baselineHrv != null && sleepHours ? (
@@ -259,7 +268,7 @@ export function AthleteOsDashboard({
                   sleepHours={sleepHours}
                 />
               ) : null}
-              {!compactCockpit && isLocalDemo() ? (
+              {!inAppShell && isLocalDemo() ? (
                 <HrvChartFull />
               ) : null}
               <SessionsPanel
@@ -271,9 +280,15 @@ export function AthleteOsDashboard({
               {liveSection}
             </EliteBentoMotionItem>
 
-            <EliteBentoMotionItem className="space-y-eos-bento md:col-span-12 xl:col-span-4">
-              {!compactCockpit ? <GamificationPanel /> : null}
-              {!compactCockpit ? (
+            <EliteBentoMotionItem
+              id="dashboard-desktop-tools"
+              className={
+                inAppShell
+                  ? "hidden space-y-eos-bento lg:col-span-12 lg:block xl:col-span-4"
+                  : "space-y-eos-bento md:col-span-12 xl:col-span-4"
+              }
+            >
+              {!inAppShell ? <GamificationPanel /> : null}
               <BentoCard padding="md" label={os.quickActions}>
                 <div className="space-y-2.5">
                   <EliteButton asChild className="w-full" size="sm">
@@ -287,8 +302,6 @@ export function AthleteOsDashboard({
                   </EliteButton>
                 </div>
               </BentoCard>
-              ) : null}
-              {!compactCockpit ? (
               <BentoCard
                 padding="md"
                 label={os.profile}
@@ -317,8 +330,7 @@ export function AthleteOsDashboard({
                   ))}
                 </div>
               </BentoCard>
-              ) : null}
-              {!compactCockpit ? <IntegrationsHub athleteId={athleteId} /> : null}
+              {!inAppShell ? <IntegrationsHub athleteId={athleteId} /> : null}
             </EliteBentoMotionItem>
           </EliteBentoMotion>
         </div>

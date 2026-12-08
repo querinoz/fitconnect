@@ -213,7 +213,7 @@ export function IntegrationsHub({ athleteId }: { athleteId: string }) {
           </div>
 
           <ul className="space-y-2">
-            {data.strava.activities.map((a) => {
+            {(data.strava.activities ?? []).map((a) => {
               const meta = getSportMeta(a.type);
               return (
               <li
