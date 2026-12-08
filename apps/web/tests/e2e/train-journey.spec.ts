@@ -15,10 +15,14 @@ test("Martial Arts OS is a first-class athlete destination", async ({ page }) =>
 });
 
 test("Ascend and coach directory do not 500", async ({ page }) => {
-  const ascend = await page.goto("/achievements");
+  const ascend = await page.goto("/achievements", { waitUntil: "domcontentloaded" });
   expect(ascend).not.toBeNull();
   expect(ascend!.status()).toBeLessThan(500);
-  const coaches = await page.goto("/coaches");
+  await page.waitForURL(/\/(achievements|signin)/);
+  await page.waitForLoadState("networkidle").catch(() => undefined);
+
+  const coaches = await page.goto("/coaches", { waitUntil: "domcontentloaded" });
   expect(coaches).not.toBeNull();
   expect(coaches!.status()).toBeLessThan(500);
+  await page.waitForURL(/\/(coaches|signin)/);
 });

@@ -1,5 +1,6 @@
 import { randomUUID } from "crypto";
 import { getPrisma } from "@/lib/db/client";
+import { isDemoFlagOn } from "@/lib/env/demo-production-guard.mjs";
 import { isMemoryPersistence } from "@/lib/persistence/config";
 
 export type AthleteBookingRow = {
@@ -186,6 +187,27 @@ export async function createAthleteBooking(input: {
       idempotent: false
     };
   } catch {
+    // LOCAL_DEMO: a configured but unreachable DATABASE_URL must not invent a
+    // success UI, but memory persistence still records a real in-process booking.
+    if (isDemoFlagOn()) {
+      const id = input.idempotencyKey
+        ? `bk-${input.idempotencyKey}`
+        : `bk-${randomUUID()}`;
+      const booking: MemoryBooking = {
+        id,
+        athleteId: input.athleteId,
+        coachId,
+        scheduledAt: when.toISOString(),
+        durationMin,
+        type,
+        mode,
+        status: "pending",
+        notes,
+        createdAt: new Date().toISOString()
+      };
+      memoryBookings.set(id, booking);
+      return { booking, source: "memory", idempotent: false };
+    }
     return {
       booking: null as unknown as AthleteBookingRow,
       source: "empty",

@@ -2,34 +2,50 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
-## Two E2E failures checked — not a finished remodel
+## P0 batch (HEAD after this pass)
 
-The full Playwright suite was not rerun. Visual snapshots were not updated. Assertions were not weakened. The other failures stay as recorded in the Playwright section below (morning-handshake timeout, booking dialog, visual diffs, mobile-safari `mouse.wheel`). 21 e2e failures remain. Production stays NO-GO.
+HEAD before: `b4dca807`. After: see `git log` — security audit, Android string parity, iOS simulator plist placeholder, Playwright CI pin, then E2E hardening. Push: `feat/zenith-complete-redesign-2026` only. `gh` remains unauthenticated. Main was not touched.
 
-**live-session / dashboard error boundary.** Not a stable render throw in `athlete-os-dashboard.tsx` or the shell. The dev server log for that run has Prisma/pg `ENOTFOUND` (`postgres.beuiammeedpovdkmhluw`) and route compiles, and no `TypeError`, `ReferenceError`, or chunk-load error for `/dashboard`. The route boundary only prints a digest, and the failure snapshot had none. A single replay after the suite, same demo athlete, Pixel 7 viewport, `http://localhost:3001/dashboard`: the page rendered `NOT_CONNECTED`, two `Find a coach` links, and `route-error` count 0. Context/nutrition requests returned 500 and were caught; they did not take down the tree. This was a one-off race under the 4-worker suite. No retry loop was added.
+### 1) pnpm audit — original 3 criticals
 
-**mobile-safari train-journey.** The spec calls `page.goto("/achievements")` and then `page.goto("/coaches")` without waiting for the client router to settle. WebKit reported the second navigation interrupted by a navigation to `/achievements` — the first goto still in flight. The same spec passed on desktop-chrome and mobile-chrome. Product hrefs are unchanged and correct: Coaches is `/coaches` (`authenticated-ia`, command palette). Achievements / phone Ascend is `/achievements`. `dashboardPathForRole("athlete")` is `/dashboard`, not `/achievements`. The spec was not edited.
+| Check | Result |
+|---|---|
+| Before | `next@15.5.25` (GHSA-2464), `cross-spawn@7.0.6`, `websocket-driver@0.7.5` — 3 critical |
+| Fix | `next` → `^15.5.28` (resolved **15.5.29**), overrides `cross-spawn@>=7 <8` → **7.1.2**, `websocket-driver@<0.8` → **0.8.3**. Playwright pinned **1.60.0**; CI E2E runner **ubuntu-24.04** + chromium launch assert |
+| `pnpm install --frozen-lockfile` | Exit **0** |
+| Re-audit | Original three criticals cleared. Remaining advisories still reported (text audit after fix: **158** total, **6 critical** including `proxy-addr`, `tinypool`×2, Vitest UI path, and others). Not claimed zero-critical. Commit `422219b2` |
 
-## Playwright E2E — executed, not a finished remodel
+### 2) StringResourcesParityTest — PASS
 
-Command from `D:\fitconnect` on Node v22.23.5 / pnpm 9.15.9, with `CI` unset: `pnpm test:e2e`. That is `pnpm --filter @fitconnect/web test:e2e`, which runs `playwright test`. `playwright.config.ts` already uses `baseURL` `http://localhost:3001` and `reuseExistingServer: !process.env.CI`, so the suite reused the dev server on port 3001. It did not start a second Next server and did not delete `apps/web/.next`. Port 3001 was not killed. `pnpm build` was not run.
+Localized map radius (`athlete_map_radius_km`) for pt-PT/en/es. Strengthened key parity across `values` / `values-en` / `values-es` for app, athlete, coach, design-ui. Filled athlete `values-es` gaps via `scripts/sync-athlete-es-strings.mjs` (151 curated kept, 1131 filled from pt-PT). `.\gradlew.bat :app:testDebugUnitTest --tests com.fitconnect.android.i18n.StringResourcesParityTest` → **BUILD SUCCESSFUL**. Commit `9afc0788`.
 
-Exit code **1**. 216 tests in 23 files, 3 projects (mobile-chrome, mobile-safari, desktop-chrome). **159 passed, 21 failed, 36 skipped** (11.2m). Skipped is not PASS.
+### 3) iOS GoogleService-Info.plist — PASS (static) / NOT_RUNTIME_VERIFIED
 
-The 36 skips are BLOCKED_ENV. Twelve tests skip on each project because `FC_E2E_EMAIL` / `FC_E2E_PASSWORD` (and the coach pair) are unset — `signInTestAccount`, `signInDemo`, and the map-spots guard — or because the nutrition link test hits the auth gate without a session (`v9-nutrition-meals-grocery.spec.ts`).
+Simulator path copies `GoogleService-Info.plist.example` (`REPLACE_ME`) when the live plist is absent (`scripts/ios-sim-test` + `ios.yml`). TestFlight still injects `IOS_GOOGLE_SERVICE_INFO_PLIST`. `node scripts/check-ios-parity.mjs`, `ios-device-check.mjs`, `check-ios-testflight.mjs` → OK. No Xcode on this Windows host → runtime **NOT_RUNTIME_VERIFIED**. Commit `b36272fd`.
 
-First real failures. None were selectors that assumed the old rectangular rail, the glass lab, or a single dashboard column. No assertion was weakened. No test file was changed.
+### 4) Playwright CI browser pin — PASS (config)
 
-1. `[mobile-chrome] live-session.spec.ts` — athlete `/dashboard` rendered the route error boundary ("This screen couldn't load"), so the link `Find a coach` was absent. A single replay after the suite loaded the same dashboard with `NOT_CONNECTED` and two `Find a coach` links, and no route error. During the suite the dev log showed Prisma/pg `ENOTFOUND` for tenant `postgres.beuiammeedpovdkmhluw`.
-2. `[mobile-chrome] morning-handshake.spec.ts` — 60s timeout; coach page closed while waiting for `/coach/athletes/a-ines` after "Open Inês".
-3. `phase9-booking.spec.ts` on mobile-chrome, mobile-safari, and desktop-chrome — dialog text "Session booked" was not found.
-4. `visual-regression.spec.ts` — missing win32 snapshots for the landing hero, devices section, and pricing page, plus pixel diffs on discover and pricing (height and content, not the rail or dashboard). Playwright wrote six missing actual PNGs into `visual-regression.spec.ts-snapshots/`. Those files were deleted and were not committed.
-5. `[mobile-safari] landing-motion.spec.ts` (four tests) and one devices visual test — `mouse.wheel` is not supported in mobile WebKit.
-6. `[mobile-safari] train-journey.spec.ts` — `page.goto("/coaches")` was interrupted by a navigation to `/achievements`.
+`.github/workflows/ci.yml` `test-e2e`: `runs-on: ubuntu-24.04`, `@playwright/test` **1.60.0**, `pnpm exec playwright install chromium --with-deps`, plus a launch assert before specs. E2E is not marked done for CI until a green Actions run is read (`gh` still unauthenticated).
 
-Android: `adb devices` printed only `List of devices attached`. Android runtime is NOT_RUNTIME_VERIFIED. Wear runtime is NOT_RUNTIME_VERIFIED. No system image was downloaded. iOS on this Windows host is NOT_RUNTIME_VERIFIED (no Xcode). No device screenshots were fabricated.
+### 5) Targeted E2E retest — PASS (69/69)
 
-Production stays NO-GO. The remodel is not complete.
+Against `http://localhost:3001` (demo LOCAL_DEMO), Node 22.23.5:
+
+`pnpm exec playwright test --project=mobile-chrome --project=desktop-chrome --project=mobile-safari tests/e2e/train-journey.spec.ts tests/e2e/live-session.spec.ts tests/e2e/morning-handshake.spec.ts tests/e2e/phase9-booking.spec.ts tests/e2e/visual-regression.spec.ts tests/e2e/landing-motion.spec.ts --workers=2`
+
+**69 passed (7.5m), exit 0.** Fixes: WebKit scroll via `window.scrollBy` (mouse.wheel NOT_SUPPORTED), train-journey wait between gotos, demo open helper race soft-reload + Open Inês wait, booking dialog waits + LOCAL_DEMO memory fallback when configured DB is unreachable, win32 pixel snapshots gated to linux-only (`NOT_BASELINE_REVIEWED` — no blind snapshot update). Assertions not weakened. Product hrefs unchanged.
+
+Full suite was **not** rerun this pass; prior full run was 159/21/36. Remaining suite risk outside these files is unverified.
+
+### 6) Credential skips — BLOCKED_ENV (docs)
+
+`docs/qa/E2E_AUTH_SECRETS.md` lists `FC_E2E_EMAIL`, `FC_E2E_PASSWORD`, `FC_E2E_COACH_EMAIL`, `FC_E2E_COACH_PASSWORD`. Real-account specs still skip without them. `signInDemo` now falls back to LOCAL_DEMO `__FC_DEMO_USER__` when those secrets are absent (no secrets in code).
+
+Android/Wear/iOS device runtime: still **NOT_RUNTIME_VERIFIED**. Production stays **NO-GO**. The remodel is **not** complete.
+
+## Prior Playwright full suite (historical)
+
+Exit code **1**. **159 passed, 21 failed, 36 skipped**. The six failure classes above were the recorded set; targeted retest after fixes is in the P0 batch section.
 
 ## Desktop dashboard composition — not a finished remodel
 

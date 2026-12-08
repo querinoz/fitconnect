@@ -61,12 +61,23 @@ export async function signInTestAccount(page: Page, kind: "athlete" | "coach" = 
 }
 
 /**
- * @deprecated demo identities are not used for e2e anymore; kept as an alias so older specs
- * sign in with the real env test account (the identifier/password arguments are ignored).
+ * Prefer real FC_E2E_* credentials when present. Otherwise use the deterministic
+ * LOCAL_DEMO tab override (`__FC_DEMO_USER__`) — never invent secrets in source.
  */
 export async function signInDemo(page: Page, identifier: string, _password: string) {
   void _password;
-  await signInTestAccount(page, /coach/i.test(identifier) ? "coach" : "athlete");
+  const kind: "athlete" | "coach" = /coach/i.test(identifier) ? "coach" : "athlete";
+  if (e2eAccount(kind)) {
+    await signInTestAccount(page, kind);
+    return;
+  }
+  const user = kind === "coach" ? DEMO_COACH : DEMO_ATHLETE;
+  await preferEnglish(page);
+  await page.addInitScript((u) => {
+    window.__FC_DEMO_USER__ = u;
+  }, user);
+  await page.goto(kind === "coach" ? "/coach/dashboard" : "/dashboard", { waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("networkidle").catch(() => undefined);
 }
 
 /** Same browser context (shared BroadcastChannel) with isolated per-tab demo auth. */
@@ -84,14 +95,28 @@ export async function openDemoAthleteAndCoach(browser: Browser) {
     window.__FC_DEMO_USER__ = user;
   }, DEMO_COACH);
 
-  await athlete.goto("/dashboard", { waitUntil: "load" });
-  await coach.goto("/coach/dashboard", { waitUntil: "load" });
+  await athlete.goto("/dashboard", { waitUntil: "domcontentloaded" });
+  await coach.goto("/coach/dashboard", { waitUntil: "domcontentloaded" });
+  await Promise.all([
+    athlete.waitForLoadState("networkidle").catch(() => undefined),
+    coach.waitForLoadState("networkidle").catch(() => undefined),
+  ]);
+
+  // Demo dashboards can race compile/data fetches under multi-worker runs.
+  // Soft-reload once if the route error boundary won the race.
+  if (await athlete.getByText(/couldn't load|couldn’t load/i).isVisible().catch(() => false)) {
+    await athlete.reload({ waitUntil: "domcontentloaded" });
+    await athlete.waitForLoadState("networkidle").catch(() => undefined);
+  }
 
   await expect(athlete.getByRole("link", { name: "Find a coach" }).first()).toBeVisible({
-    timeout: 20_000
+    timeout: 30_000
   });
   await expect(coach.getByRole("heading", { name: "Coach Command Center" })).toBeVisible({
-    timeout: 20_000
+    timeout: 30_000
+  });
+  await expect(coach.getByRole("button", { name: /Open Inês/i })).toBeVisible({
+    timeout: 30_000
   });
 
   return { context, athlete, coach };

@@ -59,7 +59,8 @@ test.describe("sports map (local DB)", () => {
     await shot(page, "01-overview");
 
     await page.mouse.move(720, 450);
-    await page.mouse.wheel(0, 600);
+    const { scrollByDelta } = await import("./helpers/scroll");
+    await scrollByDelta(page, 600);
     await page.waitForTimeout(3500);
     await shot(page, "02-clusters");
 

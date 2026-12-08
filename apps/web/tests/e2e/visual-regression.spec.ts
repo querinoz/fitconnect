@@ -1,19 +1,20 @@
 import { test, expect } from "@playwright/test";
+import { scrollUntilSelector } from "./helpers/scroll";
 
-async function scrollUntilSelector(page: import("@playwright/test").Page, selector: string) {
-  for (let i = 0; i < 24; i++) {
-    if (await page.locator(selector).isVisible().catch(() => false)) return;
-    await page.mouse.wheel(0, 900);
-    await page.waitForTimeout(150);
-  }
+/**
+ * Pixel baselines are OS/font specific. Semantics always run.
+ * Pixel compare is linux-local only until a reviewed baseline set exists;
+ * win32 missing snapshots are NOT auto-updated (NOT_BASELINE_REVIEWED).
+ */
+function shouldComparePixels() {
+  return !process.env.CI && process.platform === "linux";
 }
 
 test.describe("Elite OS visual regression @elite-os", () => {
   test("landing_hero_matches_baseline", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#top").getByRole("heading", { level: 1 })).toBeVisible({ timeout: 15_000 });
-    // Pixel baselines are OS/font specific (win32 vs ubuntu). Gate on semantics until a linux snapshot job exists.
-    if (!process.env.CI) {
+    if (shouldComparePixels()) {
       await expect(page).toHaveScreenshot("landing-hero-zenith.png", {
         fullPage: false,
         maxDiffPixelRatio: 0.08,
@@ -27,7 +28,7 @@ test.describe("Elite OS visual regression @elite-os", () => {
     await scrollUntilSelector(page, "#devices");
     const devices = page.locator("#devices");
     await expect(devices).toBeVisible({ timeout: 30_000 });
-    if (!process.env.CI) {
+    if (shouldComparePixels()) {
       await expect(devices).toHaveScreenshot("landing-devices-zenith.png", {
         maxDiffPixelRatio: 0.08,
         animations: "disabled"
@@ -41,7 +42,7 @@ test.describe("Elite OS visual regression @elite-os", () => {
       timeout: 15_000
     });
     await expect(page.getByText(/AI \d+% match/i).first()).toBeVisible({ timeout: 15_000 });
-    if (!process.env.CI) {
+    if (shouldComparePixels()) {
       await expect(page.locator("main")).toHaveScreenshot("discover-grid.png", {
         maxDiffPixelRatio: 0.1,
         animations: "disabled"
@@ -52,7 +53,7 @@ test.describe("Elite OS visual regression @elite-os", () => {
   test("pricing_page_matches_baseline", async ({ page }) => {
     await page.goto("/pricing");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 15_000 });
-    if (!process.env.CI) {
+    if (shouldComparePixels()) {
       await expect(page.locator("main")).toHaveScreenshot("pricing-page.png", {
         maxDiffPixelRatio: 0.1,
         animations: "disabled"

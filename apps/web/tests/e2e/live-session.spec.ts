@@ -15,8 +15,10 @@ test.describe("voltline live session @voltline", () => {
       expect(Number.isFinite(n) && n > 25).toBe(true);
     }).toPass({ timeout: 20_000 });
 
-    await coach.getByRole("button", { name: /Open Inês/i }).click();
-    await expect(coach).toHaveURL(/coach\/athletes\/a-ines/);
+    await Promise.all([
+      coach.waitForURL(/coach\/athletes\/a-ines/, { timeout: 30_000 }),
+      coach.getByRole("button", { name: /Open Inês/i }).click(),
+    ]);
 
     await expect(async () => {
       const txt = await coach.getByTestId("live-hr").innerText();
