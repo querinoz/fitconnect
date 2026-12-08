@@ -2,9 +2,29 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
-## P0 lockfile — stopped, not committed
+## P0 lockfile — accepted class committed
 
-HEAD at this check: `015893ef75a5590dce2f609f9fc73d049513a713`. No lockfile commit. No token commit. No push of a lockfile change.
+HEAD before this pass: `b99dcfccf702b8544791e666f88a9933e13a54b0`. Node v22.23.5 and pnpm 9.15.9. UI was not started. Production remains NO-GO. The remodel is not complete.
+
+| Check | Result |
+|---|---|
+| `pnpm install --filter @fitconnect/zenith-os` | Exit 0. Diff `pnpm-lock.yaml \| 17 +++++++++++++----`. Added `packages/zenith-os` (`typescript` 5.9.3, `vitest` 2.1.9, both already in the lockfile). Only other version movement: `legacy-javascript` 0.0.3 → 0.0.4 under `@paulirish/trace_engine@0.0.59`. No eslint or recharts version change and no `deprecated` drop on this regeneration. Committed as `dd1d932e2f2e92d6e94ce1af6c2857be29fba8cb` |
+| `pnpm install --frozen-lockfile` | Exit 0. `Lockfile is up to date, resolution step is skipped`. Done in 3.9s |
+| `pnpm tokens:kotlin` | Exit 0. Rewrote `EliteSurfaceTokens.kt` |
+| `pnpm tokens:kotlin:check` | Exit 0. `check OK -- EliteSurfaceTokens.kt is in sync`. Glow alphas now match design-tokens: `glowIris` rgba(108, 99, 255, 0.16) → `0x296C63FF`, `glowVolt` rgba(200, 255, 0, 0.14) → `0x24C8FF00`. Committed as `d85a2dc8ceb44b86a0f09e91ddd6e9c1571a2969` |
+| Push | `b99dcfcc..d85a2dc8` to `origin/feat/zenith-complete-redesign-2026`. Main was not pushed |
+| `pnpm lint` | Exit 0. Turbo: 1 successful (`@fitconnect/web` next lint). Warnings only, no errors |
+| `pnpm typecheck` | Exit 0. Turbo: 8 successful, 8 total, 1m44s |
+| `pnpm --filter @fitconnect/web test` | Exit 0. 302 files passed, 2 files skipped. 1252 tests passed, 11 skipped. The 11 skips are `describe.skipIf(!DATABASE_URL \|\| !LIVE_RLS)` in activities RLS, identity RLS, and community Strava. Those 11 are BLOCKED_ENV, not PASS |
+| Not run | build, coverage, integration, pact, e2e, lighthouse, Android/Wear Gradle, iOS. `gh` is still unauthenticated, so CI was not re-read. No screenshots. No UI |
+
+Earlier rejected attempts stay in the section below. The accepted diff did not include the eslint/recharts `deprecated` metadata drops.
+
+Next: CI on this SHA is not yet re-read. Visual work stays stopped until that is confirmed, and even then the remodel is not complete. Demo content is still last.
+
+## P0 lockfile — earlier stop, superseded
+
+HEAD at that check: `015893ef75a5590dce2f609f9fc73d049513a713`. That lockfile was not committed.
 
 | Check | Result |
 |---|---|
@@ -29,8 +49,8 @@ Next: accept or reject the extra lockfile hunks (patch bump of `legacy-javascrip
 | 5 Features | Persona opens as a desktop sheet (`lg:max-w-3xl`) and still says it has no live sensors. Feed, map, train, ascend, profile, sessions, achievements, and nutrition keep their earlier desktop layouts and their honest empty states |
 | 6 Mobile and Wear | Android `bottomTabs` stays four destinations; the phone bar matches decision 30. Wear theme already uses Elite surface colors and Inter. No device was attached, so Wear and Android were not launched. iOS cannot run on this Windows host |
 | 7 Visual QA | Checked at 1440×900 (Help, Appearance, dashboard, Persona) and 390×844 (Help stacks, phone bar is Feed, Map, TRAIN, Ascend, Profile). Not a full route matrix and not an accessibility audit |
-| 8 Production | Web unit suite: 1250 passed, 2 failed on `/zenith-os` coverage, then those files re-passed (25/25). Lint, typecheck, e2e, and a production deploy were not run. Production stays NO-GO |
-| Problems | `gh` is not authenticated. System Node on PATH is still v26.7.0; Node 22.23.5 is installed beside it and was used for the lockfile attempts. Frozen install still fails because the zenith-os importer is missing. The local database host is unreachable, so readiness requests fail closed |
-| Next | P0 is blocked on a lockfile diff wider than the zenith-os importer. UI and motion stay stopped. Demo content is still last, and only as labelled LOCAL_DEMO. It has not been added |
+| 8 Production | On `d85a2dc8`: lint exit 0, typecheck 8/8, web unit 1252 passed and 11 DB/RLS skips BLOCKED_ENV. E2E and a production deploy were not run. Production stays NO-GO |
+| Problems | `gh` is not authenticated, so the new SHA is not confirmed on GitHub Actions. System Node on PATH is still v26.7.0; Node 22.23.5 was used for install, tokens, lint, typecheck, and web tests. Live RLS tests need `DATABASE_URL` and `LIVE_RLS` |
+| Next | Re-read CI when `gh` is authenticated. UI and motion were not started. Demo content is still last, and only as labelled LOCAL_DEMO. It has not been added. The remodel is not complete |
 
 Screenshots for this block: Help at desktop and phone, Appearance at desktop, Persona sheet on desktop.
