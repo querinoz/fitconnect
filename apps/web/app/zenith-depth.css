@@ -9,33 +9,57 @@
   isolation: isolate;
 }
 .zn-atmosphere-layer {
-  /* FIDELITY (Canva 01/02, 2026-10-08): plain Floor #070B14, no navy gradient, no watermark. */
+  /* Floor #070B14 with soft Voltline / Iris / Telemetry glows. Gradients, not filter:blur. */
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: var(--eos-floor);
+  background:
+    radial-gradient(ellipse 42% 34% at 6% 0%, color-mix(in srgb, var(--eos-voltline) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 34% 30% at 98% 6%, color-mix(in srgb, var(--eos-iris) 16%, transparent), transparent 68%),
+    radial-gradient(ellipse 40% 32% at 72% 100%, color-mix(in srgb, var(--eos-telemetry) 12%, transparent), transparent 72%),
+    var(--eos-floor);
 }
 
 /* ── Layer 2: glass ──────────────────────────────────────────────────────────────────── */
 .zn-glass,
 .zenith-card,
 .eos-bento-card,
-.eos-glass {
-  /* Subtle dark glass (Canva 01): near-opaque card fill, faint rim, soft shadow. */
+.eos-glass,
+.fc-glass {
+  /* Translucent Floor scrim (AA for on-surface text). No per-card blur — chrome blurs instead. */
   position: relative;
   border-radius: var(--eos-radius-card);
-  background: rgba(15, 20, 31, 0.88);
-  border-color: transparent;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, white 9%, transparent), transparent 42%),
+    var(--eos-glass-scrim);
+  border: 1px solid color-mix(in srgb, white 16%, transparent);
+  color: var(--eos-on-surface);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 10px 28px -16px rgba(0, 0, 0, 0.8);
+    inset 0 1px 0 color-mix(in srgb, white 22%, transparent),
+    0 18px 40px -24px rgba(0, 0, 0, 0.72);
+}
+.fc-glass-chrome {
+  position: relative;
+  border-radius: 28px;
+  background:
+    linear-gradient(165deg, color-mix(in srgb, white 12%, transparent), transparent 42%),
+    var(--eos-glass-scrim);
+  border: 1px solid color-mix(in srgb, white 18%, transparent);
+  color: var(--eos-on-surface);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 32%, transparent),
+    0 24px 48px -22px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
 }
 .zn-glass {
   border: 0;
 }
 .eos-bento-card[data-elevation="2"] {
-  background: rgba(18, 24, 38, 0.94);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, white 10%, transparent), transparent 40%),
+    color-mix(in srgb, var(--eos-carbon) 90%, transparent);
 }
 .zenith-glass {
   box-shadow:
@@ -75,8 +99,31 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .zn-glass--blur,
   .zn-glass-sheet,
-  .zn-bottom-bar__glass {
-    background: var(--eos-glass-scrim);
+  .zn-bottom-bar__glass,
+  .fc-glass-chrome,
+  .zn-glass-fill,
+  .zn-bottom-bar {
+    background: var(--eos-carbon);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .zn-atmosphere-layer {
+    background: var(--eos-floor);
+  }
+  .zn-glass,
+  .zenith-card,
+  .eos-bento-card,
+  .eos-glass,
+  .fc-glass,
+  .fc-glass-chrome,
+  .zn-glass-fill,
+  .zn-glass-sheet,
+  .zn-bottom-bar {
+    background: var(--eos-carbon);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -482,7 +529,7 @@ html .zn-bottom-bar {
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 60%),
-    rgba(16, 26, 42, 0.6) !important;
+    var(--eos-glass-scrim) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.8), var(--zn-neu-light), var(--zn-neu-inset);
   backdrop-filter: blur(24px) saturate(170%);
@@ -491,12 +538,21 @@ html .zn-bottom-bar {
 html .zn-bar-train__disc {
   box-shadow: 0 0 24px -4px rgba(200, 255, 0, 0.55), 0 8px 18px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
+@media (prefers-reduced-transparency: reduce) {
+  html .zn-bottom-bar,
+  html .fc-glass-chrome,
+  html .zn-glass-fill {
+    background: var(--eos-carbon) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
 
 /* t75u/t76u: utility that replaces hard-coded dark solid fills with glass + soft depth. */
 .zn-glass-fill {
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 45%, transparent 75%),
-    rgba(20, 27, 43, 0.55);
+    var(--eos-glass-scrim);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);

@@ -6,7 +6,7 @@ import { TrainerCard } from "@/components/trainer-card";
 import { TrainerCardSkeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import { SPORTS, TRAINERS, type Modality, type Sport } from "@/lib/data";
+import { SPORTS, type Modality, type Sport, type Trainer } from "@/lib/data";
 import { mailto } from "@/lib/site/contact";
 import {
   ArrowRight,
@@ -91,7 +91,8 @@ function DiscoverInner() {
   }, []);
 
   const filtered = useMemo(() => {
-    const list = TRAINERS.filter((t) => {
+    // Live coaches come from /coaches (authenticated directory). Fixture TRAINERS are not a public marketplace.
+    const list = ([] as Trainer[]).filter((t) => {
       if (
         q &&
         !`${t.name} ${t.city} ${t.country} ${t.sports.join(" ")} ${t.headline}`

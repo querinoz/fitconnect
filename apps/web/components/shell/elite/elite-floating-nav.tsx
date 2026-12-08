@@ -32,10 +32,9 @@ export function EliteFloatingNav({
   return (
     <header className="eos-floating-nav sticky top-0 z-30 shrink-0">
       <div className="px-3 pt-[calc(env(safe-area-inset-top)+12px)] pb-3 sm:px-4 lg:px-eos-gutter">
-        {/* Decision 30: persistent chrome is opaque (glass only on overlays/sheets). */}
         <div
-          data-zenith-chrome="opaque"
-          className="rounded-[var(--eos-radius-modal)] border border-[#1A293B] zn-glass-fill px-3 py-2.5 sm:px-4"
+          data-zenith-chrome="glass"
+          className="fc-glass-chrome px-3 py-2.5 sm:px-4"
         >
           <div className="flex items-center gap-3">
             <button

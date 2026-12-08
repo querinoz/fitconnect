@@ -1032,9 +1032,9 @@ export const STATS = {
   athletes: null,
   trainers: null,
   sessions: null,
-  countries: 47,
-  avgRating: 4.94,
-  rebookRate: 0.82
+  countries: null,
+  avgRating: null,
+  rebookRate: null
 };
 
 export const FEATURED_CITIES = [

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CaretLeft, CaretRight, Command, Sparkle } from "@phosphor-icons/react";
@@ -12,17 +12,6 @@ import { usePersonaStore } from "@/lib/persona/store";
 import { useShellStore } from "@/lib/shell/shell-store";
 import { cn } from "@/lib/utils";
 import { AuthenticatedNavGroups } from "./authenticated-nav-groups";
-
-/**
- * Object-bounding-box silhouette. Wider at the caps, pinched at mid-height.
- * Shared by the clip-path plate and the SVG rim so the waist is one curve.
- */
-/**
- * Stronger mid-waist pinch toward Curved Sidebar V2 (objectBoundingBox).
- * Still a CSS clip-path + SVG rim — not 3D liquid glass / mesh refraction.
- */
-const RAIL_WAIST_PATH =
-  "M 0.05 0.006 C 0.22 0 0.78 0 0.95 0.006 C 0.99 0.014 0.998 0.045 0.998 0.10 C 1 0.26 0.74 0.38 0.62 0.5 C 0.74 0.62 1 0.74 0.998 0.90 C 0.998 0.955 0.99 0.986 0.95 0.994 C 0.78 1 0.22 1 0.05 0.994 C 0.01 0.986 0.002 0.955 0.002 0.90 C 0 0.74 0.26 0.62 0.38 0.5 C 0.26 0.38 0 0.26 0.002 0.10 C 0.002 0.045 0.01 0.014 0.05 0.006 Z";
 
 function splitRailGroups(groups: MenuGroup[]) {
   const system = groups.find((g) => g.id === "account");
@@ -66,7 +55,6 @@ export function AuthenticatedSideRail({
   const setCommandPaletteOpen = useShellStore((s) => s.setCommandPaletteOpen);
   const setPersonaOpen = usePersonaStore((s) => s.setOpen);
   const user = useAuthStore((s) => s.user);
-  const clipId = `rail-waist-${useId().replace(/:/g, "")}`;
 
   const displayName = user?.name?.trim() || (role === "coach" ? "Coach" : "Athlete");
   const initials = initialsFromName(displayName);
@@ -77,38 +65,14 @@ export function AuthenticatedSideRail({
       data-testid="athlete-side-rail"
       data-glass="1"
       data-collapsed={sidebarCollapsed ? "true" : "false"}
-      className="eos-side-rail eos-side-rail--curved relative hidden overflow-visible lg:sticky lg:top-0 lg:z-20 lg:my-4 lg:ml-7 lg:mr-3 lg:flex lg:h-[calc(100dvh-2rem)] lg:flex-col"
+      className="eos-side-rail eos-side-rail--glass fc-glass-chrome relative hidden overflow-hidden lg:sticky lg:top-0 lg:z-20 lg:my-4 lg:ml-4 lg:mr-3 lg:flex lg:h-[calc(100dvh-2rem)] lg:flex-col"
     >
-      <svg className="pointer-events-none absolute h-px w-px" aria-hidden="true" focusable="false">
-        <defs>
-          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
-            <path d={RAIL_WAIST_PATH} />
-          </clipPath>
-        </defs>
-      </svg>
-      <div
-        data-testid="athlete-side-rail-silhouette"
-        aria-hidden="true"
-        className="eos-side-rail__plate pointer-events-none absolute inset-0"
-        style={{ clipPath: `url(#${clipId})` }}
-      />
-      <svg
-        data-testid="athlete-side-rail-outline"
-        className="eos-side-rail__rim pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 1 1"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d={RAIL_WAIST_PATH} fill="none" vectorEffect="non-scaling-stroke" />
-      </svg>
-
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col px-[10%]">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col px-3">
         {/* Identity */}
         <div
           data-testid="athlete-side-rail-identity"
           className={cn(
-            "flex items-center border-b border-white/10 py-4",
+            "flex shrink-0 items-center border-b border-white/10 py-4",
             sidebarCollapsed ? "justify-center" : "gap-3"
           )}
         >
@@ -133,7 +97,7 @@ export function AuthenticatedSideRail({
         {/* Persona + command near top */}
         <div
           data-testid="athlete-side-rail-ai"
-          className={cn("flex gap-2 py-3", sidebarCollapsed ? "flex-col items-center" : "flex-col")}
+          className={cn("flex shrink-0 gap-2 py-3", sidebarCollapsed ? "flex-col items-center" : "flex-col")}
         >
           {persona ? (
             <button
@@ -167,7 +131,7 @@ export function AuthenticatedSideRail({
           </button>
         </div>
 
-        <nav aria-label="Athlete destinations" className="min-h-0 flex-1 overflow-y-auto pb-2">
+        <nav aria-label="Athlete destinations" className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2 pt-1">
           <AuthenticatedNavGroups
             groups={main}
             pathname={pathname}
@@ -185,7 +149,7 @@ export function AuthenticatedSideRail({
         </nav>
 
         {/* Account pin + collapse */}
-        <div className="mt-auto border-t border-white/10 pb-3 pt-2">
+        <div className="mt-auto shrink-0 border-t border-white/10 pb-3 pt-2">
           <div className={cn("flex gap-2", sidebarCollapsed ? "flex-col items-center" : "items-center")}>
             <Link
               href={profileHref}

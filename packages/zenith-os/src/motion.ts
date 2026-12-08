@@ -1,7 +1,7 @@
 export const ZENITH_MOTION = {
-  microMs: 150,
+  microMs: 120,
   uiMs: 220,
-  screenMs: 400,
+  screenMs: 280,
   easeOut: "cubic-bezier(0.16, 1, 0.3, 1)"
 } as const;
 

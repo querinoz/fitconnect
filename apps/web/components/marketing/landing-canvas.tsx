@@ -24,7 +24,6 @@ export function LandingCanvas({ subdued = false }: { subdued?: boolean }) {
 
       <div className={cn("fc-landing-aurora absolute inset-0", subdued ? "opacity-40" : "opacity-70")} />
 
-      <div className="absolute left-1/2 top-[-10%] h-[min(720px,90vh)] w-[min(960px,130vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(191,238,22,0.06)_0%,transparent_62%)] blur-[100px]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--eos-floor)_88%)]" />
       <div className="absolute inset-0 bg-noise opacity-[0.12] mix-blend-soft-light" />
     </div>

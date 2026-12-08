@@ -12,10 +12,12 @@ import {
 
 describe("elite-motion / zenith ladder", () => {
   it("exposes zenith duration ladder", () => {
-    expect(zenithMotion.instant).toBe(MOTION_TOKENS.zenith.instant);
-    expect(zenithMotion.fast).toBe(MOTION_TOKENS.micro);
+    // micro 120, button 160, ui 220, transition 280, sheet 320.
+    expect(zenithMotion.instant).toBe(MOTION_TOKENS.micro);
+    expect(zenithMotion.fast).toBe(0.16);
     expect(zenithMotion.normal).toBe(MOTION_TOKENS.ui);
-    expect(zenithMotion.slow).toBeLessThanOrEqual(MOTION_TOKENS.screen);
+    expect(MOTION_TOKENS.screen).toBe(0.28);
+    expect(zenithMotion.slow).toBe(0.32);
     expect(zenithMotion.cinematic).toBeGreaterThan(zenithMotion.slow);
   });
 

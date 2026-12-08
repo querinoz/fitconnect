@@ -24,4 +24,11 @@ describe("THEMES", () => {
   it("defaults to voltline", () => {
     expect(DEFAULT_THEME).toBe("voltline");
   });
+
+  it("never lets Tide or any preset repaint Voltline", () => {
+    for (const t of Object.values(THEMES)) {
+      expect(t.tokens["--volt-500"]).toBe("#C8FF00");
+      expect(t.tokens["--volt-500"].toLowerCase()).not.toBe("#2dd4bf");
+    }
+  });
 });

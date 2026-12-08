@@ -281,9 +281,12 @@
      pessoal. Para tudo o resto usar --eos-ease-out (assentamento sem overshoot).
      Estado em 2026-08-18: sem uso em componentes -- candidato a remocao. */
   --eos-ease-spring: cubic-bezier(0.25, 1.5, 0.5, 1);
-  --eos-duration-micro: 150ms;
+  --eos-duration-micro: 120ms;
+  --eos-duration-button: 160ms;
   --eos-duration-ui: 220ms;
-  --eos-duration-screen: 400ms;
+  --eos-duration-screen: 280ms;
+  --eos-duration-sheet: 320ms;
+  --eos-duration-metric: 400ms;
   --eos-duration-data: 1200ms;
   --eos-spring-stiffness: 380;
   --eos-spring-damping: 32;
@@ -672,15 +675,10 @@ body {
     width: 4.75rem;
   }
 
-  /* The waist is a clip-path plus SVG rim, not a border-radius rectangle.
-     Limit: CSS clip cannot deliver true V2 liquid refraction / 3D mesh. */
-  .eos-side-rail--curved {
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    overflow: visible;
-    /* Floating gap from the viewport edge (ref 2). */
-    margin-left: 1.75rem;
+  /* Glass rail: rounded plate, no hourglass clip. The pinch cut the first nav rows. */
+  .eos-side-rail--glass {
+    overflow: hidden;
+    margin-left: 1rem;
   }
 }
 
@@ -932,8 +930,7 @@ body {
     inset 0 1px 0 color-mix(in srgb, white 34%, transparent),
     inset 0 -1px 0 color-mix(in srgb, white 8%, transparent),
     0 18px 36px color-mix(in srgb, black 32%, transparent);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
+  /* No per-plate blur: chrome (rail, bar, sheet) owns the blur budget. */
 }
 
 /* Keyboard focus on glass chrome — voltline ring, min 44px interactive children. */
@@ -947,6 +944,14 @@ body {
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .eos-surface-plate {
+    background: var(--eos-carbon);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
   .eos-surface-plate {
     background: var(--eos-carbon);
     -webkit-backdrop-filter: none;

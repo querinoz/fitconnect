@@ -23,10 +23,11 @@ object ZenithSpec {
     val StoryDiameter = 56.dp
 
     /** Card fill: dark translucent (#0F141F at 88%) so the Floor barely shows through. */
-    val CardFill = Color(0x8C141B2B)
-    val CardFillRaised = Color(0xA6182136)
-    val CardRim = Color(0x1FFFFFFF)
-    val CardRimFaint = Color(0x0FFFFFFF)
+    /** Floor #070B14 at 78% — same scrim as web `--eos-glass-scrim`. Not a blue plate. */
+    val CardFill = Color(0xC7070B14)
+    val CardFillRaised = Color(0xE6111827)
+    val CardRim = Color(0x2EFFFFFF)
+    val CardRimFaint = Color(0x14FFFFFF)
     val CardHighlight = Color(0x17FFFFFF)
     val Muted = Color(0xFF8A93A6)
     val Subtle = Color(0xFF5D6577)

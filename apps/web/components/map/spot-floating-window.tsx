@@ -286,7 +286,7 @@ export function SpotFloatingWindow({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={heroPhoto.url} alt="" loading="lazy" className="mb-3 aspect-[16/9] w-full rounded-2xl object-cover" />
         ) : (
-          <div className="mb-3 flex aspect-[16/7] w-full items-center justify-center rounded-2xl border border-[#1A293B] bg-[#090F19] text-xs text-white/35" data-testid="spot-no-photo">
+          <div className="mb-3 flex aspect-[16/7] w-full items-center justify-center rounded-2xl border border-white/15 bg-eos-floor/80 text-xs text-white/35" data-testid="spot-no-photo">
             <MapPin className="mr-1.5 h-4 w-4" aria-hidden /> {c.noPhoto}
           </div>
         )}
@@ -303,7 +303,7 @@ export function SpotFloatingWindow({
           ) : null}
         </div>
 
-        <div className="mt-4 grid grid-cols-3 divide-x divide-[#1A293B] rounded-2xl border border-[#1A293B] py-3 text-center">
+        <div className="mt-4 grid grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/15 py-3 text-center">
           <div className="px-2">
             <p className={cn("text-base font-bold tabular-nums", ratingText ? "text-eos-voltline" : "text-white/40")} data-testid="spot-rating">
               {ratingText ?? "—"}
@@ -381,7 +381,7 @@ export function SpotFloatingWindow({
         <section className="mt-6" aria-label={c.webcam} data-testid="spot-webcam" data-status={webcams?.status ?? "loading"}>
           <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-white/45"><Video className="h-3.5 w-3.5" aria-hidden />{c.webcam}</h3>
           {webcams?.status === "OK" && webcams.webcams[0] ? (
-            <a href={webcams.webcams[0].detailUrl} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl border border-[#1A293B]">
+            <a href={webcams.webcams[0].detailUrl} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl border border-white/15">
               {webcams.webcams[0].previewUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={webcams.webcams[0].previewUrl} alt={webcams.webcams[0].title} className="aspect-video w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
@@ -430,7 +430,7 @@ export function SpotFloatingWindow({
           {data && data.reviews.reviews.length === 0 ? <p className="text-xs text-white/40">{c.noComments}</p> : null}
           <ul className="space-y-3" data-testid="spot-reviews">
             {data?.reviews.reviews.map((r) => (
-              <li key={r.id} className="border-b border-[#1A293B] pb-3">
+              <li key={r.id} className="border-b border-white/15 pb-3">
                 <div className="flex items-center justify-between">
                   {r.rating != null ? <Stars value={r.rating} label={`${r.rating}/5`} /> : <span />}
                   <time className="text-[11px] text-white/35" dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleDateString(lang === "pt" ? "pt-PT" : "en-GB")}</time>
@@ -471,7 +471,7 @@ export function SpotFloatingWindow({
           <p className="mt-1 text-[11px] text-white/35">{photoState ?? c.photoHint}</p>
         </section>
 
-        <footer className="mt-6 space-y-2 border-t border-[#1A293B] pt-3 text-[11px] text-white/40">
+        <footer className="mt-6 space-y-2 border-t border-white/15 pt-3 text-[11px] text-white/40">
           {data?.attribution ? (
             <p>
               {data.attribution.text}

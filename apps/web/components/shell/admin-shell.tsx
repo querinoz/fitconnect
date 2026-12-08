@@ -5,6 +5,7 @@ import { DemoBanner } from "@/components/demo-banner";
 import { MarketingNav } from "@/components/nav/marketing-nav";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { cn } from "@/lib/utils";
+import { ZenithAtmosphere } from "@/components/zenith/zenith-atmosphere";
 
 type AdminShellProps = {
   children: ReactNode;
@@ -18,10 +19,7 @@ export function AdminShell({ children, className }: AdminShellProps) {
       <DemoBanner />
       <MarketingNav minimal />
       <div className={cn("eos-floor relative min-h-dvh text-ink-100", className)}>
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-eos-iris/10 via-eos-voltline/5 to-transparent"
-        />
+        <ZenithAtmosphere />
         {/* pt clears the fixed marketing pill (it covered the FITCONNECT ADMIN header). */}
         <main
           id="main"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coachGateDecision } from "./coach-gate";
+import { coachGateApplies, coachGateDecision } from "./coach-gate";
 
 describe("coach gate (server entitlement only)", () => {
   it("denies when identity cannot be read", () => {
@@ -13,5 +13,11 @@ describe("coach gate (server entitlement only)", () => {
   });
   it("allows the server admin flag", () => {
     expect(coachGateDecision({ admin: true, coach: { entitled: false } })).toBe("allowed");
+  });
+  it("does not apply on athlete routes, including achievements", () => {
+    expect(coachGateApplies("/achievements")).toBe(false);
+    expect(coachGateApplies("/profile/coach")).toBe(false);
+    expect(coachGateApplies("/coach")).toBe(true);
+    expect(coachGateApplies("/coach/dashboard")).toBe(true);
   });
 });

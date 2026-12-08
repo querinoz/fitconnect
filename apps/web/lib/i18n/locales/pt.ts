@@ -260,7 +260,7 @@ export const pt = {
         label: "CURADORIA CIENTÍFICA",
         title: "NOT_VERIFIED dos candidatos são rejeitados.",
         body: "Cada coach passa por verificação de credenciais, avaliação técnica e período de prova. Só os melhores chegam à plataforma.",
-        metric: "318",
+        metric: "NOT_VERIFIED",
         metricLabel: "Coaches activos verificados"
       },
       block3: {

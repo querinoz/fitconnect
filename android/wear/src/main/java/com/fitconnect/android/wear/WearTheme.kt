@@ -31,7 +31,7 @@ fun eliteWearColorScheme(): ColorScheme {
     val floor = Color(EliteSurfaceColors.FLOOR)
     val onSurface = Color(EliteSurfaceColors.ON_SURFACE)
     val muted = Color(EliteSurfaceColors.ON_SURFACE_MUTED)
-    val connect = Color(EliteSurfaceColors.CONNECT)
+    val iris = Color(EliteSurfaceColors.IRIS)
     val telemetry = Color(EliteSurfaceColors.TELEMETRY)
     val carbon = Color(EliteSurfaceColors.CARBON)
     val alert = Color(EliteSurfaceColors.ALERT)
@@ -41,9 +41,9 @@ fun eliteWearColorScheme(): ColorScheme {
         primaryContainer = voltDim,
         onPrimary = floor,
         onPrimaryContainer = onSurface,
-        secondary = connect,
-        secondaryDim = connect.copy(alpha = 0.72f),
-        secondaryContainer = connect.copy(alpha = 0.2f),
+        secondary = iris,
+        secondaryDim = iris.copy(alpha = 0.72f),
+        secondaryContainer = iris.copy(alpha = 0.2f),
         onSecondary = floor,
         onSecondaryContainer = onSurface,
         tertiary = telemetry,
@@ -103,7 +103,7 @@ fun ambientWearColorScheme(): ColorScheme {
 }
 
 /**
- * Wear dynamic color for surfaces only. Volt / Connect stay the brand accents
+ * Wear dynamic color for surfaces only. Voltline / Iris / Telemetry stay the accents
  * so Material You cannot replace `#C8FF00`.
  */
 @Composable
