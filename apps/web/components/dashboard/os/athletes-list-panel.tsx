@@ -98,13 +98,14 @@ export function AthletesListPanel({ coachId }: { coachId: string }) {
                   <span className={`text-xs font-bold ${rColor}`}>{a.readinessLabel}</span>
                 </div>
               </div>
-              <a
+              <Link
                 href={`/coach/athletes/${a.id}`}
                 role="button"
+                prefetch={false}
                 className="relative z-20 flex h-11 w-full items-center justify-center rounded-lg border border-ink-700 px-2 text-xs font-semibold text-ink-200 hover:border-ink-500"
               >
                 Open {a.name}
-              </a>
+              </Link>
             </div>
           );
         })}

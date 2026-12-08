@@ -104,6 +104,14 @@ export async function signInDemo(page: Page, identifier: string, _password: stri
   await page.waitForLoadState("networkidle").catch(() => undefined);
 }
 
+async function softRecoverDemoPage(page: Page) {
+  if (page.isClosed()) return;
+  const broken = await page.getByText(/couldn't load|couldn’t load|Application error/i).isVisible().catch(() => false);
+  if (!broken) return;
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("networkidle").catch(() => undefined);
+}
+
 /** Same browser context (shared BroadcastChannel) with isolated per-tab demo auth. */
 export async function openDemoAthleteAndCoach(browser: Browser) {
   const context = await browser.newContext();
@@ -112,6 +120,7 @@ export async function openDemoAthleteAndCoach(browser: Browser) {
 
   await preferEnglish(athlete);
   await preferEnglish(coach);
+  // Per-tab demo identity via init script (shared context cookies cannot differ by page).
   await athlete.addInitScript((user) => {
     window.__FC_DEMO_USER__ = user;
   }, DEMO_ATHLETE);
@@ -119,29 +128,32 @@ export async function openDemoAthleteAndCoach(browser: Browser) {
     window.__FC_DEMO_USER__ = user;
   }, DEMO_COACH);
 
+  // Navigate sequentially — parallel dual-tab compile under workers can close pages.
   await athlete.goto("/dashboard", { waitUntil: "domcontentloaded" });
+  await athlete.waitForLoadState("networkidle").catch(() => undefined);
+  await softRecoverDemoPage(athlete);
+
   await coach.goto("/coach/dashboard", { waitUntil: "domcontentloaded" });
-  await Promise.all([
-    athlete.waitForLoadState("networkidle").catch(() => undefined),
-    coach.waitForLoadState("networkidle").catch(() => undefined),
-  ]);
+  await coach.waitForLoadState("networkidle").catch(() => undefined);
+  await softRecoverDemoPage(coach);
 
-  // Demo dashboards can race compile/data fetches under multi-worker runs.
-  // Soft-reload once if the route error boundary won the race.
-  if (await athlete.getByText(/couldn't load|couldn’t load/i).isVisible().catch(() => false)) {
-    await athlete.reload({ waitUntil: "domcontentloaded" });
-    await athlete.waitForLoadState("networkidle").catch(() => undefined);
-  }
+  await expect
+    .poll(async () => {
+      if (athlete.isClosed()) return false;
+      await softRecoverDemoPage(athlete);
+      return athlete.getByRole("link", { name: "Find a coach" }).first().isVisible().catch(() => false);
+    }, { timeout: 45_000 })
+    .toBe(true);
 
-  await expect(athlete.getByRole("link", { name: "Find a coach" }).first()).toBeVisible({
-    timeout: 30_000
-  });
-  await expect(coach.getByRole("heading", { name: "Coach Command Center" })).toBeVisible({
-    timeout: 30_000
-  });
-  await expect(coach.getByRole("button", { name: /Open Inês/i })).toBeVisible({
-    timeout: 30_000
-  });
+  await expect
+    .poll(async () => {
+      if (coach.isClosed()) return false;
+      await softRecoverDemoPage(coach);
+      const heading = await coach.getByRole("heading", { name: "Coach Command Center" }).isVisible().catch(() => false);
+      const openInes = await coach.getByRole("button", { name: /Open Inês/i }).isVisible().catch(() => false);
+      return heading && openInes;
+    }, { timeout: 45_000 })
+    .toBe(true);
 
   return { context, athlete, coach };
 }

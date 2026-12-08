@@ -18,7 +18,9 @@ describe("Help page", () => {
     const page = screen.getByTestId("help-page");
     expect(page.className).toContain("lg:max-w-6xl");
     expect(screen.getByTestId("help-faq")).toHaveClass("lg:col-span-7");
+    expect(screen.getByTestId("help-faq").className).toContain("eos-surface-plate");
     expect(screen.getByTestId("help-aside")).toHaveClass("lg:col-span-5");
+    expect(screen.getByTestId("help-aside").className).toContain("eos-surface-plate");
     expect(screen.getByTestId("help-faq-2")).toHaveTextContent(/no data/i);
   });
 });

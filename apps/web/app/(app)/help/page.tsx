@@ -54,17 +54,19 @@ export default function HelpPage() {
 function HelpBody() {
   const { lang } = useLanguage();
   const c = COPY[lang === "en" || lang === "es" ? lang : "pt"];
-  const row = "flex min-h-[52px] items-center justify-between gap-3 border-b border-white/10 py-3 text-sm font-medium text-foreground";
+  const row = "flex min-h-[52px] items-center justify-between gap-3 border-b border-white/10 py-3 text-sm font-medium text-foreground last:border-b-0";
   return (
     <main className="mx-auto w-full max-w-2xl px-5 py-6 lg:max-w-6xl lg:px-2" data-testid="help-page">
-      <h1 className="text-2xl font-semibold text-foreground">{c.title}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{c.subtitle}</p>
+      <header className="eos-surface-plate space-y-1 p-4" data-glass="1" data-testid="help-header">
+        <h1 className="text-2xl font-semibold text-foreground">{c.title}</h1>
+        <p className="text-sm text-muted-foreground">{c.subtitle}</p>
+      </header>
 
-      <div className="mt-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-8">
-        <section className="lg:col-span-7" data-testid="help-faq">
+      <div className="mt-6 grid gap-4 lg:grid-cols-12 lg:items-start lg:gap-6">
+        <section className="eos-surface-plate p-4 lg:col-span-7" data-testid="help-faq" data-glass="1">
           <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.faq}</h2>
           {c.items.map(([q, a], i) => (
-            <details key={i} className="group border-b border-white/10" data-testid={`help-faq-${i}`}>
+            <details key={i} className="group border-b border-white/10 last:border-b-0" data-testid={`help-faq-${i}`}>
               <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-medium text-foreground">
                 {q}
                 <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition group-open:rotate-180" aria-hidden />
@@ -74,8 +76,8 @@ function HelpBody() {
           ))}
         </section>
 
-        <aside className="lg:col-span-5" data-testid="help-aside">
-          <h2 className="mb-1 mt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:mt-0">{c.contact}</h2>
+        <aside className="eos-surface-plate space-y-1 p-4 lg:col-span-5 lg:sticky lg:top-4" data-testid="help-aside" data-glass="1">
+          <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.contact}</h2>
           <a href={mailto()} className={row} data-testid="help-email">
             <span>
               {c.email}
@@ -84,7 +86,7 @@ function HelpBody() {
             <Mail className="h-4 w-4 text-muted-foreground" aria-hidden />
           </a>
 
-          <h2 className="mb-1 mt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.legal}</h2>
+          <h2 className="mb-1 mt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.legal}</h2>
           <Link href="/privacy" className={row} data-testid="help-privacy">
             {c.privacy}
             <ExternalLink className="h-4 w-4 text-muted-foreground" aria-hidden />

@@ -2,6 +2,19 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Pass from HEAD `c6e6ba4a` (mobile QA + e2e flake harden + Help/Appearance/Notifications)
+
+| Check | Result |
+|---|---|
+| Mobile 390×844 | Feed / Map / TRAIN / Ascend / Profile / Persona — stacked, no horizontal overflow found. Evidence: `qa/evidence/zenith-mobile/*-390x844.png` |
+| E2E flake harden | Product: coach roster `Open {name}` → Next `Link`. Helpers: sequential dual-tab open + poll. Specs: Open Inês URL retry, community POST wait, Safari Continue `force` + selected sport assert. |
+| Parallel recheck (4 specs × 3 projects) | After harden: **18/18 PASS** (`e2e-flake-parallel-recheck2.log`). Pre-harden parallel was 13/18. |
+| Serial recheck `--workers=1` | **18/18 PASS** (`e2e-flake-serial-recheck.log`) |
+| Desktop glass | Help + Appearance + Notifications → `eos-surface-plate` / 12-col. Sessions + Nutrition already 12-col. Shots: `qa/evidence/zenith-help/`, `zenith-appearance/`, `zenith-notifications/` |
+| Android / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** (no device/Xcode) |
+
+Credential skips remain **BLOCKED_ENV** (not PASS). Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `e78c7ce0` (Persona polish + Marketplace + e2e)
 
 | Surface | Change | Evidence 1440×900 |
