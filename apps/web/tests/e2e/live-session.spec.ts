@@ -15,10 +15,9 @@ test.describe("voltline live session @voltline", () => {
       expect(Number.isFinite(n) && n > 25).toBe(true);
     }).toPass({ timeout: 20_000 });
 
-    await Promise.all([
-      coach.waitForURL(/coach\/athletes\/a-ines/, { timeout: 30_000 }),
-      coach.getByRole("button", { name: /Open Inês/i }).click(),
-    ]);
+    // Click then wait — Promise.all(waitForURL, click) races and can ERR_ABORTED under load.
+    await coach.getByRole("button", { name: /Open Inês/i }).click();
+    await coach.waitForURL(/coach\/athletes\/a-ines/, { timeout: 30_000 });
 
     await expect(async () => {
       const txt = await coach.getByTestId("live-hr").innerText();

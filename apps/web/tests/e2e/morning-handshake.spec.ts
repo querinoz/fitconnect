@@ -7,10 +7,9 @@ test.describe("voltline morning handshake @voltline", () => {
   test("coach QuickDiff reaches athlete plan banner", async ({ browser }) => {
     const { context, athlete, coach } = await openDemoAthleteAndCoach(browser);
 
-    await Promise.all([
-      coach.waitForURL(/coach\/athletes\/a-ines/, { timeout: 30_000 }),
-      coach.getByRole("button", { name: /Open Inês/i }).click(),
-    ]);
+    // Click then wait — Promise.all(waitForURL, click) races and can ERR_ABORTED under load.
+    await coach.getByRole("button", { name: /Open Inês/i }).click();
+    await coach.waitForURL(/coach\/athletes\/a-ines/, { timeout: 30_000 });
     const swapBtn = coach.getByRole("button", { name: "Swap to Z2", exact: true });
     await expect(swapBtn).toBeVisible({ timeout: 20_000 });
     await swapBtn.click();

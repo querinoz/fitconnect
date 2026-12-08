@@ -21,9 +21,20 @@ Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production rem
 | Persona sheet | Shared `eos-persona-sheet` glass material (`data-glass=1`), no opaque `#070B14` slab | `qa/evidence/zenith-persona/persona-sheet-before-1440x900.png` → `persona-sheet-after-1440x900.png` |
 | Glass lab | Five backdrops unchanged; level 2 title/caption honestly marked experimental `feImage` | `qa/evidence/zenith-glass/glass-lab-after-1440x900.png` |
 
-Unit: `persona-sheet.test.tsx` + `glass-lab.test.tsx` → **2/2 PASS**. Dashboard asymmetric composition not further changed this slice. Full E2E suite was started against reuseExistingServer `:3001` in parallel — counts recorded when the run finishes. Production stays NO-GO. Remodel not complete.
+Unit: `persona-sheet.test.tsx` + `glass-lab.test.tsx` → **2/2 PASS**. Dashboard asymmetric composition not further changed this slice. Production stays NO-GO. Remodel not complete.
 
-Full Playwright suite and further P1 visual remodel continue below this section as they land. Production stays NO-GO. Remodel not complete.
+### Full Playwright suite (reuseExistingServer `:3001`)
+
+| Run | Result |
+|---|---|
+| Full suite after e2e product fixes | **198 passed · 6 failed · 12 skipped** (13.0m, exit 1). Failures were load/timeouts (`ERR_ABORTED` Open Inês race, `/feed` goto under workers) |
+| Serial recheck of those 6 classes | **10/10 PASS** (`desktop-chrome` + `mobile-safari`, `--workers=1`) |
+| Credential skips | Still **BLOCKED_ENV** (12 skips; map-spots / shell mapa / nutrition hub links) — see `docs/qa/E2E_AUTH_SECRETS.md` |
+| Product fixes landed | Demo admin `fc-demo-session`; admin KPI zeros on DB error; LOCAL_DEMO community memory path (TD-06); reaction assert via aria-label; Open Inês click-then-wait |
+
+### Android / Wear assemble
+
+`:app:assembleDebug` and `:wear:assembleDebug` → **EXIT 0** on this host. Device/runtime still **NOT_RUNTIME_VERIFIED**. Production stays **NO-GO**. Remodel **not** complete.
 
 ## P0 batch (prior — through `80eefe8f`)
 
