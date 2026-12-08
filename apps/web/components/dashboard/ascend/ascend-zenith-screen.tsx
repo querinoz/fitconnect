@@ -174,148 +174,150 @@ export function AscendZenithScreen() {
         </Link>
       </header>
 
-      <section className="space-y-2" data-testid="ascend-glance">
-        <ZenithSectionHeader label={t("zenith", "atAGlance")} />
-        <div className="zenith-card zn-glow-iris zn-rise grid grid-cols-4 gap-1 px-2 py-4">
-          <ZenithRing
-            label={t("zenith", "readiness")}
-            fraction={score != null ? score / 100 : null}
-            display={score != null ? String(score) : null}
-            status={readinessStatus}
-            tone="ringReadiness"
-          />
-          <ZenithRing label={t("zenith", "recovery")} fraction={null} status="NOT_CONNECTED" tone="ringRecovery" />
-          <ZenithRing
-            label={t("zenith", "sleep")}
-            fraction={sleep != null ? Math.min(1, sleep / 8) : null}
-            display={sleep != null ? hm(sleep) : null}
-            status={sleep != null ? "AVAILABLE" : readiness.status === "UNAVAILABLE" ? "UNAVAILABLE" : "MISSING"}
-            tone="ringSleep"
-          />
-          <ZenithRing label={t("zenith", "load")} fraction={null} status="MISSING" tone="ringLoad" />
-        </div>
-      </section>
-
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-      <section className="space-y-2" data-testid="ascend-insight">
-        <ZenithSectionHeader label={t("zenith", "aiInsight")} />
-        <div className="zenith-card space-y-3 p-4">
-          <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-eos-telemetry">
-              <Brain size={20} aria-hidden />
-            </span>
-            <p className="text-sm leading-relaxed text-white/85">
-              {today.status === "LOADING" ? "…" : insight ?? t("zenith", "insightEmpty")}
-            </p>
-          </div>
-          <div className="flex items-center justify-between gap-3">
-            <Link href="/train" className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-white/70 hover:text-eos-voltline">
-              {t("zenith", "viewRecommendation")}
-              <ArrowRight size={14} aria-hidden />
-            </Link>
-            {confidence ? (
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-white/40">
-                {copy.confidence(confidence)}
-              </span>
-            ) : null}
-          </div>
-        </div>
-      </section>
-
-      <section className="space-y-2" data-testid="ascend-nutrition">
-        <ZenithSectionHeader
-          label={t("zenith", "nutrition")}
-          action={{ label: t("zenith", "viewNutrition"), href: "/nutrition" }}
-        />
-        <div className="zenith-card flex items-center gap-4 p-4">
-          <ZenithRing
-            label={t("zenith", "nutrition")}
-            fraction={intake && kcalTarget ? Math.min(1, intake.kcal / kcalTarget) : intake ? 0 : null}
-            display={intake ? intake.kcal.toLocaleString() : null}
-            sub={kcalTarget != null ? `/ ${kcalTarget.toLocaleString()} kcal` : "kcal"}
-            status={intake ? "AVAILABLE" : logs.status === "LOADING" ? "MISSING" : "UNAVAILABLE"}
-            tone="iris"
-            size={104}
-            hideLabel
-          />
-          <div className="min-w-0 flex-1 space-y-2.5">
-            <MacroRow label={t("zenith", "protein")} logged={intake?.proteinG ?? 0} target={tg?.proteinG ?? null} tone="bg-eos-telemetry" />
-            <MacroRow label={t("zenith", "carbs")} logged={intake?.carbohydrateG ?? 0} target={tg?.carbohydrateG ?? null} tone="bg-eos-iris" />
-            <MacroRow label={t("zenith", "fat")} logged={intake?.fatG ?? 0} target={tg?.fatG ?? null} tone="bg-eos-recovery" />
-            <p className="text-[10px] text-white/35">
-              {t("zenith", "logged")} · {t("zenith", "estimateTarget")}
-            </p>
-            <p className="text-[11px] text-white/45">{t("zenith", "nutritionSnapshotNote")}</p>
-          </div>
-        </div>
-      </section>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-      <section className="space-y-2" data-testid="ascend-achievements">
-        <ZenithSectionHeader
-          label={t("zenith", "achievements")}
-          action={{ label: t("zenith", "viewAll"), href: "/achievements" }}
-        />
-        {badges.length > 0 ? (
-          <ul className="grid grid-cols-4 gap-2">
-            {badges.slice(0, 4).map((b) => (
-              <li key={b} className="zenith-card flex flex-col items-center gap-1.5 px-1.5 py-3 text-center">
-                <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-eos-voltline/30 to-eos-iris/30 text-eos-voltline">
-                  <Medal size={20} aria-hidden />
-                </span>
-                <span className="line-clamp-2 text-[10px] leading-tight text-white/75">{humanize(b)}</span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="zenith-card p-4 text-sm text-white/55">
-            {progression.status === "UNAVAILABLE" ? copy.progressionUnavailable : t("zenith", "achievementsEmpty")}
-          </p>
-        )}
-      </section>
-
-      <section className="space-y-2" data-testid="ascend-devices">
-        <ZenithSectionHeader
-          label={t("zenith", "connectedDevices")}
-          action={{ label: t("zenith", "manage"), href: "/settings/wearables" }}
-        />
-        <div className="zenith-card flex items-center gap-3 p-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white/70">
-            <Watch size={20} aria-hidden />
-          </span>
-          {liveDevices.length > 0 ? (
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">
-                {humanize(liveDevices[0]?.providerId ?? "")}
-              </p>
-              <p className="text-xs text-eos-performance">{humanize(liveDevices[0]?.status ?? "")}</p>
+      <div className="grid gap-4 lg:grid-cols-12 lg:items-start lg:gap-6" data-testid="ascend-desktop-bento">
+        <div className="space-y-4 lg:col-span-7" data-testid="ascend-desktop-primary">
+          <section className="space-y-2" data-testid="ascend-glance">
+            <ZenithSectionHeader label={t("zenith", "atAGlance")} />
+            <div className="eos-surface-plate zn-glow-iris zn-rise grid grid-cols-4 gap-1 px-2 py-4">
+              <ZenithRing
+                label={t("zenith", "readiness")}
+                fraction={score != null ? score / 100 : null}
+                display={score != null ? String(score) : null}
+                status={readinessStatus}
+                tone="ringReadiness"
+              />
+              <ZenithRing label={t("zenith", "recovery")} fraction={null} status="NOT_CONNECTED" tone="ringRecovery" />
+              <ZenithRing
+                label={t("zenith", "sleep")}
+                fraction={sleep != null ? Math.min(1, sleep / 8) : null}
+                display={sleep != null ? hm(sleep) : null}
+                status={sleep != null ? "AVAILABLE" : readiness.status === "UNAVAILABLE" ? "UNAVAILABLE" : "MISSING"}
+                tone="ringSleep"
+              />
+              <ZenithRing label={t("zenith", "load")} fraction={null} status="MISSING" tone="ringLoad" />
             </div>
-          ) : (
-            <p className="text-sm text-white/55">
-              {devices.status === "UNAVAILABLE" ? copy.devicesUnavailable : t("zenith", "noDevices")}
-            </p>
-          )}
+          </section>
+
+          <section className="space-y-2" data-testid="ascend-insight">
+            <ZenithSectionHeader label={t("zenith", "aiInsight")} />
+            <div className="eos-surface-plate space-y-3 p-4">
+              <div className="flex items-start gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-eos-telemetry">
+                  <Brain size={20} aria-hidden />
+                </span>
+                <p className="text-sm leading-relaxed text-white/85">
+                  {today.status === "LOADING" ? "…" : insight ?? t("zenith", "insightEmpty")}
+                </p>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <Link href="/train" className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-white/70 hover:text-eos-voltline">
+                  {t("zenith", "viewRecommendation")}
+                  <ArrowRight size={14} aria-hidden />
+                </Link>
+                {confidence ? (
+                  <span className="text-[10px] font-semibold uppercase tracking-wide text-white/40">
+                    {copy.confidence(confidence)}
+                  </span>
+                ) : null}
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-2" data-testid="ascend-achievements">
+            <ZenithSectionHeader
+              label={t("zenith", "achievements")}
+              action={{ label: t("zenith", "viewAll"), href: "/achievements" }}
+            />
+            {badges.length > 0 ? (
+              <ul className="grid grid-cols-4 gap-2">
+                {badges.slice(0, 4).map((b) => (
+                  <li key={b} className="eos-surface-plate flex flex-col items-center gap-1.5 px-1.5 py-3 text-center">
+                    <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-eos-voltline/30 to-eos-iris/30 text-eos-voltline">
+                      <Medal size={20} aria-hidden />
+                    </span>
+                    <span className="line-clamp-2 text-[10px] leading-tight text-white/75">{humanize(b)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="eos-surface-plate p-4 text-sm text-white/55">
+                {progression.status === "UNAVAILABLE" ? copy.progressionUnavailable : t("zenith", "achievementsEmpty")}
+              </p>
+            )}
+          </section>
         </div>
-        <div className="grid grid-cols-4 gap-2">
-          <Vital
-            label={t("zenith", "hrv")}
-            value={r?.hrvMs != null ? String(Math.round(r.hrvMs)) : null}
-            unit="ms"
-            status={r?.hrvMs != null ? "AVAILABLE" : liveDevices.length ? "MISSING" : "NOT_CONNECTED"}
-            copy={copy}
-          />
-          <Vital
-            label={t("zenith", "restingHr")}
-            value={r?.restingHrBpm != null ? String(Math.round(r.restingHrBpm)) : null}
-            unit="bpm"
-            status={r?.restingHrBpm != null ? "AVAILABLE" : liveDevices.length ? "MISSING" : "NOT_CONNECTED"}
-            copy={copy}
-          />
-          <Vital label={t("zenith", "spo2")} value={null} status="NOT_CONNECTED" copy={copy} />
-          <Vital label={t("zenith", "skinTemp")} value={null} status="NOT_CONNECTED" copy={copy} />
+
+        <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-4" data-testid="ascend-desktop-tools">
+          <section className="space-y-2" data-testid="ascend-nutrition">
+            <ZenithSectionHeader
+              label={t("zenith", "nutrition")}
+              action={{ label: t("zenith", "viewNutrition"), href: "/nutrition" }}
+            />
+            <div className="eos-surface-plate flex items-center gap-4 p-4">
+              <ZenithRing
+                label={t("zenith", "nutrition")}
+                fraction={intake && kcalTarget ? Math.min(1, intake.kcal / kcalTarget) : intake ? 0 : null}
+                display={intake ? intake.kcal.toLocaleString() : null}
+                sub={kcalTarget != null ? `/ ${kcalTarget.toLocaleString()} kcal` : "kcal"}
+                status={intake ? "AVAILABLE" : logs.status === "LOADING" ? "MISSING" : "UNAVAILABLE"}
+                tone="iris"
+                size={104}
+                hideLabel
+              />
+              <div className="min-w-0 flex-1 space-y-2.5">
+                <MacroRow label={t("zenith", "protein")} logged={intake?.proteinG ?? 0} target={tg?.proteinG ?? null} tone="bg-eos-telemetry" />
+                <MacroRow label={t("zenith", "carbs")} logged={intake?.carbohydrateG ?? 0} target={tg?.carbohydrateG ?? null} tone="bg-eos-iris" />
+                <MacroRow label={t("zenith", "fat")} logged={intake?.fatG ?? 0} target={tg?.fatG ?? null} tone="bg-eos-recovery" />
+                <p className="text-[10px] text-white/35">
+                  {t("zenith", "logged")} · {t("zenith", "estimateTarget")}
+                </p>
+                <p className="text-[11px] text-white/45">{t("zenith", "nutritionSnapshotNote")}</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-2" data-testid="ascend-devices">
+            <ZenithSectionHeader
+              label={t("zenith", "connectedDevices")}
+              action={{ label: t("zenith", "manage"), href: "/settings/wearables" }}
+            />
+            <div className="eos-surface-plate flex items-center gap-3 p-4">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white/70">
+                <Watch size={20} aria-hidden />
+              </span>
+              {liveDevices.length > 0 ? (
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-white">
+                    {humanize(liveDevices[0]?.providerId ?? "")}
+                  </p>
+                  <p className="text-xs text-eos-performance">{humanize(liveDevices[0]?.status ?? "")}</p>
+                </div>
+              ) : (
+                <p className="text-sm text-white/55">
+                  {devices.status === "UNAVAILABLE" ? copy.devicesUnavailable : t("zenith", "noDevices")}
+                </p>
+              )}
+            </div>
+            <div className="grid grid-cols-4 gap-2">
+              <Vital
+                label={t("zenith", "hrv")}
+                value={r?.hrvMs != null ? String(Math.round(r.hrvMs)) : null}
+                unit="ms"
+                status={r?.hrvMs != null ? "AVAILABLE" : liveDevices.length ? "MISSING" : "NOT_CONNECTED"}
+                copy={copy}
+              />
+              <Vital
+                label={t("zenith", "restingHr")}
+                value={r?.restingHrBpm != null ? String(Math.round(r.restingHrBpm)) : null}
+                unit="bpm"
+                status={r?.restingHrBpm != null ? "AVAILABLE" : liveDevices.length ? "MISSING" : "NOT_CONNECTED"}
+                copy={copy}
+              />
+              <Vital label={t("zenith", "spo2")} value={null} status="NOT_CONNECTED" copy={copy} />
+              <Vital label={t("zenith", "skinTemp")} value={null} status="NOT_CONNECTED" copy={copy} />
+            </div>
+          </section>
         </div>
-      </section>
       </div>
     </div>
   );

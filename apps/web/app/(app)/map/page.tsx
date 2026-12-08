@@ -10,7 +10,13 @@ import { SportsIntelligenceMap } from "@/components/map/sports-intelligence-map"
  */
 function MapPageBody() {
   return (
-    <div className="zenith-map-stage relative overflow-hidden bg-eos-floor md:rounded-[1.25rem]" data-zenith-screen="map">
+    <div
+      className="zenith-map-stage relative overflow-hidden bg-eos-floor md:rounded-[1.25rem]"
+      data-zenith-screen="map"
+      data-testid="zenith-map-stage"
+      data-glass="1"
+    >
+      <div className="zenith-map-stage__chrome" aria-hidden="true" data-testid="zenith-map-stage-chrome" />
       <SportsIntelligenceMap height="100%" />
     </div>
   );

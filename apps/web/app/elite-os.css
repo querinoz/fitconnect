@@ -829,12 +829,62 @@ body {
 
 .zenith-map-stage {
   height: calc(100dvh - 4.5rem - env(safe-area-inset-bottom));
+  border: 1px solid color-mix(in srgb, white 14%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 28%, transparent),
+    0 24px 48px color-mix(in srgb, black 40%, transparent);
+}
+
+.zenith-map-stage__chrome {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, white 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 32%, transparent);
 }
 
 @media (min-width: 1024px) {
   .zenith-map-stage {
     height: calc(100dvh - 1.5rem);
     border-radius: 1.75rem;
+  }
+}
+
+/* Shared desktop surface plate — matches rail / feed editorial glass. */
+.eos-surface-plate {
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, white 12%, transparent) 0%,
+      color-mix(in srgb, var(--eos-carbon) 72%, transparent) 42%,
+      color-mix(in srgb, var(--eos-floor) 88%, transparent) 100%
+    );
+  border: 1px solid color-mix(in srgb, white 16%, transparent);
+  border-radius: 1.25rem;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 34%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, white 8%, transparent),
+    0 18px 36px color-mix(in srgb, black 32%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .eos-surface-plate {
+    background: var(--eos-carbon);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .eos-surface-plate {
+    background: var(--eos-carbon);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

@@ -46,9 +46,9 @@ export function ZenithProfileBody({
     { href: "/settings/wearables", label: c.apps, Icon: Plug, id: "apps" },
   ];
   return (
-    <div className="grid gap-4 lg:grid-cols-12 lg:items-start" data-testid="zenith-profile-body">
-      <div className="space-y-4 lg:col-span-7">
-        <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4" data-testid="zenith-profile-identity">
+    <div className="grid gap-4 lg:grid-cols-12 lg:items-start lg:gap-6" data-testid="zenith-profile-body">
+      <div className="space-y-4 lg:col-span-7" data-testid="zenith-profile-primary">
+        <div className="eos-surface-plate flex items-center gap-4 p-4" data-testid="zenith-profile-identity" data-glass="1">
           <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-eos-voltline text-lg font-bold text-black">
             {initials(name)}
           </div>
@@ -58,7 +58,7 @@ export function ZenithProfileBody({
           </div>
         </div>
         {showDevices ? (
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" data-testid="zenith-profile-devices">
+          <div className="eos-surface-plate p-4" data-testid="zenith-profile-devices" data-glass="1">
             <p className="font-semibold text-ink-50">{c.devices}</p>
             <p className="mt-1 text-sm text-ink-300">{c.devicesSub}</p>
             <div className="mt-3 grid grid-cols-3 gap-2">
@@ -74,7 +74,9 @@ export function ZenithProfileBody({
       </div>
       <nav
         aria-label={sectionTitle ?? c.title}
-        className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 lg:col-span-5"
+        className="eos-surface-plate px-4 lg:col-span-5 lg:sticky lg:top-4"
+        data-testid="zenith-profile-settings"
+        data-glass="1"
       >
         {sectionTitle ? <p className="pt-4 text-xs font-semibold uppercase tracking-wider text-ink-300">{sectionTitle}</p> : null}
         <ul className="divide-y divide-white/10">

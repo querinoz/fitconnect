@@ -45,6 +45,9 @@ describe("<AscendZenithScreen />", () => {
     render(<AscendZenithScreen />);
     expect(screen.getByRole("heading", { name: /^Ascend$/i })).toBeInTheDocument();
     expect(screen.getByTestId("ascend-desktop")).toHaveClass("lg:max-w-6xl");
+    expect(screen.getByTestId("ascend-desktop-bento")).toHaveClass("lg:grid-cols-12");
+    expect(screen.getByTestId("ascend-desktop-primary")).toHaveClass("lg:col-span-7");
+    expect(screen.getByTestId("ascend-desktop-tools")).toHaveClass("lg:col-span-5");
     const glance = screen.getByTestId("ascend-glance");
     await waitFor(() => expect(within(glance).getByRole("img", { name: /readiness: missing/i })).toBeInTheDocument());
     expect(within(glance).getByRole("img", { name: /recovery: not connected/i })).toBeInTheDocument();

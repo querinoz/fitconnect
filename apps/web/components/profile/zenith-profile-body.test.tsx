@@ -27,6 +27,10 @@ describe("ZenithProfileBody", () => {
     );
 
     expect(screen.getByTestId("zenith-profile-body")).toHaveClass("lg:grid-cols-12");
+    expect(screen.getByTestId("zenith-profile-primary")).toHaveClass("lg:col-span-7");
+    expect(screen.getByTestId("zenith-profile-identity").className).toContain("eos-surface-plate");
+    expect(screen.getByTestId("zenith-profile-identity").getAttribute("data-glass")).toBe("1");
+    expect(screen.getByTestId("zenith-profile-settings").className).toContain("eos-surface-plate");
     expect(screen.getByTestId("zenith-profile-identity")).toHaveTextContent("Inês M.");
     expect(screen.getByTestId("profile-row-privacy")).toHaveAttribute("href", "/settings/privacy");
     expect(screen.getByTestId("zenith-profile-tile-wearable")).toBeInTheDocument();

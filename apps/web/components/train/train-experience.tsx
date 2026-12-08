@@ -419,8 +419,8 @@ export function TrainExperience() {
       ) : null}
 
       {snapshot.phase === "idle" ? (
-        <div className="grid gap-4 lg:grid-cols-12 lg:items-start" data-testid="train-desktop-bento">
-          <div className="space-y-4 lg:col-span-7">
+        <div className="grid gap-4 lg:grid-cols-12 lg:items-start lg:gap-6" data-testid="train-desktop-bento">
+          <div className="space-y-4 lg:col-span-8" data-testid="train-desktop-primary">
             <TrainSelectedSport sportId={engine.sportId} onChange={() => setSportPickerOpen(true)} />
             <TrainTodayWorkout
               engine={engine}
@@ -430,7 +430,7 @@ export function TrainExperience() {
             />
             {detailsOpen ? <TodaySessionDetails engine={engine} /> : null}
           </div>
-          <div className="space-y-4 lg:col-span-5">
+          <div className="space-y-4 lg:col-span-4 lg:sticky lg:top-4" data-testid="train-desktop-tools">
             <TrainReadinessRecovery readiness={readiness} />
             <TrainWeekProgress week={week} />
             <TrainBestSpot sportId={engine.sportId} />

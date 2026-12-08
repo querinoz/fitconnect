@@ -2,6 +2,26 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Pass from HEAD `c7b1cd58` (Map / TRAIN / Ascend / Profile desktop)
+
+Shared `.eos-surface-plate` glass (rail/feed-aligned) + asymmetric 12-col / 7+5 layouts. Honest empty / NOT_CONNECTED / missing HR kept. No invented biometrics.
+
+| Surface | Change | Evidence 1440×900 |
+|---|---|---|
+| Map | Wide `zenith-map-stage` + rim chrome; spots unavailable banner honest | `qa/evidence/zenith-map/map-before-1440x900.png` → `map-after-1440x900.png` |
+| TRAIN | Desktop bento 12-col; readiness/recovery stay missing when missing | `qa/evidence/zenith-train/train-before-1440x900.png` → `train-after-1440x900.png` |
+| Ascend | Intelligence 7/5 columns; NOT_CONNECTED vitals intact | `qa/evidence/zenith-ascend/ascend-before-1440x900.png` → `ascend-after-1440x900.png` |
+| Profile | Identity + devices + settings grid with `eos-surface-plate` | `qa/evidence/zenith-profile/profile-before-1440x900.png` → `profile-after-1440x900.png` |
+
+| Check | Result |
+|---|---|
+| Unit (layout) | map + profile + ascend + train → **4 files / 7 tests PASS** |
+| Full e2e | Not re-run this pass |
+| Marketplace / Persona polish | Remaining gaps |
+| Mobile / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `54b62df2` (vitest 3 + tinypool)
 
 | Check | Result |
