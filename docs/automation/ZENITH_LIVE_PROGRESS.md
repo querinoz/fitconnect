@@ -2,7 +2,20 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
-## P0 batch (HEAD after this pass)
+## Pass from HEAD `80eefe8f` (audit remaining criticals)
+
+| Check | Result |
+|---|---|
+| Before | **6 critical** — `proxy-addr@2.0.7`, Vitest UI (`vitest` findings on web/desktop/`elite-core-wasm`), `tinypool`×2 |
+| Compatible fix | Override `proxy-addr@>=2 <3` → **^2.0.8**. Bump `vitest` to **^3.2.6** only on packages already on vitest 3 (`elite-core-wasm`, `strava-integration`) |
+| `pnpm install --frozen-lockfile` | Exit **0** |
+| After | **4 critical** remaining |
+| BLOCKED | `vitest@2.1.9` on `apps/web` + `apps/desktop` — fix needs `>=3.2.6` (major 2→3) |
+| BLOCKED | `tinypool@1.1.1` (GHSA-5gmw / GHSA-85c8) via vitest — fix needs `>=2.1.2`; vitest 3/5 still depends on `tinypool ^1.1.1`; forcing 2.x is a breaking major with no upstream support |
+
+Full Playwright suite and P1 visual remodel continue below this section as they land. Production stays NO-GO. Remodel not complete.
+
+## P0 batch (prior — through `80eefe8f`)
 
 HEAD before: `b4dca807`. After: see `git log` — security audit, Android string parity, iOS simulator plist placeholder, Playwright CI pin, then E2E hardening. Push: `feat/zenith-complete-redesign-2026` only. `gh` remains unauthenticated. Main was not touched.
 
