@@ -22,28 +22,37 @@ class StringResourcesParityTest {
         return re.findAll(file.readText()).associate { it.groupValues[1] to it.groupValues[2] }
     }
 
-    @Test
-    fun appDefaultAndEnglishShareKeys() {
-        assertEquals(keys("app", "values").keys, keys("app", "values-en").keys)
+    private fun assertLocaleKeyParity(module: String) {
+        val pt = keys(module, "values").keys
+        val en = keys(module, "values-en").keys
+        val es = keys(module, "values-es").keys
+        assertEquals("$module pt-PT vs en", pt, en)
+        assertEquals("$module pt-PT vs es", pt, es)
     }
 
     @Test
-    fun athleteDefaultAndEnglishShareKeys() {
-        assertEquals(keys("athlete", "values").keys, keys("athlete", "values-en").keys)
+    fun appDefaultEnglishAndSpanishShareKeys() {
+        assertLocaleKeyParity("app")
     }
 
     @Test
-    fun coachDefaultAndEnglishShareKeys() {
-        assertEquals(keys("coach", "values").keys, keys("coach", "values-en").keys)
+    fun athleteDefaultEnglishAndSpanishShareKeys() {
+        assertLocaleKeyParity("athlete")
+    }
+
+    @Test
+    fun coachDefaultEnglishAndSpanishShareKeys() {
+        assertLocaleKeyParity("coach")
         val plurals = Regex("""<plurals name="([^"]+)"""")
         fun pluralNames(folder: String) =
             plurals.findAll(File(androidRoot, "coach/src/main/res/$folder/strings.xml").readText()).map { it.groupValues[1] }.toSet()
         assertEquals(pluralNames("values"), pluralNames("values-en"))
+        assertEquals(pluralNames("values"), pluralNames("values-es"))
     }
 
     @Test
-    fun designUiDefaultAndEnglishShareKeys() {
-        assertEquals(keys("design-ui", "values").keys, keys("design-ui", "values-en").keys)
+    fun designUiDefaultEnglishAndSpanishShareKeys() {
+        assertLocaleKeyParity("design-ui")
     }
 
     @Test
@@ -237,9 +246,10 @@ class StringResourcesParityTest {
     }
 
     @Test
-    fun localeConfigListsPortugalAndEnglish() {
+    fun localeConfigListsPortugalEnglishAndSpanish() {
         val config = File(androidRoot, "app/src/main/res/xml/locales_config.xml").readText()
         assertTrue(config.contains("android:name=\"pt-PT\""))
         assertTrue(config.contains("android:name=\"en\""))
+        assertTrue(config.contains("android:name=\"es\""))
     }
 }
