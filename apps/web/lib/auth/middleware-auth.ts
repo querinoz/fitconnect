@@ -19,6 +19,7 @@ export const PROTECTED_PREFIXES = [
   "/nutrition",
   "/notifications",
   "/help",
+  "/zenith-os",
 ] as const;
 
 export function isProtectedPath(pathname: string): boolean {

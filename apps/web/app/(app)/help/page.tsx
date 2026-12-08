@@ -56,39 +56,45 @@ function HelpBody() {
   const c = COPY[lang === "en" || lang === "es" ? lang : "pt"];
   const row = "flex min-h-[52px] items-center justify-between gap-3 border-b border-white/10 py-3 text-sm font-medium text-foreground";
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-6" data-testid="help-page">
+    <main className="mx-auto w-full max-w-2xl px-5 py-6 lg:max-w-6xl lg:px-2" data-testid="help-page">
       <h1 className="text-2xl font-semibold text-foreground">{c.title}</h1>
       <p className="mt-1 text-sm text-muted-foreground">{c.subtitle}</p>
 
-      <h2 className="mt-6 mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.faq}</h2>
-      {c.items.map(([q, a], i) => (
-        <details key={i} className="group border-b border-white/10" data-testid={`help-faq-${i}`}>
-          <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-medium text-foreground">
-            {q}
-            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition group-open:rotate-180" aria-hidden />
-          </summary>
-          <p className="pb-3 text-sm text-muted-foreground">{a}</p>
-        </details>
-      ))}
+      <div className="mt-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-8">
+        <section className="lg:col-span-7" data-testid="help-faq">
+          <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.faq}</h2>
+          {c.items.map(([q, a], i) => (
+            <details key={i} className="group border-b border-white/10" data-testid={`help-faq-${i}`}>
+              <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-medium text-foreground">
+                {q}
+                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition group-open:rotate-180" aria-hidden />
+              </summary>
+              <p className="pb-3 text-sm text-muted-foreground">{a}</p>
+            </details>
+          ))}
+        </section>
 
-      <h2 className="mt-6 mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.contact}</h2>
-      <a href={mailto()} className={row} data-testid="help-email">
-        <span>
-          {c.email}
-          <span className="block text-xs font-normal text-primary">{FITCONNECT_CONTACT_EMAIL}</span>
-        </span>
-        <Mail className="h-4 w-4 text-muted-foreground" aria-hidden />
-      </a>
+        <aside className="lg:col-span-5" data-testid="help-aside">
+          <h2 className="mb-1 mt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:mt-0">{c.contact}</h2>
+          <a href={mailto()} className={row} data-testid="help-email">
+            <span>
+              {c.email}
+              <span className="block text-xs font-normal text-primary">{FITCONNECT_CONTACT_EMAIL}</span>
+            </span>
+            <Mail className="h-4 w-4 text-muted-foreground" aria-hidden />
+          </a>
 
-      <h2 className="mt-6 mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.legal}</h2>
-      <Link href="/privacy" className={row} data-testid="help-privacy">
-        {c.privacy}
-        <ExternalLink className="h-4 w-4 text-muted-foreground" aria-hidden />
-      </Link>
-      <Link href="/terms" className={row} data-testid="help-terms">
-        {c.terms}
-        <ExternalLink className="h-4 w-4 text-muted-foreground" aria-hidden />
-      </Link>
+          <h2 className="mb-1 mt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.legal}</h2>
+          <Link href="/privacy" className={row} data-testid="help-privacy">
+            {c.privacy}
+            <ExternalLink className="h-4 w-4 text-muted-foreground" aria-hidden />
+          </Link>
+          <Link href="/terms" className={row} data-testid="help-terms">
+            {c.terms}
+            <ExternalLink className="h-4 w-4 text-muted-foreground" aria-hidden />
+          </Link>
+        </aside>
+      </div>
     </main>
   );
 }

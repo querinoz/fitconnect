@@ -19,6 +19,7 @@ import {
   Home,
   Inbox,
   LayoutDashboard,
+  Layers,
   LifeBuoy,
   LineChart,
   Map as MapIcon,
@@ -415,6 +416,14 @@ const FEATURES: readonly Feature[] = [
     icon: LifeBuoy,
     roles: ALL,
     labels: L("Ajuda", "Help", "Ayuda", "Aide", "Hilfe", "Aiuto")
+  },
+  {
+    id: "zenith-os",
+    group: "account",
+    href: "/zenith-os",
+    icon: Layers,
+    roles: ALL,
+    labels: L("Zenith OS", "Zenith OS", "Zenith OS", "Zenith OS", "Zenith OS", "Zenith OS")
   },
   {
     id: "persona",

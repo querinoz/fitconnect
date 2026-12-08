@@ -42,7 +42,8 @@ export function PersonaSheet() {
           animate={{ opacity: 1, x: 0, y: 0 }}
           exit={{ opacity: 0, x: 20, y: 40 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="relative flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#070B14] shadow-2xl overflow-hidden"
+          data-testid="persona-sheet"
+          className="relative z-10 flex h-full w-full max-w-md flex-col overflow-hidden border-l border-white/10 bg-[#070B14] shadow-2xl lg:max-w-3xl"
           style={{
             background: "linear-gradient(180deg, #070B14 0%, #0d1321 100%)"
           }}

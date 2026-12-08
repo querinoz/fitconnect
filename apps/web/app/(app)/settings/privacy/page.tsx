@@ -37,7 +37,8 @@ export default function PrivacySettingsPage() {
         title="Conta e dados"
         subtitle="Pede a eliminação dos teus dados da app FitConnect."
       >
-        <BentoCard elevation="1" className="max-w-xl space-y-3">
+        <div className="grid items-start gap-4 lg:grid-cols-12" data-testid="privacy-desktop">
+        <BentoCard elevation="1" className="space-y-3 lg:col-span-7">
           <p className="text-sm text-ink-300">
             Type DELETE to confirm. This cannot be undone from the app. Demo mode refuses deletion.
           </p>
@@ -57,6 +58,12 @@ export default function PrivacySettingsPage() {
           </EliteButton>
           {message ? <p className="text-xs text-eos-recovery">{message}</p> : null}
         </BentoCard>
+        <BentoCard elevation="1" className="space-y-2 lg:col-span-5">
+          <p className="text-sm text-ink-300">
+            Demo mode refuses deletion. The request goes to the account API and does not report a completed delete unless that API says so.
+          </p>
+        </BentoCard>
+        </div>
       </EliteAppPage>
     </AuthGate>
   );
