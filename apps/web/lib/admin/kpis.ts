@@ -68,31 +68,36 @@ export function emptyAdminFunnel(): FunnelStep[] {
 export async function loadAdminKpis(): Promise<AdminKpis> {
   await requireAdminRuntime();
   if (!isDatabaseConfigured()) return emptyAdminKpis();
-  const paid = await pgQuery<{ n: string }>(
-    `select count(*)::text as n from public.user_subscriptions where status in ('active','trialing')`
-  );
-  const coaches = await pgQuery<{ n: string }>(
-    `select count(*)::text as n from public.user_capabilities where capability = 'coach'`
-  );
-  const mrr = await pgQuery<{ n: string }>(
-    `select coalesce(sum(amount_cents),0)::text as n
-     from public.payment_transactions
-     where status = 'succeeded' and kind = 'subscription'`
-  );
-  const sessions = await pgQuery<{ n: string }>(
-    `select count(*)::text as n from public.payment_transactions
-     where status = 'succeeded' and kind = 'session'
-       and created_at >= now() - interval '7 days'`
-  );
-  return {
-    paidAthletes: Number(paid[0]?.n ?? 0),
-    verifiedCoaches: Number(coaches[0]?.n ?? 0),
-    mrrEur: Math.round(Number(mrr[0]?.n ?? 0) / 100),
-    sessionsThisWeek: Number(sessions[0]?.n ?? 0),
-    goalCompletionRate: 0,
-    pendingVerifications: 0,
-    source: "database"
-  };
+  try {
+    const paid = await pgQuery<{ n: string }>(
+      `select count(*)::text as n from public.user_subscriptions where status in ('active','trialing')`
+    );
+    const coaches = await pgQuery<{ n: string }>(
+      `select count(*)::text as n from public.user_capabilities where capability = 'coach'`
+    );
+    const mrr = await pgQuery<{ n: string }>(
+      `select coalesce(sum(amount_cents),0)::text as n
+       from public.payment_transactions
+       where status = 'succeeded' and kind = 'subscription'`
+    );
+    const sessions = await pgQuery<{ n: string }>(
+      `select count(*)::text as n from public.payment_transactions
+       where status = 'succeeded' and kind = 'session'
+         and created_at >= now() - interval '7 days'`
+    );
+    return {
+      paidAthletes: Number(paid[0]?.n ?? 0),
+      verifiedCoaches: Number(coaches[0]?.n ?? 0),
+      mrrEur: Math.round(Number(mrr[0]?.n ?? 0) / 100),
+      sessionsThisWeek: Number(sessions[0]?.n ?? 0),
+      goalCompletionRate: 0,
+      pendingVerifications: 0,
+      source: "database"
+    };
+  } catch {
+    // DB configured but unreachable / schema drift — honest zeros, not a crashed panel.
+    return emptyAdminKpis();
+  }
 }
 
 export async function loadAdminAthletes(): Promise<AdminAthleteRow[]> {

@@ -20,6 +20,14 @@ export const DEMO_COACH: AuthUser = {
   coachId: "t-002"
 };
 
+export const DEMO_ADMIN: AuthUser = {
+  id: "admin",
+  username: "Admin",
+  name: "Admin",
+  email: "admin@fitconnect.local",
+  role: "admin"
+};
+
 async function preferEnglish(page: Page) {
   await page.addInitScript(() => {
     try {
@@ -63,20 +71,36 @@ export async function signInTestAccount(page: Page, kind: "athlete" | "coach" = 
 /**
  * Prefer real FC_E2E_* credentials when present. Otherwise use the deterministic
  * LOCAL_DEMO tab override (`__FC_DEMO_USER__`) — never invent secrets in source.
+ * Admin also needs `fc-demo-session=admin` so server `checkAdminServer` admits the page.
  */
 export async function signInDemo(page: Page, identifier: string, _password: string) {
   void _password;
-  const kind: "athlete" | "coach" = /coach/i.test(identifier) ? "coach" : "athlete";
-  if (e2eAccount(kind)) {
+  const kind: "athlete" | "coach" | "admin" = /admin/i.test(identifier)
+    ? "admin"
+    : /coach/i.test(identifier)
+      ? "coach"
+      : "athlete";
+  if (kind !== "admin" && e2eAccount(kind)) {
     await signInTestAccount(page, kind);
     return;
   }
-  const user = kind === "coach" ? DEMO_COACH : DEMO_ATHLETE;
+  const user = kind === "admin" ? DEMO_ADMIN : kind === "coach" ? DEMO_COACH : DEMO_ATHLETE;
   await preferEnglish(page);
   await page.addInitScript((u) => {
     window.__FC_DEMO_USER__ = u;
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `fc-demo-session=${encodeURIComponent(u.id)}; Path=/; Max-Age=604800; SameSite=Lax${secure}`;
   }, user);
-  await page.goto(kind === "coach" ? "/coach/dashboard" : "/dashboard", { waitUntil: "domcontentloaded" });
+  await page.context().addCookies([
+    {
+      name: "fc-demo-session",
+      value: encodeURIComponent(user.id),
+      url: process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3001"
+    }
+  ]);
+  const home =
+    kind === "admin" ? "/admin" : kind === "coach" ? "/coach/dashboard" : "/dashboard";
+  await page.goto(home, { waitUntil: "domcontentloaded" });
   await page.waitForLoadState("networkidle").catch(() => undefined);
 }
 

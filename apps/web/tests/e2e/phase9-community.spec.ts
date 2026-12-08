@@ -30,15 +30,14 @@ test("community feed accepts post and reaction", async ({ page }) => {
   const postArticle = page.getByTestId("feed-post").filter({ hasText: body });
   const postPara = postArticle.locator("p").filter({ hasText: body });
   await expect(postPara).toBeVisible({ timeout: 15_000 });
+  // Count lives in aria-label (`React 🔥, N`); the visible glyph is emoji-only.
   const fire = postArticle.getByRole("button", { name: /React 🔥/ });
   await expect(fire).toBeVisible();
-  const before = (await fire.textContent()) ?? "";
-  const beforeCount = Number((before.match(/(\d+)\s*$/) ?? [])[1] ?? "0");
+  const countFromLabel = async () => {
+    const label = (await fire.getAttribute("aria-label")) ?? "";
+    return Number((label.match(/(\d+)\s*$/) ?? [])[1] ?? "0");
+  };
+  const beforeCount = await countFromLabel();
   await fire.click();
-  await expect
-    .poll(async () => {
-      const t = (await fire.textContent()) ?? "";
-      return Number((t.match(/(\d+)\s*$/) ?? [])[1] ?? "0");
-    })
-    .toBe(beforeCount + 1);
+  await expect.poll(async () => countFromLabel()).toBe(beforeCount + 1);
 });

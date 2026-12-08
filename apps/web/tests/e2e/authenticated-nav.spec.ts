@@ -26,8 +26,9 @@ test("athlete sidebar and full menu (Perfil) list every feature that role can op
   await expect(dock.getByRole("link")).toHaveCount(5);
   await expect(page.getByTestId("athlete-side-rail")).toBeHidden();
 
-  // Decision 30: the full menu (former Mais) opens from Perfil.
-  await dock.getByRole("link", { name: "Perfil" }).click();
+  // Decision 30: the full menu (former Mais) opens from Perfil/Profile.
+  // signInDemo may pin English while destinations are asserted by href (lang-agnostic).
+  await dock.getByRole("link", { name: /Perfil|Profile/i }).click();
   await page.getByTestId("profile-full-menu").click();
   const sheet = page.getByTestId("athlete-mais-sheet");
   await expect(sheet).toBeVisible();
