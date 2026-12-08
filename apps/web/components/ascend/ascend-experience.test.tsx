@@ -33,6 +33,7 @@ describe("AscendExperience", () => {
       })
     );
     render(<AscendExperience />);
+    expect(screen.getByTestId("ascend-experience")).toHaveClass("lg:max-w-6xl");
     expect(await screen.findByText(/data unavailable/i)).toBeInTheDocument();
     expect(screen.queryByText(/120 XP/i)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /open train/i })).toHaveAttribute("href", "/train");

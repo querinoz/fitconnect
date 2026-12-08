@@ -157,8 +157,8 @@ export function NutritionExperience() {
   }
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6" data-testid="nutrition-experience">
-      <header className="space-y-2">
+    <div className="mx-auto grid w-full max-w-3xl gap-6 px-4 pb-28 pt-6 lg:max-w-6xl lg:grid-cols-12" data-testid="nutrition-experience" data-zenith-screen="nutrition">
+      <header className="space-y-2 lg:col-span-12">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-eos-telemetry">
           NUTRITION · PERFORMANCE
         </p>
@@ -189,7 +189,7 @@ export function NutritionExperience() {
         </div>
       </header>
 
-      <BentoCard label="TARGETS · ESTIMATE" data-testid="nutrition-targets">
+      <BentoCard label="TARGETS · ESTIMATE" data-testid="nutrition-targets" className="lg:col-span-5">
         {targetsState === "LOADING" && (
           <p className="text-sm text-eos-on-surface-muted">LOADING…</p>
         )}
@@ -217,7 +217,7 @@ export function NutritionExperience() {
         )}
       </BentoCard>
 
-      <BentoCard label="FOOD SEARCH · PORTFIR / USDA / OFF" data-testid="nutrition-food-search">
+      <BentoCard label="FOOD SEARCH · PORTFIR / USDA / OFF" data-testid="nutrition-food-search" className="lg:col-span-7">
         <form onSubmit={onSearch} className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1">
             <label htmlFor="nutrition-q" className="mb-1 block text-[10px] uppercase tracking-widest text-eos-on-surface-subtle">
@@ -271,7 +271,7 @@ export function NutritionExperience() {
       </BentoCard>
 
       {selected && (
-        <BentoCard label="CONFIRM LOG" data-testid="nutrition-confirm-log">
+        <BentoCard label="CONFIRM LOG" data-testid="nutrition-confirm-log" className="lg:col-span-12">
           <p className="text-sm text-eos-on-surface">{selected.name}</p>
           <label htmlFor="nutrition-grams" className="mt-3 block text-[10px] uppercase tracking-widest text-eos-on-surface-subtle">
             Grams
@@ -304,12 +304,12 @@ export function NutritionExperience() {
       )}
 
       {logMessage && (
-        <p className="text-sm text-eos-telemetry" role="status">
+        <p className="text-sm text-eos-telemetry lg:col-span-12" role="status">
           {logMessage}
         </p>
       )}
 
-      <BentoCard label="TODAY LOG" data-testid="nutrition-diary">
+      <BentoCard label="TODAY LOG" data-testid="nutrition-diary" className="lg:col-span-12">
         {logsState === "LOADING" && <p className="text-sm text-eos-on-surface-muted">LOADING…</p>}
         {logsState === "UNAVAILABLE" && (
           <p className="text-sm text-eos-on-surface-muted">UNAVAILABLE</p>

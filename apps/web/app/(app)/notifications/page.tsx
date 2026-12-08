@@ -76,7 +76,7 @@ function NotificationsBody() {
   const unread = inbox.filter((m) => m.unread).length;
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-10 pt-3" data-testid="athlete_notifications">
+    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-28 pt-3 lg:max-w-3xl lg:pb-10" data-testid="athlete_notifications">
       <header className="zenith-card space-y-2 p-4">
         <p className="zenith-section-label">{t("zenith", "activityCenter")}</p>
         <div className="flex items-start justify-between gap-3">

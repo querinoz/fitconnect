@@ -139,7 +139,7 @@ export function RecipeExperience() {
   }
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6" data-testid="recipe-experience">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pb-28 pt-6 lg:max-w-6xl" data-testid="recipe-experience">
       <header className="space-y-2">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-eos-telemetry">
           RECIPES · SPORT CONTEXT
