@@ -293,7 +293,9 @@ jobs:
 
   test-e2e:
     name: Playwright E2E
-    runs-on: ubuntu-latest
+    # Pin the runner OS so Playwright's official browser builds and --with-deps
+    # packages match (ubuntu-latest floats and has broken browser launches).
+    runs-on: ubuntu-24.04
     needs: build
     timeout-minutes: 25
     steps:
@@ -309,8 +311,15 @@ jobs:
       - run: pnpm build
         env:
           NEXT_PUBLIC_DEMO_MODE: "true"
-      - run: pnpm exec playwright install chromium --with-deps
+      # Install browsers from the locked @playwright/test version in apps/web
+      # (1.60.0). Do not use a floating npx playwright that can disagree with CI.
+      - name: Install Playwright Chromium (pinned package)
         working-directory: apps/web
+        run: pnpm exec playwright install chromium --with-deps
+      - name: Assert Playwright browser can launch
+        working-directory: apps/web
+        run: |
+          node -e "const {chromium}=require('@playwright/test'); (async()=>{const b=await chromium.launch(); await b.close(); console.log('playwright-chromium-launch OK');})().catch(e=>{console.error(e); process.exit(1);})"
       - run: pnpm exec playwright test --project=mobile-chrome --workers=4 tests/e2e/landing-motion.spec.ts tests/e2e/visual-regression.spec.ts tests/e2e/smoke.spec.ts tests/e2e/phase9-auth.spec.ts tests/e2e/map-tiles.spec.ts
         working-directory: apps/web
         env:
