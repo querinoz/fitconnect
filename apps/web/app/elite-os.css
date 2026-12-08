@@ -281,9 +281,12 @@
      pessoal. Para tudo o resto usar --eos-ease-out (assentamento sem overshoot).
      Estado em 2026-08-18: sem uso em componentes -- candidato a remocao. */
   --eos-ease-spring: cubic-bezier(0.25, 1.5, 0.5, 1);
-  --eos-duration-micro: 150ms;
+  --eos-duration-micro: 120ms;
+  --eos-duration-button: 160ms;
   --eos-duration-ui: 220ms;
-  --eos-duration-screen: 400ms;
+  --eos-duration-screen: 280ms;
+  --eos-duration-sheet: 320ms;
+  --eos-duration-metric: 400ms;
   --eos-duration-data: 1200ms;
   --eos-spring-stiffness: 380;
   --eos-spring-damping: 32;
@@ -672,15 +675,10 @@ body {
     width: 4.75rem;
   }
 
-  /* The waist is a clip-path plus SVG rim, not a border-radius rectangle.
-     Limit: CSS clip cannot deliver true V2 liquid refraction / 3D mesh. */
-  .eos-side-rail--curved {
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    overflow: visible;
-    /* Floating gap from the viewport edge (ref 2). */
-    margin-left: 1.75rem;
+  /* Glass rail: rounded plate, no hourglass clip. The pinch cut the first nav rows. */
+  .eos-side-rail--glass {
+    overflow: hidden;
+    margin-left: 1rem;
   }
 }
 

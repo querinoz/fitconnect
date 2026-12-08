@@ -32,7 +32,7 @@
   --ring-color: rgba(200, 255, 0, 0.55);
   --shadow-glow: 0 0 40px -8px rgba(200, 255, 0, 0.35);
   --shadow-warm: 0 0 36px -8px rgba(255, 58, 92, 0.4);
-  --shadow-plasma: 0 0 36px -8px rgba(0, 191, 255, 0.35);
+  --shadow-plasma: 0 0 36px -8px rgba(60, 215, 255, 0.35);
 
   /* Brand semantic aliases */
   --brand: var(--connect-500);
@@ -798,7 +798,6 @@ html.eos-app-shell-active .eos-shell-main {
 .fc-landing-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
 }
 
 .fc-landing-blob-a {
@@ -819,7 +818,7 @@ html.eos-app-shell-active .eos-shell-main {
   height: 36vw;
   max-width: 440px;
   max-height: 440px;
-  background: radial-gradient(circle, rgba(0, 221, 180, 0.07) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(108, 99, 255, 0.1) 0%, transparent 68%);
   animation: landing-blob-b 56s ease-in-out infinite;
 }
 
@@ -830,7 +829,7 @@ html.eos-app-shell-active .eos-shell-main {
   height: 38vw;
   max-width: 560px;
   max-height: 420px;
-  background: radial-gradient(circle, rgba(0, 191, 255, 0.05) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(60, 215, 255, 0.1) 0%, transparent 70%);
   animation: landing-blob-c 64s ease-in-out infinite;
 }
 
@@ -901,7 +900,7 @@ html[data-motion="reduced"] .fc-landing-aurora {
   top: 28%;
   width: min(220px, 32vw);
   height: min(220px, 32vw);
-  background: radial-gradient(circle, rgba(0, 221, 180, 0.45) 0%, rgba(0, 221, 180, 0.06) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(108, 99, 255, 0.28) 0%, rgba(108, 99, 255, 0.05) 45%, transparent 70%);
   animation: fc-orb-drift-b 28s ease-in-out infinite;
 }
 
@@ -910,7 +909,7 @@ html[data-motion="reduced"] .fc-landing-aurora {
   bottom: 12%;
   width: min(320px, 44vw);
   height: min(320px, 44vw);
-  background: radial-gradient(circle, rgba(0, 191, 255, 0.35) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(60, 215, 255, 0.28) 0%, transparent 65%);
   animation: fc-orb-drift-c 34s ease-in-out infinite;
 }
 
@@ -1152,7 +1151,7 @@ summary:focus-visible {
   background:
     radial-gradient(
       60% 80% at 18% 30%,
-      rgba(0, 221, 180, 0.14),
+      rgba(108, 99, 255, 0.12),
       transparent 70%
     ),
     radial-gradient(
@@ -1162,7 +1161,7 @@ summary:focus-visible {
     ),
     radial-gradient(
       40% 55% at 50% 90%,
-      rgba(0, 191, 255, 0.08),
+      rgba(60, 215, 255, 0.1),
       transparent 70%
     );
   background-size: 220% 220%, 220% 220%, 220% 220%;
@@ -1186,12 +1185,12 @@ summary:focus-visible {
     ),
     radial-gradient(
       ellipse 50% 40% at 78% 18%,
-      rgba(0, 221, 180, 0.09),
+      rgba(108, 99, 255, 0.1),
       transparent 65%
     ),
     radial-gradient(
       ellipse 45% 38% at 62% 72%,
-      rgba(0, 191, 255, 0.06),
+      rgba(60, 215, 255, 0.08),
       transparent 62%
     );
   background-size: 140% 140%, 130% 130%, 120% 120%;
@@ -2252,11 +2251,11 @@ html[data-motion="reduced"] .fc-liquid-interactive:hover {
 }
 
 .fc-liquid-loader {
-  --color-one: var(--volt-500, #c7fb3a);
-  --color-two: var(--brand-400, #00ddb4);
-  --color-three: color-mix(in srgb, var(--volt-500) 50%, transparent);
-  --color-four: color-mix(in srgb, var(--brand-500) 50%, transparent);
-  --color-five: color-mix(in srgb, var(--volt-500) 25%, transparent);
+  --color-one: var(--eos-voltline, #c8ff00);
+  --color-two: var(--eos-telemetry, #3cd7ff);
+  --color-three: color-mix(in srgb, var(--eos-voltline, #c8ff00) 50%, transparent);
+  --color-four: color-mix(in srgb, var(--eos-iris, #6c63ff) 35%, transparent);
+  --color-five: color-mix(in srgb, var(--eos-voltline, #c8ff00) 25%, transparent);
   --time-animation: 2s;
   position: relative;
   width: 100px;

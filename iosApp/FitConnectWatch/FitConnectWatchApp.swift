@@ -57,6 +57,9 @@ struct WatchFightView: View {
                 .font(.system(size: 10, design: .monospaced))
         }
         .padding(8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(red: 7.0 / 255.0, green: 11.0 / 255.0, blue: 20.0 / 255.0))
+        .foregroundStyle(Color.white)
         .onReceive(ticker) { _ in
             let live: Set<CombatRoundPhase> = [.countdown, .work, .warning, .rest]
             if live.contains(round.phase) {

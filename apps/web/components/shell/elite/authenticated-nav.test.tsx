@@ -50,17 +50,15 @@ describe("authenticated athlete navigation", () => {
     expect(rail.className).toContain("lg:flex");
     expect(rail.className).toContain("hidden");
     expect(rail).toHaveAttribute("data-glass", "1");
-    expect(rail.className).toContain("eos-side-rail--curved");
-    expect(rail.className).not.toContain("rounded-");
-    const plate = rail.querySelector("[data-testid=athlete-side-rail-silhouette]");
-    expect(plate).not.toBeNull();
-    expect(plate?.getAttribute("style") ?? "").toMatch(/clip-path\s*:/i);
-    const outline = rail.querySelector("[data-testid=athlete-side-rail-outline]");
-    expect(outline?.tagName.toLowerCase()).toBe("svg");
-    const outlinePath = outline?.querySelector("path")?.getAttribute("d") ?? "";
-    expect(outlinePath).toMatch(/\bC\s/);
-    expect(outlinePath).toContain("0.38 0.5");
-    expect(outlinePath).toContain("0.62 0.5");
+    expect(rail.className).toContain("eos-side-rail--glass");
+    expect(rail.className).toContain("fc-glass-chrome");
+    expect(rail.className).not.toContain("eos-side-rail--curved");
+    expect(rail.querySelector("[data-testid=athlete-side-rail-outline]")).toBeNull();
+    expect(rail.querySelector("[data-testid=athlete-side-rail-silhouette]")).toBeNull();
+    expect(rail.innerHTML).not.toMatch(/clip-path/i);
+    const sessions = rail.querySelector('a[href="/sessions"]');
+    expect(sessions).not.toBeNull();
+    expect(sessions?.textContent).toMatch(/Sessions/i);
     for (const href of athleteIaHrefs("en")) {
       expect(rail.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }

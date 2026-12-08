@@ -4,9 +4,9 @@ export const MOTION_TOKENS = {
    * Canonical duration ladder (seconds).
    * Keep `micro` / `ui` / `screen` / `data` keys stable for Kotlin generator.
    */
-  micro: 0.15,
+  micro: 0.12,
   ui: 0.22,
-  screen: 0.4,
+  screen: 0.28,
   data: 1.2,
 
   /**
@@ -14,10 +14,10 @@ export const MOTION_TOKENS = {
    * Maps onto the canonical ladder — prefer these names in new code.
    */
   zenith: {
-    instant: 0.09,
-    fast: 0.15,
+    instant: 0.12,
+    fast: 0.16,
     normal: 0.22,
-    slow: 0.34,
+    slow: 0.32,
     cinematic: 0.8
   },
 
@@ -70,9 +70,9 @@ export type MotionTokens = typeof MOTION_TOKENS;
  * data-motion="reduced"; Android animator duration scale 0 or the app's reduce-motion setting).
  */
 export const MOTION_TIMING_TOKENS = {
-  quickMs: 150,
-  standardMs: 250,
-  emphasizedMs: 400,
+  quickMs: 120,
+  standardMs: 220,
+  emphasizedMs: 280,
   complexMs: 700,
   staggerMs: 45,
   entranceOffsetDp: 14,

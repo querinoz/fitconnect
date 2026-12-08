@@ -38,6 +38,19 @@
   font-weight: 700;
   font-size: 0.875rem;
   letter-spacing: 0.02em;
+  transition:
+    transform var(--eos-duration-button, 160ms) var(--eos-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    background-color var(--eos-duration-button, 160ms) var(--eos-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.zenith-btn-primary:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .zenith-btn-primary,
+  .zenith-btn-primary:active {
+    transition: none;
+    transform: none;
+  }
 }
 
 .zenith-screen-title {

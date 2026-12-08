@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { CoachesDirectory } from "@/app/(app)/coaches/page";
+import { CoachesDirectory } from "@/components/marketplace/coaches-directory";
 
 vi.mock("@/lib/i18n-provider", () => ({
   useLanguage: () => ({ lang: "pt" })

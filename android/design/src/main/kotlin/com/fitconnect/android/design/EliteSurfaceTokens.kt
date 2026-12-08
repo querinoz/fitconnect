@@ -251,9 +251,9 @@ object EliteSurfaceDepth {
 }
 
 object EliteSurfaceMotionSpec {
-    const val QUICK_MS: Int = 150
-    const val STANDARD_MS: Int = 250
-    const val EMPHASIZED_MS: Int = 400
+    const val QUICK_MS: Int = 120
+    const val STANDARD_MS: Int = 220
+    const val EMPHASIZED_MS: Int = 280
     const val COMPLEX_MS: Int = 700
     const val STAGGER_MS: Int = 45
     const val ENTRANCE_OFFSET_DP: Int = 14
@@ -270,9 +270,9 @@ object EliteSurfaceMotionSpec {
 }
 
 object EliteSurfaceMotion {
-    const val MICRO_MS: Int = 150
+    const val MICRO_MS: Int = 120
     const val UI_MS: Int = 220
-    const val SCREEN_MS: Int = 400
+    const val SCREEN_MS: Int = 280
     const val DATA_MS: Int = 1200
 }
 

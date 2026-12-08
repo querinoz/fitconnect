@@ -83,9 +83,9 @@ export function AscendExperience() {
     };
   }, []);
 
-  const xp = payload?.progression?.totalXp ?? 0;
-  const level = payload?.progression?.level?.level ?? 1;
-  const streak = payload?.progression?.streakDays ?? 0;
+  const xp = typeof payload?.progression?.totalXp === "number" ? payload.progression.totalXp : null;
+  const level = typeof payload?.progression?.level?.level === "number" ? payload.progression.level.level : null;
+  const streak = typeof payload?.progression?.streakDays === "number" ? payload.progression.streakDays : null;
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10" data-testid="ascend-experience" data-zenith-screen="achievements">
@@ -102,7 +102,7 @@ export function AscendExperience() {
         <TelemetryCard datum={readiness} href="/settings/wearables" data-testid="ascend-readiness" />
         <TelemetryCard
           datum={{
-            state: status === "loading" ? "loading" : status === "ready" ? "ready" : "unavailable",
+            state: status === "loading" ? "loading" : status === "ready" && xp !== null ? "ready" : "unavailable",
             value: status === "ready" ? xp : null,
             label: "Ascend XP",
             unit: "XP",
@@ -131,13 +131,19 @@ export function AscendExperience() {
             </p>
           </div>
         ) : null}
-        {status === "ready" ? (
+        {status === "ready" && xp === null ? (
+          <div className="space-y-2">
+            <p className="eos-headline text-3xl">DATA UNAVAILABLE</p>
+            <p className="text-sm text-eos-on-surface-muted">Progression did not include a measured XP value.</p>
+          </div>
+        ) : null}
+        {status === "ready" && xp !== null ? (
           <div className="space-y-3">
             <p className="eos-headline text-5xl text-eos-voltline">{xp} XP</p>
             <p className="text-sm">
-              Level {level}
-              {payload?.progression?.level?.rankLabel ? ` · ${payload.progression.level.rankLabel}` : ""} ·{" "}
-              {streak}d streak
+              {level === null ? "Level unavailable" : `Level ${level}`}
+              {payload?.progression?.level?.rankLabel ? ` · ${payload.progression.level.rankLabel}` : ""}
+              {streak === null ? "" : ` · ${streak}d streak`}
             </p>
             <p className="text-xs uppercase tracking-wider text-eos-on-surface-muted">
               Source: {payload?.source ?? "unknown"}
