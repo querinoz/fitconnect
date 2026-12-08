@@ -68,6 +68,9 @@ describe("AthleteOsDashboard shell chrome", () => {
     expect(tools?.className).toContain("lg:col-span-5");
     expect(primary?.className).toContain("xl:col-span-8");
     expect(tools?.className).toContain("xl:col-span-4");
+    expect(primary?.className).toMatch(/eos-surface-plate/);
+    expect(screen.getByTestId("dashboard-recovery-slot")).toHaveTextContent(/NOT_CONNECTED/i);
+    expect(screen.getByTestId("dashboard-primary-empty-trend")).toHaveTextContent(/no invented/i);
     expect(screen.getByTestId("dashboard-map-widget")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Martial Arts OS" })).toBeInTheDocument();
     expect(screen.queryByTestId("integrations-hub")).not.toBeInTheDocument();

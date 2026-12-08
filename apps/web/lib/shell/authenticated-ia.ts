@@ -533,13 +533,14 @@ const GROUP_ORDER: readonly MenuGroupId[] = [
   "admin"
 ];
 
+/** Ref 1 AI SideBar-style headings — remap existing groups only (no new destinations). */
 const GROUP_LABELS: Record<MenuGroupId, Record<Lang, string>> = {
-  today: L("Hoje", "Today", "Hoy", "Aujourd'hui", "Heute", "Oggi"),
-  nutrition: L("Nutrição", "Nutrition", "Nutrición", "Nutrition", "Ernährung", "Nutrizione"),
+  today: L("Visão geral", "Overview", "Resumen", "Aperçu", "Übersicht", "Panoramica"),
+  nutrition: L("Performance", "Performance", "Rendimiento", "Performance", "Leistung", "Performance"),
   training: L("Treino", "Training", "Entreno", "Entraînement", "Training", "Allenamento"),
-  people: L("Pessoas", "People", "Personas", "Personnes", "Personen", "Persone"),
-  account: L("Conta", "Account", "Cuenta", "Compte", "Konto", "Account"),
-  coach: L("Coach", "Coach", "Coach", "Coach", "Coach", "Coach"),
+  people: L("Comunidade", "Community", "Comunidad", "Communauté", "Community", "Community"),
+  account: L("Sistema", "System", "Sistema", "Système", "System", "Sistema"),
+  coach: L("Workspace", "Workspace", "Workspace", "Workspace", "Workspace", "Workspace"),
   admin: L("Admin", "Admin", "Admin", "Admin", "Admin", "Admin")
 };
 

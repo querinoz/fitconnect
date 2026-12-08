@@ -2,6 +2,30 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Pass from HEAD `7f6c7120` (ref 1 rail + ref 4 dashboard)
+
+| Check | Result |
+|---|---|
+| Ref 1 AI SideBar | Identity avatar top; Persona + Command near top; Overview/Training/Performance/Community/System(+Workspace/Admin) headings; active pill; System in nav; Profile pin + collapse with tooltips. No fake badges. Role filtering kept. |
+| Evidence rail | `qa/evidence/zenith-rail/rail-ref1-before-1440x900.png` → `rail-ref1-after-1440x900.png` |
+| Ref 4 dashboard | Wide primary `eos-surface-plate` telemetry (7/8); secondary recovery (honest NOT_CONNECTED) + sessions + actions; larger gaps; no invented HR/readiness. |
+| Evidence dash | `qa/evidence/zenith-dashboard/dashboard-ref4-before-1440x900.png` → `dashboard-ref4-after-1440x900.png` |
+| Unit | `authenticated-nav` + `athlete-os-dashboard` (+ IA) → **14/14** then **6/6** scoped PASS |
+| E2E | `authenticated-nav` desktop-chrome → **PASS**; earlier 2/3 then fixed `/profile` inside nav |
+| Android / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** |
+
+### Honest five-reference scorecard
+
+| Ref | Target | Status |
+|---|---|---|
+| 1 | Ai SideBar glass depth / IA chrome | **partial→nearer done** — identity/Persona/Command/groups/active/account/collapse landed; still not liquid-refraction glass |
+| 2 | Curved Sidebar V2 waist silhouette | **partial** — waist + rim; not 3D liquid |
+| 3 | CSS blur vs real liquid glass | **partial** — blur≠liquid lab; true liquid still missing |
+| 4 | Glassy dashboard composition | **partial→nearer done** — primary telemetry + secondary recovery/sessions; polish vs refs incomplete |
+| 5 | Modules / density catalog | **partial** — `/zenith-os` Modules catalog; full shell remodel incomplete |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `f5cd8fc5` (modules density + glass lab ref 3)
 
 | Check | Result |

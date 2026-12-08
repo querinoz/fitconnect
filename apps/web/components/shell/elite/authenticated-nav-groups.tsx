@@ -37,10 +37,10 @@ export function AuthenticatedNavGroups({
               const Icon = item.icon;
               const itemClass = (isActive: boolean) =>
                 cn(
-                  "group flex w-full items-center gap-3 rounded-[var(--eos-radius-control)] px-3 py-2.5 text-left text-sm font-medium transition-all duration-[var(--eos-duration-ui)]",
+                  "group flex w-full items-center gap-2.5 rounded-full px-3 py-2 text-left text-sm font-medium transition-all duration-[var(--eos-duration-ui)]",
                   collapsed && "lg:justify-center lg:px-2",
                   isActive
-                    ? "bg-eos-voltline-dim text-eos-voltline shadow-[inset_0_0_0_1px_rgba(200,255,0,0.18)]"
+                    ? "bg-eos-voltline/15 text-eos-voltline shadow-[inset_0_0_0_1px_rgba(200,255,0,0.35)]"
                     : "text-eos-on-surface-muted hover:bg-white/5 hover:text-eos-on-surface"
                 );
 
@@ -57,7 +57,7 @@ export function AuthenticatedNavGroups({
                       }}
                       className={itemClass(false)}
                     >
-                      <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={2} aria-hidden />
+                      <Icon className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
                       <span className={cn("truncate", collapsed && "lg:sr-only")}>{item.label}</span>
                     </button>
                   </li>
@@ -81,7 +81,7 @@ export function AuthenticatedNavGroups({
                   >
                     <Icon
                       className={cn(
-                        "h-[18px] w-[18px] shrink-0",
+                        "h-4 w-4 shrink-0",
                         isActive
                           ? "text-eos-voltline"
                           : "text-eos-on-surface-subtle group-hover:text-eos-on-surface"

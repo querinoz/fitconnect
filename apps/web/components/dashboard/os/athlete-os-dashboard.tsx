@@ -168,13 +168,13 @@ export function AthleteOsDashboard({
           <EliteBentoMotion
             className={
               inAppShell
-                ? "grid grid-cols-1 gap-eos-bento lg:grid-cols-12"
+                ? "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-10"
                 : "grid grid-cols-1 gap-eos-bento md:grid-cols-12"
             }
             data-zenith-screen="ascend"
           >
             <EliteBentoMotionItem className={inAppShell ? "lg:col-span-12" : "md:col-span-12"}>
-              <header className="mb-2 space-y-1">
+              <header className="mb-1 space-y-1">
                 <h1 className="zenith-screen-title">Ascend</h1>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
                   Intelligence
@@ -185,9 +185,10 @@ export function AthleteOsDashboard({
               id="dashboard-primary-panel"
               className={
                 inAppShell
-                  ? "min-w-0 lg:col-span-7 xl:col-span-8"
+                  ? "eos-surface-plate min-w-0 p-5 lg:col-span-7 xl:col-span-8 xl:p-6"
                   : "md:col-span-12 xl:col-span-8"
               }
+              data-testid="dashboard-primary-telemetry"
             >
               <ReadinessHeroSection
                 name={name}
@@ -234,7 +235,7 @@ export function AthleteOsDashboard({
                 }
               />
               {inAppShell ? (
-                <div className="mt-eos-bento space-y-eos-bento">
+                <div className="mt-8 space-y-6">
                   {metricsReady && readiness != null && hrv != null && baselineHrv != null && sleepHours ? (
                     <ReadinessCardWithExplain
                       readiness={readiness}
@@ -242,7 +243,14 @@ export function AthleteOsDashboard({
                       baselineHrv={baselineHrv}
                       sleepHours={sleepHours}
                     />
-                  ) : null}
+                  ) : (
+                    <p
+                      data-testid="dashboard-primary-empty-trend"
+                      className="text-sm text-white/55"
+                    >
+                      Trend panel stays empty until a real wearable source connects — no invented HRV or readiness.
+                    </p>
+                  )}
                   <AiInsightsPanel telemetry={telemetry} onAccept={onAcceptInsight} />
                 </div>
               ) : null}
@@ -269,8 +277,30 @@ export function AthleteOsDashboard({
             ) : (
             <EliteBentoMotionItem
               id="dashboard-desktop-tools"
-              className="flex min-w-0 flex-col gap-eos-bento lg:col-span-5 xl:col-span-4"
+              className="flex min-w-0 flex-col gap-6 lg:col-span-5 xl:col-span-4"
+              data-testid="dashboard-secondary-column"
             >
+              <div
+                className="eos-surface-plate space-y-2 p-4"
+                data-testid="dashboard-recovery-slot"
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-eos-voltline">
+                  Recovery
+                </p>
+                {metricsReady && sleepHours != null ? (
+                  <p className="text-sm text-white/80">Sleep reported: {sleepHours}</p>
+                ) : (
+                  <p className="text-sm text-white/55">
+                    NOT_CONNECTED — recovery stays blank until Health Connect (or another adapter) provides sleep.
+                  </p>
+                )}
+                <Link
+                  href="/recovery"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-eos-voltline hover:underline"
+                >
+                  Open Recovery
+                </Link>
+              </div>
               <SessionsPanel
                 sessions={sessions}
                 loading={sessionsLoading}
@@ -278,48 +308,21 @@ export function AthleteOsDashboard({
                 onBookSession={onBookSession}
               />
               {liveSection}
-              <div className="hidden space-y-eos-bento lg:block">
-                <BentoCard padding="md" label={os.quickActions}>
-                  <div className="space-y-2.5">
-                    <EliteButton asChild className="w-full" size="sm">
-                      <Link href="/discover">{os.findSpecialist}</Link>
-                    </EliteButton>
-                    <EliteButton asChild variant="secondary" className="w-full" size="sm">
-                      <Link href="/programs">{os.browsePrograms}</Link>
-                    </EliteButton>
-                    <EliteButton asChild variant="secondary" className="w-full" size="sm">
-                      <Link href="/martial-arts">Martial Arts OS</Link>
-                    </EliteButton>
-                  </div>
-                </BentoCard>
-                <BentoCard
-                  padding="md"
-                  label={os.profile}
-                  headerAction={
-                    <Link
-                      href="/profile"
-                      className="text-xs text-eos-on-surface-subtle hover:text-eos-on-surface"
-                    >
-                      {os.edit}
-                    </Link>
-                  }
-                >
-                  <div className="space-y-2.5 text-sm">
-                    {[
-                      { k: os.sports, v: sports.join(", ") },
-                      { k: os.goal90, v: goalTitle ?? "—" },
-                      { k: os.wearable, v: hub.wearableSync },
-                      { k: os.plan, v: tier }
-                    ].map((item) => (
-                      <div key={item.k} className="flex items-center justify-between gap-3">
-                        <LabelCaps className="opacity-60">{item.k}</LabelCaps>
-                        <span className="text-xs font-medium text-eos-on-surface-muted">
-                          {item.v}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </BentoCard>
+              <div className="hidden space-y-4 lg:block">
+                <div className="eos-surface-plate space-y-2.5 p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                    {os.quickActions}
+                  </p>
+                  <EliteButton asChild className="w-full" size="sm">
+                    <Link href="/discover">{os.findSpecialist}</Link>
+                  </EliteButton>
+                  <EliteButton asChild variant="secondary" className="w-full" size="sm">
+                    <Link href="/programs">{os.browsePrograms}</Link>
+                  </EliteButton>
+                  <EliteButton asChild variant="secondary" className="w-full" size="sm">
+                    <Link href="/martial-arts">Martial Arts OS</Link>
+                  </EliteButton>
+                </div>
               </div>
             </EliteBentoMotionItem>
             )}
