@@ -419,11 +419,11 @@ const FEATURES: readonly Feature[] = [
   },
   {
     id: "zenith-os",
-    group: "account",
+    group: "today",
     href: "/zenith-os",
     icon: Layers,
     roles: ALL,
-    labels: L("Zenith OS", "Zenith OS", "Zenith OS", "Zenith OS", "Zenith OS", "Zenith OS")
+    labels: L("Módulos", "Modules", "Módulos", "Modules", "Module", "Moduli")
   },
   {
     id: "persona",

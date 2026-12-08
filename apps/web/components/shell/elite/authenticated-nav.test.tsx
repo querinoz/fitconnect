@@ -59,8 +59,8 @@ describe("authenticated athlete navigation", () => {
     expect(outline?.tagName.toLowerCase()).toBe("svg");
     const outlinePath = outline?.querySelector("path")?.getAttribute("d") ?? "";
     expect(outlinePath).toMatch(/\bC\s/);
-    expect(outlinePath).toContain("0.24 0.5");
-    expect(outlinePath).toContain("0.76 0.5");
+    expect(outlinePath).toContain("0.30 0.5");
+    expect(outlinePath).toContain("0.70 0.5");
     for (const href of athleteIaHrefs("en")) {
       expect(rail.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }
@@ -71,6 +71,8 @@ describe("authenticated athlete navigation", () => {
     expect(screen.getByTestId("athlete-side-rail-collapse")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Overview" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "System" })).toBeInTheDocument();
+    expect(rail.querySelector('a[href="/zenith-os"]')).not.toBeNull();
+    expect(rail.querySelector('a[href="/zenith-os"]')).toHaveTextContent(/Modules/i);
     expect(screen.queryByTestId("zenith-train-fab")).not.toBeInTheDocument();
   });
 

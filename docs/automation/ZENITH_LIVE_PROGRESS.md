@@ -2,6 +2,31 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Pass from HEAD `1fd2b5ae` (ref 2 waist material + Modules nav + glass clarity)
+
+| Check | Result |
+|---|---|
+| Ref 2 curved rail | Stronger mid-waist (`0.30`/`0.70`), floating edge gap (`ml-5` / CSS margin), asymmetric specular + thicker translucent dark plate, opaque/`prefers-contrast` fallback. |
+| Evidence rail | `qa/evidence/zenith-rail/rail-ref2-before-1440x900.png` → `rail-ref2-after-1440x900.png` |
+| Ref 5 Modules chrome | `/zenith-os` labeled **Modules** under Overview in rail IA + command palette (`Modules` keywords). Catalog filters/selection/CTA unchanged. |
+| Evidence modules | `qa/evidence/zenith-modules/modules-nav-before-1440x900.png` → `modules-nav-after-1440x900.png` |
+| Ref 3 Glass lab | Clarity note: L1 legible / L2 material-demo only — not true liquid. Shot: `qa/evidence/zenith-glass/glass-lab-clarity-ref3-1440x900.png` |
+| Unit | authenticated-nav + modules-catalog + glass-lab → **PASS** (8 tests scoped) |
+| E2E | `authenticated-nav` desktop-chrome → **PASS** |
+| Android / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** |
+
+### Honest five-reference scorecard
+
+| Ref | Target | Status |
+|---|---|---|
+| 1 | Ai SideBar glass depth / IA chrome | **partial→nearer done** — identity/Persona/Command/groups/collapse landed |
+| 2 | Curved Sidebar V2 waist silhouette | **partial→nearer done** — stronger waist + float + asymmetric specular; still CSS clip, not 3D liquid |
+| 3 | CSS blur vs real liquid glass | **partial** — blur≠liquid + clarity note; true liquid still **missing** |
+| 4 | Glassy dashboard composition | **partial→nearer done** — primary telemetry + secondary recovery/sessions |
+| 5 | Modules / density catalog | **partial→nearer done** — Modules first-class in Overview rail + command palette; full product-shell remodel incomplete |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `7f6c7120` (ref 1 rail + ref 4 dashboard)
 
 | Check | Result |

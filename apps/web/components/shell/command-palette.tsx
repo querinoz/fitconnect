@@ -109,11 +109,11 @@ export function CommandPalette({ role, open, onOpenChange }: CommandPaletteProps
       },
       {
         id: "zenith-os",
-        label: "Zenith OS",
+        label: "Modules",
         section: "navigation",
         icon: LayoutDashboard,
         href: "/zenith-os",
-        keywords: ["glass", "showcase", "license", "platform"]
+        keywords: ["modules", "catalog", "zenith", "glass", "showcase", "overview"]
       }
     ];
 

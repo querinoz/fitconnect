@@ -61,7 +61,14 @@ function BlurVsLiquidCompare() {
           </p>
           <p className="mt-1 max-w-2xl text-sm text-white/70">
             Left: CSS backdrop-filter frost. Right: EXPERIMENTAL feImage of the same backdrop URL + displacement.
-            Neither is live page refraction.
+            Neither is live page refraction. Read labels on each plate — blur softens; L2 warps a sampled file.
+          </p>
+          <p
+            data-testid="glass-lab-clarity-note"
+            className="mt-2 max-w-2xl text-xs leading-relaxed text-white/55"
+          >
+            Legibility note: Level 1 keeps text readable over frost. Level 2 is a material demo only — do not place
+            critical copy on displaced plates. This is not true liquid glass.
           </p>
         </div>
         <span

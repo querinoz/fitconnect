@@ -17,8 +17,9 @@ import { AuthenticatedNavGroups } from "./authenticated-nav-groups";
  * Object-bounding-box silhouette. Wider at the caps, pinched at mid-height.
  * Shared by the clip-path plate and the SVG rim so the waist is one curve.
  */
+/** Stronger mid-waist pinch toward Curved Sidebar V2 (objectBoundingBox). */
 const RAIL_WAIST_PATH =
-  "M 0.07 0.01 C 0.26 0 0.74 0 0.93 0.01 C 0.982 0.018 0.995 0.055 0.995 0.12 C 0.998 0.30 0.84 0.40 0.76 0.5 C 0.84 0.60 0.998 0.70 0.995 0.88 C 0.995 0.945 0.982 0.982 0.93 0.99 C 0.74 1 0.26 1 0.07 0.99 C 0.018 0.982 0.005 0.945 0.005 0.88 C 0.002 0.70 0.16 0.60 0.24 0.5 C 0.16 0.40 0.002 0.30 0.005 0.12 C 0.005 0.055 0.018 0.018 0.07 0.01 Z";
+  "M 0.06 0.008 C 0.24 0 0.76 0 0.94 0.008 C 0.986 0.016 0.997 0.05 0.997 0.11 C 1 0.28 0.80 0.39 0.70 0.5 C 0.80 0.61 1 0.72 0.997 0.89 C 0.997 0.95 0.986 0.984 0.94 0.992 C 0.76 1 0.24 1 0.06 0.992 C 0.014 0.984 0.003 0.95 0.003 0.89 C 0 0.72 0.20 0.61 0.30 0.5 C 0.20 0.39 0 0.28 0.003 0.11 C 0.003 0.05 0.014 0.016 0.06 0.008 Z";
 
 function splitRailGroups(groups: MenuGroup[]) {
   const system = groups.find((g) => g.id === "account");
@@ -73,7 +74,7 @@ export function AuthenticatedSideRail({
       data-testid="athlete-side-rail"
       data-glass="1"
       data-collapsed={sidebarCollapsed ? "true" : "false"}
-      className="eos-side-rail eos-side-rail--curved relative hidden overflow-visible lg:sticky lg:top-0 lg:z-20 lg:my-3 lg:ml-3 lg:mr-1 lg:flex lg:h-[calc(100dvh-1.5rem)] lg:flex-col"
+      className="eos-side-rail eos-side-rail--curved relative hidden overflow-visible lg:sticky lg:top-0 lg:z-20 lg:my-4 lg:ml-5 lg:mr-2 lg:flex lg:h-[calc(100dvh-2rem)] lg:flex-col"
     >
       <svg className="pointer-events-none absolute h-px w-px" aria-hidden="true" focusable="false">
         <defs>

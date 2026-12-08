@@ -36,5 +36,6 @@ describe("Glass test lab", () => {
     expect(level2?.querySelector("feImage")?.getAttribute("href")).toBe(GLASS_LAB_BACKDROPS[1].src);
     expect(level2?.className).toMatch(/zenith-glass-lab__l2/);
     expect(compare.textContent).toMatch(/not live page refraction/i);
+    expect(screen.getByTestId("glass-lab-clarity-note")).toHaveTextContent(/not true liquid glass/i);
   });
 });
