@@ -385,7 +385,7 @@ export function TrainExperience() {
 
   return (
     <div
-      className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-28 pt-3 lg:pb-10"
+      className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10"
       data-testid="train-experience"
       data-zenith-screen="train"
     >
@@ -419,25 +419,29 @@ export function TrainExperience() {
       ) : null}
 
       {snapshot.phase === "idle" ? (
-        <>
-          <TrainSelectedSport sportId={engine.sportId} onChange={() => setSportPickerOpen(true)} />
-          <TrainTodayWorkout
-            engine={engine}
-            onStart={(planId) => dispatch({ type: "select_plan", planId })}
-            detailsOpen={detailsOpen}
-            onToggleDetails={() => setDetailsOpen((v) => !v)}
-          />
-          {detailsOpen ? <TodaySessionDetails engine={engine} /> : null}
-          <TrainReadinessRecovery readiness={readiness} />
-          <TrainWeekProgress week={week} />
-          <TrainBestSpot sportId={engine.sportId} />
+        <div className="grid gap-4 lg:grid-cols-12 lg:items-start" data-testid="train-desktop-bento">
+          <div className="space-y-4 lg:col-span-7">
+            <TrainSelectedSport sportId={engine.sportId} onChange={() => setSportPickerOpen(true)} />
+            <TrainTodayWorkout
+              engine={engine}
+              onStart={(planId) => dispatch({ type: "select_plan", planId })}
+              detailsOpen={detailsOpen}
+              onToggleDetails={() => setDetailsOpen((v) => !v)}
+            />
+            {detailsOpen ? <TodaySessionDetails engine={engine} /> : null}
+          </div>
+          <div className="space-y-4 lg:col-span-5">
+            <TrainReadinessRecovery readiness={readiness} />
+            <TrainWeekProgress week={week} />
+            <TrainBestSpot sportId={engine.sportId} />
+          </div>
           <ZenithSportSelector
             open={sportPickerOpen}
             current={engine.sportId}
             onSelect={engine.selectSport}
             onClose={() => setSportPickerOpen(false)}
           />
-        </>
+        </div>
       ) : null}
 
       {snapshot.phase === "idle" && (

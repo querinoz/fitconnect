@@ -52,6 +52,7 @@ describe("TrainExperience", () => {
     render(<TrainExperience />);
 
     expect(screen.getByText(/your session is about to begin/i)).toBeInTheDocument();
+    expect(screen.getByTestId("train-desktop-bento")).toHaveClass("lg:grid-cols-12");
     // Readiness is fetched async: LOADING first, then an explicit unavailable state (never a number).
     const readinessCard = screen.getByTestId("train-readiness-card");
     expect(await within(readinessCard).findByText(/sem dados/i)).toBeInTheDocument();
