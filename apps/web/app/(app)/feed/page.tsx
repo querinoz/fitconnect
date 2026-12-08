@@ -37,7 +37,9 @@ function FeedScreen() {
   const openComposer = () => window.dispatchEvent(new Event(COMPOSE_EVENT));
 
   return (
-    <div className="relative mx-auto w-full max-w-2xl pb-6" data-zenith-screen="feed">
+    <div className="relative mx-auto w-full max-w-2xl pb-6 lg:max-w-6xl lg:px-2" data-zenith-screen="feed">
+      <div className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-6">
+      <div className="lg:col-span-7">
       {/* Canva 01 FEED header: avatar, FEED, discover, notifications. */}
       <header className="flex h-14 items-center gap-2.5 px-4" data-testid="feed_masthead">
         <Link
@@ -109,6 +111,22 @@ function FeedScreen() {
         onClick={() => setMenuOpen(true)}
       />
       <FeedDiscoverySheet open={menuOpen} onClose={() => setMenuOpen(false)} />
+      </div>
+      <aside className="mt-4 hidden lg:col-span-5 lg:mt-14 lg:block">
+        <div className="zenith-card space-y-3 p-4" data-testid="feed-context">
+          <p className="zenith-section-label">{t("zenith", "feedTitle")}</p>
+          <p className="text-sm text-white/70">{feedCopy(lang).emptyBody}</p>
+          <div className="flex flex-col gap-2">
+            <Link href="/notifications" className="inline-flex min-h-11 items-center text-sm font-semibold text-eos-voltline">
+              {t("zenith", "notifications")}
+            </Link>
+            <Link href="/coaches" className="inline-flex min-h-11 items-center text-sm font-semibold text-white/80">
+              {feedCopy(lang).discover}
+            </Link>
+          </div>
+        </div>
+      </aside>
+      </div>
     </div>
   );
 }

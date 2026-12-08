@@ -18,6 +18,7 @@ import {
 import type { UserRole } from "@/lib/auth";
 import { useLocale } from "@/lib/i18n-provider";
 import { cn } from "@/lib/utils";
+import { useShellStore } from "@/lib/shell/shell-store";
 import { rankCommands } from "@fitconnect/zenith-os";
 
 type CommandItem = {
@@ -409,9 +410,10 @@ export function useCommandPaletteShortcut(
 }
 
 export function CommandPaletteHost({ role }: { role: UserRole }) {
-  const [open, setOpen] = useState(false);
+  const open = useShellStore((s) => s.commandPaletteOpen);
+  const setOpen = useShellStore((s) => s.setCommandPaletteOpen);
   const [helpOpen, setHelpOpen] = useState(false);
-  const openPalette = useCallback(() => setOpen(true), []);
+  const openPalette = useCallback(() => setOpen(true), [setOpen]);
   const openHelp = useCallback(() => setHelpOpen(true), []);
   useCommandPaletteShortcut(openPalette, openHelp);
 
