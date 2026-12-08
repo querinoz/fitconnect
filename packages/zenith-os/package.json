@@ -1,0 +1,16 @@
+{
+  "name": "@fitconnect/zenith-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Licensable Zenith OS experience layer. No FitConnect athlete, coach, or provider domain.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.9"
+  }
+}
