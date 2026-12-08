@@ -42,7 +42,7 @@ export function ReadinessHeroSection({
   sleepHours,
   sports,
   coachName,
-  streakWeeks = 5,
+  streakWeeks = 0,
   todayPlan,
   actions,
   className,
@@ -81,9 +81,9 @@ export function ReadinessHeroSection({
         className="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(57,255,20,0.08),transparent_70%)]"
       />
 
-      <div className="relative flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(240px,2fr)_3fr] lg:items-center lg:gap-10">
+      <div className="relative flex min-w-0 flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-10">
         {/* Ring column — ~40% on desktop */}
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+        <div className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
           <p className="text-xs text-ink-500">{greeting}</p>
           <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink-50 sm:text-3xl">
             {formatMsg(os.titleSuffix, { name: firstName })}
@@ -143,7 +143,7 @@ export function ReadinessHeroSection({
             <div className="flex flex-wrap items-center justify-end gap-2">{actions}</div>
           ) : null}
 
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid min-w-0 gap-2">
             <MetricTile
               icon={TrendingUp}
               label={dashboard.hrvLabel}
@@ -165,7 +165,11 @@ export function ReadinessHeroSection({
             <MetricTile
               icon={Zap}
               label={dashboard.pr_tracker.title}
-              value={formatMsg(dashboard.pr_tracker.streak, { weeks: streakWeeks })}
+              value={
+                metricsReady
+                  ? formatMsg(dashboard.pr_tracker.streak, { weeks: streakWeeks })
+                  : "NOT_CONNECTED"
+              }
             />
           </div>
 
@@ -226,12 +230,21 @@ function MetricTile({
   positive?: boolean;
 }) {
   return (
-    <div className="rounded-[var(--eos-radius-nested)] border border-eos-outline bg-eos-floor/40 px-3 py-3 sm:px-4">
-      <div className="flex items-center gap-2 text-eos-on-surface-subtle">
+    <div className="flex min-w-0 items-center justify-between gap-3 rounded-[var(--eos-radius-nested)] border border-eos-outline bg-eos-floor/40 px-3 py-2.5">
+      <div className="flex min-w-0 items-center gap-2 text-eos-on-surface-subtle">
         <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
-        <LabelCaps className="opacity-80">{label}</LabelCaps>
+        <LabelCaps className="truncate opacity-80">{label}</LabelCaps>
       </div>
-      <p className="eos-data-metric mt-2 text-xl sm:text-2xl">{value}</p>
+      <p
+        className={cn(
+          "shrink-0 text-eos-on-surface",
+          /^\d/.test(value)
+            ? "eos-data-metric text-lg leading-none"
+            : "text-[11px] font-semibold uppercase leading-none tracking-wide"
+        )}
+      >
+        {value}
+      </p>
       {delta ? (
         <p
           className={cn(
