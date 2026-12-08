@@ -37,5 +37,6 @@ describe("Glass test lab", () => {
     expect(level2?.className).toMatch(/zenith-glass-lab__l2/);
     expect(compare.textContent).toMatch(/not live page refraction/i);
     expect(screen.getByTestId("glass-lab-clarity-note")).toHaveTextContent(/not true liquid glass/i);
+    expect(screen.getByTestId("glass-lab-missing-liquid")).toHaveTextContent(/Missing — true liquid/i);
   });
 });

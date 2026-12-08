@@ -70,6 +70,12 @@ function BlurVsLiquidCompare() {
             Legibility note: Level 1 keeps text readable over frost. Level 2 is a material demo only — do not place
             critical copy on displaced plates. This is not true liquid glass.
           </p>
+          <p
+            data-testid="glass-lab-missing-liquid"
+            className="mt-2 inline-flex max-w-2xl rounded-full border border-eos-alert/40 bg-eos-alert/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#FF8A9A]"
+          >
+            Missing — true liquid / live page refraction (blocked: no Three/postprocessing in apps/web)
+          </p>
         </div>
         <span
           data-testid="glass-lab-experimental-badge"
@@ -170,7 +176,7 @@ function LevelTwoPlate({
         <filter id={filterId} x="-25%" y="-25%" width="150%" height="150%">
           <feImage href={src} xlinkHref={src} preserveAspectRatio="xMidYMid slice" result="backdrop" />
           <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="3" result="noise" />
-          <feDisplacementMap in="backdrop" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="backdrop" in2="noise" scale="28" xChannelSelector="R" yChannelSelector="G" />
         </filter>
         <rect width="100%" height="100%" filter={`url(#${filterId})`} />
       </svg>

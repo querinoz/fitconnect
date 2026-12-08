@@ -4,6 +4,29 @@ Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production rem
 
 Canonical handoff scorecard: [`docs/automation/ZENITH_HANDOFF.md`](./ZENITH_HANDOFF.md).
 
+## Pass from HEAD `3baee153` (stabilize 3 flakes + glass honesty)
+
+| Check | Result |
+|---|---|
+| Flake fixes | Skip splash in demo auth (`fc-intro-seen`); wait `zenith-bottom-bar`; `getWithRetry` for health + MCP (same body assertions) |
+| Recheck workers=2 | **9/9 PASS** (`qa/evidence/e2e-flake-stabilize-w2-handoff2.log`) |
+| Recheck workers=1 | **9/9 PASS** (`qa/evidence/e2e-flake-stabilize-w1-handoff2.log`) |
+| Ref 3 visual | Thicker L2 rim + explicit **Missing — true liquid** badge — `qa/evidence/zenith-glass/glass-lab-missing-liquid-1440x900.png` |
+| Unit | `glass-lab.test.tsx` → **2/2 PASS** |
+| Android / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** |
+
+### Honest five-reference scorecard
+
+| Ref | Status |
+|---|---|
+| 1 AI SideBar | **partial** (nearer done) |
+| 2 Curved waist | **partial** (nearer done) |
+| 3 Blur vs liquid | **partial** — true liquid still **missing** (honest badge) |
+| 4 Dashboard density | **partial** (nearer done) |
+| 5 Modules catalog | **partial** (nearer done) |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `2a98894a` (full e2e + handoff scorecard)
 
 | Check | Result |

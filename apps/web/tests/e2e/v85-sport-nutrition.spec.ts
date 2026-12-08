@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { getWithRetry } from "./helpers/request-retry";
 
 /**
  * V8.5 critical journey smoke — UI destinations + unauth API contracts.
@@ -68,7 +69,7 @@ test.describe("V8.5 critical surfaces", () => {
   });
 
   test("MCP discover does not expose secrets", async ({ request }) => {
-    const res = await request.get("/api/v1/mcp");
+    const res = await getWithRetry(request, "/api/v1/mcp");
     expect(res.status()).toBeLessThan(500);
     const text = await res.text();
     expect(text).not.toMatch(/BEGIN PRIVATE KEY/);

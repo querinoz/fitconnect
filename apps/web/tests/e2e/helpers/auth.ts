@@ -32,6 +32,8 @@ async function preferEnglish(page: Page) {
   await page.addInitScript(() => {
     try {
       localStorage.setItem("fitconnect.lang", "en");
+      // Skip startup splash so the Primary dock is in the DOM under multi-worker load.
+      localStorage.setItem("fc-intro-seen", "1");
     } catch {
       /* private mode */
     }
@@ -102,6 +104,7 @@ export async function signInDemo(page: Page, identifier: string, _password: stri
     kind === "admin" ? "/admin" : kind === "coach" ? "/coach/dashboard" : "/dashboard";
   await page.goto(home, { waitUntil: "domcontentloaded" });
   await page.waitForLoadState("networkidle").catch(() => undefined);
+  await softRecoverDemoPage(page);
 }
 
 async function softRecoverDemoPage(page: Page) {

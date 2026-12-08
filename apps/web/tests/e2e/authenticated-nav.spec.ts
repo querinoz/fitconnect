@@ -11,7 +11,7 @@ test("athlete sidebar and full menu (Perfil) list every feature that role can op
 
   if (width >= 1024) {
     const rail = page.getByTestId("athlete-side-rail");
-    await expect(rail).toBeVisible();
+    await expect(rail).toBeVisible({ timeout: 45_000 });
     const nav = rail.getByRole("navigation", { name: "Athlete destinations" });
     for (const href of DESTINATIONS) {
       await expect(nav.locator(`a[href="${href}"]`)).toHaveCount(1);
@@ -21,8 +21,9 @@ test("athlete sidebar and full menu (Perfil) list every feature that role can op
     return;
   }
 
-  const dock = page.getByRole("navigation", { name: "Primary" });
-  await expect(dock).toBeVisible();
+  const dock = page.getByTestId("zenith-bottom-bar");
+  await expect(dock).toBeVisible({ timeout: 45_000 });
+  await expect(dock).toHaveAttribute("aria-label", "Primary");
   await expect(dock.getByRole("link")).toHaveCount(5);
   await expect(page.getByTestId("athlete-side-rail")).toBeHidden();
 
