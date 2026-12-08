@@ -3,6 +3,12 @@ import path from "node:path";
 
 const repoRoot = path.resolve(__dirname, "../..");
 
+// Bound worker process stop wait. Default Playwright is 5m; a hung Chromium previously
+// force-killed after green suites and flipped process exit to 1 via hasWorkerErrors.
+if (!process.env.PWTEST_CHILD_PROCESS_TIMEOUT) {
+  process.env.PWTEST_CHILD_PROCESS_TIMEOUT = "60000";
+}
+
 export default defineConfig({
   testDir: "./tests/e2e",
   // Local full-suite load against one Next server: give navigation-heavy specs more room.
@@ -22,6 +28,9 @@ export default defineConfig({
     trace: "on-first-retry",
     actionTimeout: process.env.CI ? 0 : 20_000,
     navigationTimeout: process.env.CI ? 0 : 45_000,
+    // Serwist / firebase SW can keep Chromium alive after tests and force-kill
+    // workers (exit 1 with 0 failed tests). Do NOT --disable-gpu: MapLibre needs it.
+    serviceWorkers: "block"
   },
   projects: process.env.CI
     ? [{ name: "mobile-chrome", use: { ...devices["Pixel 7"] } }]
@@ -31,7 +40,10 @@ export default defineConfig({
         { name: "desktop-chrome", use: { ...devices["Desktop Chrome"] } }
       ],
   webServer: {
-    command: process.env.CI ? "pnpm --filter @fitconnect/web start" : "pnpm dev",
+    // Always target the web package — root `pnpm dev` may be turbo and exit early on EADDRINUSE.
+    command: process.env.CI
+      ? "pnpm --filter @fitconnect/web start"
+      : "pnpm --filter @fitconnect/web dev",
     cwd: repoRoot,
     url: process.env.PLAYWRIGHT_BASE_URL
       ? `${process.env.PLAYWRIGHT_BASE_URL.replace(/\/$/, "")}/api/health`

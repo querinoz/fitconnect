@@ -59,8 +59,8 @@ describe("authenticated athlete navigation", () => {
     expect(outline?.tagName.toLowerCase()).toBe("svg");
     const outlinePath = outline?.querySelector("path")?.getAttribute("d") ?? "";
     expect(outlinePath).toMatch(/\bC\s/);
-    expect(outlinePath).toContain("0.30 0.5");
-    expect(outlinePath).toContain("0.70 0.5");
+    expect(outlinePath).toContain("0.38 0.5");
+    expect(outlinePath).toContain("0.62 0.5");
     for (const href of athleteIaHrefs("en")) {
       expect(rail.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }

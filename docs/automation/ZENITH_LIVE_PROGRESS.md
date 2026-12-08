@@ -4,6 +4,33 @@ Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production rem
 
 Canonical handoff scorecard: [`docs/automation/ZENITH_HANDOFF.md`](./ZENITH_HANDOFF.md).
 
+## Pass from HEAD `527e2374` (worker hang fix + waist/identity)
+
+| Check | Result |
+|---|---|
+| Worker hang root | Playwright `hasWorkerErrors` after `worker-2 … force-killed` (default 5m `PWTEST_CHILD_PROCESS_TIMEOUT`) with **0 failed tests** |
+| Fix | `serviceWorkers: "block"`; dual-tab `safeCloseContext` + try/finally; timeout bound 60s; webServer `pnpm --filter @fitconnect/web dev` (avoid root turbo early exit) |
+| Medium e2e | **24 passed · 0 failed · 3 skipped · EXIT=0** (1.9m) — `qa/evidence/e2e-worker-hang-medium2.log` |
+| Ref 1 | Identity voltline polish — still **partial** (not done) — `rail-ref1-identity-polish-1440x900.png` |
+| Ref 2 | Deeper waist `0.38`/`0.62` + float — CSS-clip limit remains — `rail-ref2-waist-deeper-1440x900.png` |
+| Ref 3 | Unchanged — true liquid **missing** |
+| Ref 4/5 | Hierarchy + 14-module density held — `dashboard-ref4-hangfix-*`, `modules-ref5-hangfix-*` |
+| Unit | shell elite **13/13 PASS** |
+| Full e2e this turn | Not re-run (prior 204/0/12 exit 1); medium EXIT=0 validates hang fix |
+| Android / Wear / iOS runtime | **NOT_RUNTIME_VERIFIED** |
+
+### Honest five-reference scorecard
+
+| Ref | Status |
+|---|---|
+| 1 AI SideBar | **partial** (nearer done) — not done |
+| 2 Curved waist | **partial** (nearer done) — CSS-clip limit |
+| 3 Blur vs liquid | **partial** — liquid **missing** |
+| 4 Dashboard density | **partial** (nearer done) |
+| 5 Modules catalog | **partial** (nearer done) |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `c9ef8149` (full e2e + refs 1/2/4/5 polish)
 
 | Check | Result |

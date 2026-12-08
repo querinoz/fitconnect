@@ -17,9 +17,12 @@ import { AuthenticatedNavGroups } from "./authenticated-nav-groups";
  * Object-bounding-box silhouette. Wider at the caps, pinched at mid-height.
  * Shared by the clip-path plate and the SVG rim so the waist is one curve.
  */
-/** Stronger mid-waist pinch toward Curved Sidebar V2 (objectBoundingBox). */
+/**
+ * Stronger mid-waist pinch toward Curved Sidebar V2 (objectBoundingBox).
+ * Still a CSS clip-path + SVG rim — not 3D liquid glass / mesh refraction.
+ */
 const RAIL_WAIST_PATH =
-  "M 0.06 0.008 C 0.24 0 0.76 0 0.94 0.008 C 0.986 0.016 0.997 0.05 0.997 0.11 C 1 0.28 0.80 0.39 0.70 0.5 C 0.80 0.61 1 0.72 0.997 0.89 C 0.997 0.95 0.986 0.984 0.94 0.992 C 0.76 1 0.24 1 0.06 0.992 C 0.014 0.984 0.003 0.95 0.003 0.89 C 0 0.72 0.20 0.61 0.30 0.5 C 0.20 0.39 0 0.28 0.003 0.11 C 0.003 0.05 0.014 0.016 0.06 0.008 Z";
+  "M 0.05 0.006 C 0.22 0 0.78 0 0.95 0.006 C 0.99 0.014 0.998 0.045 0.998 0.10 C 1 0.26 0.74 0.38 0.62 0.5 C 0.74 0.62 1 0.74 0.998 0.90 C 0.998 0.955 0.99 0.986 0.95 0.994 C 0.78 1 0.22 1 0.05 0.994 C 0.01 0.986 0.002 0.955 0.002 0.90 C 0 0.74 0.26 0.62 0.38 0.5 C 0.26 0.38 0 0.26 0.002 0.10 C 0.002 0.045 0.01 0.014 0.05 0.006 Z";
 
 function splitRailGroups(groups: MenuGroup[]) {
   const system = groups.find((g) => g.id === "account");
@@ -74,7 +77,7 @@ export function AuthenticatedSideRail({
       data-testid="athlete-side-rail"
       data-glass="1"
       data-collapsed={sidebarCollapsed ? "true" : "false"}
-      className="eos-side-rail eos-side-rail--curved relative hidden overflow-visible lg:sticky lg:top-0 lg:z-20 lg:my-4 lg:ml-5 lg:mr-2 lg:flex lg:h-[calc(100dvh-2rem)] lg:flex-col"
+      className="eos-side-rail eos-side-rail--curved relative hidden overflow-visible lg:sticky lg:top-0 lg:z-20 lg:my-4 lg:ml-7 lg:mr-3 lg:flex lg:h-[calc(100dvh-2rem)] lg:flex-col"
     >
       <svg className="pointer-events-none absolute h-px w-px" aria-hidden="true" focusable="false">
         <defs>
@@ -112,15 +115,15 @@ export function AuthenticatedSideRail({
           <Link
             href={roleHome}
             aria-label="FitConnect home"
-            title={sidebarCollapsed ? displayName : undefined}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-black/30 text-xs font-bold text-eos-voltline"
+            title={displayName}
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-eos-voltline/40 bg-eos-voltline/10 text-xs font-bold text-eos-voltline shadow-[inset_0_0_0_1px_rgba(200,255,0,0.12)]"
           >
             {initials}
           </Link>
           {!sidebarCollapsed ? (
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">{displayName}</p>
-              <p className="truncate text-[10px] uppercase tracking-[0.14em] text-white/45">
+              <p className="truncate text-sm font-semibold tracking-tight text-white">{displayName}</p>
+              <p className="truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-eos-voltline/70">
                 {role === "admin" ? "Admin" : role === "coach" ? "Coach OS" : "Athlete OS"}
               </p>
             </div>

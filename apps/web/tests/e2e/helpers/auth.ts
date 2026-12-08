@@ -115,9 +115,32 @@ async function softRecoverDemoPage(page: Page) {
   await page.waitForLoadState("networkidle").catch(() => undefined);
 }
 
+/**
+ * Close an extra browser context without leaving pages/WebGL/WS that hang worker teardown.
+ * Prefer this over bare `context.close()` in dual-tab / long-lived specs.
+ */
+export async function safeCloseContext(context: import("@playwright/test").BrowserContext) {
+  for (const page of context.pages()) {
+    try {
+      if (!page.isClosed()) {
+        await page.goto("about:blank", { waitUntil: "domcontentloaded", timeout: 5_000 }).catch(() => undefined);
+        await page.close({ runBeforeUnload: false }).catch(() => undefined);
+      }
+    } catch {
+      /* already closing */
+    }
+  }
+  await Promise.race([
+    context.close().catch(() => undefined),
+    new Promise<void>((resolve) => setTimeout(resolve, 8_000))
+  ]);
+}
+
 /** Same browser context (shared BroadcastChannel) with isolated per-tab demo auth. */
 export async function openDemoAthleteAndCoach(browser: Browser) {
-  const context = await browser.newContext();
+  const context = await browser.newContext({
+    serviceWorkers: "block"
+  });
   const athlete = await context.newPage();
   const coach = await context.newPage();
 
