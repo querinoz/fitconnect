@@ -88,7 +88,7 @@ export function AscendExperience() {
   const streak = payload?.progression?.streakDays ?? 0;
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6" data-testid="ascend-experience">
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10" data-testid="ascend-experience" data-zenith-screen="achievements">
       <header className="space-y-2">
         <p className="eos-label-caps text-eos-voltline">ASCEND</p>
         <h1 className="eos-headline text-4xl italic">Progress you actually earned.</h1>
@@ -97,7 +97,8 @@ export function AscendExperience() {
         </p>
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-2" data-testid="ascend-telemetry-strip">
+      <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
+      <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7" data-testid="ascend-telemetry-strip">
         <TelemetryCard datum={readiness} href="/settings/wearables" data-testid="ascend-readiness" />
         <TelemetryCard
           datum={{
@@ -115,6 +116,7 @@ export function AscendExperience() {
         />
       </div>
 
+      <div className="lg:col-span-5">
       <BentoCard label="PROGRESSION" elevation="2">
         {status === "loading" ? (
           <p role="status" aria-live="polite">
@@ -143,7 +145,9 @@ export function AscendExperience() {
           </div>
         ) : null}
       </BentoCard>
+      </div>
 
+      <div className="lg:col-span-7">
       <BentoCard label="TRAIN ON THIS DEVICE">
         {history.length === 0 ? (
           <p className="text-sm text-eos-on-surface-muted">
@@ -171,12 +175,14 @@ export function AscendExperience() {
           </ul>
         )}
       </BentoCard>
+      </div>
 
-      <div className="space-y-2">
+      <div className="space-y-2 lg:col-span-5">
         <p className="text-xs uppercase tracking-wider text-eos-on-surface-muted">
           Local missions — they write to Ascend when the API is available. Completing them does not invent recovery.
         </p>
         <DailyMissions />
+      </div>
       </div>
     </div>
   );

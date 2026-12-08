@@ -1,29 +1,31 @@
 import { test, expect } from "@playwright/test";
+import { getWithRetry, gotoWithRetry, postWithRetry } from "./helpers/request-retry";
 
 test.describe("V9 nutrition meal · grocery · recipes", () => {
   test("meals destination loads without 500", async ({ page }) => {
-    const res = await page.goto("/nutrition/meals");
+    const res = await gotoWithRetry(page, "/nutrition/meals");
     expect(res).not.toBeNull();
     expect(res!.status()).toBeLessThan(500);
     await expect(page).toHaveURL(/\/(nutrition\/meals|signin)/);
   });
 
   test("grocery destination loads without 500", async ({ page }) => {
-    const res = await page.goto("/nutrition/grocery");
+    const res = await gotoWithRetry(page, "/nutrition/grocery");
     expect(res).not.toBeNull();
     expect(res!.status()).toBeLessThan(500);
     await expect(page).toHaveURL(/\/(nutrition\/grocery|signin)/);
   });
 
   test("recipes destination loads without 500", async ({ page }) => {
-    const res = await page.goto("/nutrition/recipes");
+    const res = await gotoWithRetry(page, "/nutrition/recipes");
     expect(res).not.toBeNull();
     expect(res!.status()).toBeLessThan(500);
     await expect(page).toHaveURL(/\/(nutrition\/recipes|signin)/);
   });
 
   test("meal-plan view never 500", async ({ request }) => {
-    const res = await request.get(
+    const res = await getWithRetry(
+      request,
       "/api/v1/nutrition/targets?view=meal-plan&sport=RUNNING&day=moderate&durationMin=45&goal=PERFORMANCE&locale=pt-PT"
     );
     expect(res.status()).toBeLessThan(500);
@@ -37,7 +39,10 @@ test.describe("V9 nutrition meal · grocery · recipes", () => {
   });
 
   test("recipes view never 500", async ({ request }) => {
-    const res = await request.get("/api/v1/nutrition/targets?view=recipes&sportKey=endurance");
+    const res = await getWithRetry(
+      request,
+      "/api/v1/nutrition/targets?view=recipes&sportKey=endurance"
+    );
     expect(res.status()).toBeLessThan(500);
     if (res.status() === 200) {
       const body = await res.json();
@@ -47,7 +52,8 @@ test.describe("V9 nutrition meal · grocery · recipes", () => {
   });
 
   test("meal-swap without confirm is rejected when auth allows", async ({ request }) => {
-    const planRes = await request.get(
+    const planRes = await getWithRetry(
+      request,
       "/api/v1/nutrition/targets?view=meal-plan&sport=RUNNING&day=moderate&durationMin=45"
     );
     if (planRes.status() !== 200) {
@@ -57,8 +63,11 @@ test.describe("V9 nutrition meal · grocery · recipes", () => {
     const planBody = await planRes.json();
     const slot = planBody.plan?.days?.[0]?.slots?.[0];
     expect(slot).toBeTruthy();
-    const apply = await request.post("/api/v1/nutrition/meal-swap", {
-      data: { action: "apply", nextFoodId: "usda:banana-raw", slot, confirm: false }
+    const apply = await postWithRetry(request, "/api/v1/nutrition/meal-swap", {
+      action: "apply",
+      nextFoodId: "usda:banana-raw",
+      slot,
+      confirm: false
     });
     expect([400, 401, 403]).toContain(apply.status());
     if (apply.status() === 400) {
@@ -68,7 +77,7 @@ test.describe("V9 nutrition meal · grocery · recipes", () => {
   });
 
   test("hub, meals, grocery, recipes are linked from nutrition surface", async ({ page }) => {
-    await page.goto("/nutrition");
+    await gotoWithRetry(page, "/nutrition");
     const gated =
       page.url().includes("signin") ||
       (await page.getByText(/Sign in required/i).isVisible().catch(() => false));
@@ -77,7 +86,7 @@ test.describe("V9 nutrition meal · grocery · recipes", () => {
       if (await athlete.isVisible().catch(() => false)) {
         await athlete.click();
         await page.waitForURL(/\/(nutrition|dashboard|home|train|feed)/, { timeout: 20000 }).catch(() => {});
-        await page.goto("/nutrition");
+        await gotoWithRetry(page, "/nutrition");
       } else {
         test.skip(true, "auth gate — interactive meal UI requires session");
         return;

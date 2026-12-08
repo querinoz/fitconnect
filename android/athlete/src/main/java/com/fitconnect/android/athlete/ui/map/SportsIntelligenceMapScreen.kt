@@ -335,7 +335,12 @@ fun SportsIntelligenceMapScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = ZenithSpec.Gutter - 6.dp, vertical = 6.dp).zenithGlass(shape = RoundedCornerShape(18.dp)).padding(horizontal = 12.dp).testTag("map_radius"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Raio " + radiusKm.toInt() + " km", style = ZenithType.Meta.copy(fontSize = 13.sp, fontWeight = FontWeight.Medium), color = ZenithOnSurface, modifier = Modifier.width(78.dp))
+                Text(
+                    stringResource(R.string.athlete_map_radius_km, radiusKm.toInt()),
+                    style = ZenithType.Meta.copy(fontSize = 13.sp, fontWeight = FontWeight.Medium),
+                    color = ZenithOnSurface,
+                    modifier = Modifier.width(78.dp),
+                )
                 androidx.compose.material3.Slider(
                     value = radiusKm,
                     onValueChange = { radiusKm = it.coerceIn(1f, 50f) },

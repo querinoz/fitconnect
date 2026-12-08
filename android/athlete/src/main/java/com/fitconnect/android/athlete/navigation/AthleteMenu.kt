@@ -66,6 +66,7 @@ object AthleteMenu {
         "inbox" to "No Android inbox yet.",
         "profile-coach" to "The Coach upsell lives in Profile on Android.",
         "privacy" to "Privacy controls live in Settings on Android.",
+        "zenith-os" to "The licensable showcase is a web surface. Android uses the same tokens without a separate page.",
     )
 
     /** Android menu ids the web menu does not have yet. Each needs a reason. */

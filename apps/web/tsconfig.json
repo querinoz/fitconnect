@@ -23,6 +23,7 @@
       "@fitconnect/maps": ["../../packages/maps/src/index.ts"],
       "@fitconnect/ai": ["../../packages/ai/src/index.ts"],
       "@fitconnect/utils": ["../../packages/utils/src/index.ts"],
+      "@fitconnect/zenith-os": ["../../packages/zenith-os/src/index.ts"],
       "@fitconnect/api-client": ["../../packages/api-client/src/index.ts"],
       "@fitconnect/api-client/*": ["../../packages/api-client/src/*"],
       "@fitconnect/config/tokens": ["../../packages/config/src/tokens.ts"]

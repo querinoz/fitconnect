@@ -2,7 +2,9 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { athleteIaHrefs } from "@/lib/shell/authenticated-ia";
+import { LanguageProvider } from "@/lib/i18n-provider";
 import { usePersonaStore } from "@/lib/persona/store";
+import { useShellStore } from "@/lib/shell/shell-store";
 import { AuthenticatedSideRail } from "./authenticated-side-rail";
 import { MobileMaisSheet } from "./mobile-mais-sheet";
 
@@ -27,28 +29,50 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/dashboard"
 }));
 
-vi.mock("@/components/brand/brand-lockup", () => ({
-  BrandLockup: ({ href }: { href?: string }) => <a href={href}>FitConnect</a>
+vi.mock("@/lib/auth-store", () => ({
+  useAuthStore: (sel: (s: { user: { name: string; role: string } | null }) => unknown) =>
+    sel({ user: { name: "Inês M.", role: "athlete" } })
 }));
 
-vi.mock("@/components/brand/brand-logo", () => ({
-  BrandLogo: () => <span data-testid="brand-logo">Logo</span>
-}));
+function wrap(ui: React.ReactNode) {
+  return render(<LanguageProvider initialLang="en">{ui}</LanguageProvider>);
+}
 
 describe("authenticated athlete navigation", () => {
   beforeEach(() => {
     usePersonaStore.setState({ isOpen: false });
+    useShellStore.setState({ sidebarCollapsed: false, commandPaletteOpen: false });
   });
 
   it("renders the proposed sidebar links without adding a dock tab", () => {
-    render(<AuthenticatedSideRail role="athlete" roleHome="/feed" />);
+    wrap(<AuthenticatedSideRail role="athlete" roleHome="/feed" />);
     const rail = screen.getByTestId("athlete-side-rail");
     expect(rail.className).toContain("lg:flex");
     expect(rail.className).toContain("hidden");
-    for (const href of athleteIaHrefs("pt")) {
+    expect(rail).toHaveAttribute("data-glass", "1");
+    expect(rail.className).toContain("eos-side-rail--curved");
+    expect(rail.className).not.toContain("rounded-");
+    const plate = rail.querySelector("[data-testid=athlete-side-rail-silhouette]");
+    expect(plate).not.toBeNull();
+    expect(plate?.getAttribute("style") ?? "").toMatch(/clip-path\s*:/i);
+    const outline = rail.querySelector("[data-testid=athlete-side-rail-outline]");
+    expect(outline?.tagName.toLowerCase()).toBe("svg");
+    const outlinePath = outline?.querySelector("path")?.getAttribute("d") ?? "";
+    expect(outlinePath).toMatch(/\bC\s/);
+    expect(outlinePath).toContain("0.38 0.5");
+    expect(outlinePath).toContain("0.62 0.5");
+    for (const href of athleteIaHrefs("en")) {
       expect(rail.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }
     expect(rail.querySelector('[data-testid="athlete-ia-persona"]')).not.toBeNull();
+    expect(screen.getByTestId("athlete-side-rail-identity")).toBeInTheDocument();
+    expect(screen.getByTestId("athlete-side-rail-command")).toBeInTheDocument();
+    expect(screen.getByTestId("athlete-side-rail-account")).toBeInTheDocument();
+    expect(screen.getByTestId("athlete-side-rail-collapse")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Overview" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "System" })).toBeInTheDocument();
+    expect(rail.querySelector('a[href="/zenith-os"]')).not.toBeNull();
+    expect(rail.querySelector('a[href="/zenith-os"]')).toHaveTextContent(/Modules/i);
     expect(screen.queryByTestId("zenith-train-fab")).not.toBeInTheDocument();
   });
 
@@ -67,18 +91,18 @@ describe("authenticated athlete navigation", () => {
       "/admin/analytics"
     ];
 
-    const { unmount } = render(<AuthenticatedSideRail role="athlete" roleHome="/feed" />);
+    const { unmount } = wrap(<AuthenticatedSideRail role="athlete" roleHome="/feed" />);
     const athleteRail = screen.getByTestId("athlete-side-rail");
-    expect(athleteRail.querySelector('section[aria-label="Coach"]')).toBeNull();
+    expect(athleteRail.querySelector('section[aria-label="Workspace"]')).toBeNull();
     expect(athleteRail.querySelector('section[aria-label="Admin"]')).toBeNull();
     for (const href of privileged) {
       expect(athleteRail.querySelector(`a[href="${href}"]`)).toBeNull();
     }
     unmount();
 
-    render(<AuthenticatedSideRail role="coach" roleHome="/coach/dashboard" />);
+    wrap(<AuthenticatedSideRail role="coach" roleHome="/coach/dashboard" />);
     const coachRail = screen.getByTestId("athlete-side-rail");
-    expect(coachRail.querySelector('section[aria-label="Coach"]')).not.toBeNull();
+    expect(coachRail.querySelector('section[aria-label="Workspace"]')).not.toBeNull();
     expect(coachRail.querySelector('section[aria-label="Admin"]')).toBeNull();
     expect(coachRail.querySelector('a[href="/coach/dashboard"]')).not.toBeNull();
     for (const href of privileged.filter((item) => item === "/admin" || item.startsWith("/admin/"))) {
@@ -86,15 +110,24 @@ describe("authenticated athlete navigation", () => {
     }
   });
 
+  it("opens Persona and command palette from the rail AI strip", async () => {
+    const user = userEvent.setup();
+    wrap(<AuthenticatedSideRail role="athlete" roleHome="/feed" />);
+    await user.click(screen.getByTestId("athlete-ia-persona"));
+    expect(usePersonaStore.getState().isOpen).toBe(true);
+    await user.click(screen.getByTestId("athlete-side-rail-command"));
+    expect(useShellStore.getState().commandPaletteOpen).toBe(true);
+  });
+
   it("opens the Mais sheet onto the same destinations and Persona", async () => {
     const user = userEvent.setup();
-    render(<MobileMaisSheet role="athlete" />);
+    wrap(<MobileMaisSheet role="athlete" />);
     expect(screen.queryByTestId("athlete-mais-sheet")).not.toBeInTheDocument();
 
     await user.click(screen.getByTestId("athlete-mais-trigger"));
     const sheet = screen.getByTestId("athlete-mais-sheet");
     expect(sheet).toBeInTheDocument();
-    for (const href of athleteIaHrefs("pt")) {
+    for (const href of athleteIaHrefs("en")) {
       expect(sheet.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }
 
@@ -104,7 +137,7 @@ describe("authenticated athlete navigation", () => {
 
   it("coach full menu keeps Persona reachable (decision 30 removed the floating button)", async () => {
     const user = userEvent.setup();
-    render(<MobileMaisSheet role="coach" />);
+    wrap(<MobileMaisSheet role="coach" />);
     await user.click(screen.getByTestId("athlete-mais-trigger"));
     const sheet = screen.getByTestId("athlete-mais-sheet");
     await user.click(sheet.querySelector('[data-testid="athlete-ia-persona"]')!);

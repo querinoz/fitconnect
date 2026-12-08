@@ -59,6 +59,9 @@ export default defineConfig({
     }
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, ".") },
+    alias: {
+      "@": path.resolve(__dirname, "."),
+      "@fitconnect/zenith-os": path.resolve(__dirname, "../../packages/zenith-os/src/index.ts")
+    },
   },
 });

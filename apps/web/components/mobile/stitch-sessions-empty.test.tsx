@@ -47,5 +47,19 @@ describe("StitchSessionsScreen", () => {
       "href",
       "/settings/wearables"
     );
+    expect(screen.getByTestId("sessions-desktop")).toHaveAttribute("data-layout", "stack");
+  });
+
+  it("uses the wide shell only when the desktop layout is requested", () => {
+    render(
+      <StitchSessionsScreen
+        sessionLive={false}
+        empty
+        layout="desktop"
+        onStart={() => undefined}
+        onEnd={() => undefined}
+      />
+    );
+    expect(screen.getByTestId("sessions-desktop")).toHaveClass("lg:max-w-6xl");
   });
 });

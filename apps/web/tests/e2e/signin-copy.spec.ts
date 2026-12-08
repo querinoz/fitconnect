@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
+import { getWithRetry } from "./helpers/request-retry";
 
 test("signin copy matches health demo posture", async ({ page, request }) => {
-  const health = await request.get("/api/health");
+  const health = await getWithRetry(request, "/api/health");
   expect(health.ok()).toBeTruthy();
   const json = (await health.json()) as {
     dependencies?: Array<{ name: string; detail?: string }>;
@@ -9,7 +10,7 @@ test("signin copy matches health demo posture", async ({ page, request }) => {
   const auth = json.dependencies?.find((d) => d.name === "auth");
   const demo = String(auth?.detail ?? "").includes("demo");
 
-  await page.goto("/signin");
+  await page.goto("/signin", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("textbox").first()).toBeVisible();
 
   if (demo) {

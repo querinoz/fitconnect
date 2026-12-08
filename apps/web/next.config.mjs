@@ -45,7 +45,8 @@ const nextConfig = {
     "@fitconnect/design-tokens",
     "@fitconnect/maps",
     "@fitconnect/ai",
-    "@fitconnect/zenith-core"
+    "@fitconnect/zenith-core",
+    "@fitconnect/zenith-os"
   ],
   allowedDevOrigins: ["*.trycloudflare.com"],
     async headers() {

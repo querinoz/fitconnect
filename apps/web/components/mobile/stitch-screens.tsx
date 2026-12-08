@@ -253,6 +253,8 @@ export type StitchSessionsScreenProps = {
   joinHref?: string;
   onStart: () => void;
   onEnd: () => void;
+  /** Authenticated desktop shell. The phone preview stays a single column. */
+  layout?: "stack" | "desktop";
 };
 
 export function StitchSessionsScreen({
@@ -268,25 +270,34 @@ export function StitchSessionsScreen({
   preview = false,
   joinHref,
   onStart,
-  onEnd
+  onEnd,
+  layout = "stack"
 }: StitchSessionsScreenProps) {
   const s = useLocale().mobileApp.sessions;
   const workoutTitle = title ?? (preview ? s.workoutTitle : undefined);
   const workoutMeta = meta ?? (preview ? s.workoutMeta : undefined);
   const showEmpty = !preview && (empty || (!loading && !workoutTitle && !sessionLive));
 
+  const wide = layout === "desktop";
   return (
     <StitchScreenMotion>
-      <div className="space-y-3">
+      <div
+        className={wide ? "mx-auto w-full max-w-2xl space-y-3 px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10" : "space-y-3"}
+        data-testid="sessions-desktop"
+        data-layout={layout}
+        data-zenith-screen={wide ? "sessions" : undefined}
+      >
         <StitchSectionHeader title={s.title} kicker={sessionLive ? s.liveNow : s.nextUp} />
         <PremiumCard tone={sessionLive ? "brand" : "neutral"} className="p-4">
           {loading ? (
             <p className="text-sm text-ink-400">Loading sessions…</p>
           ) : showEmpty ? (
-            <div className="space-y-3">
-              <p className="font-display text-lg font-bold">{s.emptyTitle}</p>
-              <p className="text-sm text-ink-400">{s.emptyBody}</p>
-              <div className="flex flex-col gap-2">
+            <div className={wide ? "grid gap-4 lg:grid-cols-12 lg:items-center" : "space-y-3"}>
+              <div className={wide ? "space-y-2 lg:col-span-7" : "space-y-2"}>
+                <p className="font-display text-lg font-bold">{s.emptyTitle}</p>
+                <p className="text-sm text-ink-400">{s.emptyBody}</p>
+              </div>
+              <div className={wide ? "flex flex-col gap-2 lg:col-span-5" : "flex flex-col gap-2"}>
                 <Link
                   href="/train"
                   className="flex h-11 w-full items-center justify-center rounded-2xl bg-grad-pulse text-sm font-semibold text-ink-950"
@@ -308,8 +319,8 @@ export function StitchSessionsScreen({
               </div>
             </div>
           ) : (
-            <>
-              <div className="flex items-start justify-between gap-3">
+            <div className={wide ? "grid gap-4 lg:grid-cols-12 lg:items-start" : undefined}>
+              <div className={cn("flex items-start justify-between gap-3", wide && "lg:col-span-7")}>
                 <div>
                   <p className="font-display text-lg font-bold">{workoutTitle ?? s.waitingTelemetry}</p>
                   {workoutMeta ? <p className="mt-1 text-xs text-ink-400">{workoutMeta}</p> : null}
@@ -326,7 +337,8 @@ export function StitchSessionsScreen({
                 </span>
               </div>
 
-              <div className="mt-5 grid grid-cols-3 gap-2">
+              <div className={wide ? "lg:col-span-5" : undefined}>
+              <div className={cn("grid grid-cols-3 gap-2", wide ? "" : "mt-5")}>
                 <StitchMetric
                   label={s.hr}
                   value={sessionLive ? (hr ?? "—") : " -- "}
@@ -374,7 +386,8 @@ export function StitchSessionsScreen({
               >
                 {sessionLive ? s.endSession : s.startLive}
               </button>
-            </>
+              </div>
+            </div>
           )}
         </PremiumCard>
       </div>

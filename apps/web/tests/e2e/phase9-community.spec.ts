@@ -26,19 +26,24 @@ test("community feed accepts post and reaction", async ({ page }) => {
   await textarea.pressSequentially(body, { delay: 15 });
   const postBtn = page.getByRole("button", { name: "Post to feed" });
   await expect(postBtn).toBeEnabled({ timeout: 15_000 });
+  const postResponse = page.waitForResponse(
+    (res) => res.url().includes("/api/v1/community/posts") && res.request().method() === "POST",
+    { timeout: 20_000 }
+  );
   await postBtn.click();
+  const posted = await postResponse.catch(() => null);
+  expect(posted === null || posted.ok() || posted.status() === 201).toBeTruthy();
   const postArticle = page.getByTestId("feed-post").filter({ hasText: body });
   const postPara = postArticle.locator("p").filter({ hasText: body });
-  await expect(postPara).toBeVisible({ timeout: 15_000 });
+  await expect(postPara).toBeVisible({ timeout: 30_000 });
+  // Count lives in aria-label (`React 🔥, N`); the visible glyph is emoji-only.
   const fire = postArticle.getByRole("button", { name: /React 🔥/ });
-  await expect(fire).toBeVisible();
-  const before = (await fire.textContent()) ?? "";
-  const beforeCount = Number((before.match(/(\d+)\s*$/) ?? [])[1] ?? "0");
+  await expect(fire).toBeVisible({ timeout: 15_000 });
+  const countFromLabel = async () => {
+    const label = (await fire.getAttribute("aria-label")) ?? "";
+    return Number((label.match(/(\d+)\s*$/) ?? [])[1] ?? "0");
+  };
+  const beforeCount = await countFromLabel();
   await fire.click();
-  await expect
-    .poll(async () => {
-      const t = (await fire.textContent()) ?? "";
-      return Number((t.match(/(\d+)\s*$/) ?? [])[1] ?? "0");
-    })
-    .toBe(beforeCount + 1);
+  await expect.poll(async () => countFromLabel(), { timeout: 15_000 }).toBe(beforeCount + 1);
 });

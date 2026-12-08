@@ -23,6 +23,7 @@ export default function AthleteSessionsPage() {
         sessions={sessions}
         loading={loading}
         coachName={coach?.name?.split(" ")[0] ?? "Coach"}
+        layout="desktop"
       />
     </AuthGate>
   );

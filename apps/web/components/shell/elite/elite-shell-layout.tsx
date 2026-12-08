@@ -9,6 +9,7 @@ export function ShellMain({
 }: HTMLAttributes<HTMLElement>) {
   return (
     <main
+      id="main"
       className={cn(
         "eos-shell-main relative min-w-0 flex-1 px-4 sm:px-5 lg:px-eos-gutter",
         className

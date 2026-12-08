@@ -32,13 +32,15 @@ import {
   EliteBentoMotion,
   EliteBentoMotionItem
 } from "@/components/dashboard/elite";
-import { formatMsg, useLocale } from "@/lib/i18n-provider";
+import { formatMsg, useLocale, useT } from "@/lib/i18n-provider";
 import { useInEliteShell } from "@/lib/hooks/use-in-elite-shell";
+import { useShellStore } from "@/lib/shell/shell-store";
 import type { SessionSummary } from "@fitconnect/types";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { NivisPanel } from "@/components/ui-glass/nivis-panel";
 import { isLocalDemo } from "@/lib/dashboard/resolve-scope";
+import { cn } from "@/lib/utils";
 import type { InsightTelemetry } from "./ai-insights-panel";
 
 type TodayPlanBlock = {
@@ -99,9 +101,10 @@ export function AthleteOsDashboard({
   onAcceptInsight
 }: AthleteOsDashboardProps) {
   const { dashboard, hub, insights } = useLocale();
+  const t = useT();
+  const setNotificationsOpen = useShellStore((s) => s.setNotificationsOpen);
   const os = dashboard.os;
   const inAppShell = useInEliteShell();
-  const compactCockpit = inAppShell;
   const [collapsed, setCollapsed] = useState(false);
   const initials = name
     .split(" ")
@@ -163,16 +166,31 @@ export function AthleteOsDashboard({
 
       <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="fc-dashboard-inner mx-auto max-w-[88rem] p-4 sm:p-5 md:p-8">
-          <EliteBentoMotion className="grid grid-cols-1 gap-eos-bento md:grid-cols-12" data-zenith-screen="ascend">
-            <EliteBentoMotionItem className="md:col-span-12">
-              <header className="mb-2 space-y-1">
+          <EliteBentoMotion
+            className={
+              inAppShell
+                ? "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-10"
+                : "grid grid-cols-1 gap-eos-bento md:grid-cols-12"
+            }
+            data-zenith-screen="ascend"
+          >
+            <EliteBentoMotionItem className={inAppShell ? "lg:col-span-12" : "md:col-span-12"}>
+              <header className="mb-1 space-y-1">
                 <h1 className="zenith-screen-title">Ascend</h1>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
                   Intelligence
                 </p>
               </header>
             </EliteBentoMotionItem>
-            <EliteBentoMotionItem className="md:col-span-12 xl:col-span-8">
+            <EliteBentoMotionItem
+              id="dashboard-primary-panel"
+              className={
+                inAppShell
+                  ? "eos-surface-plate min-w-0 p-5 lg:col-span-7 xl:col-span-8 xl:p-6"
+                  : "md:col-span-12 xl:col-span-8"
+              }
+              data-testid="dashboard-primary-telemetry"
+            >
               <ReadinessHeroSection
                 name={name}
                 greeting={greeting}
@@ -201,7 +219,10 @@ export function AthleteOsDashboard({
                       variant="outline"
                       size="sm"
                       type="button"
+                      aria-label={t("zenith", "notifications")}
+                      data-testid="dashboard-open-notifications"
                       className="border-eos-outline text-xs text-eos-on-surface-muted hover:text-eos-on-surface"
+                      onClick={() => setNotificationsOpen(true)}
                     >
                       <Bell className="h-3.5 w-3.5" />
                     </Button>
@@ -214,10 +235,31 @@ export function AthleteOsDashboard({
                   </>
                 }
               />
+              {inAppShell ? (
+                <div className="mt-8 space-y-6">
+                  {metricsReady && readiness != null && hrv != null && baselineHrv != null && sleepHours ? (
+                    <ReadinessCardWithExplain
+                      readiness={readiness}
+                      hrv={hrv}
+                      baselineHrv={baselineHrv}
+                      sleepHours={sleepHours}
+                    />
+                  ) : (
+                    <p
+                      data-testid="dashboard-primary-empty-trend"
+                      className="text-sm text-white/55"
+                    >
+                      Trend panel stays empty until a real wearable source connects — no invented HRV or readiness.
+                    </p>
+                  )}
+                  <AiInsightsPanel telemetry={telemetry} onAccept={onAcceptInsight} />
+                </div>
+              ) : null}
             </EliteBentoMotionItem>
 
+            {!inAppShell ? (
             <EliteBentoMotionItem className="flex flex-col gap-eos-bento md:col-span-12 xl:col-span-4">
-              {!compactCockpit && isLocalDemo() ? (
+              {isLocalDemo() ? (
                 <>
                   <BentoCard padding="md" label={dashboard.strava_sync.title}>
                     <p className="text-sm font-medium text-eos-on-surface">
@@ -233,13 +275,87 @@ export function AthleteOsDashboard({
               ) : null}
               <AiInsightsPanel telemetry={telemetry} onAccept={onAcceptInsight} />
             </EliteBentoMotionItem>
+            ) : (
+            <EliteBentoMotionItem
+              id="dashboard-desktop-tools"
+              className="flex min-w-0 flex-col gap-6 lg:col-span-5 xl:col-span-4"
+              data-testid="dashboard-secondary-column"
+            >
+              <div
+                className="eos-surface-plate space-y-3 p-5"
+                data-testid="dashboard-recovery-slot"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-eos-voltline">
+                      Secondary · Recovery
+                    </p>
+                    <h2 className="mt-1 text-lg font-semibold text-white">Recovery</h2>
+                  </div>
+                  <span
+                    data-testid="dashboard-recovery-status"
+                    className={cn(
+                      "rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider",
+                      metricsReady && sleepHours != null
+                        ? "bg-eos-voltline/15 text-eos-voltline"
+                        : "bg-white/10 text-white/55"
+                    )}
+                  >
+                    {metricsReady && sleepHours != null ? "Connected" : "NOT_CONNECTED"}
+                  </span>
+                </div>
+                {metricsReady && sleepHours != null ? (
+                  <p className="text-sm text-white/80">Sleep reported: {sleepHours}</p>
+                ) : (
+                  <p className="text-sm leading-relaxed text-white/55">
+                    Recovery stays blank until Health Connect (or another adapter) provides sleep — no invented
+                    scores.
+                  </p>
+                )}
+                <Link
+                  href="/recovery"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-eos-voltline hover:underline"
+                >
+                  Open Recovery
+                </Link>
+              </div>
+              <div className="space-y-2">
+                <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                  Secondary · Sessions
+                </p>
+                <SessionsPanel
+                  sessions={sessions}
+                  loading={sessionsLoading}
+                  coachName={coachName}
+                  onBookSession={onBookSession}
+                />
+              </div>
+              {liveSection}
+              <div className="hidden space-y-4 lg:block">
+                <div className="eos-surface-plate space-y-2.5 p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                    Secondary · {os.quickActions}
+                  </p>
+                  <EliteButton asChild className="w-full" size="sm">
+                    <Link href="/discover">{os.findSpecialist}</Link>
+                  </EliteButton>
+                  <EliteButton asChild variant="secondary" className="w-full" size="sm">
+                    <Link href="/programs">{os.browsePrograms}</Link>
+                  </EliteButton>
+                  <EliteButton asChild variant="secondary" className="w-full" size="sm">
+                    <Link href="/martial-arts">Martial Arts OS</Link>
+                  </EliteButton>
+                </div>
+              </div>
+            </EliteBentoMotionItem>
+            )}
 
-            <EliteBentoMotionItem className="md:col-span-12">
+            <EliteBentoMotionItem className={inAppShell ? "lg:col-span-12" : "md:col-span-12"}>
               <TodaySportNutritionCard athleteId={athleteId} />
               <LiveAthleteContextCard />
             </EliteBentoMotionItem>
 
-            {!compactCockpit ? (
+            {!inAppShell ? (
               <>
             <EliteBentoMotionItem id="map-widget" className="md:col-span-12 lg:col-span-6">
               <MapWidget />
@@ -248,8 +364,13 @@ export function AthleteOsDashboard({
               <ActivityFeedLive />
             </EliteBentoMotionItem>
               </>
-            ) : null}
+            ) : (
+              <EliteBentoMotionItem id="map-widget" className="hidden lg:col-span-12 lg:block">
+                <MapWidget />
+              </EliteBentoMotionItem>
+            )}
 
+            {!inAppShell ? (
             <EliteBentoMotionItem className="space-y-eos-bento md:col-span-12 xl:col-span-8">
               {metricsReady && readiness != null && hrv != null && baselineHrv != null && sleepHours ? (
                 <ReadinessCardWithExplain
@@ -259,7 +380,7 @@ export function AthleteOsDashboard({
                   sleepHours={sleepHours}
                 />
               ) : null}
-              {!compactCockpit && isLocalDemo() ? (
+              {isLocalDemo() ? (
                 <HrvChartFull />
               ) : null}
               <SessionsPanel
@@ -270,10 +391,14 @@ export function AthleteOsDashboard({
               />
               {liveSection}
             </EliteBentoMotionItem>
+            ) : null}
 
-            <EliteBentoMotionItem className="space-y-eos-bento md:col-span-12 xl:col-span-4">
-              {!compactCockpit ? <GamificationPanel /> : null}
-              {!compactCockpit ? (
+            {!inAppShell ? (
+            <EliteBentoMotionItem
+              id="dashboard-desktop-tools"
+              className="space-y-eos-bento md:col-span-12 xl:col-span-4"
+            >
+              <GamificationPanel />
               <BentoCard padding="md" label={os.quickActions}>
                 <div className="space-y-2.5">
                   <EliteButton asChild className="w-full" size="sm">
@@ -287,8 +412,6 @@ export function AthleteOsDashboard({
                   </EliteButton>
                 </div>
               </BentoCard>
-              ) : null}
-              {!compactCockpit ? (
               <BentoCard
                 padding="md"
                 label={os.profile}
@@ -317,9 +440,9 @@ export function AthleteOsDashboard({
                   ))}
                 </div>
               </BentoCard>
-              ) : null}
-              {!compactCockpit ? <IntegrationsHub athleteId={athleteId} /> : null}
+              <IntegrationsHub athleteId={athleteId} />
             </EliteBentoMotionItem>
+            ) : null}
           </EliteBentoMotion>
         </div>
       </div>

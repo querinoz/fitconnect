@@ -15,7 +15,9 @@ export default function AthleteInboxPage() {
 
   return (
     <AuthGate roles={["athlete", "admin"]}>
-      <InboxTabPanel messages={messages} loading={loading} />
+      <div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-3 lg:max-w-3xl lg:pb-10" data-testid="athlete-inbox">
+        <InboxTabPanel messages={messages} loading={loading} />
+      </div>
     </AuthGate>
   );
 }

@@ -18,7 +18,8 @@ export function SessionsTabPanel({
   coachName = "Diego",
   sessionLive = false,
   onStartLive,
-  onEndLive
+  onEndLive,
+  layout = "stack"
 }: {
   sessions: SessionSummary[];
   loading?: boolean;
@@ -26,6 +27,7 @@ export function SessionsTabPanel({
   sessionLive?: boolean;
   onStartLive?: () => void;
   onEndLive?: () => void;
+  layout?: "stack" | "desktop";
 }) {
   const [localLive, setLocalLive] = useState(false);
   const live = sessionLive || localLive;
@@ -49,6 +51,7 @@ export function SessionsTabPanel({
         setLocalLive(false);
         onEndLive?.();
       }}
+      layout={layout}
     />
   );
 }

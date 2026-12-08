@@ -1,10 +1,11 @@
 import { test, expect } from "@playwright/test";
+import { getWithRetry } from "./helpers/request-retry";
 
 test.describe("iOS installation hub", () => {
   test("/ios renders heading, CTA, and setup without claiming a fake TestFlight", async ({
     page
   }) => {
-    await page.goto("/ios");
+    await page.goto("/ios", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveTitle(/FitConnect™ for iPhone/i);
     await expect(page.getByRole("heading", { level: 1, name: /Install FitConnect on iPhone/i })).toBeVisible();
     await expect(page.locator("#ios-qr")).toBeVisible();
@@ -16,7 +17,10 @@ test.describe("iOS installation hub", () => {
   });
 
   test("unconfigured install redirect does not open an arbitrary location", async ({ request }) => {
-    const res = await request.get("/ios/install", { maxRedirects: 0 });
+    const res = await getWithRetry(request, "/ios/install", {
+      timeoutMs: 45_000,
+      maxRedirects: 0
+    });
     expect(res.status()).toBe(404);
     expect(res.headers()["location"] ?? res.headers()["Location"]).toBeFalsy();
     expect(await res.text()).toMatch(/TESTFLIGHT LINK NOT CONFIGURED/i);

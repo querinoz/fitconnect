@@ -43,7 +43,7 @@ export function AthletesListPanel({ coachId }: { coachId: string }) {
       : "NOT_CONNECTED";
 
   return (
-    <div className="rounded-2xl border border-ink-800 bg-ink-900/40 p-5">
+    <div className="eos-surface-plate p-5" data-testid="coach-athletes-panel" data-glass="1">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="font-display text-sm font-bold text-ink-100">Active Athletes</h3>
         <Button asChild variant="ghost" size="sm" className="h-7 gap-1 text-xs text-ink-500 hover:text-ink-300">
@@ -98,13 +98,14 @@ export function AthletesListPanel({ coachId }: { coachId: string }) {
                   <span className={`text-xs font-bold ${rColor}`}>{a.readinessLabel}</span>
                 </div>
               </div>
-              <a
+              <Link
                 href={`/coach/athletes/${a.id}`}
                 role="button"
+                prefetch={false}
                 className="relative z-20 flex h-11 w-full items-center justify-center rounded-lg border border-ink-700 px-2 text-xs font-semibold text-ink-200 hover:border-ink-500"
               >
                 Open {a.name}
-              </a>
+              </Link>
             </div>
           );
         })}

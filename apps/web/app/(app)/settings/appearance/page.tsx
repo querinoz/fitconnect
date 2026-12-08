@@ -18,8 +18,11 @@ export default function AppearanceSettingsPage() {
         title="Aparência"
         subtitle="Tema, preferências de movimento e paleta do treinador."
       >
+        <div className="grid items-start gap-4 lg:grid-cols-12 lg:gap-6" data-testid="appearance-desktop">
+        <div className="eos-surface-plate p-1 lg:col-span-7" data-glass="1" data-testid="appearance-primary">
         <ProfileSettingsPanel />
-        <BentoCard elevation="1" className="flex items-center gap-3 flex-wrap">
+        </div>
+        <BentoCard elevation="1" className="eos-surface-plate flex flex-wrap items-center gap-3 lg:col-span-5 lg:sticky lg:top-4" data-testid="appearance-aside">
           <div className="flex-1 min-w-[12rem]">
             <p className="font-semibold text-ink-50">Match my coach</p>
             <p className="text-sm text-ink-300">
@@ -40,6 +43,7 @@ export default function AppearanceSettingsPage() {
             <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-ink-100 transition-transform peer-checked:translate-x-5" />
           </label>
         </BentoCard>
+        </div>
       </EliteAppPage>
     </AuthGate>
   );

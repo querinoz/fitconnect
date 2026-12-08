@@ -76,8 +76,11 @@ function NotificationsBody() {
   const unread = inbox.filter((m) => m.unread).length;
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-10 pt-3" data-testid="athlete_notifications">
-      <header className="zenith-card space-y-2 p-4">
+    <div
+      className="mx-auto grid w-full max-w-2xl gap-4 px-4 pb-28 pt-3 lg:max-w-6xl lg:grid-cols-12 lg:items-start lg:gap-6 lg:pb-10"
+      data-testid="athlete_notifications"
+    >
+      <header className="eos-surface-plate space-y-2 p-4 lg:col-span-12" data-glass="1" data-testid="notifications-header">
         <p className="zenith-section-label">{t("zenith", "activityCenter")}</p>
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -98,19 +101,19 @@ function NotificationsBody() {
         </p>
       </header>
 
-      <section className="space-y-2" data-testid="notification-alerts">
+      <section className="space-y-2 lg:col-span-7" data-testid="notification-alerts">
         <h2 className="zenith-section-label">{t("zenith", "alerts")}</h2>
-        {alerts.status === "loading" ? <p className="zenith-card p-4 text-sm text-white/55">A carregar notificações…</p> : null}
+        {alerts.status === "loading" ? <p className="eos-surface-plate p-4 text-sm text-white/55" data-glass="1">A carregar notificações…</p> : null}
         {alerts.status === "error" ? (
-          <p className="zenith-card p-4 text-sm text-white/70">As notificações não estão disponíveis agora.</p>
+          <p className="eos-surface-plate p-4 text-sm text-white/70" data-glass="1">As notificações não estão disponíveis agora.</p>
         ) : null}
         {alerts.status === "ready" && rows.length === 0 ? (
-          <p className="zenith-card p-4 text-sm text-white/70">Sem notificações por agora.</p>
+          <p className="eos-surface-plate p-4 text-sm text-white/70" data-glass="1">Sem notificações por agora.</p>
         ) : null}
         {alerts.status === "ready" && rows.length > 0 ? (
           <ul className="space-y-2">
             {rows.map((row) => (
-              <li key={row.id} className="zenith-card space-y-1 p-4">
+              <li key={row.id} className="eos-surface-plate space-y-1 p-4" data-glass="1">
                 <p className="text-sm font-semibold text-white">{row.title}</p>
                 <p className="text-sm text-white/75">{row.body}</p>
                 {row.deepLink ? <p className="text-[11px] text-white/40">{row.deepLink}</p> : null}
@@ -120,17 +123,17 @@ function NotificationsBody() {
         ) : null}
       </section>
 
-      <section className="space-y-2" data-testid="notification-messages">
+      <section className="space-y-2 lg:col-span-5 lg:sticky lg:top-4" data-testid="notification-messages">
         <h2 className="zenith-section-label">{t("zenith", "coachMessages")}</h2>
-        {messages.status === "loading" ? <p className="zenith-card p-4 text-sm text-white/55">…</p> : null}
-        {messages.status === "error" ? <p className="zenith-card p-4 text-sm text-white/70">Indisponível</p> : null}
+        {messages.status === "loading" ? <p className="eos-surface-plate p-4 text-sm text-white/55" data-glass="1">…</p> : null}
+        {messages.status === "error" ? <p className="eos-surface-plate p-4 text-sm text-white/70" data-glass="1">Indisponível</p> : null}
         {messages.status === "ready" && inbox.length === 0 ? (
-          <p className="zenith-card p-4 text-sm text-white/70">{t("zenith", "noCoachMessages")}</p>
+          <p className="eos-surface-plate p-4 text-sm text-white/70" data-glass="1">{t("zenith", "noCoachMessages")}</p>
         ) : null}
         {messages.status === "ready" && inbox.length > 0 ? (
           <ul className="space-y-2">
             {inbox.map((m) => (
-              <li key={m.id} className="zenith-card space-y-1 p-4">
+              <li key={m.id} className="eos-surface-plate space-y-1 p-4" data-glass="1">
                 <p className="text-sm text-white/85">{m.preview}</p>
                 <p className="text-[11px] text-white/40">{m.when}</p>
               </li>

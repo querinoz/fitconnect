@@ -12,14 +12,25 @@ import type { CommunityPost } from "@/lib/data";
 import { assertCommunityPostProviderAllowed } from "@/lib/community/community-social-policy";
 import { publicCommunityAuthorName, publicCommunityAvatar } from "@/lib/community/public-author";
 import { persistenceReady, isMemoryPersistence } from "@/lib/persistence/config";
+import { isDemoFlagOn } from "@/lib/env/demo-production-guard.mjs";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
+
+/**
+ * LOCAL_DEMO without a real access token cannot write Supabase RLS rows.
+ * Keep list + create on the in-process store so demo posts are visible (TD-06).
+ */
+function demoSocialMemory(auth?: { demo: boolean; accessToken: string | null }): boolean {
+  if (isMemoryPersistence()) return true;
+  if (auth) return auth.demo && !auth.accessToken;
+  return isDemoFlagOn();
+}
 
 export async function GET() {
   if (!persistenceReady()) {
     return NextResponse.json({ error: "persistence_not_configured" }, { status: 503 });
   }
 
-  if (isMemoryPersistence()) {
+  if (demoSocialMemory()) {
     const posts = listCommunityPosts();
     return NextResponse.json({ posts, source: "memory" });
   }
@@ -62,7 +73,7 @@ export async function POST(request: Request) {
   const authorAvatar = publicCommunityAvatar(body.author?.avatar);
   const sport = body.author?.sport ?? "Running";
 
-  if (isMemoryPersistence()) {
+  if (demoSocialMemory(auth)) {
     const post = createCommunityPost({
       id: `c-user-${Date.now()}`,
       author: {

@@ -1,13 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { signInDemo } from "./helpers/auth";
-
-async function scrollUntilSelector(page: import("@playwright/test").Page, selector: string) {
-  for (let i = 0; i < 24; i++) {
-    if (await page.locator(selector).isVisible().catch(() => false)) return;
-    await page.mouse.wheel(0, 900);
-    await page.waitForTimeout(150);
-  }
-}
+import { scrollUntilSelector } from "./helpers/scroll";
 
 test.describe("Landing motion @elite-os", () => {
   test("should_show_elite_os_hero_with_full_motion_preference", async ({ page }) => {
@@ -89,8 +82,10 @@ test.describe("Zenith landing chapters", () => {
     await page.goto("/");
     await scrollUntilSelector(page, "#devices");
     const selected = page.locator('#devices [role="tab"][aria-selected="true"]');
-    const before = (await selected.textContent()) ?? "";
+    await expect(selected).toBeVisible();
+    const before = ((await selected.textContent()) ?? "").trim();
     await selected.focus();
+    await expect(selected).toBeFocused();
     await page.keyboard.press("ArrowRight");
     await expect(page.locator('#devices [role="tab"][aria-selected="true"]')).not.toHaveText(before);
   });

@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Bell, Menu, PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
 import { BrandLockup } from "@/components/brand/brand-lockup";
 import { EliteChip } from "@/components/elite-os";
 import type { UserRole } from "@/lib/auth";
+import { useLocale, useT } from "@/lib/i18n-provider";
 import { useShellStore } from "@/lib/shell/shell-store";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +24,9 @@ export function EliteFloatingNav({
   roleLabel?: string;
   role: UserRole;
 }) {
-  const { sidebarCollapsed, toggleSidebar, mobileNavOpen, setMobileNavOpen } =
+  const t = useT();
+  const { commandPalette } = useLocale();
+  const { sidebarCollapsed, toggleSidebar, mobileNavOpen, setMobileNavOpen, setCommandPaletteOpen, setNotificationsOpen } =
     useShellStore();
 
   return (
@@ -91,6 +94,26 @@ export function EliteFloatingNav({
                   </p>
                 </>
               )}
+            </div>
+
+            <div className="hidden items-center gap-1 lg:flex">
+              <button
+                type="button"
+                className="grid size-11 place-items-center rounded-full text-eos-on-surface-muted hover:text-eos-on-surface"
+                aria-label={commandPalette.placeholder}
+                onClick={() => setCommandPaletteOpen(true)}
+              >
+                <Search className="h-[18px] w-[18px]" aria-hidden />
+              </button>
+              <button
+                type="button"
+                className="grid size-11 place-items-center rounded-full text-eos-on-surface-muted hover:text-eos-on-surface"
+                aria-label={t("zenith", "notifications")}
+                data-testid="open-notification-center"
+                onClick={() => setNotificationsOpen(true)}
+              >
+                <Bell className="h-[18px] w-[18px]" aria-hidden />
+              </button>
             </div>
 
             <Image

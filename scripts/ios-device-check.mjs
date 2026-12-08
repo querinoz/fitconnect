@@ -72,8 +72,14 @@ if (!gitignore.includes("AuthKey_*.p8")) errors.push(".gitignore must exclude Ap
 if (!gitignore.includes("Local.xcconfig")) warns.push(".gitignore should exclude iosApp/Config/Local.xcconfig");
 
 if (!exists("iosApp/GoogleService-Info.plist.example")) errors.push("missing Firebase plist example");
+const example = exists("iosApp/GoogleService-Info.plist.example") ? read("iosApp/GoogleService-Info.plist.example") : "";
+if (example && !example.includes("REPLACE_ME")) errors.push("GoogleService-Info.plist.example must stay a REPLACE_ME placeholder");
+const simScript = exists("scripts/ios-sim-test") ? read("scripts/ios-sim-test") : "";
+if (simScript && !simScript.includes("GoogleService-Info.plist.example")) {
+  errors.push("ios-sim-test must copy GoogleService-Info.plist.example when the live plist is absent");
+}
 if (exists("iosApp/GoogleService-Info.plist")) ok.push("GoogleService-Info.plist present locally (not printed)");
-else warns.push("GoogleService-Info.plist ABSENT locally — TestFlight CI injects IOS_GOOGLE_SERVICE_INFO_PLIST");
+else warns.push("GoogleService-Info.plist ABSENT locally — simulator uses .example placeholder; TestFlight injects IOS_GOOGLE_SERVICE_INFO_PLIST");
 
 if (exists("iosApp/Config/Local.xcconfig")) {
   ok.push("Local.xcconfig present (Team ID not printed)");

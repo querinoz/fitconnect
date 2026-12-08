@@ -18,6 +18,8 @@ import {
 import type { UserRole } from "@/lib/auth";
 import { useLocale } from "@/lib/i18n-provider";
 import { cn } from "@/lib/utils";
+import { useShellStore } from "@/lib/shell/shell-store";
+import { rankCommands } from "@fitconnect/zenith-os";
 
 type CommandItem = {
   id: string;
@@ -35,14 +37,6 @@ type CommandPaletteProps = {
   onOpenChange: (open: boolean) => void;
 };
 
-function fuzzyMatch(query: string, item: CommandItem): boolean {
-  if (!query.trim()) return true;
-  const hay = [item.label, ...(item.keywords ?? [])].join(" ").toLowerCase();
-  return query
-    .toLowerCase()
-    .split(/\s+/)
-    .every((term) => hay.includes(term));
-}
 
 export function CommandPalette({ role, open, onOpenChange }: CommandPaletteProps) {
   const router = useRouter();
@@ -112,6 +106,14 @@ export function CommandPalette({ role, open, onOpenChange }: CommandPaletteProps
         icon: Settings,
         href: "/settings/appearance",
         keywords: ["theme", "motion", "appearance"]
+      },
+      {
+        id: "zenith-os",
+        label: "Modules",
+        section: "navigation",
+        icon: LayoutDashboard,
+        href: "/zenith-os",
+        keywords: ["modules", "catalog", "zenith", "glass", "showcase", "overview"]
       }
     ];
 
@@ -141,10 +143,22 @@ export function CommandPalette({ role, open, onOpenChange }: CommandPaletteProps
     return [...nav, ...actions];
   }, [cp, dashboardHref, demoHref, role]);
 
-  const filtered = useMemo(
-    () => items.filter((item) => fuzzyMatch(query, item)),
-    [items, query]
-  );
+  const filtered = useMemo(() => {
+    const ranked = rankCommands(
+      query,
+      items.map((item) => ({
+        id: item.id,
+        label: item.label,
+        group: item.section,
+        keywords: item.keywords,
+        href: item.href
+      }))
+    );
+    const order = new Map(ranked.map((item, index) => [item.id, index]));
+    return items
+      .filter((item) => order.has(item.id))
+      .sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+  }, [items, query]);
 
   const runItem = useCallback(
     (item: CommandItem) => {
@@ -396,9 +410,10 @@ export function useCommandPaletteShortcut(
 }
 
 export function CommandPaletteHost({ role }: { role: UserRole }) {
-  const [open, setOpen] = useState(false);
+  const open = useShellStore((s) => s.commandPaletteOpen);
+  const setOpen = useShellStore((s) => s.setCommandPaletteOpen);
   const [helpOpen, setHelpOpen] = useState(false);
-  const openPalette = useCallback(() => setOpen(true), []);
+  const openPalette = useCallback(() => setOpen(true), [setOpen]);
   const openHelp = useCallback(() => setHelpOpen(true), []);
   useCommandPaletteShortcut(openPalette, openHelp);
 

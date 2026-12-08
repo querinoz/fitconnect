@@ -7,6 +7,7 @@ import { AuthGate } from "@/components/auth-gate";
 import { feedCopy } from "@/components/community/feed-copy";
 import { COMPOSE_EVENT, CommunityFeed } from "@/components/community/community-feed";
 import { FeedDiscoverySheet } from "@/components/community/feed-discovery-sheet";
+import { FeedEditorialColumn } from "@/components/community/feed-editorial-column";
 import { FeedNextAction } from "@/components/community/feed-next-action";
 import { FeedStoriesRow } from "@/components/community/feed-stories-row";
 import { useAuthStore } from "@/lib/auth-store";
@@ -37,7 +38,9 @@ function FeedScreen() {
   const openComposer = () => window.dispatchEvent(new Event(COMPOSE_EVENT));
 
   return (
-    <div className="relative mx-auto w-full max-w-2xl pb-6" data-zenith-screen="feed">
+    <div className="relative mx-auto w-full max-w-2xl pb-6 lg:max-w-6xl lg:px-2" data-zenith-screen="feed">
+      <div className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-6">
+      <div className="lg:col-span-7">
       {/* Canva 01 FEED header: avatar, FEED, discover, notifications. */}
       <header className="flex h-14 items-center gap-2.5 px-4" data-testid="feed_masthead">
         <Link
@@ -94,7 +97,11 @@ function FeedScreen() {
           <CommunityFeed
             filteredIds={null}
             sportFilter={tab === "forYou" && mySport ? mySport : "All"}
-            afterFirst={<FeedNextAction action={action} loading={today.status === "LOADING"} />}
+            afterFirst={
+              <div className="lg:hidden">
+                <FeedNextAction action={action} loading={today.status === "LOADING"} />
+              </div>
+            }
           />
         )}
       </div>
@@ -109,6 +116,9 @@ function FeedScreen() {
         onClick={() => setMenuOpen(true)}
       />
       <FeedDiscoverySheet open={menuOpen} onClose={() => setMenuOpen(false)} />
+      </div>
+      <FeedEditorialColumn action={action} loading={today.status === "LOADING"} />
+      </div>
     </div>
   );
 }

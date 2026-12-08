@@ -241,16 +241,17 @@ export function DeviceTabs({
   const select = useCallback(
     (id: LandingScreenId) => {
       if (id === active) return;
+      // Optimistic aria-selected: never wait on fragment fetch under multi-worker load.
       setLeaving(true);
+      setActive(id);
       window.clearTimeout(timer.current);
       const started = Date.now();
-      const swap = () => {
+      const settle = () => {
         timer.current = window.setTimeout(() => {
-          setActive(id);
           setLeaving(false);
         }, Math.max(0, 180 - (Date.now() - started)));
       };
-      fetchPanel(id).then(swap, swap);
+      fetchPanel(id).then(settle, settle);
     },
     [active, fetchPanel]
   );
