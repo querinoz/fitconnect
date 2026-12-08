@@ -2,6 +2,27 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Playwright E2E — executed, not a finished remodel
+
+Command from `D:\fitconnect` on Node v22.23.5 / pnpm 9.15.9, with `CI` unset: `pnpm test:e2e`. That is `pnpm --filter @fitconnect/web test:e2e`, which runs `playwright test`. `playwright.config.ts` already uses `baseURL` `http://localhost:3001` and `reuseExistingServer: !process.env.CI`, so the suite reused the dev server on port 3001. It did not start a second Next server and did not delete `apps/web/.next`. Port 3001 was not killed. `pnpm build` was not run.
+
+Exit code **1**. 216 tests in 23 files, 3 projects (mobile-chrome, mobile-safari, desktop-chrome). **159 passed, 21 failed, 36 skipped** (11.2m). Skipped is not PASS.
+
+The 36 skips are BLOCKED_ENV. Twelve tests skip on each project because `FC_E2E_EMAIL` / `FC_E2E_PASSWORD` (and the coach pair) are unset — `signInTestAccount`, `signInDemo`, and the map-spots guard — or because the nutrition link test hits the auth gate without a session (`v9-nutrition-meals-grocery.spec.ts`).
+
+First real failures. None were selectors that assumed the old rectangular rail, the glass lab, or a single dashboard column. No assertion was weakened. No test file was changed.
+
+1. `[mobile-chrome] live-session.spec.ts` — athlete `/dashboard` rendered the route error boundary ("This screen couldn't load"), so the link `Find a coach` was absent. A single replay after the suite loaded the same dashboard with `NOT_CONNECTED` and two `Find a coach` links, and no route error. During the suite the dev log showed Prisma/pg `ENOTFOUND` for tenant `postgres.beuiammeedpovdkmhluw`.
+2. `[mobile-chrome] morning-handshake.spec.ts` — 60s timeout; coach page closed while waiting for `/coach/athletes/a-ines` after "Open Inês".
+3. `phase9-booking.spec.ts` on mobile-chrome, mobile-safari, and desktop-chrome — dialog text "Session booked" was not found.
+4. `visual-regression.spec.ts` — missing win32 snapshots for the landing hero, devices section, and pricing page, plus pixel diffs on discover and pricing (height and content, not the rail or dashboard). Playwright wrote six missing actual PNGs into `visual-regression.spec.ts-snapshots/`. Those files were deleted and were not committed.
+5. `[mobile-safari] landing-motion.spec.ts` (four tests) and one devices visual test — `mouse.wheel` is not supported in mobile WebKit.
+6. `[mobile-safari] train-journey.spec.ts` — `page.goto("/coaches")` was interrupted by a navigation to `/achievements`.
+
+Android: `adb devices` printed only `List of devices attached`. Android runtime is NOT_RUNTIME_VERIFIED. Wear runtime is NOT_RUNTIME_VERIFIED. No system image was downloaded. iOS on this Windows host is NOT_RUNTIME_VERIFIED (no Xcode). No device screenshots were fabricated.
+
+Production stays NO-GO. The remodel is not complete.
+
 ## Desktop dashboard composition — not a finished remodel
 
 Inside the elite shell, `AthleteOsDashboard` uses a 12-column grid from `lg`. The readiness hero is the wide primary panel (`lg:col-span-7 xl:col-span-8`, `#dashboard-primary-panel`) and keeps the honest `NOT_CONNECTED`, missing HR, and missing sleep states. No scores were invented. The secondary column (`lg:col-span-5 xl:col-span-4`, `#dashboard-desktop-tools`) holds the existing sessions list plus quick actions and profile. That tools block stays `hidden` below `lg`. The map stays a full-width band. `ActivityFeedLive`, `IntegrationsHub`, and `GamificationPanel` are not mounted in the shell. There is no second sidebar. Below `lg` the page stays one column. The sessions header wraps so the narrower column does not clip its actions.
