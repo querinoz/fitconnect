@@ -200,6 +200,7 @@ export function AuthenticatedSideRail({
               type="button"
               data-testid="athlete-side-rail-collapse"
               aria-pressed={sidebarCollapsed}
+              aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
               title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
               onClick={() => toggleSidebar()}
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/12 text-white/70 hover:border-white/25 hover:text-white"
@@ -209,7 +210,6 @@ export function AuthenticatedSideRail({
               ) : (
                 <CaretLeft size={16} weight="bold" aria-hidden />
               )}
-              <span className="sr-only">{sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}</span>
             </button>
           </div>
         </div>

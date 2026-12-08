@@ -2,6 +2,32 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+Canonical handoff scorecard: [`docs/automation/ZENITH_HANDOFF.md`](./ZENITH_HANDOFF.md).
+
+## Pass from HEAD `2a98894a` (full e2e + handoff scorecard)
+
+| Check | Result |
+|---|---|
+| Full e2e (`pnpm test:e2e`, workers=2, reuseExistingServer `:3001`) | **201 passed · 3 failed · 12 skipped** (22.6m). Log: `qa/evidence/e2e-full-suite-handoff.log` |
+| Failures (names) | (1) `authenticated-nav` Primary dock not visible [mobile-chrome]; (2) `smoke` health timeout [mobile-chrome]; (3) `v85` MCP discover `ECONNRESET` [desktop-chrome] |
+| Serial recheck (`--workers=1`, those 3 specs × projects) | **9/9 PASS** (`qa/evidence/e2e-serial-recheck-handoff.log`) — load flakes, not rail/Modules regressions |
+| Skips | **12 = BLOCKED_ENV** (not PASS) |
+| Polish | Collapse control `aria-label` + `title` for expand/collapse |
+| Handoff | `docs/automation/ZENITH_HANDOFF.md` — five refs, platforms, tests, blockers |
+| Android / Wear / iOS runtime | Assemble log SUCCESS earlier; runtime still **NOT_RUNTIME_VERIFIED** |
+
+### Honest five-reference scorecard
+
+| Ref | Status |
+|---|---|
+| 1 AI SideBar | **partial** (nearer done) |
+| 2 Curved waist | **partial** (nearer done) — not 3D liquid |
+| 3 Blur vs liquid | **partial** — true liquid **missing** |
+| 4 Dashboard density | **partial** (nearer done) |
+| 5 Modules catalog | **partial** (nearer done) |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `1fd2b5ae` (ref 2 waist material + Modules nav + glass clarity)
 
 | Check | Result |
