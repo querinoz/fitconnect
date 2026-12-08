@@ -1,0 +1,41 @@
+name: Zenith redesign skill audit
+
+on:
+  push:
+    branches:
+      - feat/zenith-complete-redesign-2026
+    paths:
+      - ".github/workflows/zenith-redesign-skill-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  uiux-pro-max:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run required UI/UX Pro Max searches
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/zenith-uiux
+          python3 .cursor/skills/ui-ux-pro-max/scripts/search.py "premium fitness sports wellness mobile and web application design system" --design-system --format markdown --variance 3 --motion 7 --density 4 -p "FitConnect Zenith" > /tmp/zenith-uiux/design-system.md
+          python3 .cursor/skills/ui-ux-pro-max/scripts/search.py "accessible motion reduced motion page transitions microinteractions spring easing" --domain gsap --max-results 8 --full > /tmp/zenith-uiux/motion.md
+          python3 .cursor/skills/ui-ux-pro-max/scripts/search.py "fitness athlete dashboard recovery HRV sleep readiness charts" --domain chart --max-results 8 --full > /tmp/zenith-uiux/charts.md
+          python3 .cursor/skills/ui-ux-pro-max/scripts/search.py "fitness wellness premium responsive data-rich application UX accessibility" --domain ux --max-results 10 --full > /tmp/zenith-uiux/ux.md
+          python3 .cursor/skills/ui-ux-pro-max/scripts/search.py "Next.js React Tailwind accessible responsive motion performance" --stack nextjs --max-results 10 --full > /tmp/zenith-uiux/nextjs.md
+          python3 .cursor/skills/ui-ux-pro-max/scripts/search.py "fitness sports mobile navigation dashboard accessibility animation" --stack jetpack-compose --max-results 10 --full > /tmp/zenith-uiux/compose.md
+          python3 .cursor/skills/ui-ux-pro-max/scripts/search.py "fitness premium sports mobile application typography" --domain typography --max-results 6 --full > /tmp/zenith-uiux/typography.md
+          cat /tmp/zenith-uiux/*.md > /tmp/zenith-uiux/REPORT.md
+      - name: Upload search report
+        uses: actions/upload-artifact@v4
+        with:
+          name: zenith-uiux-pro-max-audit
+          path: /tmp/zenith-uiux/
+          if-no-files-found: error
