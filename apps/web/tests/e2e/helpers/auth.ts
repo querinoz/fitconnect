@@ -176,7 +176,12 @@ export async function openDemoAthleteAndCoach(browser: Browser) {
       if (coach.isClosed()) return false;
       await softRecoverDemoPage(coach);
       const heading = await coach.getByRole("heading", { name: "Coach Command Center" }).isVisible().catch(() => false);
-      const openInes = await coach.getByRole("button", { name: /Open Inês/i }).isVisible().catch(() => false);
+      const openInes = await coach
+        .getByRole("link", { name: /Open Inês/i })
+        .or(coach.getByRole("button", { name: /Open Inês/i }))
+        .first()
+        .isVisible()
+        .catch(() => false);
       return heading && openInes;
     }, { timeout: 45_000 })
     .toBe(true);

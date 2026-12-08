@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { scrollUntilSelector } from "./helpers/scroll";
+import { gotoWithRetry } from "./helpers/request-retry";
 
 /**
  * Pixel baselines are OS/font specific. Semantics always run.
@@ -12,7 +13,7 @@ function shouldComparePixels() {
 
 test.describe("Elite OS visual regression @elite-os", () => {
   test("landing_hero_matches_baseline", async ({ page }) => {
-    await page.goto("/");
+    await gotoWithRetry(page, "/");
     await expect(page.locator("#top").getByRole("heading", { level: 1 })).toBeVisible({ timeout: 15_000 });
     if (shouldComparePixels()) {
       await expect(page).toHaveScreenshot("landing-hero-zenith.png", {

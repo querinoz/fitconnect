@@ -21,6 +21,10 @@ test.describe("voltline celebrations @voltline", () => {
         timeout: 15_000
       });
     } finally {
+      await athlete
+        .getByRole("button", { name: "End session" })
+        .click({ timeout: 3_000 })
+        .catch(() => undefined);
       await safeCloseContext(context);
     }
   });

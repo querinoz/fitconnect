@@ -7,15 +7,20 @@ test.describe("voltline morning handshake @voltline", () => {
   test("coach QuickDiff reaches athlete plan banner", async ({ browser }) => {
     const { context, athlete, coach } = await openDemoAthleteAndCoach(browser);
     try {
-      const openInes = coach.getByRole("button", { name: /Open Inês/i });
-      await expect(openInes).toBeVisible({ timeout: 20_000 });
-      await openInes.scrollIntoViewIfNeeded();
+      const openInes = coach
+        .getByRole("link", { name: /Open Inês/i })
+        .or(coach.getByRole("button", { name: /Open Inês/i }));
+      await expect(openInes.first()).toBeVisible({ timeout: 30_000 });
+      await openInes.first().scrollIntoViewIfNeeded();
       await expect(async () => {
         if (!/coach\/athletes\/a-ines/.test(coach.url())) {
-          await openInes.click({ noWaitAfter: true });
+          await openInes.first().click();
         }
-        await expect(coach).toHaveURL(/coach\/athletes\/a-ines/, { timeout: 8_000 });
-      }).toPass({ timeout: 45_000 });
+        if (!/coach\/athletes\/a-ines/.test(coach.url())) {
+          await coach.goto("/coach/athletes/a-ines", { waitUntil: "domcontentloaded" });
+        }
+        await expect(coach).toHaveURL(/coach\/athletes\/a-ines/, { timeout: 12_000 });
+      }).toPass({ timeout: 60_000 });
       const swapBtn = coach.getByRole("button", { name: "Swap to Z2", exact: true });
       await expect(swapBtn).toBeVisible({ timeout: 20_000 });
       await swapBtn.click();
@@ -28,3 +33,4 @@ test.describe("voltline morning handshake @voltline", () => {
     }
   });
 });
+

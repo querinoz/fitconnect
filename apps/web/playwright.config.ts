@@ -5,8 +5,10 @@ const repoRoot = path.resolve(__dirname, "../..");
 
 // Bound worker process stop wait. Default Playwright is 5m; a hung Chromium previously
 // force-killed after green suites and flipped process exit to 1 via hasWorkerErrors.
+// Bound stop wait. Too low force-kills healthy Chromium mid-close (exit 1);
+// too high hides real hangs. 120s covers dual-tab live teardown without 5m stalls.
 if (!process.env.PWTEST_CHILD_PROCESS_TIMEOUT) {
-  process.env.PWTEST_CHILD_PROCESS_TIMEOUT = "60000";
+  process.env.PWTEST_CHILD_PROCESS_TIMEOUT = "120000";
 }
 
 export default defineConfig({
@@ -26,8 +28,9 @@ export default defineConfig({
     locale: "en-US",
     extraHTTPHeaders: { "Accept-Language": "en-US" },
     trace: "on-first-retry",
-    actionTimeout: process.env.CI ? 0 : 20_000,
-    navigationTimeout: process.env.CI ? 0 : 45_000,
+    // Local workers=2 against one Next server: give actions/nav more room under compile load.
+    actionTimeout: process.env.CI ? 0 : 30_000,
+    navigationTimeout: process.env.CI ? 0 : 60_000,
     // Serwist / firebase SW can keep Chromium alive after tests and force-kill
     // workers (exit 1 with 0 failed tests). Do NOT --disable-gpu: MapLibre needs it.
     serviceWorkers: "block"
