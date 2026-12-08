@@ -1,6 +1,7 @@
 "use client";
 
 import { AuthGate } from "@/components/auth-gate";
+import { GlassLab } from "@/components/zenith/glass-lab";
 import { glassContract, FITCONNECT_THEME, STUDIO_THEME, themeStyle } from "@fitconnect/zenith-os";
 
 const liquid = glassContract(2);
@@ -38,6 +39,8 @@ export default function ZenithOsShowcasePage() {
           <ThemeSwatch name="FitConnect" style={themeStyle(FITCONNECT_THEME)} accent={FITCONNECT_THEME.accent} />
           <ThemeSwatch name="Studio licensee" style={themeStyle(STUDIO_THEME)} accent={STUDIO_THEME.accent} />
         </div>
+
+        <GlassLab />
       </main>
     </AuthGate>
   );
@@ -72,9 +75,9 @@ function LiquidPlate() {
       </svg>
       <div className="relative">
         <p className="text-xs font-semibold uppercase tracking-wider text-white/70">Level 2</p>
-        <h2 className="mt-2 text-lg font-semibold text-white">Sampled displacement</h2>
+        <h2 className="mt-2 text-lg font-semibold text-white">Self-displacing gradient</h2>
         <p className="mt-2 text-sm text-white/80">
-          The gradient behind this plate is displaced by {liquid.displacement}px. That is not a blur, and it is not a refraction of the whole app. If motion is reduced, the displacement turns off and level {liquid.fallback} remains.
+          This card displaces its own gradient by {liquid.displacement}px. That is not backdrop refraction. The glass test lab below displaces each backdrop file instead.
         </p>
       </div>
     </section>

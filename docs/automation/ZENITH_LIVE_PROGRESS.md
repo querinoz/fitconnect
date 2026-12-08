@@ -2,6 +2,18 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Glass test lab — not a finished remodel
+
+`pnpm --filter @fitconnect/web build` on Node v22.23.5 / pnpm 9.15.9, with no concurrent `next dev` on the same `.next` directory: **exit 0**. `/inbox`, `/map`, and `/insights` were generated. The earlier `PageNotFoundError` ENOENT was a race with the dev server, not a missing page.
+
+The glass lab is on the existing auth-gated `/zenith-os` page. It stays in `PROTECTED_PREFIXES`, the authenticated menu, and `AthleteMenu.WEB_ONLY`. Five backdrops (light interior, dark sport, map, chart, video motion) each show CSS blur, level 1 tint+blur+rim, level 2 `feImage` displacement of that same backdrop file, and opaque carbon. Level 2 is labeled experimental. The old card that displaces its own gradient is named as a self-displacing gradient, not page refraction.
+
+`components/zenith/glass-lab.test.tsx`: 1 passed. Web typecheck after that test import fix: exit 0.
+
+Screenshot at 1440×900: `qa/evidence/zenith-glass/zenith-os-glass-lab-1440x900.png`.
+
+Still not done: dashboard composition, E2E, Android/Wear/iOS runtime, and production. Production stays NO-GO.
+
 ## Desktop rail waist — in progress, not a finished remodel
 
 `pnpm build` from the repo root on Node v22.23.5 / pnpm 9.15.9: **exit 1**. Failing package `@fitconnect/web`. Next compiled, then `Failed to collect page data for /inbox` with `PageNotFoundError` ENOENT also for `/map` and `/insights`. Those page files exist. This is not a zenith-os package failure and not the glow-token sync, so it was not patched. The production build removed `apps/web/.next` while dev was listening on port 3001, and that listener then returned 500. A new `pnpm dev` was started on port 3001 so the rail screenshots could be taken.
