@@ -2,6 +2,29 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Pass from HEAD `2a8da05b` (flake stabilize + rail waist deepen)
+
+| Check | Result |
+|---|---|
+| Flake root causes | Showcase tabs delayed `aria-selected` until fragment fetch (worker load) → optimistic `setActive`. Profile full-menu clicked before `/profile` settled → wait URL + visible. |
+| Recheck workers=2 (2 specs × 3 projects) | **6/6 PASS** (`qa/evidence/e2e-flake-stabilize-workers2.log`) |
+| Recheck workers=1 | **6/6 PASS** (`qa/evidence/e2e-flake-stabilize-workers1.log`) |
+| Curved rail (refs 1–2) | Deeper mid-waist pinch (`0.24`/`0.76`) + brighter specular/side-edge glass. Before: `qa/evidence/zenith-rail/rail-waist-before-1440x900.png` (prior glass pass). After: `rail-waist-after-1440x900.png` |
+| Unit | `authenticated-nav.test.tsx` + `zenith-landing.test.tsx` → **18/18 PASS** |
+| Android / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** |
+
+### Honest five-reference scorecard
+
+| Ref | Target | Status |
+|---|---|---|
+| 1 | Ai SideBar glass depth / edge light | **partial** — rail plate specular + blur improved; not liquid-refraction |
+| 2 | Curved Sidebar V2 waist silhouette | **partial** — waist deepened this pass; still CSS clip+rim, not true 3D liquid glass |
+| 3 | CSS blur vs real liquid glass | **partial** — CSS blur/saturate + experimental `feImage` lab; liquid glass **missing** |
+| 4 | Glassy dashboard composition | **partial** — 12-col / surface-plate / honest empties; polish vs refs incomplete |
+| 5 | Full dashboard density / multi-card glass | **missing** — Feed/Map/Ascend exist; not ref-parity remodel |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `e112defe` (e2e worker harden + tablet/a11y)
 
 | Check | Result |

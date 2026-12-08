@@ -82,8 +82,10 @@ test.describe("Zenith landing chapters", () => {
     await page.goto("/");
     await scrollUntilSelector(page, "#devices");
     const selected = page.locator('#devices [role="tab"][aria-selected="true"]');
-    const before = (await selected.textContent()) ?? "";
+    await expect(selected).toBeVisible();
+    const before = ((await selected.textContent()) ?? "").trim();
     await selected.focus();
+    await expect(selected).toBeFocused();
     await page.keyboard.press("ArrowRight");
     await expect(page.locator('#devices [role="tab"][aria-selected="true"]')).not.toHaveText(before);
   });

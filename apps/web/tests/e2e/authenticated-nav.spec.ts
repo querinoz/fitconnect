@@ -29,7 +29,10 @@ test("athlete sidebar and full menu (Perfil) list every feature that role can op
   // Decision 30: the full menu (former Mais) opens from Perfil/Profile.
   // signInDemo may pin English while destinations are asserted by href (lang-agnostic).
   await dock.getByRole("link", { name: /Perfil|Profile/i }).click();
-  await page.getByTestId("profile-full-menu").click();
+  await expect(page).toHaveURL(/\/profile(?:\?|$)/, { timeout: 45_000 });
+  const fullMenu = page.getByTestId("profile-full-menu");
+  await expect(fullMenu).toBeVisible({ timeout: 45_000 });
+  await fullMenu.click();
   const sheet = page.getByTestId("athlete-mais-sheet");
   await expect(sheet).toBeVisible();
   for (const href of DESTINATIONS) {
