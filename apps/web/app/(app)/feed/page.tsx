@@ -7,6 +7,7 @@ import { AuthGate } from "@/components/auth-gate";
 import { feedCopy } from "@/components/community/feed-copy";
 import { COMPOSE_EVENT, CommunityFeed } from "@/components/community/community-feed";
 import { FeedDiscoverySheet } from "@/components/community/feed-discovery-sheet";
+import { FeedEditorialColumn } from "@/components/community/feed-editorial-column";
 import { FeedNextAction } from "@/components/community/feed-next-action";
 import { FeedStoriesRow } from "@/components/community/feed-stories-row";
 import { useAuthStore } from "@/lib/auth-store";
@@ -96,7 +97,11 @@ function FeedScreen() {
           <CommunityFeed
             filteredIds={null}
             sportFilter={tab === "forYou" && mySport ? mySport : "All"}
-            afterFirst={<FeedNextAction action={action} loading={today.status === "LOADING"} />}
+            afterFirst={
+              <div className="lg:hidden">
+                <FeedNextAction action={action} loading={today.status === "LOADING"} />
+              </div>
+            }
           />
         )}
       </div>
@@ -112,20 +117,7 @@ function FeedScreen() {
       />
       <FeedDiscoverySheet open={menuOpen} onClose={() => setMenuOpen(false)} />
       </div>
-      <aside className="mt-4 hidden lg:col-span-5 lg:mt-14 lg:block">
-        <div className="zenith-card space-y-3 p-4" data-testid="feed-context">
-          <p className="zenith-section-label">{t("zenith", "feedTitle")}</p>
-          <p className="text-sm text-white/70">{feedCopy(lang).emptyBody}</p>
-          <div className="flex flex-col gap-2">
-            <Link href="/notifications" className="inline-flex min-h-11 items-center text-sm font-semibold text-eos-voltline">
-              {t("zenith", "notifications")}
-            </Link>
-            <Link href="/coaches" className="inline-flex min-h-11 items-center text-sm font-semibold text-white/80">
-              {feedCopy(lang).discover}
-            </Link>
-          </div>
-        </div>
-      </aside>
+      <FeedEditorialColumn action={action} loading={today.status === "LOADING"} />
       </div>
     </div>
   );

@@ -697,6 +697,49 @@ body {
   backdrop-filter: blur(24px) saturate(1.3);
 }
 
+/* Desktop Feed editorial column — glass plate, not a leftover phone card. */
+.eos-feed-editorial {
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, white 12%, transparent) 0%,
+      color-mix(in srgb, var(--eos-carbon) 72%, transparent) 40%,
+      color-mix(in srgb, var(--eos-floor) 88%, transparent) 100%
+    );
+  border: 1px solid color-mix(in srgb, white 16%, transparent);
+  border-radius: 1.5rem;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 36%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, white 8%, transparent),
+    0 24px 48px color-mix(in srgb, black 36%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(1.35);
+  backdrop-filter: blur(28px) saturate(1.35);
+}
+
+.eos-feed-editorial__next.zenith-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .eos-feed-editorial {
+    background: var(--eos-carbon);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .eos-feed-editorial {
+    background: var(--eos-carbon);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Shared sheet material with the curved rail (persona overlay). */
 .eos-persona-sheet {
   background:

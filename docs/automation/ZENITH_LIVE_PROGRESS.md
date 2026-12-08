@@ -182,3 +182,11 @@ Next: accept or reject the extra lockfile hunks (patch bump of `legacy-javascrip
 | Next | Re-read CI when `gh` is authenticated. UI and motion were not started. Demo content is still last, and only as labelled LOCAL_DEMO. It has not been added. The remodel is not complete |
 
 Screenshots for this block: Help at desktop and phone, Appearance at desktop, Persona sheet on desktop.
+
+### P1 Feed editorial column (from `e955e087`)
+
+| Surface | Change | Evidence |
+|---|---|---|
+| Feed desktop | Sticky `eos-feed-editorial` glass plate; honest empty title/body; real `FeedNextAction`; next-action no longer duplicated in the stream at `lg+` | `qa/evidence/zenith-feed/feed-editorial-before-1440x900.png` → `feed-editorial-after-1440x900.png` |
+
+Unit: `feed-editorial-column.test.tsx` → PASS. No invented posts/HR. Remodel incomplete. Production NO-GO.
