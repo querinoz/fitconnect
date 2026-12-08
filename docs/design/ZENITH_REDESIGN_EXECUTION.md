@@ -178,3 +178,24 @@ The current dependency set already includes GSAP, Motion, MapLibre, Recharts, Ph
 ## 9. Execution notes
 
 The GitHub connector can inspect and write repository files and branches, but this session does not provide a local working tree, browser/device runtime, Android SDK, Xcode, or access to production provider credentials. GitHub Actions can run repository-side checks. Do not describe a source edit as runtime-tested unless the corresponding workflow or device run provides evidence.
+
+
+## 6.1 UI/UX Pro Max search evidence
+
+The repository's required `.cursor/skills/ui-ux-pro-max` search workflow completed successfully in GitHub Actions on 2026-12-08.
+
+Evidence:
+- Workflow: [Zenith redesign skill audit](https://github.com/querinoz/fitconnect/actions/runs/47950775678)
+- Artifact: `zenith-uiux-pro-max-audit` (design-system, motion, charts, UX, Next.js, Compose and typography reports)
+- Workflow conclusion: `success`
+
+Relevant findings applied to this plan:
+- Style retrieval selected **Minimalism & Swiss Style** as a low-complexity, high-clarity direction. Its generic palette/font suggestion (orange/green, Barlow) conflicts with the explicit FitConnect override and is therefore rejected.
+- The chart search recommends bullet charts for compact multi-KPI target comparisons, and a single gauge only where a genuine target/threshold exists. Every visualization needs text labels and a visible table/summary alternative; colour cannot be the only signal.
+- Motion guidance requires cleanup of GSAP timelines, pausing off-screen/hidden-tab loops, and disabling non-essential movement under reduced motion. Carousels must stop on focus/hover, be user-pausable and not auto-advance in reduced-motion mode.
+- Page transitions should not block navigation; the search recommends subtle 200–300ms transitions and shorter exits than entrances.
+- Next.js guidance emphasizes dynamic imports for heavy components, bundle analysis, explicit caching semantics, CSP, remote image allowlists and never exposing server secrets.
+- Compose guidance emphasizes event-based navigation, semantics/content descriptions, keeping animation logic in UI rather than ViewModels, native animation APIs, typed routes and restricting `remember` to UI state.
+- Accessibility results reinforce announced errors, labels for icon-only controls, heading hierarchy, skip links, 4.5:1 normal-text contrast, and alternatives to autoplaying media.
+
+The search output is guidance, not proof that the current implementation meets these requirements. Apply it only where it fits the existing FitConnect contracts.
