@@ -45,6 +45,8 @@ describe("authenticated athlete navigation", () => {
     const rail = screen.getByTestId("athlete-side-rail");
     expect(rail.className).toContain("lg:flex");
     expect(rail.className).toContain("hidden");
+    expect(rail).toHaveAttribute("data-glass", "1");
+    expect(rail.className).toContain("eos-side-rail--curved");
     for (const href of athleteIaHrefs("pt")) {
       expect(rail.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }

@@ -671,6 +671,29 @@ body {
   .eos-side-rail[data-collapsed="true"] {
     width: 4.75rem;
   }
+
+  /* Glass level 1: tint, rim, moderate blur. Not optical refraction. */
+  .eos-side-rail--curved {
+    border: 1px solid color-mix(in srgb, white 16%, transparent);
+    background: color-mix(in srgb, var(--eos-carbon) 82%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 22%, transparent),
+      0 16px 36px color-mix(in srgb, black 32%, transparent);
+    backdrop-filter: blur(16px);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .eos-side-rail--curved {
+    background: var(--eos-carbon);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .eos-side-rail--curved {
+    background: var(--eos-carbon);
+    border-color: var(--eos-on-surface);
+  }
 }
 
 .eos-mobile-dock {

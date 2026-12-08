@@ -33,8 +33,9 @@ export function AuthenticatedSideRail({
   return (
     <aside
       data-testid="athlete-side-rail"
+      data-glass="1"
       data-collapsed={sidebarCollapsed ? "true" : "false"}
-      className="eos-side-rail hidden border-r border-eos-outline bg-eos-carbon/95 backdrop-blur-xl lg:sticky lg:top-0 lg:z-20 lg:flex lg:h-dvh lg:flex-col"
+      className="eos-side-rail eos-side-rail--curved hidden lg:sticky lg:top-0 lg:z-20 lg:my-3 lg:ml-3 lg:flex lg:h-[calc(100dvh-1.5rem)] lg:flex-col lg:rounded-[1.75rem]"
     >
       <div
         className={cn(
