@@ -2,6 +2,14 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Two E2E failures checked — not a finished remodel
+
+The full Playwright suite was not rerun. Visual snapshots were not updated. Assertions were not weakened. The other failures stay as recorded in the Playwright section below (morning-handshake timeout, booking dialog, visual diffs, mobile-safari `mouse.wheel`). 21 e2e failures remain. Production stays NO-GO.
+
+**live-session / dashboard error boundary.** Not a stable render throw in `athlete-os-dashboard.tsx` or the shell. The dev server log for that run has Prisma/pg `ENOTFOUND` (`postgres.beuiammeedpovdkmhluw`) and route compiles, and no `TypeError`, `ReferenceError`, or chunk-load error for `/dashboard`. The route boundary only prints a digest, and the failure snapshot had none. A single replay after the suite, same demo athlete, Pixel 7 viewport, `http://localhost:3001/dashboard`: the page rendered `NOT_CONNECTED`, two `Find a coach` links, and `route-error` count 0. Context/nutrition requests returned 500 and were caught; they did not take down the tree. This was a one-off race under the 4-worker suite. No retry loop was added.
+
+**mobile-safari train-journey.** The spec calls `page.goto("/achievements")` and then `page.goto("/coaches")` without waiting for the client router to settle. WebKit reported the second navigation interrupted by a navigation to `/achievements` — the first goto still in flight. The same spec passed on desktop-chrome and mobile-chrome. Product hrefs are unchanged and correct: Coaches is `/coaches` (`authenticated-ia`, command palette). Achievements / phone Ascend is `/achievements`. `dashboardPathForRole("athlete")` is `/dashboard`, not `/achievements`. The spec was not edited.
+
 ## Playwright E2E — executed, not a finished remodel
 
 Command from `D:\fitconnect` on Node v22.23.5 / pnpm 9.15.9, with `CI` unset: `pnpm test:e2e`. That is `pnpm --filter @fitconnect/web test:e2e`, which runs `playwright test`. `playwright.config.ts` already uses `baseURL` `http://localhost:3001` and `reuseExistingServer: !process.env.CI`, so the suite reused the dev server on port 3001. It did not start a second Next server and did not delete `apps/web/.next`. Port 3001 was not killed. `pnpm build` was not run.
