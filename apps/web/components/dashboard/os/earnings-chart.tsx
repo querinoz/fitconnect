@@ -12,16 +12,7 @@ import {
 import { TrendingUp } from "lucide-react";
 import { rechartsTheme } from "@/lib/charts/recharts-theme";
 
-const EARNINGS_DATA = [
-  { month: "Oct", earnings: 2200, sessions: 32 },
-  { month: "Nov", earnings: 2800, sessions: 41 },
-  { month: "Dec", earnings: 3100, sessions: 45 },
-  { month: "Jan", earnings: 3400, sessions: 48 },
-  { month: "Feb", earnings: 3900, sessions: 56 },
-  { month: "Mar", earnings: 4280, sessions: 62 },
-  { month: "Apr", earnings: 4520, sessions: 65 },
-  { month: "May", earnings: 4810, sessions: 69 }
-];
+export type EarningsPoint = { month: string; earnings: number; sessions: number };
 
 function CustomTooltip({
   active,
@@ -36,9 +27,7 @@ function CustomTooltip({
   return (
     <div className="rounded-xl border border-ink-700 bg-ink-900 p-3 shadow-xl">
       <p className="mb-1.5 text-[10px] text-ink-500">{label}</p>
-      <p className="text-sm font-bold text-lime-400">
-        €{payload[0]!.value.toLocaleString()}
-      </p>
+      <p className="text-sm font-bold text-lime-400">€{payload[0]!.value.toLocaleString()}</p>
       <p className="mt-0.5 text-[10px] text-ink-500">
         Take-home: €{Math.round(payload[0]!.value * 0.85).toLocaleString()}
       </p>
@@ -46,18 +35,28 @@ function CustomTooltip({
   );
 }
 
-export function EarningsChart() {
-  const current = EARNINGS_DATA[EARNINGS_DATA.length - 1]!;
-  const prev = EARNINGS_DATA[EARNINGS_DATA.length - 2]!;
-  const growth = (((current.earnings - prev.earnings) / prev.earnings) * 100).toFixed(1);
+/** Only renders a chart when a real series is passed — never invents payout months. */
+export function EarningsChart({ series = [] }: { series?: EarningsPoint[] }) {
+  if (series.length < 2) {
+    return (
+      <div className="eos-surface-plate p-6" data-testid="coach-earnings-chart" data-glass="1">
+        <p className="mb-1 text-xs font-medium uppercase tracking-wider text-ink-500">Monthly Revenue</p>
+        <p className="text-sm text-ink-400">
+          Earnings stay blank until Stripe Connect reports real payouts. We do not invent revenue charts.
+        </p>
+      </div>
+    );
+  }
+
+  const current = series[series.length - 1]!;
+  const prev = series[series.length - 2]!;
+  const growth = (((current.earnings - prev.earnings) / Math.max(prev.earnings, 1)) * 100).toFixed(1);
 
   return (
-    <div className="rounded-2xl border border-ink-800 bg-ink-900/40 p-6">
+    <div className="eos-surface-plate p-6" data-testid="coach-earnings-chart" data-glass="1">
       <div className="mb-5 flex items-start justify-between">
         <div>
-          <p className="mb-1 text-xs font-medium uppercase tracking-wider text-ink-500">
-            Monthly Revenue
-          </p>
+          <p className="mb-1 text-xs font-medium uppercase tracking-wider text-ink-500">Monthly Revenue</p>
           <div className="flex items-baseline gap-2">
             <span className="font-display text-3xl font-bold text-ink-50">
               €{current.earnings.toLocaleString()}
@@ -79,7 +78,7 @@ export function EarningsChart() {
 
       <div className="h-52">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={EARNINGS_DATA} margin={{ left: -20 }}>
+          <AreaChart data={series} margin={{ left: -20 }}>
             <defs>
               <linearGradient id="earnGradCoach" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={rechartsTheme.earnings} stopOpacity={0.3} />
@@ -87,12 +86,7 @@ export function EarningsChart() {
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke={rechartsTheme.grid} vertical={false} />
-            <XAxis
-              dataKey="month"
-              tick={{ fontSize: 10, fill: rechartsTheme.axis }}
-              axisLine={false}
-              tickLine={false}
-            />
+            <XAxis dataKey="month" tick={{ fontSize: 10, fill: rechartsTheme.axis }} axisLine={false} tickLine={false} />
             <YAxis
               tick={{ fontSize: 10, fill: rechartsTheme.axis }}
               axisLine={false}
@@ -116,10 +110,13 @@ export function EarningsChart() {
       <div className="mt-4 grid grid-cols-3 gap-3 border-t border-ink-800/60 pt-4">
         {[
           { label: "Sessions", val: String(current.sessions) },
-          { label: "Avg / session", val: `€${Math.round(current.earnings / current.sessions)}` },
           {
-            label: "YTD revenue",
-            val: `€${EARNINGS_DATA.reduce((s, d) => s + d.earnings, 0).toLocaleString()}`
+            label: "Avg / session",
+            val: current.sessions > 0 ? `€${Math.round(current.earnings / current.sessions)}` : "—"
+          },
+          {
+            label: "Series total",
+            val: `€${series.reduce((s, d) => s + d.earnings, 0).toLocaleString()}`
           }
         ].map((s) => (
           <div key={s.label} className="text-center">

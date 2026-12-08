@@ -166,7 +166,7 @@ export function CoachOsDashboard({
 
           <AlertCards />
 
-          <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4" data-testid="coach-desktop-stats">
             <StatCard
               icon={Users}
               label={t("coachDashboard", "activeAthletes")}
@@ -199,37 +199,45 @@ export function CoachOsDashboard({
 
           {demoSection}
 
-          <EliteBentoMotion className="grid grid-cols-1 gap-eos-bento xl:grid-cols-12">
-            <EliteBentoMotionItem className="relative z-20 space-y-eos-bento xl:col-span-3">
-              <AthletesListPanel coachId={coachId} />
-              <div className="hidden xl:block">
-                <CoachRosterMap athleteCount={34} />
-              </div>
-            </EliteBentoMotionItem>
+          <div data-testid="coach-desktop-bento">
+            <EliteBentoMotion className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start lg:gap-6">
+              <EliteBentoMotionItem className="relative z-20 space-y-4 lg:col-span-3">
+                <div data-testid="coach-desktop-primary" className="space-y-4">
+                  <AthletesListPanel coachId={coachId} />
+                  <div className="hidden lg:block">
+                    <CoachRosterMap athleteCount={athleteCount} />
+                  </div>
+                </div>
+              </EliteBentoMotionItem>
 
-            <EliteBentoMotionItem className="space-y-eos-bento xl:col-span-6">
-              <div className="xl:hidden">
-                <CoachRosterMap athleteCount={34} />
-              </div>
-              <ProgramBuilderPanel />
-              <CoachStravaFeed coachId={coachId} />
-              <EarningsChart />
-              <PlanBuilderPreview
-                athleteName={formatMsg(t("coachDashboard", "athletePlanLabel"), {
-                  name: firstName
-                })}
-              />
-            </EliteBentoMotionItem>
+              <EliteBentoMotionItem className="space-y-4 lg:col-span-6">
+                <div data-testid="coach-desktop-center" className="space-y-4">
+                  <div className="lg:hidden">
+                    <CoachRosterMap athleteCount={athleteCount} />
+                  </div>
+                  <ProgramBuilderPanel />
+                  <CoachStravaFeed coachId={coachId} />
+                  <EarningsChart />
+                  <PlanBuilderPreview
+                    athleteName={formatMsg(t("coachDashboard", "athletePlanLabel"), {
+                      name: firstName
+                    })}
+                  />
+                </div>
+              </EliteBentoMotionItem>
 
-            <EliteBentoMotionItem className="space-y-eos-bento xl:col-span-3">
-              <GamificationPanel variant="coach" />
-              <AiInsightsPanel />
-              <PayoutSummary netPayout={netPayout} />
-              <VoltButton asChild variant="subtle" className="w-full rounded-xl text-sm">
-                <Link href="/coach/earnings">{t("coachDashboard", "earningsStripeConnect")}</Link>
-              </VoltButton>
-            </EliteBentoMotionItem>
-          </EliteBentoMotion>
+              <EliteBentoMotionItem className="space-y-4 lg:col-span-3 lg:sticky lg:top-4">
+                <div data-testid="coach-desktop-tools" className="space-y-4">
+                  <GamificationPanel variant="coach" />
+                  <AiInsightsPanel />
+                  <PayoutSummary netPayout={netPayout} />
+                  <VoltButton asChild variant="subtle" className="w-full rounded-xl text-sm">
+                    <Link href="/coach/earnings">{t("coachDashboard", "earningsStripeConnect")}</Link>
+                  </VoltButton>
+                </div>
+              </EliteBentoMotionItem>
+            </EliteBentoMotion>
+          </div>
         </div>
       </div>
     </div>

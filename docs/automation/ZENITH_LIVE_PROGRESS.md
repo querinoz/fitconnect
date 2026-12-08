@@ -2,6 +2,19 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Pass from HEAD `76a2eed0` (full e2e + Coach desktop glass)
+
+| Check | Result |
+|---|---|
+| Full e2e (`pnpm test:e2e`, reuseExistingServer `:3001`) | From log: **~191 passed · 12 failed · 12 skipped** (suite finished tests then hung on teardown; runner killed). Failures were multi-worker timeouts/load (map-tiles, nav, live-session, morning-handshake, booking, landing-motion, perf-startup, safari auth) — **not** clearly caused by this turn’s Coach UI. Skips = **BLOCKED_ENV** (not PASS). |
+| Serial recheck (live-session / morning-handshake / phase9-auth / phase9-booking) | **18/18 PASS** (`qa/evidence/e2e-flake-serial-after-full.log`) |
+| Coach desktop | Dashboard `lg:grid-cols-12` bento; roster/sessions 7/5 `eos-surface-plate`. Honest empty alerts/earnings/payouts; seed coach KPIs zeroed (`—` / 0); roster map count from real `athleteCount` (no invented 34). |
+| Unit | coach-os-dashboard + roster/sessions layout + select-coach-metrics → **6/6 PASS** |
+| Evidence | `qa/evidence/zenith-coach/coach-dashboard-1440x900.png`, `coach-roster-1440x900.png`, `coach-sessions-1440x900.png` |
+| Android / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `c6e6ba4a` (mobile QA + e2e flake harden + Help/Appearance/Notifications)
 
 | Check | Result |

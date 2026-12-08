@@ -331,20 +331,21 @@ export const initialDashboardState: DashboardState = {
       streak: 0
     }
   ],
+  // Coach KPIs stay blank until a live billing/roster source reports them — never invent MRR/payouts.
   coachMetrics: [
     {
       coachId: DEMO_COACH_TOMAS_ID,
-      activeAthletes: 12,
-      revenueMtd: "€2,140",
-      sessionsWeek: 28,
-      retention: 96
+      activeAthletes: 0,
+      revenueMtd: "—",
+      sessionsWeek: 0,
+      retention: 0
     },
     {
       coachId: DEMO_COACH_MARINA_ID,
-      activeAthletes: 41,
-      revenueMtd: "€4,280",
-      sessionsWeek: 62,
-      retention: 94
+      activeAthletes: 0,
+      revenueMtd: "—",
+      sessionsWeek: 0,
+      retention: 0
     }
   ],
   weeklyVolume: [],
