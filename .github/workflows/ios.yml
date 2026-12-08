@@ -45,5 +45,13 @@ jobs:
         run: node scripts/ios-require-xcode26.mjs
       - name: Install XcodeGen
         run: brew install xcodegen
+      - name: Install Firebase plist placeholder for simulator
+        # Never write real Firebase secrets here. TestFlight injects IOS_GOOGLE_SERVICE_INFO_PLIST.
+        # ios-sim-test also copies the example when the live plist is absent.
+        run: |
+          if [ ! -f iosApp/GoogleService-Info.plist ]; then
+            cp iosApp/GoogleService-Info.plist.example iosApp/GoogleService-Info.plist
+            echo "installed REPLACE_ME placeholder for simulator CI"
+          fi
       - name: Simulator build + test
         run: chmod +x scripts/ios-sim-test scripts/ios-device-check scripts/ios-device-build scripts/ios-device-install && ./scripts/ios-sim-test

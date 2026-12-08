@@ -14,6 +14,13 @@ node "$ROOT/scripts/ios-require-xcode26.mjs"
 node "$ROOT/scripts/ios-device-check.mjs"
 
 cd "$ROOT/iosApp"
+# Simulator CI must never receive production Firebase secrets. If the live
+# plist is absent, copy the REPLACE_ME example so xcodegen/resources resolve.
+# TestFlight keeps injecting IOS_GOOGLE_SERVICE_INFO_PLIST separately.
+if [[ ! -f GoogleService-Info.plist ]]; then
+  cp GoogleService-Info.plist.example GoogleService-Info.plist
+  echo "INFO: installed GoogleService-Info.plist.example as simulator placeholder (REPLACE_ME)"
+fi
 xcodegen generate
 
 echo "== iOS Simulator build =="

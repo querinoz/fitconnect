@@ -83,6 +83,8 @@ mustContain("iosApp/FitConnect/Health/CoreMotionSession.swift", "CMDeviceMotion"
 mustContain("iosApp/FitConnect/Auth/FirebaseBootstrap.swift", "FirebaseApp.configure");
 mustContain("iosApp/FitConnect/Auth/FirebaseBootstrap.swift", "rawNonce");
 mustContain("iosApp/GoogleService-Info.plist.example", "REPLACE_ME");
+mustContain("scripts/ios-sim-test", "GoogleService-Info.plist.example");
+mustContain(".github/workflows/ios.yml", "GoogleService-Info.plist.example");
 mustContain("iosApp/FitConnect/Glance/GlanceSharedStore.swift", "group.com.fitconnect.ios");
 mustContain("iosApp/FitConnect/Glance/TrainLiveAttributes.swift", "TrainLiveAttributes");
 mustContain("iosApp/FitConnectWidgets/FitConnectWidgets.swift", "ActivityConfiguration");
