@@ -154,7 +154,7 @@ export function AscendZenithScreen() {
     devices.status === "AVAILABLE" ? (devices.data.devices ?? []).filter((d) => LIVE_DEVICE.has(d.status)) : [];
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-10 pt-3" data-zenith-screen="ascend">
+    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10" data-zenith-screen="ascend" data-testid="ascend-desktop">
       {/* Canva 01 ASCEND · INTELLIGENCE header. */}
       <header className="flex items-start justify-between gap-3" data-testid="ascend_header">
         <div>
@@ -196,6 +196,7 @@ export function AscendZenithScreen() {
         </div>
       </section>
 
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
       <section className="space-y-2" data-testid="ascend-insight">
         <ZenithSectionHeader label={t("zenith", "aiInsight")} />
         <div className="zenith-card space-y-3 p-4">
@@ -248,7 +249,9 @@ export function AscendZenithScreen() {
           </div>
         </div>
       </section>
+      </div>
 
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
       <section className="space-y-2" data-testid="ascend-achievements">
         <ZenithSectionHeader
           label={t("zenith", "achievements")}
@@ -313,6 +316,7 @@ export function AscendZenithScreen() {
           <Vital label={t("zenith", "skinTemp")} value={null} status="NOT_CONNECTED" copy={copy} />
         </div>
       </section>
+      </div>
     </div>
   );
 }

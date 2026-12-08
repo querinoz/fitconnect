@@ -94,7 +94,7 @@ function CoachesDirectory() {
   }, [coaches, query, sport]);
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 py-4" data-testid="coaches-directory" data-source={source || undefined}>
+    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 pb-28 pt-3 lg:max-w-6xl lg:pb-10" data-testid="coaches-directory" data-source={source || undefined}>
       <header>
         <h1 className="text-2xl font-bold text-ink-50">{c.title}</h1>
         <p className="mt-1 text-sm text-ink-300">{c.subtitle}</p>
@@ -153,13 +153,13 @@ function CoachesDirectory() {
         <p className="text-sm text-ink-300">{c.noMatch}</p>
       ) : null}
 
-      <ul className="divide-y divide-white/10">
+      <ul className="grid gap-3 lg:grid-cols-2">
         {visible.map((coach) => (
-          <li key={coach.id}>
+          <li key={coach.id} className="rounded-2xl border border-white/10 bg-white/[0.03]">
             <Link
               href={`/trainer/${coach.id}`}
               aria-label={`${c.open} ${coach.name}`}
-              className="flex items-center gap-3 py-3"
+              className="flex min-h-11 items-center gap-3 px-4 py-3"
               data-testid="coach-row"
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/[0.08] text-sm font-bold text-ink-50">

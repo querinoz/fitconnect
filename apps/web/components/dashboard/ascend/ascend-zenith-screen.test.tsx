@@ -44,6 +44,7 @@ describe("<AscendZenithScreen />", () => {
     });
     render(<AscendZenithScreen />);
     expect(screen.getByRole("heading", { name: /^Ascend$/i })).toBeInTheDocument();
+    expect(screen.getByTestId("ascend-desktop")).toHaveClass("lg:max-w-6xl");
     const glance = screen.getByTestId("ascend-glance");
     await waitFor(() => expect(within(glance).getByRole("img", { name: /readiness: missing/i })).toBeInTheDocument());
     expect(within(glance).getByRole("img", { name: /recovery: not connected/i })).toBeInTheDocument();
