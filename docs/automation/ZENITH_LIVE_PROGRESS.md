@@ -2,6 +2,31 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Pass from HEAD `e112defe` (e2e worker harden + tablet/a11y)
+
+| Check | Result |
+|---|---|
+| Playwright harden | Local `timeout` 90s, `expect` 15s, `workers: 2` (was 4), `actionTimeout` 20s, `navigationTimeout` 45s; `reuseExistingServer` unchanged |
+| Full e2e (`pnpm test:e2e`, reuseExistingServer `:3001`) | **202 passed · 2 failed · 12 skipped** (16.2m). Log: `qa/evidence/e2e-full-suite-workers2.log` |
+| Full-suite failures (names) | (1) `authenticated-nav` athlete sidebar / full menu — `profile-full-menu` click timeout [mobile-chrome]; (2) `landing-motion` showcase keyboard ArrowRight stayed on "Train" [mobile-chrome] |
+| Serial recheck (`--workers=1`, those 2 specs × 3 projects) | **6/6 PASS** (`qa/evidence/e2e-serial-recheck-workers2-failures.log`) — load flakes, not product regressions |
+| Tablet + a11y | 768×1024 + 1024×768 Feed / Dashboard / Map → `qa/evidence/zenith-tablet/*.png` + `a11y-report.json` |
+| A11y fixes | `ShellMain` now has `id="main"` (skip-link target); skip-link voltline focus styles; `.eos-surface-plate` `:focus-visible` ring + min 44px interactive children; reduced-motion still honored (`a11y-report`: skip/main/focus/reducedMotion true, undersizedTargets []) |
+| Unit | `elite-shell.test.tsx` → **4/4 PASS** (includes `#main` assertion) |
+| Android / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** |
+
+### Honest status vs five references
+
+| Reference | Status |
+|---|---|
+| 1. Curved rail glass | Landed earlier; still the desktop chrome SoT — not reopened this pass |
+| 2. Persona sheet glass | Landed earlier; multimodal companion still incomplete vs product vision |
+| 3. Glass lab / surface-plate | Shared plate focus rings + hit targets tightened this pass; lab experimental `feImage` unchanged |
+| 4. Dashboard / Ascend composition | Tablet shots show honest `NOT_CONNECTED`; desktop 12-col exists — remodel polish incomplete |
+| 5. Feed / Map / 4+FAB mobile chrome | Tablet Feed + Map captured; Map still honest “spots unavailable”; device runtime unverified |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `76a2eed0` (full e2e + Coach desktop glass)
 
 | Check | Result |

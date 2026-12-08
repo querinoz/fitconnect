@@ -1,0 +1,51 @@
+{
+  "baseUrl": "http://localhost:3001",
+  "capturedAt": "2026-12-08T15:29:49.967Z",
+  "viewports": [
+    {
+      "name": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "shots": [
+        {
+          "route": "feed",
+          "file": "768x1024-feed.png"
+        },
+        {
+          "route": "dashboard",
+          "file": "768x1024-dashboard.png"
+        },
+        {
+          "route": "map",
+          "file": "768x1024-map.png"
+        }
+      ]
+    },
+    {
+      "name": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "shots": [
+        {
+          "route": "feed",
+          "file": "1024x768-feed.png"
+        },
+        {
+          "route": "dashboard",
+          "file": "1024x768-dashboard.png"
+        },
+        {
+          "route": "map",
+          "file": "1024x768-map.png"
+        }
+      ]
+    }
+  ],
+  "a11y": {
+    "skipLinkPresent": true,
+    "mainIdPresent": true,
+    "focusRingCssPresent": true,
+    "reducedMotionHonored": true,
+    "undersizedTargets": []
+  }
+}

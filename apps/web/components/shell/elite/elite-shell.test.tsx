@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { EliteMobileDock } from "./elite-mobile-dock";
 import { EliteSideRail } from "./elite-side-rail";
+import { ShellMain } from "./elite-shell-layout";
 import { Home, Inbox } from "lucide-react";
 import { useShellStore } from "@/lib/shell/shell-store";
 
@@ -60,5 +61,15 @@ describe("Elite OS app shell", () => {
 
     await user.click(screen.getByLabelText("Close navigation overlay"));
     expect(useShellStore.getState().mobileNavOpen).toBe(false);
+  });
+
+  it("exposes #main on ShellMain for skip-link target", () => {
+    render(
+      <ShellMain>
+        <p>workspace</p>
+      </ShellMain>
+    );
+    expect(document.getElementById("main")).toBeTruthy();
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main");
   });
 });
