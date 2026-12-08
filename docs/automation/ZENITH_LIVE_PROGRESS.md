@@ -2,6 +2,16 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Desktop dashboard composition — not a finished remodel
+
+Inside the elite shell, `AthleteOsDashboard` uses a 12-column grid from `lg`. The readiness hero is the wide primary panel (`lg:col-span-7 xl:col-span-8`, `#dashboard-primary-panel`) and keeps the honest `NOT_CONNECTED`, missing HR, and missing sleep states. No scores were invented. The secondary column (`lg:col-span-5 xl:col-span-4`, `#dashboard-desktop-tools`) holds the existing sessions list plus quick actions and profile. That tools block stays `hidden` below `lg`. The map stays a full-width band. `ActivityFeedLive`, `IntegrationsHub`, and `GamificationPanel` are not mounted in the shell. There is no second sidebar. Below `lg` the page stays one column. The sessions header wraps so the narrower column does not clip its actions.
+
+`pnpm --filter @fitconnect/web exec vitest run components/dashboard/os/athlete-os-dashboard.test.tsx components/dashboard/dashboard-shell.test.tsx` on Node v22.23.5: **exit 0**. 2 files, 3 tests passed (dashboard 1, shell 2). No production build this pass. The dev server on port 3001 was left running.
+
+Screenshot at 1440×900 after the layout rendered: `qa/evidence/zenith-dashboard/athlete-dashboard-1440x900.png` from `http://localhost:3001/dashboard?demo=athlete`.
+
+Still not done: E2E, Android/Wear/iOS runtime, and production. Production stays NO-GO. The remodel is not complete.
+
 ## Glass test lab — not a finished remodel
 
 `pnpm --filter @fitconnect/web build` on Node v22.23.5 / pnpm 9.15.9, with no concurrent `next dev` on the same `.next` directory: **exit 0**. `/inbox`, `/map`, and `/insights` were generated. The earlier `PageNotFoundError` ENOENT was a race with the dev server, not a missing page.

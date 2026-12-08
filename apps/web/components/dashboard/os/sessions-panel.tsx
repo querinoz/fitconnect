@@ -43,7 +43,7 @@ export function SessionsPanel({
     <div className="rounded-2xl border border-ink-800 bg-ink-900/40 p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display text-base font-bold text-ink-100">Sessions</h3>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
           {onBookSession ? (
             <EliteButton type="button" size="sm" onClick={onBookSession}>
               <Calendar className="h-3.5 w-3.5" aria-hidden />

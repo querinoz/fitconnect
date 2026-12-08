@@ -61,7 +61,13 @@ describe("AthleteOsDashboard shell chrome", () => {
 
     expect(useShellStore.getState().notificationsOpen).toBe(true);
     expect(screen.getByRole("button", { name: "Notifications" })).toBeInTheDocument();
-    expect(document.getElementById("dashboard-desktop-tools")).not.toBeNull();
+    const tools = document.getElementById("dashboard-desktop-tools");
+    const primary = document.getElementById("dashboard-primary-panel");
+    expect(tools).not.toBeNull();
+    expect(primary?.className).toContain("lg:col-span-7");
+    expect(tools?.className).toContain("lg:col-span-5");
+    expect(primary?.className).toContain("xl:col-span-8");
+    expect(tools?.className).toContain("xl:col-span-4");
     expect(screen.getByTestId("dashboard-map-widget")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Martial Arts OS" })).toBeInTheDocument();
     expect(screen.queryByTestId("integrations-hub")).not.toBeInTheDocument();

@@ -165,8 +165,15 @@ export function AthleteOsDashboard({
 
       <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="fc-dashboard-inner mx-auto max-w-[88rem] p-4 sm:p-5 md:p-8">
-          <EliteBentoMotion className="grid grid-cols-1 gap-eos-bento md:grid-cols-12" data-zenith-screen="ascend">
-            <EliteBentoMotionItem className="md:col-span-12">
+          <EliteBentoMotion
+            className={
+              inAppShell
+                ? "grid grid-cols-1 gap-eos-bento lg:grid-cols-12"
+                : "grid grid-cols-1 gap-eos-bento md:grid-cols-12"
+            }
+            data-zenith-screen="ascend"
+          >
+            <EliteBentoMotionItem className={inAppShell ? "lg:col-span-12" : "md:col-span-12"}>
               <header className="mb-2 space-y-1">
                 <h1 className="zenith-screen-title">Ascend</h1>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
@@ -174,7 +181,14 @@ export function AthleteOsDashboard({
                 </p>
               </header>
             </EliteBentoMotionItem>
-            <EliteBentoMotionItem className="md:col-span-12 xl:col-span-8">
+            <EliteBentoMotionItem
+              id="dashboard-primary-panel"
+              className={
+                inAppShell
+                  ? "min-w-0 lg:col-span-7 xl:col-span-8"
+                  : "md:col-span-12 xl:col-span-8"
+              }
+            >
               <ReadinessHeroSection
                 name={name}
                 greeting={greeting}
@@ -219,10 +233,24 @@ export function AthleteOsDashboard({
                   </>
                 }
               />
+              {inAppShell ? (
+                <div className="mt-eos-bento space-y-eos-bento">
+                  {metricsReady && readiness != null && hrv != null && baselineHrv != null && sleepHours ? (
+                    <ReadinessCardWithExplain
+                      readiness={readiness}
+                      hrv={hrv}
+                      baselineHrv={baselineHrv}
+                      sleepHours={sleepHours}
+                    />
+                  ) : null}
+                  <AiInsightsPanel telemetry={telemetry} onAccept={onAcceptInsight} />
+                </div>
+              ) : null}
             </EliteBentoMotionItem>
 
+            {!inAppShell ? (
             <EliteBentoMotionItem className="flex flex-col gap-eos-bento md:col-span-12 xl:col-span-4">
-              {!inAppShell && isLocalDemo() ? (
+              {isLocalDemo() ? (
                 <>
                   <BentoCard padding="md" label={dashboard.strava_sync.title}>
                     <p className="text-sm font-medium text-eos-on-surface">
@@ -238,8 +266,65 @@ export function AthleteOsDashboard({
               ) : null}
               <AiInsightsPanel telemetry={telemetry} onAccept={onAcceptInsight} />
             </EliteBentoMotionItem>
+            ) : (
+            <EliteBentoMotionItem
+              id="dashboard-desktop-tools"
+              className="flex min-w-0 flex-col gap-eos-bento lg:col-span-5 xl:col-span-4"
+            >
+              <SessionsPanel
+                sessions={sessions}
+                loading={sessionsLoading}
+                coachName={coachName}
+                onBookSession={onBookSession}
+              />
+              {liveSection}
+              <div className="hidden space-y-eos-bento lg:block">
+                <BentoCard padding="md" label={os.quickActions}>
+                  <div className="space-y-2.5">
+                    <EliteButton asChild className="w-full" size="sm">
+                      <Link href="/discover">{os.findSpecialist}</Link>
+                    </EliteButton>
+                    <EliteButton asChild variant="secondary" className="w-full" size="sm">
+                      <Link href="/programs">{os.browsePrograms}</Link>
+                    </EliteButton>
+                    <EliteButton asChild variant="secondary" className="w-full" size="sm">
+                      <Link href="/martial-arts">Martial Arts OS</Link>
+                    </EliteButton>
+                  </div>
+                </BentoCard>
+                <BentoCard
+                  padding="md"
+                  label={os.profile}
+                  headerAction={
+                    <Link
+                      href="/profile"
+                      className="text-xs text-eos-on-surface-subtle hover:text-eos-on-surface"
+                    >
+                      {os.edit}
+                    </Link>
+                  }
+                >
+                  <div className="space-y-2.5 text-sm">
+                    {[
+                      { k: os.sports, v: sports.join(", ") },
+                      { k: os.goal90, v: goalTitle ?? "—" },
+                      { k: os.wearable, v: hub.wearableSync },
+                      { k: os.plan, v: tier }
+                    ].map((item) => (
+                      <div key={item.k} className="flex items-center justify-between gap-3">
+                        <LabelCaps className="opacity-60">{item.k}</LabelCaps>
+                        <span className="text-xs font-medium text-eos-on-surface-muted">
+                          {item.v}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </BentoCard>
+              </div>
+            </EliteBentoMotionItem>
+            )}
 
-            <EliteBentoMotionItem className="md:col-span-12">
+            <EliteBentoMotionItem className={inAppShell ? "lg:col-span-12" : "md:col-span-12"}>
               <TodaySportNutritionCard athleteId={athleteId} />
               <LiveAthleteContextCard />
             </EliteBentoMotionItem>
@@ -259,6 +344,7 @@ export function AthleteOsDashboard({
               </EliteBentoMotionItem>
             )}
 
+            {!inAppShell ? (
             <EliteBentoMotionItem className="space-y-eos-bento md:col-span-12 xl:col-span-8">
               {metricsReady && readiness != null && hrv != null && baselineHrv != null && sleepHours ? (
                 <ReadinessCardWithExplain
@@ -268,7 +354,7 @@ export function AthleteOsDashboard({
                   sleepHours={sleepHours}
                 />
               ) : null}
-              {!inAppShell && isLocalDemo() ? (
+              {isLocalDemo() ? (
                 <HrvChartFull />
               ) : null}
               <SessionsPanel
@@ -279,16 +365,14 @@ export function AthleteOsDashboard({
               />
               {liveSection}
             </EliteBentoMotionItem>
+            ) : null}
 
+            {!inAppShell ? (
             <EliteBentoMotionItem
               id="dashboard-desktop-tools"
-              className={
-                inAppShell
-                  ? "hidden space-y-eos-bento lg:col-span-12 lg:block xl:col-span-4"
-                  : "space-y-eos-bento md:col-span-12 xl:col-span-4"
-              }
+              className="space-y-eos-bento md:col-span-12 xl:col-span-4"
             >
-              {!inAppShell ? <GamificationPanel /> : null}
+              <GamificationPanel />
               <BentoCard padding="md" label={os.quickActions}>
                 <div className="space-y-2.5">
                   <EliteButton asChild className="w-full" size="sm">
@@ -330,8 +414,9 @@ export function AthleteOsDashboard({
                   ))}
                 </div>
               </BentoCard>
-              {!inAppShell ? <IntegrationsHub athleteId={athleteId} /> : null}
+              <IntegrationsHub athleteId={athleteId} />
             </EliteBentoMotionItem>
+            ) : null}
           </EliteBentoMotion>
         </div>
       </div>
