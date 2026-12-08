@@ -89,7 +89,7 @@ export function EliteAppShell({
             greeting={shellGreeting(dashboard.os)}
             name={name}
             avatarUrl={avatarUrl}
-            tabLabel={onHome ? undefined : activeTab.label}
+            tabLabel={onHome || !activeTab ? undefined : activeTab.label}
             roleLabel={
               role === "coach"
                 ? mobileApp.header.coachEyebrow

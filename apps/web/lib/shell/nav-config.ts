@@ -49,13 +49,13 @@ export function routeOwnsScreenHeader(pathname: string): boolean {
 }
 
 export function resolveActiveNavItem(pathname: string, items: ShellNavItem[]) {
-  return (
-    items.find(
-      (item) =>
-        pathname === item.href ||
-        (item.href !== "/" && pathname.startsWith(item.href))
-    ) ?? items[0]!
+  const matches = items.filter(
+    (item) =>
+      pathname === item.href ||
+      (item.href !== "/" && (pathname.startsWith(`${item.href}/`) || pathname === item.href))
   );
+  matches.sort((a, b) => b.href.length - a.href.length);
+  return matches[0] ?? null;
 }
 
 export function shellGreeting(os: Dict["dashboard"]["os"], h = new Date().getHours()) {

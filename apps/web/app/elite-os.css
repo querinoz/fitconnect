@@ -696,6 +696,17 @@ body {
   }
 }
 
+.zenith-map-stage {
+  height: calc(100dvh - 4.5rem - env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .zenith-map-stage {
+    height: calc(100dvh - 1.5rem);
+    border-radius: 1.75rem;
+  }
+}
+
 .eos-mobile-dock {
   bottom: calc(0.75rem + env(safe-area-inset-bottom));
 }
