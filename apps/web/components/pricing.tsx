@@ -20,7 +20,7 @@ export function Pricing() {
     {
       key: "athlete" as const,
       name: "Athlete OS",
-      price: annual ? 39 : 49,
+      priceLabel: "Billing config",
       desc: "For individual high-performance tracking.",
       features: features.athlete,
       highlight: true,
@@ -29,7 +29,7 @@ export function Pricing() {
     {
       key: "coach" as const,
       name: "Coach OS",
-      price: annual ? 159 : 199,
+      priceLabel: "Billing config",
       desc: "Squad-level telemetry & ROI management.",
       features: features.coach,
       highlight: false,
@@ -104,8 +104,8 @@ export function Pricing() {
               </div>
               <p className="text-sm text-eos-on-surface-muted">{p.desc}</p>
               <div className="mt-6 flex items-baseline gap-2">
-                <span className="font-display text-5xl font-bold text-eos-on-surface">${p.price}</span>
-                <LabelCaps className="opacity-60">/MONTH</LabelCaps>
+                <span className="font-display text-3xl font-bold text-eos-on-surface">{p.priceLabel}</span>
+                <LabelCaps className="opacity-60">NOT A SECOND TARIFF</LabelCaps>
               </div>
               <Link
                 href="/pricing"

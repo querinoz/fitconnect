@@ -59,10 +59,10 @@ export default function ProgramsPage() {
               </>
             }
             body={pp.subtitle}
-            action={<RealtimeBadge>Programs live</RealtimeBadge>}
+            action={<RealtimeBadge>NOT A LIVE CATALOGUE</RealtimeBadge>}
           />
           <div className="mt-8 grid gap-3 sm:grid-cols-3 max-w-3xl">
-            <MetricTile label="Programs" value={String(PROGRAMS.length)} delta="in this catalog" tone="brand" />
+            <MetricTile label="Programs" value="NOT_VERIFIED" delta="no public catalogue count" tone="brand" />
             <MetricTile label="Sports" value={String(SPORTS.length)} delta="specialist paths" tone="volt" />
             <MetricTile label="Avg rating" value="NOT_VERIFIED" delta="DATA REQUIRED" />
           </div>

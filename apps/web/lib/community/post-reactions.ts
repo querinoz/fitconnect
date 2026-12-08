@@ -4,7 +4,7 @@ import { createSupabaseRlsClient } from "@/lib/identity/supabase-rls-client";
 import { isMemoryPersistence, persistenceReady } from "@/lib/persistence/config";
 import { isDemoFlagOn } from "@/lib/env/demo-production-guard.mjs";
 
-function useDemoMemoryReactions(accessToken: string | null | undefined): boolean {
+function demoMemoryReactions(accessToken: string | null | undefined): boolean {
   return isMemoryPersistence() || (!accessToken && isDemoFlagOn());
 }
 
@@ -28,7 +28,7 @@ export function resetPostReactionsForTests() {
 
 export async function listPostReactions(postId: string): Promise<PostReaction[]> {
   if (!persistenceReady()) return [];
-  if (useDemoMemoryReactions(null)) {
+  if (demoMemoryReactions(null)) {
     return [...memoryReactions.values()].filter((r) => r.postId === postId);
   }
 
@@ -75,7 +75,7 @@ export async function upsertPostReaction(input: {
 }): Promise<{ reaction: PostReaction; idempotent: boolean } | null> {
   const emoji = input.emoji.trim() || "LIKE";
   // LOCAL_DEMO posts live in memory when there is no access token (TD-06).
-  if (useDemoMemoryReactions(input.accessToken)) {
+  if (demoMemoryReactions(input.accessToken)) {
     const k = key(input.postId, input.userId, emoji);
     const existing = memoryReactions.get(k);
     if (existing) return { reaction: existing, idempotent: true };
@@ -184,7 +184,7 @@ export async function deletePostReaction(input: {
   accessToken: string | null;
 }): Promise<{ ok: boolean; error?: string }> {
   const emoji = input.emoji.trim() || "LIKE";
-  if (useDemoMemoryReactions(input.accessToken)) {
+  if (demoMemoryReactions(input.accessToken)) {
     const k = key(input.postId, input.userId, emoji);
     if (!memoryReactions.has(k)) return { ok: false, error: "not_found" };
     memoryReactions.delete(k);

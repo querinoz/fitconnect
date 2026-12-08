@@ -137,7 +137,7 @@ NOT_VALIDATED. Nenhum telefone, relógio, HealthKit ou Health Connect.
 
 ## 30. Validação de produção
 
-**NO-GO.** Motivos: demo ligado nas capturas; base de dados ausente; sem build de produção `DEMO_MODE=false` inspeccionado; CI deste branch não foi visto verde; a escala Tailwind `brand` (`#00c4a0` e vizinhas) continua no config; o selector de tema ainda escreve `--volt-500` com Tide `#2DD4BF` (verde-azulado) e Aurora `#9466FF` — o vidro novo usa `--eos-voltline` (`#C8FF00`) e não segue esse override, mas o legado `volt-500` sim; claims da landing não reauditados; Persona/SOS/clima/transporte/BLE incompletos; Golden Master e nativos NOT_VALIDATED.
+**NO-GO.** Motivos: demo ligado nas capturas; base de dados ausente; sem build de produção `DEMO_MODE=false` inspeccionado; Playwright completo, Lighthouse e Golden Master não corridos; Persona/SOS/clima/transporte/BLE incompletos; o cartaz de Programas ainda usa o catálogo local; nativos deste commit NOT_VALIDATED. A escala `brand` e o `--volt-500` deixaram de ser teal nesta passagem (ver secção das rotas).
 
 ## 31. Bloqueios
 
@@ -155,9 +155,38 @@ iOS, watchOS, Android e Wear em runtime; Golden Master; Figma; Canva; Lighthouse
 2. Correr `pnpm --filter @fitconnect/web test:e2e` e o Golden Master (Feed, Mapa, TRAIN, Ascend, delta ≤ 0.05).
 3. `:app:assembleDebug` e `:wear:assembleDebug`. Xcode só numa máquina com o SDK.
 4. Diff manual de `D:\fitconnect\src\styles\design-tokens\css.css` contra `packages/design-tokens` e `apps/web/app/elite-os.css`. Não adicionar o `tailwind.config.js` / `postcss.config.js` da raiz: o `content` aponta a `./src/**`, que não é o `apps/web`. Se houver uma cor de vidro que falte, portá-la para os tokens canónicos.
-5. Decidir se o selector de tema pode continuar a reescrever `--volt-500`. Enquanto puder, Tide deixa o acento legado verde-azulado. O vidro novo não usa essa variável.
-6. Substituir a escala Tailwind `brand` (teal) por tokens ZENITH, ecrã a ecrã, com contraste AA.
-7. Produção só com `NEXT_PUBLIC_DEMO_MODE=false`, Firebase, Supabase e RLS verificados. Até lá, NO-GO.
+5. O acento Voltline está travado. Produção só com `NEXT_PUBLIC_DEMO_MODE=false`, Firebase, Supabase e RLS verificados. Até lá, NO-GO.
+
+## Rotas (segunda passagem, 2026-12-08)
+
+Capturas em `qa/evidence/zenith-glass-2026/routes/` a 1440 e 390. O «antes» desta passagem é o vidro do PR #12 (capturas na pasta pai). O material é o shell partilhado mais a escala `brand` agora Voltline. Nenhuma rota fica DONE no sentido de um compósito novo desenhado pixel a pixel.
+
+| Rota | STATUS | Nota |
+|---|---|---|
+| Dashboard `/dashboard` | PARTIAL | Shell de vidro. Capturas 1440 e 390. |
+| Feed `/feed` | PARTIAL | Rail de vidro, coluna editorial. |
+| Mapa `/map` | PARTIAL | Tiles reais; spots indisponíveis sem base de dados. |
+| TRAIN `/train` | PARTIAL | Cartões de vidro, CTA Voltline. |
+| Ascend `/ascend` e Conquistas `/achievements` | PARTIAL | Readiness MISSING. Sem spinner de coach. |
+| Sessões `/sessions` | PARTIAL | Herda o shell. |
+| Comunidade `/community` | PARTIAL | Herda o shell. |
+| Descobrir `/discover` | PARTIAL | A grelha pública já não lista `TRAINERS` fictícios. Filtros continuam. |
+| Programas `/programs` | PARTIAL | Contagem e badge passaram a NOT_VERIFIED / NOT A LIVE CATALOGUE. O cartaz de destaque ainda usa o catálogo local. |
+| Treinadores `/trainer` | PARTIAL | Página de marketing; não foi esvaziada nesta passagem. |
+| O meu coach `/my-coach` | PARTIAL | Herda o shell. |
+| Coaches `/coaches` | PARTIAL | Diretório que pede a API, não os fixtures. |
+| Inbox, Notificações | PARTIAL | Herdam o shell. |
+| Perfil, Perfil de coach | PARTIAL | Herdam o shell. Atleta no perfil de coach não fica no spinner. |
+| Dispositivos `/settings/wearables` | PARTIAL | Copy de ligação real, sem credenciais. |
+| Definições, Privacidade, Ajuda | PARTIAL | Herdam o shell. |
+| Persona, Command | PARTIAL | Folha e paleta abertas em `persona-1440.png` e `command-1440.png`. |
+| Onboarding, sign-in | PARTIAL | Banner LOCAL_DEMO visível. |
+| Landing `/` | PARTIAL | Métrica «318» passou a NOT_VERIFIED nas 6 línguas. Glows nos tokens. |
+| Pricing `/pricing` | PARTIAL | A página usa o preço de billing. O bloco antigo `$49` / `$199` deixou de publicar uma segunda tarifa. |
+
+## CI desta passagem
+
+No commit `be114dbe`, o job Lint · typecheck falhou: `useDemoMemoryReactions` era lido como Hook do React dentro de funções que não são componentes, e `fadeIn` ficou por usar. Corrigido (renomear para `demoMemoryReactions`, remover o binding). `pnpm lint` local: exit 0. `tsc --noEmit`: exit 0. Android assembleDebug desse commit tinha **success** no GitHub; este commit seguinte ainda não foi montado aqui. iOS simulator estava in progress. Preview Vercel estava Building. Golden Master Feed/Map/TRAIN/Ascend com limiar ≤ 0.05: **não existe harness**; `visual-regression.spec.ts` cobre landing/pricing/discover com 0.08–0.1 e não foi corrido. Playwright completo: **não corrido** nesta passagem (o dev server caiu a meio das capturas). Lighthouse: **não corrido**.
 
 ## Skills
 

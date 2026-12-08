@@ -1,0 +1,452 @@
+[
+  {
+    "name": "dashboard",
+    "route": "/dashboard",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/dashboard",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/dashboard-1440.png",
+    "ok": true
+  },
+  {
+    "name": "feed",
+    "route": "/feed",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/feed",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/feed-1440.png",
+    "ok": true
+  },
+  {
+    "name": "map",
+    "route": "/map",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/map",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/map-1440.png",
+    "ok": true
+  },
+  {
+    "name": "train",
+    "route": "/train",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/train",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/train-1440.png",
+    "ok": true
+  },
+  {
+    "name": "ascend",
+    "route": "/ascend",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/ascend",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/ascend-1440.png",
+    "ok": true
+  },
+  {
+    "name": "sessions",
+    "route": "/sessions",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/sessions",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/sessions-1440.png",
+    "ok": true
+  },
+  {
+    "name": "achievements",
+    "route": "/achievements",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/achievements",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/achievements-1440.png",
+    "ok": true
+  },
+  {
+    "name": "community",
+    "route": "/community",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/community",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/community-1440.png",
+    "ok": true
+  },
+  {
+    "name": "discover",
+    "route": "/discover",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/discover",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/discover-1440.png",
+    "ok": true
+  },
+  {
+    "name": "programs",
+    "route": "/programs",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/programs",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/programs-1440.png",
+    "ok": true
+  },
+  {
+    "name": "trainers",
+    "route": "/trainer",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/trainer",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/trainers-1440.png",
+    "ok": true
+  },
+  {
+    "name": "my-coach",
+    "route": "/my-coach",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/my-coach",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/my-coach-1440.png",
+    "ok": true
+  },
+  {
+    "name": "coaches",
+    "route": "/coaches",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/coaches",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/coaches-1440.png",
+    "ok": true
+  },
+  {
+    "name": "inbox",
+    "route": "/inbox",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/inbox",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/inbox-1440.png",
+    "ok": true
+  },
+  {
+    "name": "notifications",
+    "route": "/notifications",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/notifications",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/notifications-1440.png",
+    "ok": true
+  },
+  {
+    "name": "profile",
+    "route": "/profile",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/profile",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/profile-1440.png",
+    "ok": true
+  },
+  {
+    "name": "coach-profile",
+    "route": "/profile/coach",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/profile/coach",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/coach-profile-1440.png",
+    "ok": true
+  },
+  {
+    "name": "devices",
+    "route": "/settings/wearables",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/settings/wearables",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/devices-1440.png",
+    "ok": true
+  },
+  {
+    "name": "settings",
+    "route": "/settings",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/settings",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/settings-1440.png",
+    "ok": true
+  },
+  {
+    "name": "privacy",
+    "route": "/settings/privacy",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/settings/privacy",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/privacy-1440.png",
+    "ok": true
+  },
+  {
+    "name": "help",
+    "route": "/help",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/help",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/help-1440.png",
+    "ok": true
+  },
+  {
+    "name": "onboarding",
+    "route": "/onboarding/athlete",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/onboarding/athlete",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/onboarding-1440.png",
+    "ok": true
+  },
+  {
+    "name": "signin",
+    "route": "/signin",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/signin",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/signin-1440.png",
+    "ok": true
+  },
+  {
+    "name": "landing",
+    "route": "/",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/landing-1440.png",
+    "ok": true
+  },
+  {
+    "name": "pricing",
+    "route": "/pricing",
+    "viewport": "1440",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/pricing",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/pricing-1440.png",
+    "ok": true
+  },
+  {
+    "name": "dashboard",
+    "route": "/dashboard",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/dashboard",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/dashboard-390.png",
+    "ok": true
+  },
+  {
+    "name": "feed",
+    "route": "/feed",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/feed",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/feed-390.png",
+    "ok": true
+  },
+  {
+    "name": "map",
+    "route": "/map",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/map",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/map-390.png",
+    "ok": true
+  },
+  {
+    "name": "train",
+    "route": "/train",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/train",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/train-390.png",
+    "ok": true
+  },
+  {
+    "name": "ascend",
+    "route": "/ascend",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/ascend",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/ascend-390.png",
+    "ok": true
+  },
+  {
+    "name": "sessions",
+    "route": "/sessions",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/sessions",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/sessions-390.png",
+    "ok": true
+  },
+  {
+    "name": "achievements",
+    "route": "/achievements",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/achievements",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/achievements-390.png",
+    "ok": true
+  },
+  {
+    "name": "community",
+    "route": "/community",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/community",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/community-390.png",
+    "ok": true
+  },
+  {
+    "name": "discover",
+    "route": "/discover",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/discover",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/discover-390.png",
+    "ok": true
+  },
+  {
+    "name": "programs",
+    "route": "/programs",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/programs",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/programs-390.png",
+    "ok": true
+  },
+  {
+    "name": "trainers",
+    "route": "/trainer",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/trainer",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/trainers-390.png",
+    "ok": true
+  },
+  {
+    "name": "my-coach",
+    "route": "/my-coach",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/my-coach",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/my-coach-390.png",
+    "ok": true
+  },
+  {
+    "name": "coaches",
+    "route": "/coaches",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/coaches",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/coaches-390.png",
+    "ok": true
+  },
+  {
+    "name": "inbox",
+    "route": "/inbox",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/inbox",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/inbox-390.png",
+    "ok": true
+  },
+  {
+    "name": "notifications",
+    "route": "/notifications",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/notifications",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/notifications-390.png",
+    "ok": true
+  },
+  {
+    "name": "profile",
+    "route": "/profile",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/profile",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/profile-390.png",
+    "ok": true
+  },
+  {
+    "name": "coach-profile",
+    "route": "/profile/coach",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/profile/coach",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/coach-profile-390.png",
+    "ok": true
+  },
+  {
+    "name": "devices",
+    "route": "/settings/wearables",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/settings/wearables",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/devices-390.png",
+    "ok": true
+  },
+  {
+    "name": "settings",
+    "route": "/settings",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/settings",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/settings-390.png",
+    "ok": true
+  },
+  {
+    "name": "privacy",
+    "route": "/settings/privacy",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/settings/privacy",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/privacy-390.png",
+    "ok": true
+  },
+  {
+    "name": "help",
+    "route": "/help",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/help",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/help-390.png",
+    "ok": true
+  },
+  {
+    "name": "onboarding",
+    "route": "/onboarding/athlete",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/onboarding/athlete",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/onboarding-390.png",
+    "ok": true
+  },
+  {
+    "name": "signin",
+    "route": "/signin",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/signin",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/signin-390.png",
+    "ok": true
+  },
+  {
+    "name": "landing",
+    "route": "/",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/landing-390.png",
+    "ok": true
+  },
+  {
+    "name": "pricing",
+    "route": "/pricing",
+    "viewport": "390",
+    "status": 200,
+    "url": "http://127.0.0.1:3001/pricing",
+    "file": "/workspace/qa/evidence/zenith-glass-2026/routes/pricing-390.png",
+    "ok": true
+  }
+]

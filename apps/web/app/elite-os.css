@@ -930,8 +930,7 @@ body {
     inset 0 1px 0 color-mix(in srgb, white 34%, transparent),
     inset 0 -1px 0 color-mix(in srgb, white 8%, transparent),
     0 18px 36px color-mix(in srgb, black 32%, transparent);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
+  /* No per-plate blur: chrome (rail, bar, sheet) owns the blur budget. */
 }
 
 /* Keyboard focus on glass chrome — voltline ring, min 44px interactive children. */
@@ -945,6 +944,14 @@ body {
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .eos-surface-plate {
+    background: var(--eos-carbon);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
   .eos-surface-plate {
     background: var(--eos-carbon);
     -webkit-backdrop-filter: none;

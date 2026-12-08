@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useStitchMobile } from "@/lib/hooks/use-media-query";
-import { useEliteMotion } from "@/lib/motion/use-elite-motion";
 
 const STITCH_EASE = [0.16, 1, 0.3, 1] as const;
 const EXIT_EASE = [0.4, 0, 1, 1] as const;
@@ -18,7 +17,6 @@ export function EliteRouteTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const reduced = useReducedMotion();
   const stitchMobile = useStitchMobile();
-  const { fadeIn } = useEliteMotion();
 
   if (reduced) {
     return (

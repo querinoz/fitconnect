@@ -261,7 +261,7 @@ export const en: Dict = {
         label: "SCIENTIFIC CURATION",
         title: "NOT_VERIFIED of applicants are rejected.",
         body: "Every coach passes credential verification, technical assessment and a trial period. Only the best reach the platform.",
-        metric: "318",
+        metric: "NOT_VERIFIED",
         metricLabel: "Active verified coaches"
       },
       block3: {

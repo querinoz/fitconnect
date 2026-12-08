@@ -7,7 +7,7 @@ type Tone = "neutral" | "brand" | "volt" | "plasma" | "signal";
 
 const toneClass: Record<Tone, string> = {
   neutral: "border-glass-border bg-glass-md",
-  brand: "border-brand-400/25 bg-brand-500/8 shadow-[0_18px_48px_-28px_rgba(0,221,180,.55)]",
+  brand: "border-brand-400/25 bg-brand-500/8 shadow-[0_18px_48px_-28px_rgba(200,255,0,.35)]",
   volt: "border-volt-500/25 bg-volt-500/8 shadow-[0_18px_48px_-28px_var(--volt-glow)]",
   plasma:
     "border-plasma-500/25 bg-plasma-500/8 shadow-[0_18px_48px_-28px_rgba(168,85,247,.75)]",
