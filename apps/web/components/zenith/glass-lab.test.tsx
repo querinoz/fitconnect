@@ -22,4 +22,19 @@ describe("Glass test lab", () => {
       expect(row.textContent).toMatch(/experimental/i);
     }
   });
+
+  it("annotates blur ≠ liquid and keeps experimental feImage sampling", () => {
+    render(<GlassLab />);
+
+    const compare = screen.getByTestId("glass-lab-blur-vs-liquid");
+    expect(compare).toHaveTextContent(/Blur ≠ liquid/i);
+    expect(screen.getByTestId("glass-lab-blur-annotation")).toHaveTextContent(/Does not bend/i);
+    expect(screen.getByTestId("glass-lab-experimental-badge")).toHaveTextContent(/Experimental/i);
+
+    const level2 = compare.querySelector('[data-glass-mode="level-2"]');
+    expect(level2).toHaveAttribute("data-glass-experimental", "true");
+    expect(level2?.querySelector("feImage")?.getAttribute("href")).toBe(GLASS_LAB_BACKDROPS[1].src);
+    expect(level2?.className).toMatch(/zenith-glass-lab__l2/);
+    expect(compare.textContent).toMatch(/not live page refraction/i);
+  });
 });

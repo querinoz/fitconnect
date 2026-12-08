@@ -21,6 +21,7 @@ export function GlassLab() {
   return (
     <section className="space-y-4" data-testid="zenith-glass-lab" aria-labelledby="zenith-glass-lab-title">
       <header className="space-y-2">
+        <p className="eos-label-caps text-eos-voltline">Reference 3 · glass</p>
         <h2 id="zenith-glass-lab-title" className="font-display text-2xl font-bold text-white">
           Glass test lab
         </h2>
@@ -29,12 +30,70 @@ export function GlassLab() {
           not every browser samples feImage, and a blur or a self-distorting gradient is not refraction of the page.
         </p>
       </header>
+
+      <BlurVsLiquidCompare />
+
       <div className="space-y-8">
         {GLASS_LAB_BACKDROPS.map((backdrop) => (
           <BackdropRow key={backdrop.id} label={backdrop.label} src={backdrop.src} />
         ))}
       </div>
     </section>
+  );
+}
+
+/** Explicit side-by-side: frosting a layer ≠ sampling/displacing the backdrop file. */
+function BlurVsLiquidCompare() {
+  const compareSrc = GLASS_LAB_BACKDROPS[1].src;
+  const rawId = useId().replace(/:/g, "");
+  const filterId = `zenith-lab-compare-${rawId}`;
+
+  return (
+    <aside
+      className="eos-surface-plate space-y-3 p-4"
+      data-testid="glass-lab-blur-vs-liquid"
+      aria-label="Blur versus liquid glass comparison"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-eos-voltline">
+            Blur ≠ liquid
+          </p>
+          <p className="mt-1 max-w-2xl text-sm text-white/70">
+            Left: CSS backdrop-filter frost. Right: EXPERIMENTAL feImage of the same backdrop URL + displacement.
+            Neither is live page refraction.
+          </p>
+        </div>
+        <span
+          data-testid="glass-lab-experimental-badge"
+          className="rounded-full border border-[#B8B4FF]/40 bg-eos-iris/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#B8B4FF]"
+        >
+          Experimental
+        </span>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <figure className="relative h-44 overflow-hidden rounded-2xl border border-white/10">
+          <img src={compareSrc} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <BlurPlate />
+          <figcaption className="relative px-3 pt-3 text-xs font-semibold uppercase tracking-wider text-white">
+            CSS blur — frost only
+          </figcaption>
+          <p
+            data-testid="glass-lab-blur-annotation"
+            className="pointer-events-none absolute inset-x-2 bottom-2 rounded bg-black/50 px-1.5 py-1 text-[10px] leading-snug text-white/90"
+          >
+            Softens pixels under the plate. Does not bend the image.
+          </p>
+        </figure>
+        <figure className="relative h-44 overflow-hidden rounded-2xl border border-white/10">
+          <img src={compareSrc} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <LevelTwoPlate src={compareSrc} filterId={filterId} prominent />
+          <figcaption className="relative px-3 pt-3 text-xs font-semibold uppercase tracking-wider text-white">
+            Level 2 — feImage sample
+          </figcaption>
+        </figure>
+      </div>
+    </aside>
   );
 }
 
@@ -81,22 +140,39 @@ function LevelOnePlate() {
   );
 }
 
-function LevelTwoPlate({ src, filterId }: { src: string; filterId: string }) {
+function LevelTwoPlate({
+  src,
+  filterId,
+  prominent = false,
+}: {
+  src: string;
+  filterId: string;
+  prominent?: boolean;
+}) {
   return (
-    <div data-glass-mode="level-2" className="absolute inset-x-3 bottom-3 top-10 overflow-hidden rounded-xl">
+    <div
+      data-glass-mode="level-2"
+      data-glass-experimental="true"
+      className={
+        prominent
+          ? "zenith-glass-lab__l2 absolute inset-x-2 bottom-2 top-9 overflow-hidden rounded-xl"
+          : "zenith-glass-lab__l2 absolute inset-x-3 bottom-3 top-10 overflow-hidden rounded-xl"
+      }
+    >
       <svg className="h-full w-full" aria-hidden="true" focusable="false">
-        <filter id={filterId} x="-20%" y="-20%" width="140%" height="140%">
+        <filter id={filterId} x="-25%" y="-25%" width="150%" height="150%">
           <feImage href={src} xlinkHref={src} preserveAspectRatio="xMidYMid slice" result="backdrop" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="noise" />
-          <feDisplacementMap in="backdrop" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="3" result="noise" />
+          <feDisplacementMap in="backdrop" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" />
         </filter>
         <rect width="100%" height="100%" filter={`url(#${filterId})`} />
       </svg>
+      <div className="zenith-glass-lab__l2-rim" aria-hidden="true" />
       <p
         data-testid="glass-lab-level-2-label"
-        className="pointer-events-none absolute inset-x-2 bottom-2 rounded bg-black/45 px-1.5 py-1 text-[10px] leading-snug text-white/90"
+        className="pointer-events-none absolute inset-x-2 bottom-2 rounded bg-black/55 px-1.5 py-1 text-[10px] leading-snug text-white/95"
       >
-        Experimental level 2 — feImage of this backdrop file, not live page refraction.
+        EXPERIMENTAL — feImage of this backdrop URL + displacement. Not live page refraction. Blur ≠ liquid.
       </p>
     </div>
   );

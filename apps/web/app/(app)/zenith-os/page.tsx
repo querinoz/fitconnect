@@ -2,6 +2,7 @@
 
 import { AuthGate } from "@/components/auth-gate";
 import { GlassLab } from "@/components/zenith/glass-lab";
+import { ModulesCatalog } from "@/components/zenith/modules-catalog";
 import { glassContract, FITCONNECT_THEME, STUDIO_THEME, themeStyle } from "@fitconnect/zenith-os";
 
 const liquid = glassContract(2);
@@ -11,7 +12,7 @@ export default function ZenithOsShowcasePage() {
   return (
     <AuthGate roles={["athlete", "coach", "admin"]}>
       <main
-        className="mx-auto w-full max-w-6xl space-y-6 px-4 pb-28 pt-4 lg:pb-10"
+        className="mx-auto w-full max-w-6xl space-y-8 px-4 pb-28 pt-4 lg:max-w-[88rem] lg:pb-10"
         data-testid="zenith-os-showcase"
         data-zenith-screen="zenith-os"
       >
@@ -22,6 +23,8 @@ export default function ZenithOsShowcasePage() {
             Experience layer for a host product. This page does not load a 3D runtime and does not show athlete data.
           </p>
         </header>
+
+        <ModulesCatalog />
 
         <div className="grid gap-4 lg:grid-cols-3">
           <Plate title="Level 1" detail="Tint, blur, and a specular edge. Opaque carbon when blur is unavailable." level="1" />

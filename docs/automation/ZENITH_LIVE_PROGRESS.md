@@ -2,6 +2,29 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Pass from HEAD `f5cd8fc5` (modules density + glass lab ref 3)
+
+| Check | Result |
+|---|---|
+| Modules catalog (ref 5) | `/zenith-os` Modules grid: 8 domains (Training, Recovery, Map, Community, Nutrition, Persona, Marketplace, System), category filters, selection, contextual Open. Honest empty/experimental statuses — no invented metrics/money/coaches. |
+| Evidence modules | Before = prior `/zenith-os` without catalog (`modules-before-1440x900.png` from earlier glass-lab shot). After = `modules-after-1440x900.png` |
+| Glass lab (ref 3) | Side-by-side **Blur ≠ liquid**; L2 thicker rim + stronger feImage displacement of same backdrop URL; EXPERIMENTAL badge kept; still not live page refraction. |
+| Evidence glass | Before = prior lab (`glass-lab-before-ref3-1440x900.png`). After = `glass-lab-after-ref3-1440x900.png` (blur≠liquid strip + L2) |
+| Unit | `modules-catalog.test.tsx` + `glass-lab.test.tsx` → **3/3 PASS** |
+| Android / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** |
+
+### Honest five-reference scorecard
+
+| Ref | Target | Status |
+|---|---|---|
+| 1 | Ai SideBar glass depth / edge light | **partial** — rail specular/blur; not liquid refraction |
+| 2 | Curved Sidebar V2 waist silhouette | **partial** — deepened waist + rim; still CSS clip, not 3D liquid |
+| 3 | CSS blur vs real liquid glass | **partial** — blur≠liquid compare + experimental feImage thickness; true liquid/refraction still **missing** |
+| 4 | Glassy dashboard composition | **partial** — 12-col / surface-plate / honest empties; polish incomplete |
+| 5 | Modules / density multi-card catalog | **partial** — Modules catalog on `/zenith-os` (filters + selection + open); full product-shell density remodel still incomplete |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `2a8da05b` (flake stabilize + rail waist deepen)
 
 | Check | Result |
