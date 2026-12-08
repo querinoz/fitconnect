@@ -47,6 +47,16 @@ describe("authenticated athlete navigation", () => {
     expect(rail.className).toContain("hidden");
     expect(rail).toHaveAttribute("data-glass", "1");
     expect(rail.className).toContain("eos-side-rail--curved");
+    expect(rail.className).not.toContain("rounded-");
+    const plate = rail.querySelector("[data-testid=athlete-side-rail-silhouette]");
+    expect(plate).not.toBeNull();
+    expect(plate?.getAttribute("style") ?? "").toMatch(/clip-path\s*:/i);
+    const outline = rail.querySelector("[data-testid=athlete-side-rail-outline]");
+    expect(outline?.tagName.toLowerCase()).toBe("svg");
+    const outlinePath = outline?.querySelector("path")?.getAttribute("d") ?? "";
+    expect(outlinePath).toMatch(/\bC\s/);
+    expect(outlinePath).toContain("0.14 0.5");
+    expect(outlinePath).toContain("0.86 0.5");
     for (const href of athleteIaHrefs("pt")) {
       expect(rail.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }

@@ -2,6 +2,20 @@
 
 Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production remains NO-GO. The remodel is not complete.
 
+## Desktop rail waist — in progress, not a finished remodel
+
+`pnpm build` from the repo root on Node v22.23.5 / pnpm 9.15.9: **exit 1**. Failing package `@fitconnect/web`. Next compiled, then `Failed to collect page data for /inbox` with `PageNotFoundError` ENOENT also for `/map` and `/insights`. Those page files exist. This is not a zenith-os package failure and not the glow-token sync, so it was not patched. The production build removed `apps/web/.next` while dev was listening on port 3001, and that listener then returned 500. A new `pnpm dev` was started on port 3001 so the rail screenshots could be taken.
+
+The desktop rail is no longer only `border-radius`. `AuthenticatedSideRail` clips a translucent plate to a waist path and strokes the same curve with an SVG rim. Opaque carbon remains the fallback when backdrop blur is unavailable or contrast is increased. Athlete destinations, the single active pill, collapse, and the phone bar were left in place.
+
+Screenshots at 1440×900, `http://localhost:3001/feed?demo=athlete`:
+- Before: `qa/evidence/zenith-rail/rail-before-1440x900.png`
+- After: `qa/evidence/zenith-rail/rail-after-1440x900.png`
+
+Unit tests after the shape change: `authenticated-nav.test.tsx` 4 passed, `elite-shell.test.tsx` 3 passed (7/7).
+
+Still not done: Glass Lab, dashboard composition, E2E, Android/Wear/iOS runtime, and production. Production stays NO-GO.
+
 ## P0 lockfile — accepted class committed
 
 HEAD before this pass: `b99dcfccf702b8544791e666f88a9933e13a54b0`. Node v22.23.5 and pnpm 9.15.9. UI was not started. Production remains NO-GO. The remodel is not complete.
