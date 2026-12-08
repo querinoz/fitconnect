@@ -25,12 +25,14 @@ export function AuthenticatedNavGroups({
       {groups.map((group) => (
         <section key={group.id} aria-label={group.label}>
           <h2
+            title={group.label}
             className={cn(
               "px-3 pb-1 pt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-eos-on-surface-subtle",
-              collapsed && "sr-only"
+              collapsed &&
+                "mx-auto w-full truncate px-1 pb-0.5 pt-3 text-center tracking-[0.08em] text-eos-voltline/70"
             )}
           >
-            {group.label}
+            {collapsed ? group.label.slice(0, 3) : group.label}
           </h2>
           <ul className="space-y-1">
             {group.items.map((item) => {
@@ -50,7 +52,8 @@ export function AuthenticatedNavGroups({
                     <button
                       type="button"
                       data-testid="athlete-ia-persona"
-                      title={collapsed ? item.label : undefined}
+                      title={item.label}
+                      aria-label={item.label}
                       onClick={() => {
                         onPersona?.();
                         onNavigate?.();
@@ -76,7 +79,8 @@ export function AuthenticatedNavGroups({
                     href={href}
                     onClick={onNavigate}
                     aria-current={isActive ? "page" : undefined}
-                    title={collapsed ? item.label : undefined}
+                    title={item.label}
+                    aria-label={collapsed ? item.label : undefined}
                     className={itemClass(isActive)}
                   >
                     <Icon

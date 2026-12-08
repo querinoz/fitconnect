@@ -137,6 +137,7 @@ export function AuthenticatedSideRail({
               type="button"
               data-testid="athlete-ia-persona"
               title={persona.label}
+              aria-label={persona.label}
               onClick={() => setPersonaOpen(true)}
               className={cn(
                 "inline-flex min-h-11 w-full items-center gap-2 rounded-full border border-eos-voltline/35 bg-eos-voltline/10 px-3 text-sm font-semibold text-eos-voltline transition-colors hover:bg-eos-voltline/20",
@@ -151,6 +152,7 @@ export function AuthenticatedSideRail({
             type="button"
             data-testid="athlete-side-rail-command"
             title="Command palette"
+            aria-label="Command palette"
             onClick={() => setCommandPaletteOpen(true)}
             className={cn(
               "inline-flex min-h-11 w-full items-center gap-2 rounded-full border border-white/12 bg-black/20 px-3 text-sm font-medium text-white/75 transition-colors hover:border-white/25 hover:text-white",
@@ -185,7 +187,8 @@ export function AuthenticatedSideRail({
             <Link
               href={profileHref}
               data-testid="athlete-side-rail-account"
-              title={sidebarCollapsed ? "Profile" : undefined}
+              title="Profile"
+              aria-label="Profile"
               className={cn(
                 "inline-flex min-h-11 flex-1 items-center gap-2 rounded-[var(--eos-radius-control)] px-3 text-sm font-medium text-white/70 hover:bg-white/5 hover:text-white",
                 sidebarCollapsed && "w-full flex-none justify-center px-2"

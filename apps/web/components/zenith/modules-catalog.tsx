@@ -12,6 +12,12 @@ import {
   Storefront,
   GearSix,
   ArrowRight,
+  ChartLineUp,
+  CalendarBlank,
+  DeviceMobile,
+  Lightning,
+  Question,
+  Path,
 } from "@phosphor-icons/react";
 import { usePersonaStore } from "@/lib/persona/store";
 import { cn } from "@/lib/utils";
@@ -110,6 +116,60 @@ export const ZENITH_MODULES: readonly ZenithModule[] = [
     status: "ready",
     href: "/settings/appearance",
   },
+  {
+    id: "ascend",
+    domain: "Ascend",
+    title: "Dashboard",
+    summary: "Athlete home / Ascend. Readiness stays honest-empty without wearables.",
+    category: "performance",
+    status: "ready",
+    href: "/dashboard",
+  },
+  {
+    id: "sessions",
+    domain: "Sessions",
+    title: "Sessions",
+    summary: "Booked and upcoming sessions. Empty list when none are scheduled.",
+    category: "performance",
+    status: "empty",
+    href: "/sessions",
+  },
+  {
+    id: "programs",
+    domain: "Programs",
+    title: "Programs",
+    summary: "Browse training programs. Catalog may be empty — never invent plans.",
+    category: "performance",
+    status: "empty",
+    href: "/programs",
+  },
+  {
+    id: "devices",
+    domain: "Devices",
+    title: "Devices",
+    summary: "Wearable / adapter connections. Health Connect core; Strava never social.",
+    category: "platform",
+    status: "empty",
+    href: "/devices",
+  },
+  {
+    id: "insights",
+    domain: "Insights",
+    title: "Insights",
+    summary: "AI insight surface. No fabricated biometrics or Strava-derived ML.",
+    category: "intelligence",
+    status: "experimental",
+    href: "/insights",
+  },
+  {
+    id: "help",
+    domain: "Help",
+    title: "Help",
+    summary: "Support and product help chrome.",
+    category: "platform",
+    status: "ready",
+    href: "/help",
+  },
 ] as const;
 
 export const MODULE_CATEGORIES: { id: "all" | ModuleCategory; label: string }[] = [
@@ -130,6 +190,12 @@ const ICONS: Record<string, typeof Barbell> = {
   persona: Sparkle,
   marketplace: Storefront,
   system: GearSix,
+  ascend: ChartLineUp,
+  sessions: CalendarBlank,
+  programs: Path,
+  devices: DeviceMobile,
+  insights: Lightning,
+  help: Question,
 };
 
 function statusLabel(status: ModuleStatus) {
@@ -138,18 +204,26 @@ function statusLabel(status: ModuleStatus) {
   return "Ready";
 }
 
+const STATUS_FILTERS: { id: "all" | ModuleStatus; label: string }[] = [
+  { id: "all", label: "Any status" },
+  { id: "ready", label: "Ready" },
+  { id: "empty", label: "Honest empty" },
+  { id: "experimental", label: "Experimental" },
+];
+
 export function ModulesCatalog() {
   const [filter, setFilter] = useState<"all" | ModuleCategory>("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | ModuleStatus>("all");
   const [selectedId, setSelectedId] = useState<string>(ZENITH_MODULES[0]?.id ?? "training");
   const setPersonaOpen = usePersonaStore((s) => s.setOpen);
 
-  const visible = useMemo(
-    () =>
-      filter === "all"
-        ? ZENITH_MODULES
-        : ZENITH_MODULES.filter((m) => m.category === filter),
-    [filter]
-  );
+  const visible = useMemo(() => {
+    return ZENITH_MODULES.filter((m) => {
+      if (filter !== "all" && m.category !== filter) return false;
+      if (statusFilter !== "all" && m.status !== statusFilter) return false;
+      return true;
+    });
+  }, [filter, statusFilter]);
 
   const selected =
     visible.find((m) => m.id === selectedId) ?? visible[0] ?? ZENITH_MODULES[0];
@@ -170,30 +244,60 @@ export function ModulesCatalog() {
         </p>
       </header>
 
-      <div
-        role="tablist"
-        aria-label="Module categories"
-        className="flex flex-wrap gap-2"
-        data-testid="zenith-modules-filters"
-      >
-        {MODULE_CATEGORIES.map((cat) => (
-          <button
-            key={cat.id}
-            type="button"
-            role="tab"
-            aria-selected={filter === cat.id}
-            data-testid={`zenith-modules-filter-${cat.id}`}
-            onClick={() => setFilter(cat.id)}
-            className={cn(
-              "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors",
-              filter === cat.id
-                ? "border-eos-voltline bg-eos-voltline text-eos-floor"
-                : "border-white/15 bg-eos-carbon/60 text-white/80 hover:border-white/30"
-            )}
-          >
-            {cat.label}
-          </button>
-        ))}
+      <div className="space-y-2">
+        <div
+          role="tablist"
+          aria-label="Module categories"
+          className="flex flex-wrap gap-2"
+          data-testid="zenith-modules-filters"
+        >
+          {MODULE_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={filter === cat.id}
+              data-testid={`zenith-modules-filter-${cat.id}`}
+              onClick={() => setFilter(cat.id)}
+              className={cn(
+                "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors",
+                filter === cat.id
+                  ? "border-eos-voltline bg-eos-voltline text-eos-floor"
+                  : "border-white/15 bg-eos-carbon/60 text-white/80 hover:border-white/30"
+              )}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+        <div
+          role="tablist"
+          aria-label="Module status"
+          className="flex flex-wrap gap-2"
+          data-testid="zenith-modules-status-filters"
+        >
+          {STATUS_FILTERS.map((st) => (
+            <button
+              key={st.id}
+              type="button"
+              role="tab"
+              aria-selected={statusFilter === st.id}
+              data-testid={`zenith-modules-status-${st.id}`}
+              onClick={() => setStatusFilter(st.id)}
+              className={cn(
+                "inline-flex min-h-10 items-center rounded-full border px-3 text-xs font-semibold transition-colors",
+                statusFilter === st.id
+                  ? "border-white/40 bg-white/10 text-white"
+                  : "border-white/10 bg-transparent text-white/55 hover:border-white/25 hover:text-white/80"
+              )}
+            >
+              {st.label}
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-white/45" data-testid="zenith-modules-count">
+          Showing {visible.length} of {ZENITH_MODULES.length} modules
+        </p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-12">

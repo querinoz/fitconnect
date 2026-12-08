@@ -40,6 +40,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { NivisPanel } from "@/components/ui-glass/nivis-panel";
 import { isLocalDemo } from "@/lib/dashboard/resolve-scope";
+import { cn } from "@/lib/utils";
 import type { InsightTelemetry } from "./ai-insights-panel";
 
 type TodayPlanBlock = {
@@ -281,17 +282,34 @@ export function AthleteOsDashboard({
               data-testid="dashboard-secondary-column"
             >
               <div
-                className="eos-surface-plate space-y-2 p-4"
+                className="eos-surface-plate space-y-3 p-5"
                 data-testid="dashboard-recovery-slot"
               >
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-eos-voltline">
-                  Recovery
-                </p>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-eos-voltline">
+                      Secondary · Recovery
+                    </p>
+                    <h2 className="mt-1 text-lg font-semibold text-white">Recovery</h2>
+                  </div>
+                  <span
+                    data-testid="dashboard-recovery-status"
+                    className={cn(
+                      "rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider",
+                      metricsReady && sleepHours != null
+                        ? "bg-eos-voltline/15 text-eos-voltline"
+                        : "bg-white/10 text-white/55"
+                    )}
+                  >
+                    {metricsReady && sleepHours != null ? "Connected" : "NOT_CONNECTED"}
+                  </span>
+                </div>
                 {metricsReady && sleepHours != null ? (
                   <p className="text-sm text-white/80">Sleep reported: {sleepHours}</p>
                 ) : (
-                  <p className="text-sm text-white/55">
-                    NOT_CONNECTED — recovery stays blank until Health Connect (or another adapter) provides sleep.
+                  <p className="text-sm leading-relaxed text-white/55">
+                    Recovery stays blank until Health Connect (or another adapter) provides sleep — no invented
+                    scores.
                   </p>
                 )}
                 <Link
@@ -301,17 +319,22 @@ export function AthleteOsDashboard({
                   Open Recovery
                 </Link>
               </div>
-              <SessionsPanel
-                sessions={sessions}
-                loading={sessionsLoading}
-                coachName={coachName}
-                onBookSession={onBookSession}
-              />
+              <div className="space-y-2">
+                <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                  Secondary · Sessions
+                </p>
+                <SessionsPanel
+                  sessions={sessions}
+                  loading={sessionsLoading}
+                  coachName={coachName}
+                  onBookSession={onBookSession}
+                />
+              </div>
               {liveSection}
               <div className="hidden space-y-4 lg:block">
                 <div className="eos-surface-plate space-y-2.5 p-4">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
-                    {os.quickActions}
+                    Secondary · {os.quickActions}
                   </p>
                   <EliteButton asChild className="w-full" size="sm">
                     <Link href="/discover">{os.findSpecialist}</Link>

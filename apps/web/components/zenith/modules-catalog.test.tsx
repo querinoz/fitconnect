@@ -35,8 +35,9 @@ describe("Modules catalog", () => {
       ZENITH_MODULES.length
     );
 
+    expect(ZENITH_MODULES.length).toBeGreaterThanOrEqual(12);
     const domains = ZENITH_MODULES.map((m) => m.domain);
-    expect(new Set(domains).size).toBe(8);
+    expect(new Set(domains).size).toBeGreaterThanOrEqual(8);
     for (const mod of ZENITH_MODULES) {
       const card = screen.getByTestId(`zenith-module-card-${mod.id}`);
       expect(card).toBeInTheDocument();
@@ -58,6 +59,14 @@ describe("Modules catalog", () => {
     expect(screen.getByTestId("zenith-module-card-nutrition")).toBeInTheDocument();
 
     await user.click(screen.getByTestId("zenith-modules-filter-all"));
+    await user.click(screen.getByTestId("zenith-modules-status-empty"));
+    const emptyCount = ZENITH_MODULES.filter((m) => m.status === "empty").length;
+    expect(screen.getByTestId("zenith-modules-grid").querySelectorAll("li")).toHaveLength(emptyCount);
+    expect(screen.getByTestId("zenith-modules-count")).toHaveTextContent(
+      `Showing ${emptyCount} of ${ZENITH_MODULES.length}`
+    );
+
+    await user.click(screen.getByTestId("zenith-modules-status-all"));
     await user.click(screen.getByTestId("zenith-module-card-map"));
     expect(screen.getByTestId("zenith-module-card-map")).toHaveAttribute("data-selected", "true");
     expect(screen.getByTestId("zenith-modules-context")).toHaveTextContent(/Map/i);

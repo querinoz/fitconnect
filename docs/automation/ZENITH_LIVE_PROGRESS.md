@@ -4,6 +4,32 @@ Updated: 2026-12-08. Branch `feat/zenith-complete-redesign-2026`. Production rem
 
 Canonical handoff scorecard: [`docs/automation/ZENITH_HANDOFF.md`](./ZENITH_HANDOFF.md).
 
+## Pass from HEAD `c9ef8149` (full e2e + refs 1/2/4/5 polish)
+
+| Check | Result |
+|---|---|
+| Full e2e (`pnpm test:e2e`, workers=2, reuseExistingServer `:3001`) | **204 passed · 0 failed · 12 skipped** (25.0m). Log: `qa/evidence/e2e-full-suite-post-stabilize.log` |
+| Process exit | **exit 1** from worker-2 force-kill after stop (non-test infra) — **not** counted as failed tests |
+| Serial-recheck | **N/A** — no failing tests; prior flake trio all **ok** this run |
+| Skips | **12 = BLOCKED_ENV** (not PASS) |
+| Ref 1/2 polish | Always-on nav tooltips/`aria-label`; compact 3-char group labels when collapsed — `qa/evidence/zenith-rail/rail-ref1-collapse-tooltips-1440x900.png`, `rail-ref2-collapse-labels-1440x900.png` |
+| Ref 4 polish | Secondary Recovery status chip + Sessions/Quick Actions hierarchy — `qa/evidence/zenith-dashboard/dashboard-ref4-polish-1440x900.png` |
+| Ref 5 polish | Catalog 8→14 modules + status filters + count — `qa/evidence/zenith-modules/modules-ref5-density-1440x900.png` |
+| Unit | modules-catalog + shell elite → **14/14 PASS** |
+| Android / Wear / iOS runtime | Still **NOT_RUNTIME_VERIFIED** |
+
+### Honest five-reference scorecard
+
+| Ref | Status |
+|---|---|
+| 1 AI SideBar | **partial** (nearer done) |
+| 2 Curved waist | **partial** (nearer done) — not 3D liquid |
+| 3 Blur vs liquid | **partial** — true liquid still **missing** |
+| 4 Dashboard density | **partial** (nearer done) |
+| 5 Modules catalog | **partial** (nearer done) |
+
+Production stays NO-GO. Remodel not complete.
+
 ## Pass from HEAD `3baee153` (stabilize 3 flakes + glass honesty)
 
 | Check | Result |
